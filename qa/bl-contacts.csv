@@ -9,14 +9,14 @@ BpillarR,doorGlassRR,Exterior,Exterior,other-contact
 BpillarR,frontDoorR,Exterior,Exterior,other-contact
 BpillarR,rearDoorR,Exterior,Exterior,other-contact
 BpillarR,roof,Exterior,Exterior,other-contact
-CpillarL,hatch,Exterior,Exterior,other-contact
 CpillarL,quarterGlassL,Exterior,Exterior,other-contact
 CpillarL,quarterL,Exterior,Exterior,other-contact
-CpillarR,hatch,Exterior,Exterior,other-contact
 CpillarR,quarterGlassR,Exterior,Exterior,other-contact
 CpillarR,quarterR,Exterior,Exterior,other-contact
 abs,aprons,Chassis,Structure,other-contact
 abs,bmc,Chassis,Chassis,other-contact
+abs,brakePipeFL,Chassis,Chassis,listed-interface
+abs,brakePipeFR,Chassis,Chassis,listed-interface
 abs,bulk,Chassis,Structure,other-contact
 abs,frontLinerL,Chassis,Exterior,other-contact
 abs,strutTower,Chassis,Structure,other-contact
@@ -52,8 +52,7 @@ ac,wire_sys5,Electrical devices,Wiring,wiring-route
 ac,wire_sysAcF4,Electrical devices,Wiring,wiring-route
 acComp,acLines,HVAC,HVAC,listed-interface
 acComp,acLow,HVAC,HVAC,listed-interface
-acComp,alternator,HVAC,Electrical devices,other-contact
-acComp,belt,HVAC,Engine,other-contact
+acComp,belt,HVAC,Engine,listed-interface
 acComp,block,HVAC,Engine,other-contact
 acComp,dip,HVAC,Oil and cooling,other-contact
 acComp,sump,HVAC,Engine,other-contact
@@ -63,8 +62,7 @@ acLines,condenser,HVAC,HVAC,listed-interface
 acLiquid,condenser,HVAC,HVAC,listed-interface
 acLiquid,txv,HVAC,HVAC,listed-interface
 acLow,txv,HVAC,HVAC,listed-interface
-actuator,preCat,Air and boost,Exhaust,other-contact
-actuator,turbo,Air and boost,Air and boost,other-contact
+actuator,turbo,Air and boost,Air and boost,listed-interface
 actuator,wgHose,Air and boost,Air and boost,listed-interface
 af,catShield,Exhaust,Exhaust,other-contact
 af,preCat,Exhaust,Exhaust,other-contact
@@ -78,6 +76,7 @@ airPipe,bpvHose,Air and boost,Air and boost,listed-interface
 airPipe,breather,Air and boost,Air and boost,listed-interface
 airPipe,mafHose,Air and boost,Air and boost,listed-interface
 airPipe,turbo,Air and boost,Air and boost,listed-interface
+airPipe,wgReturn,Air and boost,Air and boost,listed-interface
 airPipe,wire_egr_2AR,Air and boost,Wiring,wiring-route
 airPipe,wire_throttle_2A,Air and boost,Wiring,wiring-route
 airPipe,wire_throttle_2AJ,Air and boost,Wiring,wiring-route
@@ -90,7 +89,6 @@ airbox,aprons,Air and boost,Structure,other-contact
 airbox,bl14,Air and boost,Structure,other-contact
 airbox,boxLid,Air and boost,Air and boost,other-contact
 airbox,element,Air and boost,Air and boost,other-contact
-airbox,fresh2,Air and boost,Air and boost,intake-route
 airbox,fresh3,Air and boost,Air and boost,listed-interface
 airbox,maf,Air and boost,Air and boost,other-contact
 airbox,strutTower,Air and boost,Structure,other-contact
@@ -102,12 +100,8 @@ airbox,wire_sys27,Air and boost,Wiring,wiring-route
 airbox,wire_sys28,Air and boost,Wiring,wiring-route
 airbox,wire_sys4,Air and boost,Wiring,wiring-route
 airbox,wire_sysBackupSwitch,Air and boost,Wiring,wiring-route
-alternator,belt,Electrical devices,Engine,other-contact
-alternator,block,Electrical devices,Engine,other-contact
-alternator,coolPump,Electrical devices,Oil and cooling,other-contact
-alternator,inlet,Electrical devices,Air and boost,other-contact
-alternator,thermo,Electrical devices,Oil and cooling,other-contact
-alternator,timingCover,Electrical devices,Engine,other-contact
+alternator,belt,Electrical devices,Engine,listed-interface
+alternator,timingCover,Electrical devices,Engine,listed-interface
 alternator,wire_alternator_1AW,Electrical devices,Wiring,wiring-route
 alternator,wire_alternator_1AX,Electrical devices,Wiring,wiring-route
 app,wire_app_1AC,Electrical devices,Wiring,wiring-route
@@ -131,8 +125,6 @@ aprons,bl6,Structure,Structure,other-contact
 aprons,bulk,Structure,Structure,other-contact
 aprons,coolant,Structure,Oil and cooling,other-contact
 aprons,fan,Structure,Oil and cooling,other-contact
-aprons,fresh2,Structure,Air and boost,intake-route
-aprons,fresh3,Structure,Air and boost,intake-route
 aprons,frontLinerL,Structure,Exterior,other-contact
 aprons,frontLinerR,Structure,Exterior,other-contact
 aprons,fuelR,Structure,Fuel and EVAP,other-contact
@@ -161,21 +153,21 @@ aprons,wire_sys27,Structure,Wiring,wiring-route
 aprons,wire_sys28,Structure,Wiring,wiring-route
 aprons,wire_sys4,Structure,Wiring,wiring-route
 aprons,wire_sys5,Structure,Wiring,wiring-route
-armFL,frontLinerL,Chassis,Exterior,other-contact
-armFL,shaftFL,Chassis,Transmission,other-contact
+armFL,ballJointFL,Chassis,Chassis,listed-interface
+armFL,hubFL,Chassis,Chassis,listed-interface
 armFL,speedFL,Chassis,Chassis,other-contact
 armFL,strutFL,Chassis,Chassis,other-contact
 armFL,subF,Chassis,Chassis,other-contact
 armFL,swayF,Chassis,Chassis,other-contact
-armFL,wheelFL,Chassis,Chassis,other-contact
+armFL,tieEndFL,Chassis,Chassis,listed-interface
 armFL,wire_sys33,Chassis,Wiring,wiring-route
-armFR,frontLinerR,Chassis,Exterior,other-contact
-armFR,shaftFR,Chassis,Transmission,other-contact
+armFR,ballJointFR,Chassis,Chassis,listed-interface
+armFR,hubFR,Chassis,Chassis,listed-interface
 armFR,speedFR,Chassis,Chassis,other-contact
 armFR,strutFR,Chassis,Chassis,other-contact
 armFR,subF,Chassis,Chassis,other-contact
 armFR,swayF,Chassis,Chassis,other-contact
-armFR,wheelFR,Chassis,Chassis,other-contact
+armFR,tieEndFR,Chassis,Chassis,listed-interface
 armFR,wire_sys25,Chassis,Wiring,wiring-route
 armRL,cargo,Chassis,Structure,other-contact
 armRL,linkRL,Chassis,Chassis,other-contact
@@ -206,15 +198,11 @@ armRR,wire_sys26,Chassis,Wiring,wiring-route
 audio,dash,Electrical devices,Cabin,other-contact
 audio,evaporator,Electrical devices,HVAC,other-contact
 audio,wire_sys16,Electrical devices,Wiring,wiring-route
-backWindow,bl33,Exterior,Structure,other-contact
-backWindow,bl38,Exterior,Structure,other-contact
-backWindow,bl42,Exterior,Structure,other-contact
 backWindow,bl46,Exterior,Structure,other-contact
 backWindow,bl50,Exterior,Structure,other-contact
 backWindow,bl70,Exterior,Structure,other-contact
 backWindow,hatch,Exterior,Exterior,other-contact
 backWindow,rearWiper,Exterior,Exterior,other-contact
-backWindow,roof,Exterior,Exterior,other-contact
 backWindow,spoiler,Exterior,Exterior,other-contact
 battery,batteryBracket,Electrical devices,Electrical devices,listed-interface
 battery,batteryLid,Electrical devices,Electrical devices,other-contact
@@ -257,6 +245,7 @@ battery,wire_tank_1AR,Electrical devices,Wiring,wiring-route
 battery,wire_tank_1N,Electrical devices,Wiring,wiring-route
 batteryBracket,bl8,Electrical devices,Structure,other-contact
 batteryBracket,cableRubber,Electrical devices,Transmission,other-contact
+batteryBracket,gearbox,Electrical devices,Transmission,other-contact
 batteryBracket,wire_sys1,Electrical devices,Wiring,wiring-route
 batteryLid,bl15,Electrical devices,Structure,other-contact
 batteryLid,bl17,Electrical devices,Structure,other-contact
@@ -387,23 +376,14 @@ bcm,wire_sys32,Electrical devices,Wiring,wiring-route
 bcm,wire_sys7,Electrical devices,Wiring,wiring-route
 bcm,wire_sys8,Electrical devices,Wiring,wiring-route
 bcm,wire_sys9,Electrical devices,Wiring,wiring-route
-belt,bl10,Engine,Structure,other-contact
-belt,bl16,Engine,Structure,other-contact
-belt,ckp,Engine,Electrical devices,other-contact
-belt,coolPump,Engine,Oil and cooling,other-contact
-belt,cover,Engine,Engine,other-contact
-belt,crankshaft,Engine,Engine,moving-part
-belt,fuelrail,Engine,Fuel and EVAP,other-contact
-belt,gndG21,Engine,Wiring,wiring-route
-belt,jointShaft,Engine,Transmission,other-contact
-belt,ocv,Engine,Electrical devices,other-contact
-belt,oilChain,Engine,Engine,other-contact
-belt,oilTension,Engine,Engine,other-contact
-belt,shaftFR,Engine,Transmission,other-contact
-belt,subF,Engine,Chassis,other-contact
-belt,timingCover,Engine,Engine,other-contact
-belt,wire_ocv_2AF,Engine,Wiring,wiring-route
-belt,wire_ocv_2O,Engine,Wiring,wiring-route
+belt,beltAuto,Engine,Engine,listed-interface
+belt,beltIdler1,Engine,Engine,listed-interface
+belt,beltIdler2,Engine,Engine,listed-interface
+belt,crankPulley,Engine,Engine,listed-interface
+belt,pumpPulley,Engine,Engine,listed-interface
+beltAuto,timingCover,Engine,Engine,listed-interface
+beltIdler1,timingCover,Engine,Engine,listed-interface
+beltIdler2,timingCover,Engine,Engine,listed-interface
 bigEnd1,rod1,Engine,Engine,moving-part
 bigEnd2,oilS,Engine,Oil and cooling,moving-part
 bigEnd2,rod2,Engine,Engine,moving-part
@@ -420,6 +400,7 @@ bl10,bl9,Structure,Structure,other-contact
 bl10,gearbox,Structure,Transmission,other-contact
 bl10,mount4,Structure,Chassis,other-contact
 bl10,mount4stay,Structure,Chassis,other-contact
+bl10,wire_sys25,Structure,Wiring,wiring-route
 bl10,wire_sysGearA,Structure,Wiring,wiring-route
 bl11,bl12,Structure,Structure,other-contact
 bl11,bl16,Structure,Structure,other-contact
@@ -504,7 +485,7 @@ bl15,bl8,Structure,Structure,other-contact
 bl15,coolant,Structure,Oil and cooling,other-contact
 bl15,frontLinerL,Structure,Exterior,other-contact
 bl15,frontLinerR,Structure,Exterior,other-contact
-bl15,mount3,Structure,Chassis,other-contact
+bl15,mount3,Structure,Chassis,listed-interface
 bl15,mount4,Structure,Chassis,other-contact
 bl15,strutTower,Structure,Structure,other-contact
 bl15,tyreFL,Structure,Chassis,other-contact
@@ -584,8 +565,6 @@ bl24,upperTie,Structure,Structure,other-contact
 bl24,wire_sys19,Structure,Wiring,wiring-route
 bl24,wire_sys28,Structure,Wiring,wiring-route
 bl25,bl5,Structure,Structure,other-contact
-bl25,fresh1,Structure,Air and boost,intake-route
-bl25,fresh2,Structure,Air and boost,intake-route
 bl25,radMount,Structure,Oil and cooling,other-contact
 bl25,radiator,Structure,Oil and cooling,other-contact
 bl25,tieFront,Structure,Structure,other-contact
@@ -659,7 +638,8 @@ bl33,bl45,Structure,Structure,other-contact
 bl33,bl46,Structure,Structure,other-contact
 bl33,bl50,Structure,Structure,other-contact
 bl33,bl70,Structure,Structure,other-contact
-bl33,hatch,Structure,Exterior,other-contact
+bl33,quarterL,Structure,Exterior,other-contact
+bl33,quarterR,Structure,Exterior,other-contact
 bl34,bl40,Structure,Structure,other-contact
 bl34,bl41,Structure,Structure,other-contact
 bl34,bl42,Structure,Structure,other-contact
@@ -699,6 +679,8 @@ bl38,bl68,Structure,Structure,other-contact
 bl38,bl69,Structure,Structure,other-contact
 bl38,bl70,Structure,Structure,other-contact
 bl38,hatch,Structure,Exterior,other-contact
+bl38,quarterL,Structure,Exterior,other-contact
+bl38,quarterR,Structure,Exterior,other-contact
 bl38,spoiler,Structure,Exterior,other-contact
 bl39,bl41,Structure,Structure,other-contact
 bl39,bl42,Structure,Structure,other-contact
@@ -728,8 +710,9 @@ bl42,bl50,Structure,Structure,other-contact
 bl42,bl70,Structure,Structure,other-contact
 bl42,bulk,Structure,Structure,other-contact
 bl42,dash,Structure,Cabin,other-contact
-bl42,hatch,Structure,Exterior,other-contact
 bl42,pan,Structure,Structure,other-contact
+bl42,quarterL,Structure,Exterior,other-contact
+bl42,quarterR,Structure,Exterior,other-contact
 bl42,spoiler,Structure,Exterior,other-contact
 bl42,wire_sys15,Structure,Wiring,wiring-route
 bl42,wire_sys24,Structure,Wiring,wiring-route
@@ -745,7 +728,6 @@ bl44,bl45,Structure,Structure,other-contact
 bl44,bl47,Structure,Structure,other-contact
 bl44,bl48,Structure,Structure,other-contact
 bl44,cargo,Structure,Structure,other-contact
-bl44,filler,Structure,Fuel and EVAP,fuel-route
 bl44,fuelTank,Structure,Fuel and EVAP,other-contact
 bl44,pan,Structure,Structure,other-contact
 bl44,rearBody,Structure,Structure,other-contact
@@ -760,6 +742,8 @@ bl45,roof,Structure,Exterior,other-contact
 bl46,bl50,Structure,Structure,other-contact
 bl46,bl70,Structure,Structure,other-contact
 bl46,hatch,Structure,Exterior,other-contact
+bl46,quarterL,Structure,Exterior,other-contact
+bl46,quarterR,Structure,Exterior,other-contact
 bl47,bl49,Structure,Structure,other-contact
 bl47,rearBody,Structure,Structure,other-contact
 bl47,strutRL,Structure,Chassis,other-contact
@@ -781,7 +765,8 @@ bl5,tieFront,Structure,Structure,other-contact
 bl5,upperTie,Structure,Structure,other-contact
 bl50,bl51,Structure,Structure,other-contact
 bl50,bl70,Structure,Structure,other-contact
-bl50,hatch,Structure,Exterior,other-contact
+bl50,quarterL,Structure,Exterior,other-contact
+bl50,quarterR,Structure,Exterior,other-contact
 bl50,wire_sys12,Structure,Wiring,wiring-route
 bl50,wire_sys13,Structure,Wiring,wiring-route
 bl51,bl52,Structure,Structure,other-contact
@@ -864,10 +849,13 @@ bl7,mount4,Structure,Chassis,other-contact
 bl7,mount4stay,Structure,Chassis,other-contact
 bl7,panRails,Structure,Structure,other-contact
 bl7,ps,Structure,Chassis,other-contact
+bl7,rack,Structure,Chassis,other-contact
 bl7,strutTower,Structure,Structure,other-contact
 bl7,wire_sys1,Structure,Wiring,wiring-route
 bl7,wire_sys5,Structure,Wiring,wiring-route
 bl70,hatch,Structure,Exterior,other-contact
+bl70,quarterL,Structure,Exterior,other-contact
+bl70,quarterR,Structure,Exterior,other-contact
 bl70,spoiler,Structure,Exterior,other-contact
 bl72,bl76,Structure,Structure,other-contact
 bl72,bl81,Structure,Structure,other-contact
@@ -875,6 +863,7 @@ bl72,fuelTank,Structure,Fuel and EVAP,other-contact
 bl72,fuelpump,Structure,Fuel and EVAP,other-contact
 bl72,pan,Structure,Structure,other-contact
 bl72,panRails,Structure,Structure,other-contact
+bl72,tankStraps,Structure,Fuel and EVAP,other-contact
 bl72,underTie,Structure,Structure,other-contact
 bl73,firewall,Structure,Structure,other-contact
 bl73,wire_sys10,Structure,Wiring,wiring-route
@@ -898,8 +887,6 @@ bl77,bl83,Structure,Structure,other-contact
 bl77,canisterBL,Structure,Fuel and EVAP,other-contact
 bl77,cargo,Structure,Structure,other-contact
 bl77,evapFilter,Structure,Fuel and EVAP,other-contact
-bl77,filler,Structure,Fuel and EVAP,fuel-route
-bl77,joinFuel,Structure,Fuel and EVAP,fuel-route
 bl77,linkRL,Structure,Chassis,other-contact
 bl77,linkRR,Structure,Chassis,other-contact
 bl77,rearBody,Structure,Structure,other-contact
@@ -913,6 +900,7 @@ bl78,bl79,Structure,Structure,other-contact
 bl78,bl82,Structure,Structure,other-contact
 bl78,fuelTank,Structure,Fuel and EVAP,other-contact
 bl78,shield3,Structure,Exhaust,other-contact
+bl78,tankStraps,Structure,Fuel and EVAP,other-contact
 bl78,wire_cv_1AS,Structure,Wiring,wiring-route
 bl78,wire_sys12,Structure,Wiring,wiring-route
 bl78,wire_sys13,Structure,Wiring,wiring-route
@@ -952,15 +940,9 @@ bl8,wire_sysReverseL,Structure,Wiring,wiring-route
 bl8,wire_sysReverseR,Structure,Wiring,wiring-route
 bl80,bl81,Structure,Structure,other-contact
 bl80,bl83,Structure,Structure,other-contact
-bl80,filler,Structure,Fuel and EVAP,fuel-route
 bl80,fuelTank,Structure,Fuel and EVAP,other-contact
-bl80,joinFuel,Structure,Fuel and EVAP,fuel-route
-bl80,refuel,Structure,Fuel and EVAP,other-contact
 bl81,bl83,Structure,Structure,other-contact
-bl81,filler,Structure,Fuel and EVAP,fuel-route
 bl81,fuelpump,Structure,Fuel and EVAP,other-contact
-bl81,joinFuel,Structure,Fuel and EVAP,fuel-route
-bl81,refuel,Structure,Fuel and EVAP,other-contact
 bl82,fuelTank,Structure,Fuel and EVAP,other-contact
 bl82,fuelpump,Structure,Fuel and EVAP,other-contact
 bl82,shield3,Structure,Exhaust,other-contact
@@ -977,10 +959,7 @@ bl83,bl85,Structure,Structure,other-contact
 bl83,bl86,Structure,Structure,other-contact
 bl83,canisterBL,Structure,Fuel and EVAP,other-contact
 bl83,cargo,Structure,Structure,other-contact
-bl83,filler,Structure,Fuel and EVAP,fuel-route
 bl83,fuelTank,Structure,Fuel and EVAP,other-contact
-bl83,joinFuel,Structure,Fuel and EVAP,fuel-route
-bl83,refuel,Structure,Fuel and EVAP,other-contact
 bl83,springRL,Structure,Chassis,other-contact
 bl83,springRR,Structure,Chassis,other-contact
 bl83,wire_sys26,Structure,Wiring,wiring-route
@@ -997,11 +976,11 @@ bl9,mount4,Structure,Chassis,other-contact
 bl9,mount4stay,Structure,Chassis,other-contact
 bl9,wire_sysGearA,Structure,Wiring,wiring-route
 block,ckp,Engine,Electrical devices,other-contact
-block,clutchDisc,Engine,Transmission,other-contact
 block,coolPump,Engine,Oil and cooling,other-contact
 block,dip,Engine,Oil and cooling,other-contact
 block,ectGround,Engine,Electrical devices,other-contact
 block,egr,Engine,Air and boost,other-contact
+block,gearbox,Engine,Transmission,other-contact
 block,gndG29,Engine,Wiring,wiring-route
 block,guide,Engine,Engine,other-contact
 block,head,Engine,Engine,other-contact
@@ -1011,24 +990,20 @@ block,inj2,Engine,Fuel and EVAP,other-contact
 block,inj3,Engine,Fuel and EVAP,other-contact
 block,inj4,Engine,Fuel and EVAP,other-contact
 block,inlet,Engine,Air and boost,other-contact
-block,jointShaft,Engine,Transmission,other-contact
 block,knock,Engine,Electrical devices,other-contact
 block,manSeal,Engine,Exhaust,other-contact
 block,manifold,Engine,Exhaust,other-contact
-block,mount1,Engine,Chassis,other-contact
 block,oilF,Engine,Oil and cooling,other-contact
 block,oilFeed,Engine,Oil and cooling,listed-interface
 block,oilHX,Engine,Oil and cooling,other-contact
 block,oilP,Engine,Oil and cooling,other-contact
 block,oilReturn,Engine,Oil and cooling,listed-interface
 block,oilSealHX,Engine,Oil and cooling,other-contact
-block,pcv,Engine,Air and boost,other-contact
+block,pcv,Engine,Air and boost,listed-interface
 block,rings1,Engine,Engine,listed-interface
 block,rings2,Engine,Engine,listed-interface
 block,rings3,Engine,Engine,listed-interface
 block,rings4,Engine,Engine,listed-interface
-block,shaftFL,Engine,Transmission,other-contact
-block,shaftFR,Engine,Transmission,other-contact
 block,starterMotor,Engine,Electrical devices,other-contact
 block,sump,Engine,Engine,other-contact
 block,tensionArm,Engine,Engine,other-contact
@@ -1069,9 +1044,6 @@ bmc,wire_sysReverseR,Chassis,Wiring,wiring-route
 bmc,wire_tank_1AG,Chassis,Wiring,wiring-route
 bmc,wire_tank_1AR,Chassis,Wiring,wiring-route
 bmc,wire_tank_1N,Chassis,Wiring,wiring-route
-boostPipe,bulk,Air and boost,Structure,intake-route
-boostPipe,heatshield,Air and boost,Exhaust,intake-route
-boostPipe,shroud,Air and boost,Air and boost,intake-route
 boostPipe,tmic,Air and boost,Air and boost,listed-interface
 boostPipe,turbo,Air and boost,Air and boost,listed-interface
 boostPipe,wire_af_2AC,Air and boost,Wiring,wiring-route
@@ -1096,15 +1068,13 @@ boxLid,wire_sys14,Air and boost,Wiring,wiring-route
 boxLid,wire_sys19,Air and boost,Wiring,wiring-route
 boxLid,wire_sys4,Air and boost,Wiring,wiring-route
 bpv,bpvHose,Air and boost,Air and boost,listed-interface
-bpv,coldPipe,Air and boost,Air and boost,intake-route
-bpv,shroud,Air and boost,Air and boost,other-contact
+bpv,tmic,Air and boost,Air and boost,listed-interface
 bpv,wire_alternator_1AW,Air and boost,Wiring,wiring-route
 bpv,wire_alternator_1AX,Air and boost,Wiring,wiring-route
 bpv,wire_ckp_2W,Air and boost,Wiring,wiring-route
 bpv,wire_ckp_2X,Air and boost,Wiring,wiring-route
 bpv,wire_ect2_1AR,Air and boost,Wiring,wiring-route
 bpv,wire_ect2_2AP,Air and boost,Wiring,wiring-route
-bpv,wire_fan_1AE,Air and boost,Wiring,wiring-route
 bpv,wire_inj1_2BB,Air and boost,Wiring,wiring-route
 bpv,wire_inj1_2BG,Air and boost,Wiring,wiring-route
 bpv,wire_inj2_2BC,Air and boost,Wiring,wiring-route
@@ -1114,31 +1084,38 @@ bpv,wire_inj3_2BH,Air and boost,Wiring,wiring-route
 bpv,wire_inj4_2AZ,Air and boost,Wiring,wiring-route
 bpv,wire_inj4_2BG,Air and boost,Wiring,wiring-route
 bpv,wire_knock_2U,Air and boost,Wiring,wiring-route
-bpv,wire_knock_2V,Air and boost,Wiring,wiring-route
 bpv,wire_knock_2X,Air and boost,Wiring,wiring-route
 bpv,wire_map_2AG,Air and boost,Wiring,wiring-route
 bpv,wire_map_2AU,Air and boost,Wiring,wiring-route
-bpv,wire_map_2AV,Air and boost,Wiring,wiring-route
 bpv,wire_map_2N,Air and boost,Wiring,wiring-route
-bpv,wire_purge_2AB,Air and boost,Wiring,wiring-route
-bpv,wire_rail_2K,Air and boost,Wiring,wiring-route
-bpv,wire_rail_2P,Air and boost,Wiring,wiring-route
-bpv,wire_rail_2R,Air and boost,Wiring,wiring-route
 bpv,wire_swirlSwitch_2AE,Air and boost,Wiring,wiring-route
 bpv,wire_swirl_2AS,Air and boost,Wiring,wiring-route
-bpvHose,inlet,Air and boost,Air and boost,intake-route
+bpvHose,inlet,Air and boost,Air and boost,listed-interface
 bpvHose,wire_alternator_1AX,Air and boost,Wiring,wiring-route
+bpvHose,wire_ckp_2X,Air and boost,Wiring,wiring-route
+bpvHose,wire_inj3_2BD,Air and boost,Wiring,wiring-route
 bpvHose,wire_inj3_2BH,Air and boost,Wiring,wiring-route
-bpvHose,wire_inj4_2AZ,Air and boost,Wiring,wiring-route
-bpvHose,wire_inj4_2BG,Air and boost,Wiring,wiring-route
+bpvHose,wire_knock_2U,Air and boost,Wiring,wiring-route
+bpvHose,wire_knock_2V,Air and boost,Wiring,wiring-route
 bpvHose,wire_knock_2X,Air and boost,Wiring,wiring-route
-bpvHose,wire_purge_2AB,Air and boost,Wiring,wiring-route
-bpvHose,wire_swirlSwitch_2AE,Air and boost,Wiring,wiring-route
+bpvHose,wire_rail_2R,Air and boost,Wiring,wiring-route
 brake,wire_brake_1AB,Electrical devices,Wiring,wiring-route
+brakeClipFL,brakeHoseFL,Chassis,Chassis,listed-interface
+brakeClipFL,brakePipeFL,Chassis,Chassis,listed-interface
+brakeClipFR,brakeHoseFR,Chassis,Chassis,listed-interface
+brakeClipFR,brakePipeFR,Chassis,Chassis,listed-interface
 brakeFL,caliperFL,Chassis,Chassis,other-contact
+brakeFL,hubFL,Chassis,Chassis,listed-interface
 brakeFL,wheelFL,Chassis,Chassis,other-contact
 brakeFR,caliperFR,Chassis,Chassis,other-contact
+brakeFR,hubFR,Chassis,Chassis,listed-interface
 brakeFR,wheelFR,Chassis,Chassis,other-contact
+brakeHoseFL,brakePipeFL,Chassis,Chassis,listed-interface
+brakeHoseFL,caliperFL,Chassis,Chassis,listed-interface
+brakeHoseFL,strutFL,Chassis,Chassis,listed-interface
+brakeHoseFR,brakePipeFR,Chassis,Chassis,listed-interface
+brakeHoseFR,caliperFR,Chassis,Chassis,listed-interface
+brakeHoseFR,strutFR,Chassis,Chassis,listed-interface
 brakeRL,caliperRL,Chassis,Chassis,other-contact
 brakeRL,wheelRL,Chassis,Chassis,other-contact
 brakeRR,caliperRR,Chassis,Chassis,other-contact
@@ -1198,6 +1175,8 @@ bumperR,quarterL,Exterior,Exterior,other-contact
 bumperR,quarterR,Exterior,Exterior,other-contact
 bumperR,reflectorL,Exterior,Exterior,listed-interface
 bumperR,reflectorR,Exterior,Exterior,listed-interface
+bumperR,tailL,Exterior,Exterior,other-contact
+bumperR,tailR,Exterior,Exterior,other-contact
 cableRubber,gearBracket,Transmission,Transmission,other-contact
 cableRubber,selectCable,Transmission,Transmission,listed-interface
 cableRubber,shiftCable,Transmission,Transmission,listed-interface
@@ -1245,12 +1224,11 @@ canisterBL,cargo,Fuel and EVAP,Structure,other-contact
 canisterBL,evapFilter,Fuel and EVAP,Fuel and EVAP,other-contact
 canisterBL,fuelTank,Fuel and EVAP,Fuel and EVAP,other-contact
 canisterBL,rollValve,Fuel and EVAP,Fuel and EVAP,other-contact
+canisterBL,tankVapourSnap,Fuel and EVAP,Fuel and EVAP,listed-interface
 cargo,cv,Structure,Electrical devices,other-contact
 cargo,evapFilter,Structure,Fuel and EVAP,other-contact
 cargo,exhaust,Structure,Exhaust,other-contact
-cargo,filler,Structure,Fuel and EVAP,fuel-route
 cargo,fuelTank,Structure,Fuel and EVAP,other-contact
-cargo,joinFuel,Structure,Fuel and EVAP,fuel-route
 cargo,muffler,Structure,Exhaust,other-contact
 cargo,rearBody,Structure,Structure,other-contact
 cargo,rollValve,Structure,Fuel and EVAP,other-contact
@@ -1272,7 +1250,6 @@ catShield,wire_af_2M,Exhaust,Wiring,wiring-route
 catShield,wire_af_2Y,Exhaust,Wiring,wiring-route
 catShield,wire_af_2Z,Exhaust,Wiring,wiring-route
 catStay,preCat,Exhaust,Exhaust,other-contact
-catStay,rack,Exhaust,Chassis,other-contact
 chamber,fuelrail,Air and boost,Fuel and EVAP,other-contact
 chamber,gndG22,Air and boost,Wiring,wiring-route
 chamber,head,Air and boost,Engine,other-contact
@@ -1281,12 +1258,11 @@ chamber,inj2,Air and boost,Fuel and EVAP,other-contact
 chamber,inlet,Air and boost,Air and boost,other-contact
 chamber,vacHose,Air and boost,Air and boost,listed-interface
 chamber,wire_ckp_2W,Air and boost,Wiring,wiring-route
-checkV,inlet,Air and boost,Air and boost,other-contact
-checkV,vacSwirl,Air and boost,Air and boost,listed-interface
-ckp,jointShaft,Electrical devices,Transmission,other-contact
+checkV,inlet,Air and boost,Air and boost,listed-interface
+checkV,purge,Air and boost,Fuel and EVAP,listed-interface
+checkV,wire_purge_2AB,Air and boost,Wiring,wiring-route
 ckp,oilChain,Electrical devices,Engine,other-contact
 ckp,oilTension,Electrical devices,Engine,other-contact
-ckp,shaftFR,Electrical devices,Transmission,other-contact
 ckp,timingCover,Electrical devices,Engine,other-contact
 ckp,wire_ckp_2W,Electrical devices,Wiring,wiring-route
 cluster,dash,Cabin,Cabin,other-contact
@@ -1295,21 +1271,16 @@ cluster,wire_cruise_1AQ,Cabin,Wiring,wiring-route
 cluster,wire_cruise_1W,Cabin,Wiring,wiring-route
 cluster,wire_ignition_1AY,Cabin,Wiring,wiring-route
 cluster,wire_sys6,Cabin,Wiring,wiring-route
-clutch,clutchMaster,Transmission,Transmission,other-contact
-clutch,interlock,Transmission,Transmission,other-contact
+clutch,clutchPedal,Transmission,Transmission,listed-interface
+clutch,clutchPlug,Transmission,Transmission,listed-interface
 clutch,wire_clutch_1D,Transmission,Wiring,wiring-route
-clutchDisc,crankshaft,Transmission,Engine,moving-part
-clutchDisc,ectGround,Transmission,Electrical devices,other-contact
-clutchDisc,gearbox,Transmission,Transmission,other-contact
-clutchDisc,gearboxBoltBase,Transmission,Transmission,other-contact
-clutchDisc,gearboxBoltTop,Transmission,Transmission,other-contact
-clutchDisc,head,Transmission,Engine,other-contact
-clutchDisc,jointShaft,Transmission,Transmission,other-contact
-clutchDisc,mount1,Transmission,Chassis,other-contact
-clutchDisc,shaftFL,Transmission,Transmission,other-contact
-clutchDisc,sump,Transmission,Engine,other-contact
-clutchDisc,waterNeck,Transmission,Oil and cooling,other-contact
-clutchDisc,wire_ectGround_2AY,Transmission,Wiring,wiring-route
+clutchBoot,clutchFork,Transmission,Transmission,listed-interface
+clutchBoot,slave,Transmission,Transmission,other-contact
+clutchDisc,flywheel,Transmission,Transmission,listed-interface
+clutchDisc,pressurePlate,Transmission,Transmission,listed-interface
+clutchFork,releaseBearing,Transmission,Transmission,listed-interface
+clutchFork,slave,Transmission,Transmission,listed-interface
+clutchMaster,clutchPedal,Transmission,Transmission,listed-interface
 clutchMaster,clutchPipe,Transmission,Transmission,listed-interface
 clutchMaster,clutchSupply,Transmission,Transmission,listed-interface
 clutchMaster,gndG09,Transmission,Wiring,wiring-route
@@ -1319,6 +1290,8 @@ clutchMaster,wire_cv_1AS,Transmission,Wiring,wiring-route
 clutchMaster,wire_tank_1AG,Transmission,Wiring,wiring-route
 clutchMaster,wire_tank_1AR,Transmission,Wiring,wiring-route
 clutchMaster,wire_tank_1N,Transmission,Wiring,wiring-route
+clutchPedal,interlock,Transmission,Transmission,listed-interface
+clutchPedal,wire_clutch_1D,Transmission,Wiring,wiring-route
 clutchPipe,slave,Transmission,Transmission,listed-interface
 cmp,cover,Electrical devices,Engine,other-contact
 cmp,shroud,Electrical devices,Air and boost,other-contact
@@ -1340,7 +1313,6 @@ coil4,cover,Engine,Engine,other-contact
 coil4,plug4,Engine,Engine,other-contact
 coil4,tmic,Engine,Air and boost,other-contact
 coil4,wire_coil4_2AT,Engine,Wiring,wiring-route
-coldPipe,shroud,Air and boost,Air and boost,intake-route
 coldPipe,throttle,Air and boost,Air and boost,listed-interface
 coldPipe,tmic,Air and boost,Air and boost,listed-interface
 coldPipe,wire_alternator_1AW,Air and boost,Wiring,wiring-route
@@ -1392,10 +1364,10 @@ console,shield4,Cabin,Exhaust,other-contact
 console,shield5,Cabin,Exhaust,other-contact
 console,shifter,Cabin,Transmission,other-contact
 coolCap,coolant,Oil and cooling,Oil and cooling,other-contact
+coolPump,pumpPulley,Oil and cooling,Engine,listed-interface
 coolPump,thermo,Oil and cooling,Oil and cooling,other-contact
 coolPump,timingCover,Oil and cooling,Engine,other-contact
 coolant,frontLinerR,Oil and cooling,Exterior,other-contact
-coolant,mount3,Oil and cooling,Chassis,other-contact
 coolant,strutTower,Oil and cooling,Structure,other-contact
 cover,ect1,Engine,Electrical devices,other-contact
 cover,gndG07,Engine,Wiring,wiring-route
@@ -1475,13 +1447,16 @@ crankGear,crankshaft,Engine,Engine,moving-part
 crankGear,oilChain,Engine,Engine,other-contact
 crankGear,oilPump,Engine,Oil and cooling,other-contact
 crankGear,timingChain,Engine,Engine,other-contact
+crankLock,crankPulley,Engine,Engine,listed-interface
+crankPulley,crankshaft,Engine,Engine,listed-interface
+crankshaft,flywheel,Engine,Transmission,listed-interface
 crankshaft,frontSeal,Engine,Engine,moving-part
-crankshaft,gearbox,Engine,Transmission,moving-part
 crankshaft,mainBearing5,Engine,Engine,moving-part
 crankshaft,oilChain,Engine,Engine,moving-part
 crankshaft,oilDrive,Engine,Engine,moving-part
 crankshaft,oilPump,Engine,Oil and cooling,moving-part
 crankshaft,oilS,Engine,Oil and cooling,moving-part
+crankshaft,pilotBearing,Engine,Transmission,listed-interface
 crankshaft,rearSeal,Engine,Engine,moving-part
 crankshaft,sump,Engine,Engine,moving-part
 crankshaft,timingCover,Engine,Engine,moving-part
@@ -1536,6 +1511,10 @@ dash,wire_sys8,Cabin,Wiring,wiring-route
 dash,wire_sys9,Cabin,Wiring,wiring-route
 dash,wire_sysReverseL,Cabin,Wiring,wiring-route
 dash,wire_sysReverseR,Cabin,Wiring,wiring-route
+diffSealL,gearbox,Transmission,Transmission,listed-interface
+diffSealL,shaftFL,Transmission,Transmission,listed-interface
+diffSealR,gearbox,Transmission,Transmission,listed-interface
+diffSealR,jointShaft,Transmission,Transmission,listed-interface
 diffuser,muffler,Exterior,Exhaust,other-contact
 diffuser,reflectorL,Exterior,Exterior,other-contact
 diffuser,reflectorR,Exterior,Exterior,other-contact
@@ -1555,11 +1534,9 @@ doorGlassFR,mirrorR,Exterior,Exterior,other-contact
 doorGlassFR,roof,Exterior,Exterior,other-contact
 doorGlassFR,wire_sys22,Exterior,Wiring,wiring-route
 doorGlassRL,frameRL,Exterior,Exterior,other-contact
-doorGlassRL,quarterL,Exterior,Exterior,other-contact
 doorGlassRL,rearDoorL,Exterior,Exterior,other-contact
 doorGlassRL,roof,Exterior,Exterior,other-contact
 doorGlassRR,frameRR,Exterior,Exterior,other-contact
-doorGlassRR,quarterR,Exterior,Exterior,other-contact
 doorGlassRR,rearDoorR,Exterior,Exterior,other-contact
 doorGlassRR,roof,Exterior,Exterior,other-contact
 drier,radiator,HVAC,Oil and cooling,other-contact
@@ -1572,7 +1549,6 @@ ect2,fan,Electrical devices,Oil and cooling,other-contact
 ect2,radiator,Electrical devices,Oil and cooling,other-contact
 ect2,wire_ect2_1AR,Electrical devices,Wiring,wiring-route
 ect2,wire_ect2_2AP,Electrical devices,Wiring,wiring-route
-ectGround,gearbox,Electrical devices,Transmission,other-contact
 ectGround,head,Electrical devices,Engine,other-contact
 ectGround,waterNeck,Electrical devices,Oil and cooling,other-contact
 ectGround,wire_ectGround_2AY,Electrical devices,Wiring,wiring-route
@@ -1600,7 +1576,6 @@ exhaust,shield3,Exhaust,Exhaust,other-contact
 exhaust,spare,Exhaust,Chassis,other-contact
 exhaust,subR,Exhaust,Chassis,other-contact
 exhaust,swayR,Exhaust,Chassis,other-contact
-fan,fresh2,Oil and cooling,Air and boost,intake-route
 fan,radiator,Oil and cooling,Oil and cooling,other-contact
 fan,tieFront,Oil and cooling,Structure,other-contact
 fan,upperTie,Oil and cooling,Structure,other-contact
@@ -1625,14 +1600,14 @@ fenderR,mirrorBaseR,Exterior,Exterior,other-contact
 fenderR,roof,Exterior,Exterior,other-contact
 fenderR,skirtR,Exterior,Exterior,other-contact
 fenderR,windshield,Exterior,Exterior,other-contact
-filler,fillerCap,Fuel and EVAP,Fuel and EVAP,fuel-route
-filler,fuelTank,Fuel and EVAP,Fuel and EVAP,fuel-route
+filler,fillerCap,Fuel and EVAP,Fuel and EVAP,listed-interface
+filler,fillerShield,Fuel and EVAP,Fuel and EVAP,listed-interface
 filler,joinFuel,Fuel and EVAP,Fuel and EVAP,listed-interface
-filler,rearBody,Fuel and EVAP,Structure,fuel-route
-filler,rearLinerL,Fuel and EVAP,Exterior,fuel-route
-filler,refuel,Fuel and EVAP,Fuel and EVAP,fuel-route
+filler,neckProtector,Fuel and EVAP,Fuel and EVAP,listed-interface
 filler,ventFuel,Fuel and EVAP,Fuel and EVAP,listed-interface
-filler,wire_sys34,Fuel and EVAP,Wiring,wiring-route
+filler,wire_sysReverseL,Fuel and EVAP,Wiring,wiring-route
+filler,wire_sysReverseR,Fuel and EVAP,Wiring,wiring-route
+fillerCap,neckProtector,Fuel and EVAP,Fuel and EVAP,other-contact
 firewall,gasketA,Structure,Exhaust,other-contact
 firewall,mainCat,Structure,Exhaust,other-contact
 firewall,outerShield,Structure,Exhaust,other-contact
@@ -1665,28 +1640,20 @@ firewall,wire_sys34,Structure,Wiring,wiring-route
 firewall,wire_sys7,Structure,Wiring,wiring-route
 firewall,wire_sys8,Structure,Wiring,wiring-route
 firewall,wire_sys9,Structure,Wiring,wiring-route
+flywheel,pressurePlate,Transmission,Transmission,listed-interface
 fogL,frontBeam,Exterior,Structure,other-contact
 fogL,wire_sys28,Exterior,Wiring,wiring-route
 fogR,frontBeam,Exterior,Structure,other-contact
 fogR,wire_sys20,Exterior,Wiring,wiring-route
 frameRL,quarterGlassL,Exterior,Exterior,other-contact
-frameRL,quarterL,Exterior,Exterior,other-contact
+frameRL,rearDoorL,Exterior,Exterior,other-contact
 frameRL,roof,Exterior,Exterior,other-contact
 frameRR,quarterGlassR,Exterior,Exterior,other-contact
-frameRR,quarterR,Exterior,Exterior,other-contact
+frameRR,rearDoorR,Exterior,Exterior,other-contact
 frameRR,roof,Exterior,Exterior,other-contact
 fresh1,fresh2,Air and boost,Air and boost,listed-interface
-fresh1,radiator,Air and boost,Oil and cooling,intake-route
-fresh1,tieFront,Air and boost,Structure,intake-route
-fresh1,upperTie,Air and boost,Structure,intake-route
+fresh1,upperTie,Air and boost,Structure,listed-interface
 fresh2,fresh3,Air and boost,Air and boost,listed-interface
-fresh2,radMount,Air and boost,Oil and cooling,intake-route
-fresh2,radiator,Air and boost,Oil and cooling,intake-route
-fresh2,tieFront,Air and boost,Structure,intake-route
-fresh2,upperTie,Air and boost,Structure,intake-route
-fresh2,wire_fan_1AE,Air and boost,Wiring,wiring-route
-fresh2,wire_sys4,Air and boost,Wiring,wiring-route
-fresh3,upperTie,Air and boost,Structure,intake-route
 frontBeam,tieFront,Structure,Structure,other-contact
 frontBeam,wire_sys20,Structure,Wiring,wiring-route
 frontBeam,wire_sys28,Structure,Wiring,wiring-route
@@ -1703,22 +1670,16 @@ frontDoorR,skirtR,Exterior,Exterior,other-contact
 frontDoorR,windshield,Exterior,Exterior,other-contact
 frontDoorR,wire_sys22,Exterior,Wiring,wiring-route
 frontLinerL,fusebox,Exterior,Electrical devices,other-contact
-frontLinerL,rack,Exterior,Chassis,other-contact
-frontLinerL,shaftFL,Exterior,Transmission,other-contact
 frontLinerL,springFL,Exterior,Chassis,other-contact
 frontLinerL,strutFL,Exterior,Chassis,other-contact
 frontLinerL,strutTower,Exterior,Structure,other-contact
-frontLinerL,swayF,Exterior,Chassis,other-contact
 frontLinerL,wire_sys0,Exterior,Wiring,wiring-route
 frontLinerL,wire_sys33,Exterior,Wiring,wiring-route
 frontLinerL,wire_sys9,Exterior,Wiring,wiring-route
 frontLinerR,ps,Exterior,Chassis,other-contact
-frontLinerR,rack,Exterior,Chassis,other-contact
-frontLinerR,shaftFR,Exterior,Transmission,other-contact
 frontLinerR,springFR,Exterior,Chassis,other-contact
 frontLinerR,strutFR,Exterior,Chassis,other-contact
 frontLinerR,strutTower,Exterior,Structure,other-contact
-frontLinerR,swayF,Exterior,Chassis,other-contact
 frontLinerR,wire_sys25,Exterior,Wiring,wiring-route
 frontSeal,oilChain,Engine,Engine,other-contact
 frontSeal,timingCover,Engine,Engine,other-contact
@@ -1729,6 +1690,7 @@ fuelLid,quarterL,Exterior,Exterior,other-contact
 fuelLine,fuelQuick,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelLine,fuelpump,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelLine,hpfp,Fuel and EVAP,Fuel and EVAP,listed-interface
+fuelLine,tankFeedSnap,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelLine,wire_af_2AC,Fuel and EVAP,Wiring,wiring-route
 fuelLine,wire_af_2AD,Fuel and EVAP,Wiring,wiring-route
 fuelLine,wire_af_2C,Fuel and EVAP,Wiring,wiring-route
@@ -1753,15 +1715,20 @@ fuelQuick,wire_wastegate_2AA,Fuel and EVAP,Wiring,wiring-route
 fuelTank,fuelpump,Fuel and EVAP,Fuel and EVAP,other-contact
 fuelTank,joinFuel,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelTank,panRails,Fuel and EVAP,Structure,other-contact
+fuelTank,pumpSeal,Fuel and EVAP,Fuel and EVAP,other-contact
+fuelTank,refuel,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelTank,rollValve,Fuel and EVAP,Fuel and EVAP,other-contact
 fuelTank,shield3,Fuel and EVAP,Exhaust,other-contact
 fuelTank,tank,Fuel and EVAP,Fuel and EVAP,other-contact
+fuelTank,tankStraps,Fuel and EVAP,Fuel and EVAP,other-contact
 fuelTank,ventFuel,Fuel and EVAP,Fuel and EVAP,listed-interface
 fuelTank,wire_cv_1AS,Fuel and EVAP,Wiring,wiring-route
 fuelTank,wire_sys3,Fuel and EVAP,Wiring,wiring-route
 fuelTank,wire_tank_1AG,Fuel and EVAP,Wiring,wiring-route
 fuelTank,wire_tank_1AR,Fuel and EVAP,Wiring,wiring-route
 fuelTank,wire_tank_1N,Fuel and EVAP,Wiring,wiring-route
+fuelpump,pumpRing,Fuel and EVAP,Fuel and EVAP,other-contact
+fuelpump,pumpSeal,Fuel and EVAP,Fuel and EVAP,other-contact
 fuelpump,wire_sys3,Fuel and EVAP,Wiring,wiring-route
 fuelrail,gndG22,Fuel and EVAP,Wiring,wiring-route
 fuelrail,head,Fuel and EVAP,Engine,other-contact
@@ -1823,27 +1790,26 @@ gearBond1,gearbox,Transmission,Transmission,other-contact
 gearBond1,wire_sysGearA,Transmission,Wiring,wiring-route
 gearBond2,gearbox,Transmission,Transmission,other-contact
 gearBond2,wire_sysGearB,Transmission,Wiring,wiring-route
-gearbox,head,Transmission,Engine,other-contact
-gearbox,hpfp,Transmission,Fuel and EVAP,other-contact
-gearbox,jointShaft,Transmission,Transmission,other-contact
+gearOil,gearbox,Transmission,Transmission,other-contact
+gearbox,gearboxBoltBase,Transmission,Transmission,other-contact
+gearbox,gearboxBoltTop,Transmission,Transmission,other-contact
+gearbox,jointShaft,Transmission,Transmission,listed-interface
 gearbox,loomBracket,Transmission,Electrical devices,other-contact
-gearbox,mount1,Transmission,Chassis,other-contact
 gearbox,mount4stay,Transmission,Chassis,other-contact
 gearbox,neutral,Transmission,Transmission,other-contact
 gearbox,reverse,Transmission,Transmission,other-contact
 gearbox,selectCable,Transmission,Transmission,listed-interface
-gearbox,shaftFL,Transmission,Transmission,other-contact
+gearbox,shaftClipFL,Transmission,Transmission,listed-interface
+gearbox,shaftFL,Transmission,Transmission,listed-interface
 gearbox,shiftCable,Transmission,Transmission,listed-interface
 gearbox,slave,Transmission,Transmission,other-contact
-gearbox,starterMotor,Transmission,Electrical devices,other-contact
 gearbox,subF,Transmission,Chassis,other-contact
-gearbox,waterNeck,Transmission,Oil and cooling,other-contact
-gearbox,wire_ectGround_2AY,Transmission,Wiring,wiring-route
+gearbox,sump,Transmission,Engine,other-contact
+gearbox,waterRail,Transmission,Oil and cooling,other-contact
 gearbox,wire_neutralGround,Transmission,Wiring,wiring-route
 gearbox,wire_neutral_1S,Transmission,Wiring,wiring-route
+gearbox,wire_sysGearA,Transmission,Wiring,wiring-route
 gearbox,wire_sysGearB,Transmission,Wiring,wiring-route
-gearboxBoltBase,mount1,Transmission,Chassis,other-contact
-gearboxBoltTop,head,Transmission,Engine,other-contact
 gndG01,wire_sys11,Wiring,Wiring,loom-overlap
 gndG01,wire_sys20,Wiring,Wiring,loom-overlap
 gndG01,wire_sys27,Wiring,Wiring,loom-overlap
@@ -1983,6 +1949,10 @@ hpfp,wire_cmp_2S,Fuel and EVAP,Wiring,wiring-route
 hpfp,wire_hpfp_2F,Fuel and EVAP,Wiring,wiring-route
 hpfp,wire_hpfp_2G,Fuel and EVAP,Wiring,wiring-route
 hpfp,wire_sysGearB,Fuel and EVAP,Wiring,wiring-route
+hubFL,shaftFL,Chassis,Transmission,listed-interface
+hubFL,wheelFL,Chassis,Chassis,listed-interface
+hubFR,shaftFR,Chassis,Transmission,listed-interface
+hubFR,wheelFR,Chassis,Chassis,listed-interface
 ignition,wire_ignition_1AY,Electrical devices,Wiring,wiring-route
 inj1,inlet,Fuel and EVAP,Air and boost,other-contact
 inj1,wire_inj1_2BB,Fuel and EVAP,Wiring,wiring-route
@@ -2000,13 +1970,12 @@ injectorRelay,wire_injectorRelay_2BE,Electrical devices,Wiring,wiring-route
 injectorRelay,wire_injectorRelay_2BF,Electrical devices,Wiring,wiring-route
 injectorRelay,wire_mainRelay_2E,Electrical devices,Wiring,wiring-route
 inlet,map,Air and boost,Air and boost,other-contact
-inlet,pcv,Air and boost,Air and boost,other-contact
+inlet,pcv,Air and boost,Air and boost,listed-interface
 inlet,swirl,Air and boost,Air and boost,other-contact
 inlet,swirlSwitch,Air and boost,Air and boost,other-contact
 inlet,thermo,Air and boost,Oil and cooling,other-contact
 inlet,vAct,Air and boost,Air and boost,other-contact
 inlet,vacHose,Air and boost,Air and boost,listed-interface
-inlet,vacSwirl,Air and boost,Air and boost,intake-route
 inlet,wire_alternator_1AW,Air and boost,Wiring,wiring-route
 inlet,wire_alternator_1AX,Air and boost,Wiring,wiring-route
 inlet,wire_ckp_2W,Air and boost,Wiring,wiring-route
@@ -2019,14 +1988,7 @@ inlet,wire_map_2N,Air and boost,Wiring,wiring-route
 inlet,wire_swirlSwitch_2AE,Air and boost,Wiring,wiring-route
 inlet,wire_swirl_2AS,Air and boost,Wiring,wiring-route
 inlet,wire_sys18,Air and boost,Wiring,wiring-route
-joinFuel,refuel,Fuel and EVAP,Fuel and EVAP,fuel-route
-joinFuel,ventFuel,Fuel and EVAP,Fuel and EVAP,fuel-route
-joinFuel,wire_sys34,Fuel and EVAP,Wiring,wiring-route
-jointShaft,oilTension,Transmission,Engine,other-contact
-jointShaft,shaftFL,Transmission,Transmission,other-contact
-jointShaft,shaftFR,Transmission,Transmission,other-contact
-jointShaft,sump,Transmission,Engine,other-contact
-jointShaft,wire_ckp_2W,Transmission,Wiring,wiring-route
+jointShaft,shaftFR,Transmission,Transmission,listed-interface
 knock,wire_knock_2U,Electrical devices,Wiring,wiring-route
 knock,wire_knock_2V,Electrical devices,Wiring,wiring-route
 lamp,wire_sys15,Electrical devices,Wiring,wiring-route
@@ -2034,14 +1996,10 @@ lightL,upperTie,Exterior,Structure,other-contact
 lightL,wire_sys27,Exterior,Wiring,wiring-route
 lightR,upperTie,Exterior,Structure,other-contact
 lightR,wire_sys19,Exterior,Wiring,wiring-route
-linkFL,shaftFL,Chassis,Transmission,other-contact
-linkFL,springFL,Chassis,Chassis,other-contact
-linkFL,strutFL,Chassis,Chassis,other-contact
-linkFL,swayF,Chassis,Chassis,other-contact
-linkFR,shaftFR,Chassis,Transmission,other-contact
-linkFR,springFR,Chassis,Chassis,other-contact
-linkFR,strutFR,Chassis,Chassis,other-contact
-linkFR,swayF,Chassis,Chassis,other-contact
+linkFL,strutFL,Chassis,Chassis,listed-interface
+linkFL,swayF,Chassis,Chassis,listed-interface
+linkFR,strutFR,Chassis,Chassis,listed-interface
+linkFR,swayF,Chassis,Chassis,listed-interface
 linkRL,rearBody,Chassis,Structure,other-contact
 linkRL,strutRL,Chassis,Chassis,other-contact
 linkRL,swayR,Chassis,Chassis,other-contact
@@ -2109,13 +2067,19 @@ mount1,rack,Chassis,Chassis,other-contact
 mount1,subF,Chassis,Chassis,other-contact
 mount1,sump,Chassis,Engine,other-contact
 mount1,swayF,Chassis,Chassis,other-contact
+mount3,timingCover,Chassis,Engine,listed-interface
 mount4,mount4stay,Chassis,Chassis,other-contact
 mount4,wire_sysGearA,Chassis,Wiring,wiring-route
 muffler,spare,Exhaust,Chassis,other-contact
+neckDust,neckProtector,Fuel and EVAP,Fuel and EVAP,other-contact
+neutral,neutralPlug,Transmission,Transmission,listed-interface
 neutral,wire_neutralGround,Transmission,Wiring,wiring-route
 neutral,wire_neutral_1S,Transmission,Wiring,wiring-route
 neutral,wire_sysReverseL,Transmission,Wiring,wiring-route
 neutral,wire_sysReverseR,Transmission,Wiring,wiring-route
+neutralPlug,wire_neutral_1S,Transmission,Wiring,wiring-route
+neutralPlug,wire_sysReverseL,Transmission,Wiring,wiring-route
+neutralPlug,wire_sysReverseR,Transmission,Wiring,wiring-route
 o2,wire_o2_2D,Exhaust,Wiring,wiring-route
 o2,wire_o2_2I,Exhaust,Wiring,wiring-route
 o2,wire_o2_2Q,Exhaust,Wiring,wiring-route
@@ -2123,7 +2087,6 @@ ocv,timingCover,Electrical devices,Engine,other-contact
 ocv,vvt,Electrical devices,Engine,other-contact
 ocv,wire_ocv_2AF,Electrical devices,Wiring,wiring-route
 ocv,wire_ocv_2O,Electrical devices,Wiring,wiring-route
-oilCap,shroud,Oil and cooling,Air and boost,other-contact
 oilCap,timingChain,Oil and cooling,Engine,other-contact
 oilChain,oilDrive,Engine,Engine,other-contact
 oilChain,oilDriven,Engine,Engine,other-contact
@@ -2154,7 +2117,6 @@ oilPump,timingChain,Oil and cooling,Engine,other-contact
 oilReturn,sump,Oil and cooling,Engine,listed-interface
 oilReturn,turbo,Oil and cooling,Air and boost,listed-interface
 oilSealHX,wire_sys18,Oil and cooling,Wiring,wiring-route
-oilTension,shaftFR,Engine,Transmission,other-contact
 oilTension,wire_ckp_2W,Engine,Wiring,wiring-route
 oilThermo,thermo,Oil and cooling,Oil and cooling,listed-interface
 outerShield,preCat,Exhaust,Exhaust,other-contact
@@ -2170,6 +2132,7 @@ pan,rearSeats,Structure,Cabin,other-contact
 pan,shield4,Structure,Exhaust,other-contact
 pan,shield5,Structure,Exhaust,other-contact
 pan,shield6,Structure,Exhaust,other-contact
+pan,tankStraps,Structure,Fuel and EVAP,other-contact
 pan,underTie,Structure,Structure,listed-interface
 pan,wire_cv_1AS,Structure,Wiring,wiring-route
 pan,wire_o2_2D,Structure,Wiring,wiring-route
@@ -2298,6 +2261,7 @@ preCat,wire_af_2C,Exhaust,Wiring,wiring-route
 preCat,wire_af_2M,Exhaust,Wiring,wiring-route
 preCat,wire_af_2Y,Exhaust,Wiring,wiring-route
 preCat,wire_af_2Z,Exhaust,Wiring,wiring-route
+pressurePlate,releaseBearing,Transmission,Transmission,listed-interface
 ps,rack,Chassis,Chassis,other-contact
 ps,strutTower,Chassis,Structure,other-contact
 ps,subF,Chassis,Chassis,other-contact
@@ -2310,25 +2274,32 @@ pumpRelay,wire_pumpSpeed_1AA,Electrical devices,Wiring,wiring-route
 pumpRelay,wire_sys0,Electrical devices,Wiring,wiring-route
 pumpRelay,wire_sys3,Electrical devices,Wiring,wiring-route
 pumpRelay,wire_sysAcF4,Electrical devices,Wiring,wiring-route
+pumpRing,wire_sys3,Fuel and EVAP,Wiring,wiring-route
 pumpSpeed,strutTower,Electrical devices,Structure,other-contact
 pumpSpeed,wire_pumpSpeed_1AA,Electrical devices,Wiring,wiring-route
+purge,vapourLine,Fuel and EVAP,Fuel and EVAP,listed-interface
 purge,wire_purge_2AB,Fuel and EVAP,Wiring,wiring-route
 quarterGlassL,quarterL,Exterior,Exterior,other-contact
+quarterGlassL,rearDoorL,Exterior,Exterior,other-contact
 quarterGlassL,roof,Exterior,Exterior,other-contact
 quarterGlassR,quarterR,Exterior,Exterior,other-contact
+quarterGlassR,rearDoorR,Exterior,Exterior,other-contact
 quarterGlassR,roof,Exterior,Exterior,other-contact
 quarterL,rearDoorL,Exterior,Exterior,other-contact
 quarterL,rearLinerL,Exterior,Exterior,other-contact
 quarterL,roof,Exterior,Exterior,other-contact
 quarterL,skirtL,Exterior,Exterior,other-contact
+quarterL,spoiler,Exterior,Exterior,other-contact
 quarterL,tailL,Exterior,Exterior,other-contact
 quarterR,rearDoorR,Exterior,Exterior,other-contact
 quarterR,rearLinerR,Exterior,Exterior,other-contact
 quarterR,roof,Exterior,Exterior,other-contact
 quarterR,skirtR,Exterior,Exterior,other-contact
+quarterR,spoiler,Exterior,Exterior,other-contact
 quarterR,tailR,Exterior,Exterior,other-contact
-rack,subF,Chassis,Chassis,other-contact
 rack,swayF,Chassis,Chassis,other-contact
+rack,tieEndFL,Chassis,Chassis,listed-interface
+rack,tieEndFR,Chassis,Chassis,listed-interface
 radMount,radiator,Oil and cooling,Oil and cooling,other-contact
 radMount,tieFront,Oil and cooling,Structure,other-contact
 radMount,upperTie,Oil and cooling,Structure,other-contact
@@ -2351,7 +2322,6 @@ rearBody,springRL,Structure,Chassis,other-contact
 rearBody,springRR,Structure,Chassis,other-contact
 rearBody,strutRL,Structure,Chassis,other-contact
 rearBody,strutRR,Structure,Chassis,other-contact
-rearBody,ventFuel,Structure,Fuel and EVAP,fuel-route
 rearBody,wire_sys12,Structure,Wiring,wiring-route
 rearBody,wire_sys13,Structure,Wiring,wiring-route
 rearBody,wire_sys21,Structure,Wiring,wiring-route
@@ -2367,7 +2337,6 @@ rearDoorR,skirtR,Exterior,Exterior,other-contact
 rearLinerL,rearSeats,Exterior,Cabin,other-contact
 rearLinerL,strutRL,Exterior,Chassis,other-contact
 rearLinerL,swayR,Exterior,Chassis,other-contact
-rearLinerL,ventFuel,Exterior,Fuel and EVAP,fuel-route
 rearLinerL,wire_sys12,Exterior,Wiring,wiring-route
 rearLinerL,wire_sys13,Exterior,Wiring,wiring-route
 rearLinerL,wire_sys29,Exterior,Wiring,wiring-route
@@ -2379,25 +2348,17 @@ rearLinerR,strutRR,Exterior,Chassis,other-contact
 rearLinerR,swayR,Exterior,Chassis,other-contact
 rearLinerR,wire_sys21,Exterior,Wiring,wiring-route
 rearLinerR,wire_sys26,Exterior,Wiring,wiring-route
+reverse,reversePlug,Transmission,Transmission,listed-interface
 reverse,wire_sysBackupSwitch,Transmission,Wiring,wiring-route
 reverse,wire_sysReverseL,Transmission,Wiring,wiring-route
 reverse,wire_sysReverseR,Transmission,Wiring,wiring-route
+reversePlug,wire_sysBackupSwitch,Transmission,Wiring,wiring-route
 roof,spoiler,Exterior,Exterior,other-contact
 roof,windshield,Exterior,Exterior,other-contact
 roof,wire_sys22,Exterior,Wiring,wiring-route
 roof,wire_sys30,Exterior,Wiring,wiring-route
 selectCable,shifter,Transmission,Transmission,listed-interface
-shaftFL,speedFL,Transmission,Chassis,other-contact
-shaftFL,strutFL,Transmission,Chassis,other-contact
-shaftFL,swayF,Transmission,Chassis,other-contact
-shaftFL,wheelFL,Transmission,Chassis,other-contact
-shaftFL,wire_sys33,Transmission,Wiring,wiring-route
-shaftFR,speedFR,Transmission,Chassis,other-contact
-shaftFR,strutFR,Transmission,Chassis,other-contact
-shaftFR,swayF,Transmission,Chassis,other-contact
-shaftFR,wheelFR,Transmission,Chassis,other-contact
-shaftFR,wire_ckp_2W,Transmission,Wiring,wiring-route
-shaftFR,wire_sys25,Transmission,Wiring,wiring-route
+shaftClipFL,shaftFL,Transmission,Transmission,listed-interface
 shield1,spare,Exhaust,Chassis,other-contact
 shield2,spare,Exhaust,Chassis,other-contact
 shield3,shield4,Exhaust,Exhaust,other-contact
@@ -2409,16 +2370,12 @@ shroud,tmic,Air and boost,Air and boost,other-contact
 shroud,tmicStay,Air and boost,Air and boost,other-contact
 shroud,wire_ac_1I,Air and boost,Wiring,wiring-route
 shroud,wire_app_1AC,Air and boost,Wiring,wiring-route
-shroud,wire_app_1AV,Air and boost,Wiring,wiring-route
 shroud,wire_app_1Q,Air and boost,Wiring,wiring-route
 shroud,wire_app_1U,Air and boost,Wiring,wiring-route
 shroud,wire_app_1Y,Air and boost,Wiring,wiring-route
 shroud,wire_clutch_1D,Air and boost,Wiring,wiring-route
 shroud,wire_cmp_2S,Air and boost,Wiring,wiring-route
-shroud,wire_coil4_2AT,Air and boost,Wiring,wiring-route
 shroud,wire_cv_1AS,Air and boost,Wiring,wiring-route
-shroud,wire_ect1_2AH,Air and boost,Wiring,wiring-route
-shroud,wire_ectGround_2AY,Air and boost,Wiring,wiring-route
 shroud,wire_hpfp_2F,Air and boost,Wiring,wiring-route
 shroud,wire_hpfp_2G,Air and boost,Wiring,wiring-route
 shroud,wire_maf_1AK,Air and boost,Wiring,wiring-route
@@ -2428,20 +2385,15 @@ shroud,wire_maf_1P,Air and boost,Wiring,wiring-route
 shroud,wire_mainRelay_1AT,Air and boost,Wiring,wiring-route
 shroud,wire_mainRelay_1BE,Air and boost,Wiring,wiring-route
 shroud,wire_mainRelay_1BF,Air and boost,Wiring,wiring-route
-shroud,wire_mainRelay_2E,Air and boost,Wiring,wiring-route
 shroud,wire_neutral_1S,Air and boost,Wiring,wiring-route
 shroud,wire_pumpRelay_1H,Air and boost,Wiring,wiring-route
-shroud,wire_purge_2AB,Air and boost,Wiring,wiring-route
 shroud,wire_tank_1AG,Air and boost,Wiring,wiring-route
-shroud,wire_tank_1AR,Air and boost,Wiring,wiring-route
 shroud,wire_tank_1N,Air and boost,Wiring,wiring-route
 slave,slaveBolt,Transmission,Transmission,other-contact
 slave,starterMotor,Transmission,Electrical devices,other-contact
 slave,waterRail,Transmission,Oil and cooling,other-contact
 spare,swayR,Chassis,Chassis,other-contact
-speedFL,strutFL,Chassis,Chassis,other-contact
 speedFL,wire_sys33,Chassis,Wiring,wiring-route
-speedFR,strutFR,Chassis,Chassis,other-contact
 speedFR,wire_sys25,Chassis,Wiring,wiring-route
 speedRL,strutRL,Chassis,Chassis,other-contact
 speedRL,wire_sys34,Chassis,Wiring,wiring-route
@@ -2469,14 +2421,8 @@ starter,wire_sys2,Electrical devices,Wiring,wiring-route
 starterMotor,throttle,Electrical devices,Air and boost,other-contact
 starterMotor,wire_sys2,Electrical devices,Wiring,wiring-route
 strutFL,strutTower,Chassis,Structure,other-contact
-strutFL,swayF,Chassis,Chassis,other-contact
-strutFL,wire_sys11,Chassis,Wiring,wiring-route
-strutFL,wire_sys14,Chassis,Wiring,wiring-route
-strutFL,wire_sys33,Chassis,Wiring,wiring-route
 strutFL,wire_sys9,Chassis,Wiring,wiring-route
 strutFR,strutTower,Chassis,Structure,other-contact
-strutFR,swayF,Chassis,Chassis,other-contact
-strutFR,wire_sys25,Chassis,Wiring,wiring-route
 strutRL,swayR,Chassis,Chassis,other-contact
 strutRL,wire_sys12,Chassis,Wiring,wiring-route
 strutRL,wire_sys13,Chassis,Wiring,wiring-route
@@ -2510,7 +2456,7 @@ subF,swayF,Chassis,Chassis,other-contact
 subR,swayR,Chassis,Chassis,other-contact
 swayR,wire_sys26,Chassis,Wiring,wiring-route
 swayR,wire_sys34,Chassis,Wiring,wiring-route
-swirl,vacHose,Air and boost,Air and boost,intake-route
+swirl,vacHose,Air and boost,Air and boost,listed-interface
 swirl,vacSwirl,Air and boost,Air and boost,listed-interface
 swirl,wire_swirl_2AS,Air and boost,Wiring,wiring-route
 swirlSwitch,vAct,Air and boost,Air and boost,other-contact
@@ -2519,6 +2465,7 @@ tank,wire_cv_1AS,Fuel and EVAP,Wiring,wiring-route
 tank,wire_tank_1AG,Fuel and EVAP,Wiring,wiring-route
 tank,wire_tank_1AR,Fuel and EVAP,Wiring,wiring-route
 tank,wire_tank_1N,Fuel and EVAP,Wiring,wiring-route
+tankVapourSnap,vapourLine,Fuel and EVAP,Fuel and EVAP,listed-interface
 tappetex1,valveex1,Engine,Engine,moving-part
 tappetex2,valveex2,Engine,Engine,moving-part
 tappetex3,valveex3,Engine,Engine,moving-part
@@ -2542,6 +2489,7 @@ tbWaterB,waterRail,Oil and cooling,Oil and cooling,listed-interface
 tensionArm,tensioner,Engine,Engine,other-contact
 tensionArm,timingCover,Engine,Engine,other-contact
 thermo,timingCover,Oil and cooling,Engine,other-contact
+throttle,tpSensor,Air and boost,Air and boost,listed-interface
 throttle,wire_throttle_2A,Air and boost,Wiring,wiring-route
 throttle,wire_throttle_2AJ,Air and boost,Wiring,wiring-route
 throttle,wire_throttle_2AK,Air and boost,Wiring,wiring-route
@@ -2563,9 +2511,11 @@ tmic,wire_coil1_2BA,Air and boost,Wiring,wiring-route
 tmic,wire_coil2_2AW,Air and boost,Wiring,wiring-route
 tmic,wire_coil3_2AX,Air and boost,Wiring,wiring-route
 tmic,wire_coil4_2AT,Air and boost,Wiring,wiring-route
+tmic,wire_inj4_2AZ,Air and boost,Wiring,wiring-route
+tmic,wire_inj4_2BG,Air and boost,Wiring,wiring-route
 tmicStay,wire_cmp_2S,Air and boost,Wiring,wiring-route
 turbo,turboStay,Air and boost,Air and boost,other-contact
-turbo,wastegate,Air and boost,Air and boost,other-contact
+turbo,wastegate,Air and boost,Air and boost,listed-interface
 turbo,waterBack,Air and boost,Oil and cooling,listed-interface
 turbo,waterFeed,Air and boost,Oil and cooling,listed-interface
 turbo,wire_af_2AC,Air and boost,Wiring,wiring-route
@@ -2590,20 +2540,37 @@ upperTie,wire_sys4,Structure,Wiring,wiring-route
 upperTie,wire_sys5,Structure,Wiring,wiring-route
 vAct,vacSwirl,Air and boost,Air and boost,listed-interface
 vAct,wire_swirlSwitch_2AE,Air and boost,Wiring,wiring-route
-vacHose,vacSwirl,Air and boost,Air and boost,intake-route
 vacHose,wire_swirl_2AS,Air and boost,Wiring,wiring-route
+vacSwirl,wire_map_2AG,Air and boost,Wiring,wiring-route
+vacSwirl,wire_map_2AU,Air and boost,Wiring,wiring-route
+vacSwirl,wire_map_2AV,Air and boost,Wiring,wiring-route
+vacSwirl,wire_map_2N,Air and boost,Wiring,wiring-route
 vacSwirl,wire_swirl_2AS,Air and boost,Wiring,wiring-route
+vapourLine,wire_cmp_2S,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_cmp_2X,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_coil1_2BA,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_coil2_2AW,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_coil3_2AX,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_coil4_2AT,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_ect1_2AH,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_ectGround_2AY,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_hpfp_2F,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_hpfp_2G,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_ocv_2AF,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_ocv_2O,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_purge_2AB,Fuel and EVAP,Wiring,wiring-route
+vapourLine,wire_sys25,Fuel and EVAP,Wiring,wiring-route
 vvt,wire_ocv_2AF,Engine,Wiring,wiring-route
 vvt,wire_ocv_2O,Engine,Wiring,wiring-route
 washer,wire_sys11,Exterior,Wiring,wiring-route
 washer,wire_sys5,Exterior,Wiring,wiring-route
 wastegate,wgHose,Air and boost,Air and boost,listed-interface
+wastegate,wgReturn,Air and boost,Air and boost,listed-interface
 wastegate,wire_wastegate_2AA,Air and boost,Wiring,wiring-route
 waterBolt,waterFeed,Oil and cooling,Oil and cooling,listed-interface
 waterFeed,waterRail,Oil and cooling,Oil and cooling,listed-interface
 waterNeck,wire_ectGround_2AY,Oil and cooling,Wiring,wiring-route
 waterRail,wire_neutralGround,Oil and cooling,Wiring,wiring-route
-wgHose,wire_wastegate_2AA,Air and boost,Wiring,wiring-route
 wheelSteer,wire_cruise_1AQ,Chassis,Wiring,wiring-route
 wheelSteer,wire_cruise_1W,Chassis,Wiring,wiring-route
 windshield,wipers,Exterior,Exterior,other-contact
@@ -3059,6 +3026,7 @@ wire_alternator_1AW,wire_inj2_2BC,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_inj2_2BH,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_inj3_2BD,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_inj3_2BH,Wiring,Wiring,loom-overlap
+wire_alternator_1AW,wire_inj4_2AZ,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_knock_2U,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_knock_2V,Wiring,Wiring,loom-overlap
 wire_alternator_1AW,wire_knock_2X,Wiring,Wiring,loom-overlap
@@ -3134,7 +3102,6 @@ wire_alternator_1AX,wire_inj2_2BH,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_inj3_2BD,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_inj3_2BH,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_inj4_2AZ,Wiring,Wiring,loom-overlap
-wire_alternator_1AX,wire_inj4_2BG,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_knock_2U,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_knock_2V,Wiring,Wiring,loom-overlap
 wire_alternator_1AX,wire_knock_2X,Wiring,Wiring,loom-overlap

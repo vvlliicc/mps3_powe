@@ -1,12 +1,12 @@
 {
   "name": "mps3-powe",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node check-clearance.cjs && node qa/bl-check.cjs && node qa/fit-check.cjs --strict",
+    "test": "node check-clearance.cjs && node qa/esi-gaps.cjs && node qa/esi-clutch.cjs && node qa/bl-check.cjs && node qa/fit-check.cjs --strict --snapshot --motion",
     "check:workshop": "node verify-workshop.cjs",
-    "models": "node models.cjs",
+    "models": "node models.cjs && node qa/glb-section.cjs",
     "verify": "npm test && npm run build && node check-release.cjs",
     "check:live": "node check-release.cjs --live",
     "preview": "node preview.cjs",

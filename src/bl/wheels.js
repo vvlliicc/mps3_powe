@@ -22,7 +22,10 @@ for(let s of S)for(let z of [0,-26.4]){
  part('caliper'+code,'Brake caliper · '+code,'Illustrative caliper housing.','chassis')
  for(let i of [0,.15])box(i?caliper:steel,[x+s*(.38+i),y+.24,z-(r-.18)],[.61-i,1.58-1.6*i,.64],.185,[.18,0,0])
  part('wheel'+code,'Wheel · '+name,'Alloy wheel 18 × 7,5 inches. Spoke profile estimated from photographs.','chassis',{number:'18 × 7.5J'})
- cyl(black,[x-s*.831,y,z],2.245,.09,'x',62)
+ // The inner lip is annular. A solid end plate would close the
+ // caliper cavity and block the hose from the strut.
+ belt(black,t=>P(-.876,2.236,t*tau),t=>P(-.786,2.209,t*tau),76,1)
+ tor(wheelMetal,[x-s*.831,y,z],2.214,.034,'x',76)
  grid(wheelMetal,76,5,(u,v)=>P(mix(-.953,1.003,v),2.206+.065*sq2(v),u*tau))
  function sq2(v){return (v-.55)**2*4}
  for(let t of [-.966,1.034])tor(wheelMetal,[x+s*t,y,z],2.281,.102,'x',80)

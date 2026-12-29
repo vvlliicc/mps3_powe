@@ -6,17 +6,16 @@ const path=require('node:path')
 const source=process.argv[2]
 assert(source&&!source.startsWith('--'),'Supply the JSON from qa/bl-check.cjs --json')
 const x=JSON.parse(fs.readFileSync(source,'utf8')),inventory=x.inventory
-const layers=Object.fromEntries(require('../dist/Data/Parts.json').parts.filter(p=>!p.vehicle).map(p=>[p.id,p.group]))
 const ids=Object.keys(inventory).filter(id=>inventory[id].stock).sort()
 assert.equal(x.groups,Object.keys(inventory).length)
 assert.equal(x.pairs,ids.length*(ids.length-1)/2)
 const names={
- 'Fuel and EVAP':'fuelLine fuelTank fuelpump fuelrail hpfp rail fuelQuick fuelR fuelCouple refuel ventFuel joinFuel filler fillerCap rollValve evapSnap canisterBL evapFilter tank purge inj1 inj2 inj3 inj4',
- 'Air and boost':'turbo tmic shroud boostPipe coldPipe airPipe maf filter airbox boxLid mafHose bpv bpvHose actuator fresh1 fresh2 fresh3 element breather tmicStay chamber vacHose vAct checkV vacSwirl pcv wgHose throttle inlet map wastegate swirl swirlSwitch egr turboStay',
+ 'Fuel and EVAP':'fuelLine tankFeedSnap tankVapourSnap tankStraps neckProtector neckDust fillerShield pumpSeal pumpRing vapourLine fuelTank fuelpump fuelrail hpfp rail fuelQuick fuelR fuelCouple refuel ventFuel joinFuel filler fillerCap rollValve evapSnap canisterBL evapFilter tank purge inj1 inj2 inj3 inj4',
+ 'Air and boost':'turbo tmic shroud boostPipe coldPipe airPipe maf filter airbox boxLid mafHose bpv bpvHose actuator fresh1 fresh2 fresh3 element breather tmicStay chamber vacHose vAct checkV vacSwirl pcv wgHose wgReturn tpSensor throttle inlet map wastegate swirl swirlSwitch egr turboStay',
  'Oil and cooling':'dip oilCap coolant coolCap radiator hoses fan oilReturn oilFeed waterFeed waterBack waterBolt coolPump thermo oilHX oilP oilF oilS oilPump waterNeck waterRail hoseLower tbWaterA tbWaterB bottleVent bottleReturn bottleLower oilThermo oilPipe heaterA heaterB oilSealHX radMount',
  'Exhaust':'manifold heatshield downpipe exhaust muffler preCat mainCat gasketA gasketB catShield catStay outerShield manLower manSeal manUpper af o2 shield1 shield2 shield3 shield4 shield5 shield6',
  'HVAC':'acComp condenser heaterCore evaporator txv drier acLines acLow acLiquid blower modeDoor rearHeat filterCabin',
- 'Transmission':'gearbox clutchDisc clutch shiftCable selectCable gearBracket reverse gearBond1 gearBond2 clutchMaster slave clutchPipe clutchSupply interlock pedalNut neutral slaveBolt cableRubber gearboxBoltTop gearboxBoltBase jointShaft shaftFL shaftFR shifter',
+ 'Transmission':'gearbox gearOil diffSealL diffSealR pressurePlate releaseBearing flywheel pilotBearing clutchFork clutchBoot clutchDisc clutch clutchPlug clutchPedal neutralPlug reversePlug shaftClipFL shiftCable selectCable gearBracket reverse gearBond1 gearBond2 clutchMaster slave clutchPipe clutchSupply interlock pedalNut neutral slaveBolt cableRubber gearboxBoltTop gearboxBoltBase jointShaft shaftFL shaftFR shifter',
  'Electrical devices':'alternator starterMotor battery batteryLid fusebox pcm starter pumpRelay ac app cruise pumpSpeed brake can cv mainRelay ignition ground ocv cmp knock ckp ect1 ect2 ectGround injectorRelay horn bcm lamp audio loomBracket batteryBracket',
  'Chassis':'ps bmc abs rack column wheelSteer subBracket mount1 mount3 mount4 mount4stay',
  'Structure':'upperTie underTie pan cargo firewall tieFront aprons strutTower bulk frontBeam rearBody panRails',
@@ -30,7 +29,7 @@ for(const [system,text] of Object.entries(names))for(const id of text.split(' ')
 function classify(id){
   if(classOf[id])return classOf[id]
   if(/^bl\d+$/.test(id))return 'Structure'
-  const layer=inventory[id].layer||layers[id]
+  const layer=inventory[id].layer
   const result={body:'Exterior',cabin:'Cabin',base:'Engine',chassis:'Chassis',electro:'Wiring'}[layer]
   assert(result,'No model layer for '+id)
   return result
@@ -38,6 +37,9 @@ function classify(id){
 const systems=Object.fromEntries(ids.map(k=>[k,classify(k)]))
 const pair=(a,b)=>[a,b].sort().join('/')
 const expected=new Set()
+for(const [a,others] of Object.entries(x.staticChecks.serviceInterfaces))for(const b of others)
+  expected.add(pair(a,b))
+for(const [a,others] of Object.entries(x.staticChecks.solidInterfaces))for(const b of others)expected.add(pair(a,b))
 for(const {line,ends} of x.links)for(const end of ends)expected.add(pair(line,end))
 for(const [a,b] of x.staticChecks.fittings)expected.add(pair(a,b))
 const interfaces={
@@ -45,11 +47,11 @@ const interfaces={
  fuelLine:'hpfp fuelpump fuelCouple fuelQuick',joinFuel:'fuelTank filler',ventFuel:'filler fuelTank',
  boostPipe:'turbo tmic',coldPipe:'tmic throttle',airPipe:'turbo mafHose',mafHose:'maf',bpvHose:'bpv airPipe',
  breather:'cover airPipe',fresh1:'fresh2',fresh2:'fresh3',fresh3:'airbox',oilFeed:'block turbo',oilReturn:'block sump turbo',
- underTie:'pan',wgHose:'wastegate actuator',vacSwirl:'vAct checkV swirl',vacHose:'inlet chamber'
+ underTie:'pan',wgHose:'wastegate actuator',vacSwirl:'vAct swirl',vacHose:'inlet chamber swirl'
 }
 for(const [a,ends] of Object.entries(interfaces))for(const b of ends.split(' '))expected.add(pair(a,b))
-const fuel=new Set(['fuelLine','ventFuel','joinFuel','filler'])
-const air=new Set('breather airPipe coldPipe boostPipe mafHose bpvHose fresh1 fresh2 fresh3 wgHose vacSwirl vacHose'.split(' '))
+const fuel=new Set(['fuelLine','ventFuel','joinFuel','filler','vapourLine','tankVapourSnap'])
+const air=new Set('breather airPipe coldPipe boostPipe mafHose bpvHose fresh1 fresh2 fresh3 wgHose wgReturn vacSwirl vacHose'.split(' '))
 const motion=/^(?:crankshaft|mainBearing\d+|rod\d+|bigEnd\d+|piston\d+|pin\d+|rings\d+|cam(?:in|ex)|valve(?:in|ex)\d+|tappet(?:in|ex)\d+)$/
 function review(a,b){
   if(expected.has(pair(a,b)))return 'listed-interface'
@@ -80,7 +82,7 @@ for(const id of ids){
 }
 assert.equal(pairs.length,x.contacts)
 assert.equal(Object.values(stats).reduce((sum,s)=>sum+s.within+s.across/2,0),x.contacts)
-const focus=['fuelLine','breather','airPipe','mafHose','coldPipe','boostPipe','bpvHose']
+const focus=Object.keys(x.staticChecks.solidInterfaces)
 const csv=[['group_a','group_b','system_a','system_b','review_bucket'],...pairs].map(row=>row.map(v=>{
   assert(/^[a-zA-Z0-9 _-]+$/.test(v),v)
   return v
@@ -102,7 +104,7 @@ const generated=[
   '| Pair | Gap (mm) |','| --- | ---: |',
   ...Object.entries(x.staticChecks.surfaceGapsMM).map(([pair,mm])=>'| `'+pair+'` | '+mm.toFixed(2)+' |'),
   '','### Fuel and intake review','',
-  'The first four groups must touch exactly these solid groups. The test counts the schematic wiring overlay separately.','',
+  'The following groups must touch exactly the listed solid groups. The test counts the schematic wiring overlay separately.','',
   ...Object.entries(x.staticChecks.solidInterfaces).map(([id,targets])=>'- `'+id+'` connects to '+targets.map(t=>'`'+t+'`').join(', ')+'.'),
   '',
   'The middle column excludes the explicitly listed interfaces and wiring overlay. A shared bracket or assembly may account for a hit. Check the mesh before rerouting any part.','',
@@ -118,8 +120,9 @@ const generated=[
 const dir=__dirname,md=path.join(dir,'BL.md'),doc=fs.readFileSync(md,'utf8')
 const begin=doc.indexOf(open),end=doc.indexOf(close)
 assert(begin>=0&&end>begin,'Missing report markers')
+const routes=require('./bl-routes.cjs')(x)
 const updated=doc.slice(0,begin)+generated+doc.slice(end+close.length)
-for(const [file,value] of [[path.join(dir,'bl-contacts.csv'),csv],[md,updated]]){
+for(const [file,value] of [[path.join(dir,'bl-contacts.csv'),csv],[path.join(dir,'bl-routes.md'),routes],[md,updated]]){
   if(process.argv.includes('--check'))assert(fs.readFileSync(file,'utf8')===value,'Stale '+path.basename(file))
   else fs.writeFileSync(file,value)
 }

@@ -1,0 +1,53 @@
+scope,condition,reference,sources,evidence
+2.3 Turbo,Cold intake lash,0.22—0.30 mm,id0150d7800100+id0110d9803400+id0110d9803300,source only
+2.3 Turbo,Cold exhaust lash,0.27—0.37 mm,id0150d7800100+id0110d9803400+id0110d9803300,source only
+2.3 Turbo,Compression at 250 rpm,"1,280 kPa",id0150d7800100+id0110d9800300,source only
+2.3 Turbo,Compression minimum at 250 rpm,896 kPa,id0150d7800100+id0110d9800300,source only
+2.3 Turbo,Maximum cylinder spread,196.1 kPa,id0150d7800100+id0110d9800300,source only
+2.3 Turbo,OCV at 20 °C,6.9—7.9 ohms,id0150d7800100+id0110d9801400,source only
+2.3 Turbo,Head bolt shank,144.7—145.3 mm,id0150d7800100,source only
+2.3 Turbo,Head bolt length ceiling,146 mm,id0150d7800100,source only
+2.3 Turbo,Front crank seal depth,0—0.5 mm,id0150d7800100+id0110d9800800,source only
+2.3 Turbo,Approximate refill without filter,5.3 L,id0150d7800100+id011106800400,source only
+2.3 Turbo,Approximate refill including filter,5.7 L,id0150d7800100+id011106800400,source only
+2.3 Turbo,Approximate dry engine fill,6.4 L,id0150d7800100+id011106800400,source only
+2.3 Turbo,Oil pressure reference at 100 °C and 3000 rpm,297—551 kPa,id0150d7800100+id011106800300,source only
+2.3 Turbo,Nominal coolant capacity,7.5 L,id0150d7800100+id011209800600,source only
+2.3 Turbo,Cap relief,135—155 kPa,id0150d7800100+id011209801500,source only
+2.3 Turbo,One-minute cooling system inspection,155 kPa,id011209800500,source only
+2.3 Turbo,Thermostat begins opening,80—84 °C,id0150d7800100+id011209801300,source only
+2.3 Turbo,Thermostat fully open,97 °C,id0150d7800100+id011209801300,source only
+2.3 Turbo,Full lift must exceed,8.0 mm,id0150d7800100+id011209801300,source only
+2.3 Turbo,Wastegate actuator at 1.5 mm stroke,78.0—83.4 kPa,id0113d7800700,source only
+2.3 Turbo,Fuel feed pressure,410—490 kPa,id0150d7800100+id0114d9800500,source only
+2.3 Turbo,Minimum fuel pressure after five minutes,230 kPa,id0150d7800100+id0114d9800500,source only
+2.3 Turbo,Injector at 20 °C,1.0—1.2 ohms,id0150d7800100+id0114d9800700,source only
+2.3 Turbo,Pump resistor at 20 °C,0.304—0.336 ohms,id0114d9801300,source only
+2.3 Turbo,Alternator B at idle and 20 °C,13—15 V,id0150d7800100,source only
+2.3 Turbo,Alternator rotor at 20 °C,1.8—2.2 ohms,id0150d7800100,source only
+2.3 Turbo,Generator brush length,22.5 mm,id0150d7800100,source only
+2.3 Turbo,Generator brush lower limit,5.0 mm,id0150d7800100,source only
+2.3 Turbo,Generator brush load,4.1—5.3 N,id0150d7800100,source only
+2.3 Turbo,Ignition sequence,1-3-4-2,id0150d7800100,source only
+2.3 Turbo,Plug reference,SILTR6A7G,id0150d7800100+id011806800500,source only
+2.3 Turbo,Service spark gap,0.60—0.80 mm,id0150d7800100+id011806800500,source only
+2.3 Turbo,New plug spark gap reference,0.60—0.70 mm,id0150d7800100+id011806800500,source only
+2.3 Turbo,Spark plug at 25 °C,3.0—7.5 kilohms,id0150d7800100,source only
+2.3 Turbo,Starter pinion clearance,0.5—2.0 mm,id0150d7800100,source only
+2.3 Turbo,Maximum armature runout,0.1 mm,id0150d7800100,source only
+2.3 Turbo,Commutator diameter,29.4 mm,id0150d7800100,source only
+2.3 Turbo,Commutator minimum diameter,28.8 mm,id0150d7800100,source only
+2.3 Turbo,Starter brush length,12.3 mm,id0150d7800100,source only
+2.3 Turbo,Starter brush lower limit,5.5 mm,id0150d7800100,source only
+2.3 Turbo,Half-shaft retaining clip width for 2.3 Turbo,33.2 mm,id031300801900,source only
+A26M-R,Pilot bearing inset from crank end,4.0—5.0 mm,id0510008003c4,source only
+A26M-R,Diaphragm finger wear limit,0.6 mm,id0510008008c4,source only
+A26M-R,Pressure face flatness limit,0.3 mm,id0510008008c4,source only
+A26M-R,Finger height spread limit,1.0 mm,id0510008008c4,source only
+A26M-R,Minimum lining over rivet,0.3 mm,id0510008009c4,source only
+A26M-R,Disc runout ceiling,0.7 mm,id0510008009c4,source only
+A26M-R,A26M-R oil grade,GL-4,id0515l1800000+id0515l1800100,source only
+A26M-R,A26M-R viscosity,75W-80,id0515l1800000+id0515l1800100,source only
+A26M-R,A26M-R approximate fill,2.4—2.6 L,id0515l1800100,source only
+A26M-R,A26M-R level plug,28—50 N·m,id0515l1800000+id0515l1800100,source only
+A26M-R,Neutral and reverse switches,29—52 N·m,id0515l1800700+id0515l1800800,source only

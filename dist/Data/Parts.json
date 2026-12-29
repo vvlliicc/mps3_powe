@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -586,16 +586,23 @@
       "name": "Lower control arm · FR",
       "description": "Front axle, right side.",
       "group": "chassis",
+      "status": "Pending review"
+    },
+    {
+      "id": "ballJointFR",
+      "name": "Lower arm ball joint · FR",
+      "description": "",
+      "group": "chassis",
       "drawings": [
         {
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 13,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "shaftFR",
@@ -614,6 +621,13 @@
       "status": "Drawing reference"
     },
     {
+      "id": "hubFR",
+      "name": "Front wheel hub · FR",
+      "description": "Bearing seat, splines and offsets estimated.",
+      "group": "chassis",
+      "status": "Pending review"
+    },
+    {
       "id": "linkFR",
       "name": "Anti-roll bar link · FR",
       "description": "Front axle, right side.",
@@ -623,11 +637,11 @@
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 12,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "strutFL",
@@ -648,16 +662,23 @@
       "name": "Lower control arm · FL",
       "description": "Front axle, left side.",
       "group": "chassis",
+      "status": "Pending review"
+    },
+    {
+      "id": "ballJointFL",
+      "name": "Lower arm ball joint · FL",
+      "description": "",
+      "group": "chassis",
       "drawings": [
         {
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 13,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "shaftFL",
@@ -676,6 +697,20 @@
       "status": "Drawing reference"
     },
     {
+      "id": "shaftClipFL",
+      "name": "Front drive shaft retaining clip · LH",
+      "description": "33.2 mm outside diameter. Opening up. Groove section estimated.",
+      "group": "chassis",
+      "status": "Pending review"
+    },
+    {
+      "id": "hubFL",
+      "name": "Front wheel hub · FL",
+      "description": "Bearing seat, splines and offsets estimated.",
+      "group": "chassis",
+      "status": "Pending review"
+    },
+    {
       "id": "linkFL",
       "name": "Anti-roll bar link · FL",
       "description": "Front axle, left side.",
@@ -685,11 +720,11 @@
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 12,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "subR",
@@ -766,16 +801,39 @@
       "name": "Steering rack",
       "description": "",
       "group": "chassis",
+      "status": "Pending review"
+    },
+    {
+      "id": "tieEndFR",
+      "name": "Tie-rod end · FR",
+      "description": "",
+      "group": "chassis",
       "drawings": [
         {
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 11,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
+    },
+    {
+      "id": "tieEndFL",
+      "name": "Tie-rod end · FL",
+      "description": "",
+      "group": "chassis",
+      "drawings": [
+        {
+          "title": "A26M-R manual transmission",
+          "fig": "am3zzw00013321",
+          "n": 11,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "column",
@@ -967,79 +1025,77 @@
           "n": 25,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
+        },
+        {
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
         }
       ],
       "status": "Drawing reference"
     },
     {
       "id": "clutchDisc",
-      "name": "Clutch and flywheel",
-      "description": "",
+      "name": "Clutch disc",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
       "group": "base",
-      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800500.html",
-      "status": "Section reference"
-    },
-    {
-      "id": "belt",
-      "name": "Drive belt",
-      "description": "",
-      "group": "base",
-      "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_mechanical/mechanical/engine_mechanical_service_information_mzr_2_3_disi_turbo/drive_belt_removal_installation/",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
       "drawings": [
         {
-          "title": "Engine",
-          "fig": "am3zzw00008594",
-          "n": 2,
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 5,
           "group": false,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
-        },
-        {
-          "title": "Engine",
-          "fig": "am3zzw00008594",
-          "n": 4,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
-        },
-        {
-          "title": "Engine",
-          "fig": "am3zzw00008594",
-          "n": 11,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
-        },
-        {
-          "title": "Timing drive",
-          "fig": "am3zzw00021083",
-          "n": 2,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
-        },
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "crankPulley",
+      "name": "Crankshaft pulley",
+      "description": "",
+      "group": "base",
+      "drawings": [
         {
           "title": "Timing drive",
           "fig": "am3zzw00021083",
           "n": 3,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
-        },
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "acComp",
+      "name": "A/C compressor",
+      "description": "",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Heating and air conditioning",
+          "fig": "am3zzw00010972",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id071100801700.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "pumpPulley",
+      "name": "Water pump pulley",
+      "description": "",
+      "group": "base",
+      "drawings": [
         {
           "title": "Timing drive",
           "fig": "am3zzw00021083",
           "n": 4,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
-        },
-        {
-          "title": "Timing drive",
-          "fig": "am3zzw00021083",
-          "n": 5,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
-        },
-        {
-          "title": "Timing drive",
-          "fig": "am3zzw00021083",
-          "n": 6,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
         }
       ],
@@ -1063,6 +1119,94 @@
       "status": "Drawing reference"
     },
     {
+      "id": "beltIdler2",
+      "name": "Drive belt idler · bracket type",
+      "description": "",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 4,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        },
+        {
+          "title": "Timing drive",
+          "fig": "am3zzw00021083",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "beltIdler1",
+      "name": "Drive belt idler · plain",
+      "description": "",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Timing drive",
+          "fig": "am3zzw00021083",
+          "n": 5,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "beltAuto",
+      "name": "Drive belt auto tensioner",
+      "description": "",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 11,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "crankLock",
+      "name": "Crankshaft pulley lock bolt",
+      "description": "",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Timing drive",
+          "fig": "am3zzw00021083",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "belt",
+      "name": "Drive belt",
+      "description": "",
+      "group": "base",
+      "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_mechanical/mechanical/engine_mechanical_service_information_mzr_2_3_disi_turbo/drive_belt_removal_installation/",
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
       "id": "starterMotor",
       "name": "Starter",
       "description": "",
@@ -1074,22 +1218,6 @@
           "n": 2,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011910800100.html"
-        }
-      ],
-      "status": "Drawing reference"
-    },
-    {
-      "id": "acComp",
-      "name": "A/C compressor",
-      "description": "",
-      "group": "base",
-      "drawings": [
-        {
-          "title": "Heating and air conditioning",
-          "fig": "am3zzw00010972",
-          "n": 2,
-          "group": false,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id071100801700.html"
         }
       ],
       "status": "Drawing reference"
@@ -1512,13 +1640,6 @@
           "n": 12,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800100.html"
-        },
-        {
-          "title": "Engine management",
-          "fig": "am3zzw00011798",
-          "n": 2,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0140e5804100.html"
         },
         {
           "title": "Intake installation",
@@ -1978,14 +2099,21 @@
           "n": 7,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 11,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
     },
     {
       "id": "filler",
-      "name": "Filler neck",
-      "description": "",
+      "name": "Fuel-filler pipe",
+      "description": "Main pipe and integral vent pipe. The arch route and mounting tabs are approximate.",
       "group": "base",
       "drawings": [
         {
@@ -1994,6 +2122,13 @@
           "n": 5,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 16,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
@@ -2010,6 +2145,13 @@
           "n": 2,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 9,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
@@ -2019,7 +2161,16 @@
       "name": "Fuel supply line",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 7,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "downpipe",
@@ -2129,8 +2280,8 @@
     },
     {
       "id": "bpv",
-      "name": "Bypass valve · BPV",
-      "description": "Valve and return line locations are approximate.",
+      "name": "Air bypass valve · BPV",
+      "description": "The valve seats on the cooler outlet. The return and reference hose routes are approximate.",
       "group": "base",
       "drawings": [
         {
@@ -2165,7 +2316,7 @@
     },
     {
       "id": "bpvHose",
-      "name": "Bypass return hose",
+      "name": "Bypass return and manifold reference hoses",
       "description": "",
       "group": "base",
       "drawings": [
@@ -2199,6 +2350,22 @@
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
       "status": "Pending review"
+    },
+    {
+      "id": "tpSensor",
+      "name": "Throttle position sensor",
+      "description": "Integrated into the throttle body. Sensor internals are schematic.",
+      "group": "base",
+      "drawings": [
+        {
+          "title": "Engine management",
+          "fig": "am3zzw00011798",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0140e5804100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "actuator",
@@ -3057,7 +3224,7 @@
         {
           "title": "Intake installation",
           "fig": "am3zzw00012023",
-          "n": 22,
+          "n": 19,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800400.html"
         }
@@ -3092,6 +3259,23 @@
           "title": "Intake installation",
           "fig": "am3zzw00012023",
           "n": 32,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800400.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "wgReturn",
+      "name": "Wastegate solenoid return to inlet duct",
+      "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800400.html",
+      "drawings": [
+        {
+          "title": "Intake installation",
+          "fig": "am3zzw00012023",
+          "n": 22,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800400.html"
         }
@@ -3588,7 +3772,7 @@
     },
     {
       "id": "refuel",
-      "name": "Fuel tank check valve",
+      "name": "Non-return valve inside fuel tank",
       "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html",
@@ -3605,7 +3789,7 @@
     },
     {
       "id": "ventFuel",
-      "name": "Tank vent hose",
+      "name": "Tank breather hose",
       "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html",
@@ -3616,13 +3800,20 @@
           "n": 4,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
     },
     {
       "id": "joinFuel",
-      "name": "Fuel filler coupler",
+      "name": "Fuel filler joint hose",
       "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html",
@@ -3633,6 +3824,13 @@
           "n": 6,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 5,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
@@ -3681,22 +3879,40 @@
         {
           "title": "Clutch · LHD",
           "fig": "am3zzw00005522",
-          "n": 3,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008014n2.html"
-        },
-        {
-          "title": "Clutch · LHD",
-          "fig": "am3zzw00005522",
           "n": 4,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008014n2.html"
-        },
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "clutchPlug",
+      "name": "Clutch pedal position switch connector",
+      "description": "LHD. Housing and keying estimated.",
+      "group": "cabin",
+      "drawings": [
+        {
+          "title": "Clutch · LHD",
+          "fig": "am3zzw00005522",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008014n2.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "clutchPedal",
+      "name": "Clutch pedal assembly",
+      "description": "Pedal, pivot and master cylinder pushrod joint.",
+      "group": "cabin",
+      "drawings": [
         {
           "title": "Clutch · LHD",
           "fig": "am3zzw00005522",
           "n": 6,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008014n2.html"
         }
       ],
@@ -3954,11 +4170,11 @@
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0140e5804100.html"
         },
         {
-          "title": "A26M-R manual transmission",
-          "fig": "am3zzw00013321",
-          "n": 1,
-          "group": true,
-          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 4,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
         }
       ],
       "status": "Drawing reference"
@@ -6274,7 +6490,41 @@
     {
       "id": "reverse",
       "name": "Reverse light switch",
-      "description": "Item 2 on am3zzw00013321. 3D-routing and fitting shapes are approximate.",
+      "description": "Item 3 on am3zzw00005931. 3D-routing and fitting shapes are approximate.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html",
+      "drawings": [
+        {
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "neutralPlug",
+      "name": "Neutral switch connector",
+      "description": "A26M-R. Connector and retaining tab are schematic. 3D-routing and fitting shapes are approximate.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html",
+      "drawings": [
+        {
+          "title": "A26M-R manual transmission",
+          "fig": "am3zzw00013321",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "reversePlug",
+      "name": "Reverse lamp switch connector",
+      "description": "A26M-R. Connector and retaining tab are schematic. 3D-routing and fitting shapes are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html",
       "drawings": [
@@ -6282,11 +6532,11 @@
           "title": "A26M-R manual transmission",
           "fig": "am3zzw00013321",
           "n": 2,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "shiftCable",
@@ -6693,7 +6943,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex2",
@@ -6709,7 +6968,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex3",
@@ -6725,7 +6993,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex4",
@@ -6741,7 +7018,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex5",
@@ -6757,7 +7043,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex6",
@@ -6773,7 +7068,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex7",
@@ -6789,7 +7093,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valveex8",
@@ -6805,7 +7118,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "camin",
@@ -6856,11 +7178,11 @@
           "title": "Engine",
           "fig": "am3zzw00008594",
           "n": 6,
-          "group": true,
+          "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
         }
       ],
-      "status": "Grouped position"
+      "status": "Drawing reference"
     },
     {
       "id": "valvein2",
@@ -6876,7 +7198,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein3",
@@ -6892,7 +7223,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein4",
@@ -6908,7 +7248,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein5",
@@ -6924,7 +7273,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein6",
@@ -6940,7 +7298,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein7",
@@ -6956,7 +7323,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "valvein8",
@@ -6972,7 +7348,16 @@
       "description": "Under a cam lobe. Dimensions are approximate.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html",
-      "status": "Section reference"
+      "drawings": [
+        {
+          "title": "Engine",
+          "fig": "am3zzw00008594",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+        }
+      ],
+      "status": "Drawing reference"
     },
     {
       "id": "crankGear",
@@ -7355,6 +7740,405 @@
       "status": "Section reference"
     },
     {
+      "id": "pilotBearing",
+      "name": "Pilot bearing",
+      "description": "Shown 4.5 mm below the crankshaft end face. ESI am3zzw00007712 gives 4.0 to 5.0 mm. Other bearing dimensions are estimates.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 6,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "flywheel",
+      "name": "Flywheel and starter ring",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 7,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "pressurePlate",
+      "name": "Clutch cover and pressure plate",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 4,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "releaseBearing",
+      "name": "Clutch release collar",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "clutchFork",
+      "name": "Clutch release fork",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "clutchBoot",
+      "name": "Clutch release fork boot",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html",
+      "drawings": [
+        {
+          "title": "Clutch unit",
+          "fig": "am3zzw00008404",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "diffSealR",
+      "name": "Differential oil seal · right",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html",
+      "drawings": [
+        {
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "diffSealL",
+      "name": "Differential oil seal · left",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html",
+      "drawings": [
+        {
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "gearOil",
+      "name": "Transaxle oil level reference",
+      "description": "Cutaway indication at the inspection opening. The fluid quantity and hole position are estimates.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html",
+      "drawings": [
+        {
+          "title": "A26M-R differential and switches",
+          "fig": "am3zzw00005931",
+          "n": 5,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "tankStraps",
+      "name": "Fuel tank retaining straps",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 4,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "tankFeedSnap",
+      "name": "Tank supply line quick connector",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "tankVapourSnap",
+      "name": "Tank vapour line quick connector",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "vapourLine",
+      "name": "Canister purge line",
+      "description": "The valve and canister connections are shown schematically. The route under the vehicle and through the engine bay is an estimate.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3804300.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "pumpRing",
+      "name": "Fuel pump retaining plate",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 8,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "pumpSeal",
+      "name": "Fuel pump O-ring",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 10,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "neckProtector",
+      "name": "Fuel filler neck protector",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 13,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "neckDust",
+      "name": "Fuel filler neck dust cover",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 14,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "fillerShield",
+      "name": "Optional fuel filler pipe protector",
+      "description": "ESI position 15 applies to vehicles fitted with the protector. Fitment unknown. The shield shape and mounting locations are approximate.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html",
+      "drawings": [
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 15,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakePipeFR",
+      "name": "Rigid brake pipe · FR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakeClipFR",
+      "name": "Brake hose retaining clip · FR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakeHoseFR",
+      "name": "Flexible brake hose · FR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakePipeFL",
+      "name": "Rigid brake pipe · FL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 1,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakeClipFL",
+      "name": "Brake hose retaining clip · FL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 2,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
+      "id": "brakeHoseFL",
+      "name": "Flexible brake hose · FL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html",
+      "drawings": [
+        {
+          "title": "Front brake hose",
+          "fig": "am3uuw00005749",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+        }
+      ],
+      "status": "Drawing reference"
+    },
+    {
       "id": "fillerCap",
       "name": "Fuel filler cap",
       "description": "Approximate placement. Use the linked drawing to identify the component.",
@@ -7366,6 +8150,13 @@
           "n": 3,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 12,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
@@ -7398,6 +8189,13 @@
           "n": 1,
           "group": false,
           "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html"
+        },
+        {
+          "title": "Fuel tank installation",
+          "fig": "am3zzw00012203",
+          "n": 3,
+          "group": false,
+          "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
         }
       ],
       "status": "Drawing reference"
@@ -7864,7 +8662,7 @@
     {
       "id": "bk_hood",
       "name": "Bonnet · BK",
-      "description": "Smooth upper skin and flared fender shoulders. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "Smooth upper skin between the flared fender shoulders. Manufacturer specifications and photo reference. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "spec",
       "system": "skin",
@@ -7886,6 +8684,17 @@
     {
       "id": "bk_roof",
       "name": "Roof and pillars · BK",
+      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "spec",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
+      "status": "Specification reference"
+    },
+    {
+      "id": "bk_aerial",
+      "name": "Roof antenna and base · BK",
       "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "spec",
@@ -8817,18 +9626,43 @@
     },
     {
       "id": "bk_block",
-      "name": "L3 DISI cylinder block · BK",
-      "description": "Engine. Shape and location are estimates.",
+      "name": "Gen 1 · L3 DISI Turbo cylinder block · BK",
+      "description": "2,261 cc · transverse direct-injection four. Engine. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "engine",
       "system": "engine",
+      "drawingRows": [
+        3
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_sump",
       "name": "Oil pan and lower housing · BK",
+      "description": "Cylinder block II · covers and sump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "lower",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_head",
+      "name": "Cylinder head · BK",
+      "description": "Cylinder head I · valves. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "head",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_camCover",
+      "name": "Gen 1 cam cover and breather · BK",
       "description": "Engine. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "engine",
@@ -8838,14 +9672,854 @@
       "status": "Workshop section reference"
     },
     {
-      "id": "bk_head",
-      "name": "Cylinder head and cam cover · BK",
-      "description": "Engine. Shape and location are estimates.",
+      "id": "bk_filler",
+      "name": "Oil filler and cap · BK",
+      "description": "Lubrication system. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "engine",
+      "section": "lubrication",
       "system": "engine",
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_dipstick",
+      "name": "Oil dipstick and guide tube · BK",
+      "description": "Lubrication system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "lubrication",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_pumpHP",
+      "name": "Cam-driven high-pressure fuel pump · BK",
+      "description": "Fuel location index · 4. High-pressure pump and unions. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hpfp",
+      "system": "fuelRail",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%2FInstallation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_rail",
+      "name": "DISI fuel delivery pipe · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_fuelSensor",
+      "name": "Fuel pressure sensor · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_pressureLine",
+      "name": "High-pressure fuel pipe · BK",
+      "description": "Approximate path between the two assemblies. High-pressure pump and unions. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hpfp",
+      "system": "fuelRail",
+      "connects": [
+        "pumpHP",
+        "rail"
+      ],
+      "ends": [
+        [
+          2.078,
+          6.536,
+          1.165
+        ],
+        [
+          1.093,
+          6.428,
+          3.0620000000000003
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%2FInstallation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_injector1",
+      "name": "Direct injector 1 · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_plug1",
+      "name": "Spark plug 1 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_coil1",
+      "name": "Ignition coil 1 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_injector2",
+      "name": "Direct injector 2 · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_plug2",
+      "name": "Spark plug 2 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_coil2",
+      "name": "Ignition coil 2 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_injector3",
+      "name": "Direct injector 3 · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_plug3",
+      "name": "Spark plug 3 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_coil3",
+      "name": "Ignition coil 3 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_injector4",
+      "name": "Direct injector 4 · BK",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_plug4",
+      "name": "Spark plug 4 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_coil4",
+      "name": "Ignition coil 4 · BK",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_coilLoom",
+      "name": "Coil harness · engine branch · BK",
+      "description": "Routing is illustrative. Connector pins have not been mapped. Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "ignition",
+      "system": "ignition",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_crank",
+      "name": "Crankshaft · 94 mm stroke · BK",
+      "description": "Five main journals. Nominal stroke from Mazda specifications. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_piston1",
+      "name": "Piston 1 · pin, clips and rings · BK",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_conrod1",
+      "name": "Connecting rod 1 · cap and bearings · BK",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_piston2",
+      "name": "Piston 2 · pin, clips and rings · BK",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_conrod2",
+      "name": "Connecting rod 2 · cap and bearings · BK",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_piston3",
+      "name": "Piston 3 · pin, clips and rings · BK",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_conrod3",
+      "name": "Connecting rod 3 · cap and bearings · BK",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_piston4",
+      "name": "Piston 4 · pin, clips and rings · BK",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_conrod4",
+      "name": "Connecting rod 4 · cap and bearings · BK",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_exCam",
+      "name": "Exhaust camshaft and sprocket · BK",
+      "description": "Cylinder head II · camshafts. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "valves",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_inCam",
+      "name": "Intake camshaft and VVT rotor · BK",
+      "description": "Cylinder head II · camshafts. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "valves",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_valves",
+      "name": "Sixteen valves, springs and retainers · BK",
+      "description": "Cylinder head I · valves. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "head",
+      "system": "internal",
+      "drawingRows": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_timing",
+      "name": "Timing chain, guides and crank sprocket · BK",
+      "description": "Timing chain drive. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "timing",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Timing%20Chain%20Assembly/Timing%20Chain%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_battery",
+      "name": "Battery and tray · BK",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "charge",
+      "system": "electrics",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_batteryLid",
+      "name": "Battery box cover · BK",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "charge",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_relay",
+      "name": "Engine bay fuse and relay box · BK",
+      "description": "Fuel pump relay shown by circuit location only. Fuel system. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "fuel",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_batteryLead",
+      "name": "Battery positive feed · BK",
+      "description": "Approximate path between the two assemblies. Battery and alternator. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "charge",
+      "system": "electrics",
+      "connects": [
+        "battery",
+        "relay"
+      ],
+      "ends": [
+        [
+          3.373,
+          7.94,
+          -1.948
+        ],
+        [
+          5.467,
+          7.221,
+          1.849
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_alternator",
+      "name": "Alternator and pulley · BK",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "charge",
+      "system": "engine",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_starter",
+      "name": "Starter motor and solenoid · BK",
+      "description": "Starter motor. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "starter",
+      "system": "engine",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_aprons",
+      "name": "Upper aprons and strut towers · BK",
+      "description": "Front suspension mounting context. Tower profiles are illustrative. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "spec",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
+      "status": "Specification reference"
+    },
+    {
+      "id": "bk_bulkhead",
+      "name": "Bulkhead, cowl seal and engine loom · BK",
+      "description": "Body boundary and main trunk only. Wire colours and pin locations are unverified. 00G-a and 00G-b · connectors and routing. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "wiring",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_upperPanel",
+      "name": "Upper radiator duct and bonnet latch · BK",
+      "description": "Mazdaspeed3 · fourth drawing. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "bumper",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Overhaul/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_washer",
+      "name": "Windscreen washer filler and reservoir · BK",
+      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "spec",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
+      "status": "Specification reference"
+    },
+    {
+      "id": "bk_servo",
+      "name": "Brake booster · BK",
+      "description": "Front of the bulkhead behind the brake master cylinder. Power brake unit. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "boostServo",
+      "system": "hydraulics",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_master",
+      "name": "Brake master cylinder and reservoir · BK",
+      "description": "Master cylinder. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "master",
+      "system": "hydraulics",
+      "drawingRows": [
+        7,
+        8
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_dsc",
+      "name": "DSC hydraulic unit and control module · BK",
+      "description": "Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_brakePipe1",
+      "name": "Master cylinder to DSC · 1 · BK",
+      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "master",
+        "dsc"
+      ],
+      "ends": [
+        [
+          1.93,
+          6.626,
+          -2.599
+        ],
+        [
+          -4.138,
+          6.896,
+          -2.574
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_brakePipe2",
+      "name": "Master cylinder to DSC · 2 · BK",
+      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "master",
+        "dsc"
+      ],
+      "ends": [
+        [
+          1.93,
+          6.626,
+          -2.319
+        ],
+        [
+          -4.313,
+          6.896,
+          -2.574
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_servoLine",
+      "name": "Brake booster vacuum hose · BK",
+      "description": "Approximate path between the two assemblies. Power brake vacuum hose. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "vacuumHose",
+      "system": "hydraulics",
+      "connects": [
+        "servo",
+        "manifold"
+      ],
+      "ends": [
+        [
+          1.6669999999999998,
+          7.132000000000001,
+          -3.064
+        ],
+        [
+          0.931,
+          4.605,
+          4.269
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Service%20and%20Repair/Vacuum%20Hose%20Removal%2FInstallation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_psPump",
+      "name": "Hydraulic power steering pump · BK",
+      "description": "Belt driven. GG carries its reservoir on the pump. Power steering pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_psBottle",
+      "name": "Power steering reservoir · BK",
+      "description": "Separate reservoir and suction hose. Power steering pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        6
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_psFeed",
+      "name": "Power steering suction hose · BK",
+      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        3,
+        4
+      ],
+      "connects": [
+        "psBottle",
+        "psPump"
+      ],
+      "ends": [
+        [
+          -4.9110000000000005,
+          6.555000000000001,
+          2.428
+        ],
+        [
+          -3.948,
+          6.41,
+          3.172
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_psPressure",
+      "name": "Steering pump to rack · BK",
+      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "psPump",
+        "rack"
+      ],
+      "ends": [
+        [
+          -3.773,
+          6.154,
+          3.293
+        ],
+        [
+          -3.227,
+          4.019,
+          -1.58
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_psReturn",
+      "name": "Steering rack return · routing study · BK",
+      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "connects": [
+        "rack",
+        "psBottle"
+      ],
+      "ends": [
+        [
+          -2.839,
+          4.025,
+          -1.566
+        ],
+        [
+          -4.979,
+          6.54,
+          2.008
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
       "status": "Workshop section reference"
     },
     {
@@ -8855,9 +10529,12 @@
       "vehicle": "bk",
       "section": "engine",
       "system": "engine",
+      "drawingRows": [
+        1
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_manifold",
@@ -8866,9 +10543,12 @@
       "vehicle": "bk",
       "section": "intake",
       "system": "air",
+      "drawingRows": [
+        16
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_tb",
@@ -8877,9 +10557,12 @@
       "vehicle": "bk",
       "section": "intake",
       "system": "air",
+      "drawingRows": [
+        13
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_hotManifold",
@@ -8898,24 +10581,44 @@
     {
       "id": "bk_snail",
       "name": "Turbocharger and wastegate actuator · BK",
-      "description": "Intake air system and turbocharger. Shape and location are estimates.",
+      "description": "Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "turbo",
+      "section": "intake",
       "system": "air",
+      "drawingRows": [
+        18
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_cooler",
       "name": "Top-mounted charge air cooler · BK",
-      "description": "Intercooler. Shape and location are estimates.",
+      "description": "Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "intercooler",
+      "section": "intake",
       "system": "air",
+      "drawingRows": [
+        9
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Locations/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_icCover",
+      "name": "Gen 1 intercooler cover and grille · BK",
+      "description": "Two front retainers and a mesh guard. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        8
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_boost",
@@ -8958,7 +10661,7 @@
       "ends": [
         [
           1.339,
-          7.462,
+          7.423,
           2.097
         ],
         [
@@ -9007,6 +10710,196 @@
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_bypass",
+      "name": "Air bypass valve · BK",
+      "description": "Outlet branch returns air to the pre-compressor duct. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_recirc",
+      "name": "Bypass return hose · BK",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "bypass",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.974,
+          6.957,
+          1.8969999999999998
+        ],
+        [
+          3.128,
+          6.57,
+          -0.475
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_vacuum",
+      "name": "Bypass valve reference hose · BK",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "bypass",
+        "manifold"
+      ],
+      "ends": [
+        [
+          2.051,
+          6.789,
+          2.155
+        ],
+        [
+          1.165,
+          4.511,
+          3.9239999999999995
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_wgSolenoid",
+      "name": "Wastegate control solenoid · BK",
+      "description": "Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        17
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_wgSource",
+      "name": "Compressor pressure reference · BK",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "snail",
+        "wgSolenoid"
+      ],
+      "ends": [
+        [
+          0.386,
+          5.719,
+          -1.501
+        ],
+        [
+          0.961,
+          5.99,
+          -1.784
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_wgReturn",
+      "name": "Solenoid to inlet hose · BK",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "wgSolenoid",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.229,
+          5.981,
+          -1.799
+        ],
+        [
+          1.911,
+          5.967,
+          -1.504
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_actuatorLine",
+      "name": "Wastegate actuator hose · BK",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "snail",
+        "wgSolenoid"
+      ],
+      "ends": [
+        [
+          -0.447,
+          5.93,
+          -2.263
+        ],
+        [
+          0.913,
+          6.027,
+          -2.008
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_breather",
+      "name": "Cam cover to inlet breather · BK",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "camCover",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.346,
+          6.778,
+          -0.278
+        ],
+        [
+          2.783,
+          6.398,
+          -0.864
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
       "status": "Workshop section reference"
     },
     {
@@ -9340,13 +11233,16 @@
     {
       "id": "bk_neck",
       "name": "Cylinder head water outlet · BK",
-      "description": "Approximate outlet position. L3 with TC. Shape and location are estimates.",
+      "description": "Approximate outlet position. Cylinder head I · valves. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "cooling",
+      "section": "head",
       "system": "cooling",
+      "drawingRows": [
+        1
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Locations/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_thermostat",
@@ -9355,8 +11251,92 @@
       "vehicle": "bk",
       "section": "cooling",
       "system": "cooling",
+      "drawingRows": [
+        4
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_tbFeed",
+      "name": "Throttle heater hose · head side · BK",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "tb",
+        "neck"
+      ],
+      "ends": [
+        [
+          1.925,
+          4.258,
+          4.231
+        ],
+        [
+          1.628,
+          6.112,
+          2.9139999999999997
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_tbReturn",
+      "name": "Throttle heater hose · pipe side · BK",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "tb",
+        "tbBypass"
+      ],
+      "ends": [
+        [
+          1.901,
+          3.847,
+          3.71
+        ],
+        [
+          0.403,
+          3.211,
+          4.056
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_tbBypass",
+      "name": "Throttle heater bypass pipe · BK",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "thermostat",
+        "tbReturn"
+      ],
+      "ends": [
+        [
+          -2.688,
+          3.349,
+          2.901
+        ],
+        [
+          0.403,
+          3.211,
+          4.056
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
       "status": "Workshop section reference"
     },
     {
@@ -9373,7 +11353,7 @@
       "ends": [
         [
           1.506,
-          6.319,
+          6.112,
           3.1239999999999997
         ],
         [
@@ -9487,6 +11467,17 @@
     {
       "id": "gg_roof",
       "name": "Roof and pillars · GG",
+      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "spec",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "status": "Specification reference"
+    },
+    {
+      "id": "gg_aerial",
+      "name": "Roof antenna and base · GG",
       "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "spec",
@@ -10760,18 +12751,43 @@
     },
     {
       "id": "gg_block",
-      "name": "L3 DISI cylinder block · GG",
-      "description": "Engine. Shape and location are estimates.",
+      "name": "Gen 1 · L3 DISI Turbo cylinder block · GG",
+      "description": "2,261 cc · transverse direct-injection four. Engine. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "engine",
       "system": "engine",
+      "drawingRows": [
+        3
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_sump",
       "name": "Oil pan and lower housing · GG",
+      "description": "Cylinder block II · covers and sump. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "lower",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_head",
+      "name": "Cylinder head · GG",
+      "description": "Cylinder head I · valves. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "head",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_camCover",
+      "name": "Gen 1 cam cover and breather · GG",
       "description": "Engine. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "engine",
@@ -10781,14 +12797,811 @@
       "status": "Workshop section reference"
     },
     {
-      "id": "gg_head",
-      "name": "Cylinder head and cam cover · GG",
-      "description": "Engine. Shape and location are estimates.",
+      "id": "gg_filler",
+      "name": "Oil filler and cap · GG",
+      "description": "Lubrication system. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "engine",
+      "section": "lubrication",
       "system": "engine",
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_dipstick",
+      "name": "Oil dipstick and guide tube · GG",
+      "description": "Lubrication system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "lubrication",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_pumpHP",
+      "name": "Cam-driven high-pressure fuel pump · GG",
+      "description": "Fuel location index · 4. High-pressure pump and unions. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hpfp",
+      "system": "fuelRail",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%20and%20Installation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_rail",
+      "name": "DISI fuel delivery pipe · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_fuelSensor",
+      "name": "Fuel pressure sensor · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_pressureLine",
+      "name": "High-pressure fuel pipe · GG",
+      "description": "Approximate path between the two assemblies. High-pressure pump and unions. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hpfp",
+      "system": "fuelRail",
+      "connects": [
+        "pumpHP",
+        "rail"
+      ],
+      "ends": [
+        [
+          2.078,
+          6.536,
+          0.988
+        ],
+        [
+          1.093,
+          6.428,
+          2.885
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%20and%20Installation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injector1",
+      "name": "Direct injector 1 · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_plug1",
+      "name": "Spark plug 1 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_coil1",
+      "name": "Ignition coil 1 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_injector2",
+      "name": "Direct injector 2 · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_plug2",
+      "name": "Spark plug 2 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_coil2",
+      "name": "Ignition coil 2 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_injector3",
+      "name": "Direct injector 3 · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_plug3",
+      "name": "Spark plug 3 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_coil3",
+      "name": "Ignition coil 3 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_injector4",
+      "name": "Direct injector 4 · GG",
+      "description": "Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "fuelRail",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_plug4",
+      "name": "Spark plug 4 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_coil4",
+      "name": "Ignition coil 4 · GG",
+      "description": "Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_coilLoom",
+      "name": "Coil harness · engine branch · GG",
+      "description": "Routing is illustrative. Connector pins have not been mapped. Ignition coils and plugs. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "ignition",
+      "system": "ignition",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_crank",
+      "name": "Crankshaft · 94 mm stroke · GG",
+      "description": "Five main journals. Nominal stroke from Mazda specifications. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_piston1",
+      "name": "Piston 1 · pin, clips and rings · GG",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_conrod1",
+      "name": "Connecting rod 1 · cap and bearings · GG",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_piston2",
+      "name": "Piston 2 · pin, clips and rings · GG",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_conrod2",
+      "name": "Connecting rod 2 · cap and bearings · GG",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_piston3",
+      "name": "Piston 3 · pin, clips and rings · GG",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_conrod3",
+      "name": "Connecting rod 3 · cap and bearings · GG",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_piston4",
+      "name": "Piston 4 · pin, clips and rings · GG",
+      "description": "Nominal bore 87.5 mm. The crown and ring profiles are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_conrod4",
+      "name": "Connecting rod 4 · cap and bearings · GG",
+      "description": "Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mechanism",
+      "system": "internal",
+      "drawingRows": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_exCam",
+      "name": "Exhaust camshaft and sprocket · GG",
+      "description": "Cylinder head II · camshafts. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "valves",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_inCam",
+      "name": "Intake camshaft and VVT rotor · GG",
+      "description": "Cylinder head II · camshafts. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "valves",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_valves",
+      "name": "Sixteen valves, springs and retainers · GG",
+      "description": "Cylinder head I · valves. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "head",
+      "system": "internal",
+      "drawingRows": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_timing",
+      "name": "Timing chain, guides and crank sprocket · GG",
+      "description": "Timing chain drive. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "timing",
+      "system": "internal",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Timing%20Chain%20Assembly/Timing%20Chain%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_battery",
+      "name": "Battery and tray · GG",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "charge",
+      "system": "electrics",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_relay",
+      "name": "Engine bay fuse and relay box · GG",
+      "description": "Fuel pump relay shown by circuit location only. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_batteryLead",
+      "name": "Battery positive feed · GG",
+      "description": "Approximate path between the two assemblies. Battery and alternator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "charge",
+      "system": "electrics",
+      "connects": [
+        "battery",
+        "relay"
+      ],
+      "ends": [
+        [
+          3.3529999999999998,
+          7.702,
+          -1.923
+        ],
+        [
+          5.526999999999999,
+          7.221,
+          1.905
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_alternator",
+      "name": "Alternator and pulley · GG",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "charge",
+      "system": "engine",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_starter",
+      "name": "Starter motor and solenoid · GG",
+      "description": "Starter motor. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "starter",
+      "system": "engine",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_aprons",
+      "name": "Upper aprons and strut towers · GG",
+      "description": "Front suspension mounting context. Tower profiles are illustrative. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "spec",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "status": "Specification reference"
+    },
+    {
+      "id": "gg_bulkhead",
+      "name": "Bulkhead, cowl seal and engine loom · GG",
+      "description": "Body boundary and main trunk only. Wire colours and pin locations are unverified. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "wiring",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_upperPanel",
+      "name": "Upper radiator duct and bonnet latch · GG",
+      "description": "L3 with TC. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "bumper",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Overhaul/Front%20Bumper%20Disassembly%2FAssembly%20%28L3%20WITH%20TC%29/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_washer",
+      "name": "Windscreen washer filler and reservoir · GG",
+      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "spec",
+      "system": "bay",
+      "group": "body",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "status": "Specification reference"
+    },
+    {
+      "id": "gg_servo",
+      "name": "Brake booster · GG",
+      "description": "Front of the bulkhead behind the brake master cylinder. Power brake unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "boostServo",
+      "system": "hydraulics",
+      "drawingRows": [
+        6
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_master",
+      "name": "Brake master cylinder and reservoir · GG",
+      "description": "Master cylinder. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "master",
+      "system": "hydraulics",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_dsc",
+      "name": "DSC hydraulic unit and control module · GG",
+      "description": "Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        4
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_brakePipe1",
+      "name": "Master cylinder to DSC · 1 · GG",
+      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "master",
+        "dsc"
+      ],
+      "ends": [
+        [
+          1.93,
+          6.626,
+          -2.805
+        ],
+        [
+          -4.519,
+          6.813,
+          -2.446
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_brakePipe2",
+      "name": "Master cylinder to DSC · 2 · GG",
+      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "master",
+        "dsc"
+      ],
+      "ends": [
+        [
+          1.93,
+          6.626,
+          -2.5250000000000004
+        ],
+        [
+          -4.694,
+          6.813,
+          -2.446
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_servoLine",
+      "name": "Brake booster vacuum hose · GG",
+      "description": "Approximate path between the two assemblies. Power brake unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "boostServo",
+      "system": "hydraulics",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "servo",
+        "manifold"
+      ],
+      "ends": [
+        [
+          1.6669999999999998,
+          7.132000000000001,
+          -3.27
+        ],
+        [
+          0.931,
+          4.605,
+          4.092
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_psPump",
+      "name": "Hydraulic power steering pump · GG",
+      "description": "Belt driven. GG carries its reservoir on the pump. Power steering pump. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_psBottle",
+      "name": "Power steering reservoir · GG",
+      "description": "Pump-mounted tank, sealed at the case. Power steering pump. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "drawingRows": [
+        8
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_psPressure",
+      "name": "Steering pump to rack · GG",
+      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "connects": [
+        "psPump",
+        "rack"
+      ],
+      "ends": [
+        [
+          -3.773,
+          6.154,
+          3.293
+        ],
+        [
+          -3.227,
+          4.019,
+          -1.58
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_psReturn",
+      "name": "Steering rack return · routing study · GG",
+      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "powerSteering",
+      "system": "hydraulics",
+      "connects": [
+        "rack",
+        "psBottle"
+      ],
+      "ends": [
+        [
+          -2.839,
+          4.025,
+          -1.566
+        ],
+        [
+          -4.131,
+          6.923,
+          3.216
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
       "status": "Workshop section reference"
     },
     {
@@ -10798,9 +13611,12 @@
       "vehicle": "gg",
       "section": "engine",
       "system": "engine",
+      "drawingRows": [
+        1
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_manifold",
@@ -10809,9 +13625,12 @@
       "vehicle": "gg",
       "section": "intake",
       "system": "air",
+      "drawingRows": [
+        8
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_tb",
@@ -10820,9 +13639,12 @@
       "vehicle": "gg",
       "section": "intake",
       "system": "air",
+      "drawingRows": [
+        6
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_hotManifold",
@@ -10841,24 +13663,42 @@
     {
       "id": "gg_snail",
       "name": "Turbocharger and wastegate actuator · GG",
-      "description": "Intake air system and turbocharger. Shape and location are estimates.",
+      "description": "Intake manifold. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "turbo",
+      "section": "intake",
       "system": "air",
+      "drawingRows": [
+        10
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_cooler",
       "name": "Top-mounted charge air cooler · GG",
-      "description": "Intercooler. Shape and location are estimates.",
+      "description": "Intake manifold. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "intercooler",
+      "section": "intake",
       "system": "air",
+      "drawingRows": [
+        4
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Testing%20and%20Inspection/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_icCover",
+      "name": "Gen 1 intercooler cover and grille · GG",
+      "description": "Two front retainers and a mesh guard. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_boost",
@@ -10901,7 +13741,7 @@
       "ends": [
         [
           1.2119999999999997,
-          7.462,
+          7.423,
           1.8639999999999999
         ],
         [
@@ -10950,6 +13790,196 @@
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_bypass",
+      "name": "Air bypass valve · GG",
+      "description": "Outlet branch returns air to the pre-compressor duct. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_recirc",
+      "name": "Bypass return hose · GG",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "bypass",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.974,
+          6.957,
+          1.664
+        ],
+        [
+          3.128,
+          6.57,
+          -0.475
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_vacuum",
+      "name": "Bypass valve reference hose · GG",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "bypass",
+        "manifold"
+      ],
+      "ends": [
+        [
+          2.051,
+          6.789,
+          1.922
+        ],
+        [
+          1.165,
+          4.511,
+          3.691
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_wgSolenoid",
+      "name": "Wastegate control solenoid · GG",
+      "description": "Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        9
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_wgSource",
+      "name": "Compressor pressure reference · GG",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "snail",
+        "wgSolenoid"
+      ],
+      "ends": [
+        [
+          0.386,
+          5.719,
+          -1.501
+        ],
+        [
+          0.961,
+          5.99,
+          -1.784
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_wgReturn",
+      "name": "Solenoid to inlet hose · GG",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "wgSolenoid",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.229,
+          5.981,
+          -1.799
+        ],
+        [
+          1.911,
+          5.967,
+          -1.504
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_actuatorLine",
+      "name": "Wastegate actuator hose · GG",
+      "description": "Approximate path between the two assemblies. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "turbo",
+      "system": "air",
+      "connects": [
+        "snail",
+        "wgSolenoid"
+      ],
+      "ends": [
+        [
+          -0.447,
+          5.93,
+          -2.263
+        ],
+        [
+          0.913,
+          6.027,
+          -2.008
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_breather",
+      "name": "Cam cover to inlet breather · GG",
+      "description": "Approximate path between the two assemblies. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "air",
+      "connects": [
+        "camCover",
+        "suction"
+      ],
+      "ends": [
+        [
+          1.346,
+          6.778,
+          -0.278
+        ],
+        [
+          2.783,
+          6.398,
+          -0.864
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
       "status": "Workshop section reference"
     },
     {
@@ -11406,13 +14436,16 @@
     {
       "id": "gg_neck",
       "name": "Cylinder head water outlet · GG",
-      "description": "Approximate outlet position. Dual cooling fans. Shape and location are estimates.",
+      "description": "Approximate outlet position. Cylinder head I · valves. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "fan",
+      "section": "head",
       "system": "cooling",
+      "drawingRows": [
+        1
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_thermostat",
@@ -11421,8 +14454,92 @@
       "vehicle": "gg",
       "section": "thermo",
       "system": "cooling",
+      "drawingRows": [
+        3
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_tbFeed",
+      "name": "Throttle heater hose · head side · GG",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "tb",
+        "neck"
+      ],
+      "ends": [
+        [
+          1.925,
+          4.258,
+          4.054
+        ],
+        [
+          1.628,
+          6.112,
+          2.737
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_tbReturn",
+      "name": "Throttle heater hose · pipe side · GG",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "tb",
+        "tbBypass"
+      ],
+      "ends": [
+        [
+          1.901,
+          3.847,
+          3.533
+        ],
+        [
+          0.403,
+          3.211,
+          3.879
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_tbBypass",
+      "name": "Throttle heater bypass pipe · GG",
+      "description": "Throttle water connection in the intake procedure. Remote junctions and hose runs are provisional. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "cooling",
+      "connects": [
+        "thermostat",
+        "tbReturn"
+      ],
+      "ends": [
+        [
+          -2.688,
+          3.349,
+          2.724
+        ],
+        [
+          0.403,
+          3.211,
+          3.879
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
       "status": "Workshop section reference"
     },
     {
@@ -11439,7 +14556,7 @@
       "ends": [
         [
           1.506,
-          6.319,
+          6.112,
           2.947
         ],
         [

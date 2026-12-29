@@ -4,7 +4,7 @@
 
 [![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-**Preview v0.3.0** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+**Preview v0.3.1** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
 
 ## Pick a chassis
 
@@ -17,6 +17,21 @@ Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a compone
 | [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
 
 The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
+
+### Gen 1 · two engine bays
+
+| [BK · open the bonnet](https://api.mps.powe.pro/garage/#bk-bay) | [GG · open the bonnet](https://api.mps.powe.pro/garage/#gg-bay) |
+| --- | --- |
+| [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay with the exposed battery](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
+| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#bk-core) · [Hydraulics](https://api.mps.powe.pro/garage/#bk-hydraulics) | [Engine](https://api.mps.powe.pro/garage/#gg-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#gg-core) · [Hydraulics](https://api.mps.powe.pro/garage/#gg-hydraulics) |
+| [![BK crankshaft, rods, pistons and camshafts](docs/images/bk-internals.jpg)](https://api.mps.powe.pro/garage/#bk-internals) | [![GG intake, intercooler and steering pump tank](docs/images/gg-engine.jpg)](https://api.mps.powe.pro/garage/#gg-engine) |
+| [Rotate the BK crankshaft](https://api.mps.powe.pro/garage/#bk-internals) | [Rotate the GG crankshaft](https://api.mps.powe.pro/garage/#gg-internals) |
+
+The Gen 1 cutaway shows a complete 720° crank cycle. The rods, pistons and cams move. The valves and chain hold their illustrated position. Each BK and GG GLB has two scenes. The first opens on the assembled car. Select **Gen 1 · rotating assembly** in a multi-scene glTF viewer to play the cutaway. [The export test](qa/glb-section.cjs) checks all 721 poses against crank throw and rod geometry.
+
+The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. **Hydraulics** follows both master cylinder feeds to the DSC unit. The remaining wheel circuits and routing details are under review.
+
+Compare Mazda’s press photography of the [BK Mazdaspeed Axela](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 BL](https://news.mazdausa.com/vehicles-2013-mazdapeed3), [GG Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html) and [GG engine bay](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg). The photos guide styling and equipment placement. Market trim varies.
 
 ### Inside the BL
 
@@ -36,7 +51,7 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 | [![BK engine and intake](docs/images/bk-engine.jpg)](https://api.mps.powe.pro/garage/#bk-engine) | [![GG all-wheel drive layout](docs/images/gg-drive.jpg)](https://api.mps.powe.pro/garage/#gg-drive) |
 | [BK engine](https://api.mps.powe.pro/garage/#bk-engine) | [GG driveline](https://api.mps.powe.pro/garage/#gg-drive) |
 
-[All 16 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
+[All 23 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
 
 </details>
 
@@ -46,10 +61,10 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 
 | Scope | Evidence for this preview |
 | --- | --- |
-| BK and GG | [Static fit](qa/FIT.md) covers 64 modeled route ends and 201 intended contacts. [The ledger](qa/fit-review.json) tracks 206 additional contacts. The rescan found separation in 41 pairs and leaves 165 open. |
+| BK and GG | [Static fit](qa/FIT.md) covers 130 modeled route ends and 337 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 189 are now separated and 145 remain open. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
-| BL drawings | [Workshop coverage](qa/esi.md) includes 214 numbered entries across 25 drawings. 18 entries map to larger assemblies. Ten US catalog numbers link to 16 groups. |
-| BL installation | [Static fit](qa/BL.md) covers 20 service paths and their 40 ends. The body checks include 12 datum stations and 51 stored lengths. |
+| BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 155 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
+| BL installation | [Static fit](qa/BL.md) covers 98 ends of 49 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
 | BL electrical | The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
 | Exports | Seven GLB files. The exporter validates each file with Khronos glTF Validator. A scene unit represents 100 mm. |
 

@@ -75,12 +75,14 @@ part('mafHose','Housing hose MAF')
 line(zinc,[[3.102,6.333,2.183],[3.173,6.265,2.571],[3.296,6.236,2.892],[3.489,6.236,3.045]],.338,23,false,22)
 line(cool,[[2.941,6.402,.922],[3.014,6.395,1.158],[3.05,6.376,1.421]],.348,15,false,22)
 for(let z of [1.033,1.318])tor(alloy,[2.969+.188*(z-1),6.389,z],.351,.028,[0,.174,0])
-part('bpv','Bypass valve · BPV','Valve and return line locations are approximate.')
-cyl(iron(),[2.491,6.841,3.539],.387,.594,'z')
-cyl(zinc,[2.49,6.852,3.824],.428,.143,'z');cyl(black,[2.49,6.852,3.907],.328,.051,'z');tor(chrome,[2.491,6.852,3.941],.349,.048)
-part('bpvHose','Bypass return hose')
-// The main bypass return and its clamps are drawn in bay.js.
-line(cool,[[2.434,7.097,3.497],[2.062,7.129,3.683],[1.443,6.453,3.911],[.83,5.773,4.046],[.703,5.137,3.714]],.055,32)
+part('bpv','Air bypass valve · BPV','The valve seats on the cooler outlet. The return and reference hose routes are approximate.')
+cyl(iron(),[.45,6.706,3.574],.372,.625,'z')
+cyl(zinc,[.45,6.706,3.835],.415,.143,'z')
+cyl(black,[.45,6.706,3.907],.328,.051,'z')
+tor(chrome,[.45,6.706,3.941],.349,.048)
+part('bpvHose','Bypass return and manifold reference hoses')
+// The return hose is drawn in bay.js. This small line supplies manifold pressure.
+line(cool,[[.179,6.871,3.644],[.028,6.754,3.946],[-.013,6.361,4.194],[.141,5.576,4.535],[-.188,4.969,4.5],[-.287,4.475,3.985]],.055,42,false,14)
 function iron(){return grey}
 frame('rearBody','Rear arches and mounts')
 for(let s of S){

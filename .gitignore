@@ -8,6 +8,9 @@ node_modules/
 *.pdf
 *.csv
 !qa/bl-contacts.csv
+!qa/esi-rows.csv
+!qa/esi-standards.csv
+!qa/esi-articles.csv
 *.bak
 *.swp
 __pycache__/

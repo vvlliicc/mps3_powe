@@ -496,7 +496,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     },
     modeBL(ids,fit,look,margin,highlight,stock=false,photo=false){
      factoryBL=stock;
-     const close=ids?.includes('shroud')&&ids?.includes('upperTie')
+     const close=photo||ids?.includes('shroud')&&ids?.includes('upperTie')
 
      scene.userData.aim(areas[close?'bay':area||'car'].light)
      stale=true;

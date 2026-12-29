@@ -44,7 +44,7 @@ cover Valve cover|Coils and spark plug wells sit under the intercooler.
 oilCap Oil filler cap
 dip Oil dipstick
 gearbox Six-speed manual transmission · 6MT|Front-wheel drive. Gearbox and differential shown together.
-clutchDisc Clutch and flywheel
+clutchDisc Clutch disc
 belt Drive belt
 alternator Alternator
 starterMotor Starter

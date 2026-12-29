@@ -38,16 +38,17 @@ for(const [m,y,z,w,h,t] of [[dark,5.14,-5.407,14.47,6.34,.32],[plastic,5.71,-5.0
 for(let z of [0,-26.4]){
  frame('sub'+(z?'R':'F'),z?'Rear subframe':'Front subframe')
  for(let s of S){
-  line(dark,[[s*4.25,2.34,z+2.01],[s*4.54,2.35,z+.22],[s*4.07,2.24,z-2.07],[s*2.69,2.15,z-2.58],[0,2.17,z-2.68]],.346,29)
-  box(steel,[s*4.27,2.4,z-.18],[1.17,.43,4.18],.17)
+  line(dark,[[s*4.25,!z&&s<0?2.165:2.34,z+2.01],[s*4.54,2.35,z+.22],[s*4.07,2.24,z-2.07],[s*2.69,2.15,z-2.58],[0,2.17,z-2.68]],.346,29)
+  box(steel,[s*4.27,!z&&s<0?2.281:2.4,z-.18],[1.17,.43,4.18],.17)
  }
- box(dark,[0,2.29,z+1.46],[8.72,.44,.67],.174)
+ if(z)box(dark,[0,2.29,z+1.46],[8.72,.44,.67],.174)
+ else line(dark,[[-4.237,2.221,1.46],[-1.117,2.29,1.49],[.911,2.29,2.614],[2.591,2.29,2.591],[4.237,2.29,1.46]],.231,46,false,16)
  frame('sway'+(z?'R':'F'),z?'Rear anti-roll bar':'Front anti-roll bar')
- line(iron,[-1,1].flatMap(s=>{let pts=[[s*6.06,3.28,z+.15],[s*5.95,2.94,z-1.57],[s*5.41,2.61,z-1.89],[s*2.97,2.59,z-1.86],[s*1.12,2.83,z-1.98]];return s>0?pts.reverse():pts}),.117,41)
+ line(iron,[-1,1].flatMap(s=>{let pts=[[s*6.06,3.28,z+(z?.15:.695)],...(z?[]:[[s*5.834,2.525,-.173]]),[s*5.95,2.94,z-1.57],[s*5.41,2.61,z-1.89],[s*2.97,2.59,z-1.86],[s*1.12,2.83,z-1.98]];return s>0?pts.reverse():pts}),.117,41)
  for(let s of S){
   let code=(z?'R':'F')+(s===1?'L':'R'),side=code,x=s*6.02
   frame('strut'+code,z?'Rear shock absorber · '+side:'Strut McPherson · '+side)
-  let a=[s*6.31,2.86,z],b=[s*5.74,7.35,z-.39]
+  let a=[s*6.31,z?2.86:3.794,z],b=[s*5.74,7.35,z-.39]
   rod(black,a,b,.209,19);rod(chrome,[s*6.03,4.61,z-.16],b,.132)
   cyl(steel,b,.731,.23);cyl(rubber,[b[0],7.5,b[2]],.42,.123);cyl(chrome,[b[0],7.6,b[2]],.149,.134,'y',6)
   bolts(sample(2,t=>[b[0]+.582*cos(t*4*pi/3),7.487,b[2]+.582*sin(t*4*pi/3)]))
@@ -58,25 +59,72 @@ for(let z of [0,-26.4]){
   frame('arm'+code,z?'Rear control arms · '+side:'Lower arm · '+side)
   let joint=[6.49*s,2.419,z]
   for(let t of S){let p=[s*3.92,2.319,z+1.59*t];rod(steel,joint,p,.2);cyl(black,p,.369,.394);cyl(alloy,p,.158,.417)}
-  rod(iron,joint,[s*6.69,3.765,z],.312)
+  if(z)rod(iron,joint,[s*6.69,3.765,z],.312)
+  else{
+   // Upright with an annular wheel bearing, separate from the ball joint.
+   const p=(w,r,t)=>[s*(6.939+w),3.19+r*cos(t*tau),r*sin(t*tau)]
+   for(const dir of S)belt(iron,t=>p(dir*.207,.212,t),t=>p(dir*.207,.421,t),32)
+   for(const r of [.212,.421])belt(iron,t=>p(-.207,r,t),t=>p(.207,r,t),32)
+   rod(iron,[s*6.942,3.522,0],[s*6.307,3.886,0],.143)
+   rod(steel,[s*6.942,2.859,0],[s*6.615,2.549,0],.124)
+   frame('ballJoint'+code,'Lower arm ball joint · '+code)
+   ball(iron,[s*6.555,2.525,0],[.181,.228,.181])
+   cyl(seal,[s*6.585,2.617,0],.181,.104)
+   cyl(chrome,[s*6.605,2.697,0],.091,.096,'y',6)
+  }
   if(z){rod(dark,joint,[s*6.45,2.42,z+4.12],.223);rod(iron,[s*6.52,3.84,z],[s*3.24,3.643,z-.27],.138)}
   else{
    frame('shaft'+code,'Front drive shaft · '+side,'Transfers torque to the wheel.')
-   rod(steel,[s*.48,3.24,0],[s*7,3.19,0],.17)
-   for(let h of [6.36,s>0?4.2:2.45])for(let i=0;i<7;i++)cyl(black,[s*(h-.105*i),3.2,0],.414-.024*i,.085,'x',14)
+   // The differential output is behind the clutch. A separate joint
+   // shaft carries the right output across the engine.
+   const inner=s>0?4.66:3.06,stub=s>0?4.12:2.51
+   if(s>0){
+    cyl(steel,[4.18,3.015,-1.27],.152,.12,'x',40)
+    // am3zzw00008761. Inboard LH shaft clip. Positive Y is up.
+    frame('shaftClipFL','Front drive shaft retaining clip · LH','33.2 mm outside diameter. Opening up. Groove section estimated.')
+    const lip=(a,b,r=.009)=>[4.163+r*sin(b*tau),3.015+(.157+r*cos(b*tau))*cos(a),-1.27+(.157+r*cos(b*tau))*sin(a)]
+    grid(steel,70,12,(u,v)=>lip((.125+1.75*u)*pi,v))
+    for(const a of [.125*pi,1.875*pi])grid(steel,12,1,(u,v)=>lip(a,u,.009*v))
+    part('shaft'+code)
+   }
+   rod(steel,[s*(s>0?4.229:stub),3.015,-1.27],[s*inner,3.015,-1.27],.17)
+   rod(steel,[s*inner,3.015,-1.27],[s*6.36,3.19,0],.17)
+   rod(steel,[s*6.36,3.19,0],[s*7.72,3.19,0],.21)
+   frame('hub'+code,'Front wheel hub · '+side,'Bearing seat, splines and offsets estimated.')
+   cyl(iron,[s*7.542,3.19,0],.343,.808,'x',44)
+   cyl(steel,[s*7.968,3.19,0],.643,.141,'x',48)
+   for(let k=0;k<5;k++){
+    const a=k*tau/5+pi/5
+    cyl(steel,[s*8.217,3.186+.496*cos(a),.496*sin(a)],.057,.429,'x',12)
+   }
+   part('shaft'+code)
+   for(let i=0;i<6;i++){
+    const t=i*.072
+    for(const end of [false,true]){
+     const f=end?1-t:t
+     const at=q=>[s*mix(inner,6.36,q),mix(3.015,3.19,q),mix(-1.27,0,q)]
+     rod(black,at(f-.023),at(f+.023),.359-.026*i,16)
+    }
+   }
   }
   frame('link'+code,'Sway bar link · '+code)
-  rod(alloy,[s*6.06,3.28,z+.15],[s*6.04,4.54,z-.25],.063)
+  rod(alloy,[s*6.06,3.28,z+(z?.15:.695)],[s*6.04,z?4.54:4.104,z-(z?.25:.029)],.063)
  }
 }
 frame('rack','Steering rack')
-cyl(iron,[0,2.93,-1.885],.345,9.32,'x')
+cyl(iron,[0,2.93,-2.11],.27,9.32,'x')
 for(let s of S){
- rod(steel,[s*4.21,2.93,-1.885],[s*6.53,3.16,-.63],.133)
- for(let i=0;i<9;i++)cyl(seal,[s*(4.41+i*.132),2.97,-1.86+i*.048],.267,.103,'x',15)
+ frame('rack','Steering rack')
+ rod(steel,[s*4.21,2.93,-2.11],[s*5.503,2.97,-1.668],.118)
+ rod(steel,[s*5.503,2.97,-1.668],[s*6.574,3.16,-.677],.092)
+ for(let i=0;i<9;i++)cyl(seal,[s*(4.41+i*.132),2.97,-2.11+i*.051],.227,.103,'x',15)
+ frame('tieEnd'+(s>0?'FL':'FR'),'Tie-rod end · '+(s>0?'FL':'FR'))
+ rod(iron,[s*6.496,3.141,-.748],[s*6.935,3.152,-.358],.093)
+ cyl(seal,[s*6.899,3.159,-.409],.137,.169)
+ cyl(steel,[s*6.899,3.265,-.409],.083,.2,'y',6)
 }
 interior('column','Steering shaft')
-rod(iron,[3.74,3.23,-2],[3.73,7.52,-9.31],.169)
+rod(iron,[3.74,3.085,-2.1],[3.73,7.52,-9.31],.169)
 interior('wheelSteer','Steering wheel')
 const wheel=[3.76,7.877,-9.39]
 tor(trim,wheel,1.659,.172,[-.275,0,0],61,10)
@@ -201,20 +249,77 @@ bolts(S.flatMap(s=>sample(6,t=>[-3.24+t*4.64,7.096,.868+s*1.625])))
 part('oilCap','Oil filler cap')
 part('dip','Oil dipstick')
 part('gearbox','Six-speed manual · 6MT','Front-wheel drive. Transaxle and differential shown together.')
-cyl(alloy,[1.91,4.01,.65],1.916,.78,'x',27,1.64)
-box(iron,[3.13,3.971,.281],[2.43,2.88,3.475],.692)
-for(let k=0;k<7;k++)cyl(alloy,[2.37+.279*k,4.04,.39],1.534-.027*k,.086,'x',17)
-for(let i=0;i<14;i++){let a=i*tau/14;cyl(steel,[2.382,4+1.715*cos(a),.65+1.715*sin(a)],.094,.163,'x',6)}
-part('clutchDisc','Clutch and flywheel')
-cyl(steel,[1.56,4.03,.71],1.517,.301,'x',43)
-tor(iron,[1.718,4.03,.71],1.327,.115,'x')
-part('belt','Accessory drive')
-const pulleys=[[.91,3.417,.791],[2.741,4.16,.539],[2.22,5.908,.51],[.572,6.265,.539],[-.471,5.797,.463],[-.69,4.367,.415]]
-for(let [z,y,r] of pulleys){cyl(dark,[-3.826,y,z],r,.388,'x');tor(iron,[-4.019,y,z],r*.78,.043,'x');cyl(chrome,[-4.05,y,z],.143,.154,'x',6)}
-for(let t of S)line(seal,pulleys.map(([z,y,r],i)=>[-3.808+.117*t,y+r*sin(-1.5+i*tau/6),z+r*cos(-1.5+i*tau/6)]),.106,56,true)
-part('alternator','Alternator')
-cyl(alloy,[-3.248,4.14,2.844],.744,1.037,'x')
-for(let i=0;i<16;i++)rod(steel,[-3.729,4.14+.742*sin(i*pi/8),2.844+.742*cos(i*pi/8)],[-3.102,4.14+.742*sin(i*pi/8),2.844+.742*cos(i*pi/8)],.043,6)
+// Hollow bellhousing. The forward slot clears the fork and its boot.
+const bell=(a,x,r)=>[x,3.39+r*cos(a),.83+r*sin(a)]
+for(const [lo,hi,a,b] of [[1.489,2.493,1.092,tau+.618],[1.489,1.805,.618,1.092],[2.457,2.493,.618,1.092]]){
+ for(const r of [1.59,1.655])grid(alloy,72,2,(u,v)=>bell(mix(a,b,u),mix(lo,hi,v),r))
+ for(const x of [lo,hi])grid(alloy,72,1,(u,v)=>bell(mix(a,b,u),x,mix(1.59,1.655,v)))
+}
+box(iron,[3.393,3.971,.281],[1.904,2.88,3.475],.572)
+for(let k=0;k<7;k++)cyl(alloy,[2.491+.258*k,4.04,.39],1.534-.027*k,.086,'x',17)
+for(let i=0;i<14;i++){let a=i*tau/14;if(a<.618||a>1.092)cyl(steel,bell(a,2.382,1.648),.094,.163,'x',6)}
+// The release mechanism and clutch stack are drawn with the separate
+// A26M-R parts in service.js.
+cyl(iron,[3.083,3.015,-1.27],.484,2.457,'x',32)
+part('clutchDisc','Clutch disc')
+// 01-10 am3zzw00008594 and am3zzw00021083. The shop views identify
+// the wheels. Pitch diameters, offsets and belt wrap are estimates.
+const drive=[
+ ['crankPulley','Crankshaft pulley',.83,3.39,.666],
+ ['acComp','A/C compressor',2.557,3.042,.514],
+ ['pumpPulley','Water pump pulley',2.195,4.236,-.401],
+ ['alternator','Alternator',3.134,4.326,.298],
+ ['beltIdler2','Drive belt idler · bracket type',1.796,5.626,.324],
+ ['beltIdler1','Drive belt idler · plain',.653,5.056,.307],
+ ['beltAuto','Drive belt auto tensioner',-.093,3.823,.293]
+]
+const driveX=-3.94
+for(const [id,title,z,y,signed] of drive){
+ const r=abs(signed)
+ part(id,title)
+ cyl(dark,[driveX,y,z],r,.245,'x',64)
+ for(const s of S)tor(iron,[driveX+s*.12,y,z],r-.019,.019,'x',64)
+ cyl(iron,[driveX-.122,y,z],.77*r,.037,'x',40)
+ tor(steel,[driveX-.144,y,z],.65*r,.023,'x',46)
+ cyl(steel,[driveX+.171,y,z],id==='pumpPulley'?.072:.138,id==='crankPulley'||id==='pumpPulley'?.17:.293,'x')
+ if(id!=='crankPulley')cyl(chrome,[driveX-.16,y,z],.088,.082,'x',6)
+ else for(let k=0;k<6;k++)cyl(black,[driveX-.146,y+.317*cos(k*pi/3),z+.317*sin(k*pi/3)],.077,.015,'x')
+ if(id==='beltAuto'){
+  rod(alu,[-3.754,y,z],[-3.754,4.214,.208],.161)
+  cyl(dark,[-3.728,4.214,.208],.23,.178,'x')
+ }
+ if(id==='beltIdler2'){
+  rod(alu,[-3.731,y,z],[-3.731,5.964,1.576],.122)
+  cyl(chrome,[-3.731,5.964,1.576],.077,.193,'x',6)
+ }
+}
+part('crankLock','Crankshaft pulley lock bolt')
+cyl(steel,[-4.087,3.39,.83],.173,.037,'x',40)
+cyl(chrome,[-4.131,3.39,.83],.122,.097,'x',6)
+cyl(iron,[-4.182,3.39,.83],.075,.008,'x')
+part('belt','Accessory drive belt')
+// Common tangents on the ribbed and smooth faces. Negative radius
+// places a pulley against the back of the belt.
+const outgoing=drive.map(([,,z,y,r],i)=>{
+ const [,,nz,ny,nr]=drive[(i+1)%drive.length]
+ return Math.atan2(ny-y,nz-z)-Math.acos((r-nr)/Math.hypot(ny-y,nz-z))
+})
+const wrap=drive.flatMap(([,,z,y,r],i)=>{
+ const a=outgoing.at(i-1),sign=Math.sign(r),sweep=sign*((sign*(outgoing[i]-a)+tau)%tau)
+ return sample(Math.ceil(abs(sweep)*15),t=>[z,y,r,a+sweep*t])
+})
+const edge=(x,h)=>t=>{
+ const [z,y,r,a]=wrap[Math.round(t*wrap.length)%wrap.length]
+ return [driveX+x,y+(r+h)*sin(a),z+(r+h)*cos(a)]
+}
+for(const h of [0,.04])belt(seal,edge(-.094,h),edge(.094,h),wrap.length,1)
+for(const s of S)belt(rubber,edge(.094*s,0),edge(.094*s,.04),wrap.length,1)
+part('alternator')
+cyl(alloy,[-3.476,4.326,3.134],.444,.608,'x',36)
+for(let i=0;i<16;i++)rod(steel,[-3.751,4.326+.443*sin(i*pi/8),3.134+.443*cos(i*pi/8)],[-3.195,4.326+.443*sin(i*pi/8),3.134+.443*cos(i*pi/8)],.034,6)
+// Standoff between the alternator housing and the front cover.
+rod(alu,[-3.641,4.631,2.953],[-3.64,4.953,2.062],.081)
+cyl(steel,[-3.64,4.953,2.043],.062,.191,'x',6)
 part('starterMotor','Starter motor')
 cyl(iron,[2.05,4.98,2.568],.444,1.81,'x');cyl(black,[2.204,5.217,2.633],.236,1.081,'x')
 part('acComp','A/C compressor')
@@ -249,7 +354,8 @@ for(let i=0;i<4;i++){
 }
 part('turbo','Turbocharger · K04','')
 part('heatshield','Turbo heat shield')
-const shieldPt=(u,v)=>[-3.789+4.756*u,6.087+.231*v+.518*v**4+.081*sin(u*pi*2)+.036*sin(v*27),-1.057-1.788*v-.16*sin(pi*u)]
+// Rolled edge relief under the compressor outlet. Profile is inferred.
+const shieldPt=(u,v)=>[-3.789+4.756*u,6.087+.231*v+.518*v**4+.081*sin(u*pi*2)+.036*sin(v*27),-1.057-1.788*v-.16*sin(pi*u)+.596*v*v*smooth((u-.244)/.28)]
 grid(iron,46,42,shieldPt)
 for(let a of [0,1])line(alu,sample(29,t=>shieldPt(t,a)),.045,37)
 for(let u of [.106,.669,.88]){let [x,y,z]=shieldPt(u,.745);cyl(steel,[x,y,z],.182,.109);cyl(alu,[x,y+.096,z],.118,.125,'y',6)}
@@ -316,12 +422,29 @@ box(steel,[-4.362,4.275,5.556],[.163,4.041,.117])
 frame('fuelTank','Fuel tank','Nominal volume 60 L.')
 for(let s of S)box(dark,[s*2.965,3.04,-21.405],[5.269,2.101,4.524],.721)
 box(steel,[0,3.679,-21.439],[9.402,.277,3.714],.132)
-part('filler','Filler neck')
-line(iron,[[4.793,3.004,-22.13],[5.27,3.207,-23.31],[5.821,5.224,-23.884],[6.197,7.237,-25.26],[8.38,7.927,-26.486]],.237,21)
+// The tank outlets and pipe stubs are open. The joint and breather
+// sleeves are separate groups in systems.js. The arch contour is estimated.
+line(dark,[[5.49,3.55,-20.77],[5.6,3.55,-20.77],[5.875,3.55,-20.77]],.205,10,false,28)
+tor(steel,[5.62,3.55,-20.77],.225,.026,'x')
+line(dark,[[3.16,4.02,-20.48],[3.16,4.29,-20.48],[3.28,4.37,-20.48],[3.67,4.37,-20.48]],.078,21,false,18)
+tor(steel,[3.268,4.37,-20.48],.096,.022,'x')
+part('filler','Fuel-filler pipe','Main pipe and integral vent pipe. The arch route and mounting tabs are approximate.')
+const fillerRun=[[5.997,3.55,-20.77],[6.236,3.55,-20.77],[6.509,3.773,-20.877],[6.636,4.525,-21.208],[6.694,5.53,-21.988],[6.751,6.584,-22.791],[6.861,7.286,-23.926],[7.126,7.596,-25.198],[7.539,7.828,-26.178],[8.038,7.927,-26.486],[8.362,7.927,-26.486]]
+line(iron,fillerRun,.211,72,false,28)
+tor(iron,[6.218,3.55,-20.77],.221,.026,'x')
+tor(iron,[8.297,7.927,-26.486],.237,.033,'x')
+line(iron,[[5.602,4.37,-20.48],[6.079,4.37,-20.48],[6.32,4.516,-20.752],[6.365,5.53,-21.915],[6.45,6.654,-22.724],[6.551,7.345,-23.885],[6.856,7.696,-25.179],[7.331,7.92,-26.308],[7.749,7.938,-26.458]],.073,58,false,18)
+tor(iron,[5.872,4.37,-20.48],.083,.016,'x')
+for(const [x,y,z] of [fillerRun[4],fillerRun[6]]){
+ box(steel,[x-.154,y,z],[.58,.103,.114],.037)
+ cyl(alu,[x-.381,y+.045,z],.068,.079,'y',6)
+}
 frame('fuelpump','In-tank pump')
-cyl(bottle,[-3.449,3.625,-21.049],.83,1.866);cyl(iron,[-3.449,4.573,-21.049],.915,.163)
+cyl(bottle,[-3.449,3.625,-21.049],.83,1.866)
+cyl(iron,[-3.449,4.573,-21.049],.688,.134)
+cyl(steel,[-3.449,4.604,-21.049],.193,.085)
 frame('fuelLine','Fuel feed to HPFP')
-line(iron,[[-3.493,4.627,-21.027],[-3.912,4.633,-21.027],[-4.558,4.41,-21.025],[-5.541,4.302,-21.148],[-6.256,3.988,-21.108],[-6.329,3.267,-21.027],[-6.332,2.205,-20.934],[-6.332,1.692,-20.608],[-6.332,1.653,-19.49],[-6.332,1.654,-16.427],[-6.332,1.652,-12.218],[-6.332,1.652,-8.604],[-6.319,1.655,-6.112],[-5.984,1.666,-5.131],[-5.398,1.719,-4.621],[-5.131,1.981,-4.331],[-4.891,3.118,-4.221],[-4.663,5.832,-4.161],[-3.224,6.943,-4.361],[-1.67,6.854,-4.235],[.731,6.613,-4.114],[1.657,6.45,-3.827],[1.785,6.699,-2.682],[1.961,6.784,-1.961],[1.961,6.784,-1.746],[1.961,6.784,-1.48],[1.941,6.751,-1.011],[1.879,6.583,-.552],[1.911,6.459,.204]],.068,162,false,12)
+line(iron,[[-3.493,4.627,-21.027],[-3.912,4.676,-21.027],[-4.461,4.684,-21.025],[-4.717,4.383,-21.043],[-5.541,4.302,-21.148],[-6.256,3.988,-21.108],[-6.329,3.267,-21.027],[-6.332,2.205,-20.934],[-6.332,1.692,-20.608],[-6.332,1.653,-19.49],[-6.332,1.654,-16.427],[-6.332,1.652,-12.218],[-6.332,1.652,-8.604],[-6.319,1.655,-6.112],[-5.984,1.666,-5.131],[-5.398,1.719,-4.621],[-5.131,1.981,-4.331],[-4.891,3.118,-4.221],[-4.663,5.832,-4.161],[-3.224,6.943,-4.361],[-1.67,6.854,-4.235],[.731,6.613,-4.114],[1.657,6.45,-3.827],[1.785,6.699,-2.682],[1.961,6.784,-1.961],[1.961,6.784,-1.746],[1.961,6.784,-1.48],[1.941,6.751,-1.011],[1.879,6.583,-.552],[1.911,6.459,.204]],.068,162,false,12)
 part('downpipe','Downpipe',' Pipe and catalyst details are unknown.')
 line(heat,[[-1.777,4.864,-2.533],[-1.779,4.323,-3.306],[-1.111,3.074,-3.991],[0,2.148,-4.931],[0,2.039,-7.833]],.363,35,false,17)
 tor(iron,[0,2.036,-7.831],.408,.091)

@@ -88,6 +88,22 @@ async function scan() {
       assert(bounds[id].clone().expandByScalar(1e-8).containsBox(hit),a+'/'+b+' outside '+id)
     return hit.isEmpty()?[]:[...hit.min,...hit.max].map(v=>+v.toFixed(3))
   }
+  if(process.argv.includes('--routes')){
+    const requested=process.argv.slice(process.argv.indexOf('--routes')+1)
+    const seen=new Set()
+    for(const a of requested){
+      assert(groups[a],a)
+      console.log('Bounds',a,[...bounds[a].min,...bounds[a].max].map(n=>+n.toFixed(3)).join(' '))
+      for(const b of all){
+        const pair=[a,b].sort().join('/')
+        if(a===b||seen.has(pair)||!bounds[a].intersectsBox(bounds[b])||parts[b].file==='electro')continue
+        seen.add(pair)
+        const hit=intersections(a,b)
+        if(hit.length)console.log(a,b,hit.join(' '))
+      }
+    }
+    return
+  }
   if(process.argv.includes('--pairs')){
     for(const pair of process.argv.slice(process.argv.indexOf('--pairs')+1)){
       const [a,b]=pair.split('/')
@@ -170,15 +186,111 @@ async function scan() {
     boostPipe:['turbo','tmic'],coldPipe:['tmic','throttle'],airPipe:['turbo','mafHose'],
     bpvHose:['airPipe','bpv'],breather:['cover','airPipe'],
     fresh1:['fresh2'],fresh2:['fresh3'],fresh3:['airbox'],joinFuel:['fuelTank','filler']}
-  const clearancePairs={battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
+  const clearancePairs={actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL'],brakeHoseFR:['frontLinerR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
     pan:['tyreRR','tyreRL','filler','ventFuel','fuelTank'],fuelTank:['exhaust'],
     rearSeats:['tyreRL','tyreRR','filler','ventFuel','joinFuel','rollValve','evapSnap','canisterBL','evapFilter']}
   const forbidden={oilFeed:['turboStay','preCat','downpipe','manLower'],oilReturn:['rack','turboStay'],
     fuelLine:['bmc','heaterA','acLow'],...clearancePairs}
-  const solidInterfaces={fuelLine:['fuelpump','hpfp','fuelQuick','fuelCouple'],
-    airPipe:['turbo','mafHose','bpvHose','breather'],breather:['cover','airPipe'],mafHose:['maf','airPipe']}
-  for(const [id,targets] of Object.entries(solidInterfaces))
+  const solidInterfaces={fuelLine:['fuelpump','hpfp','fuelQuick','fuelCouple','tankFeedSnap'],
+    airPipe:['turbo','mafHose','bpvHose','breather','wgReturn'],breather:['cover','airPipe'],mafHose:['maf','airPipe'],
+    wgReturn:['wastegate','airPipe'],wgHose:['wastegate','actuator'],
+    boostPipe:['turbo','tmic'],coldPipe:['tmic','throttle'],bpv:['tmic','bpvHose'],bpvHose:['bpv','airPipe','inlet'],
+    vacHose:['inlet','chamber','swirl'],vacSwirl:['swirl','vAct'],checkV:['inlet','purge'],
+    fresh1:['upperTie','fresh2'],fresh2:['fresh1','fresh3'],fresh3:['fresh2','airbox'],
+    ventFuel:['fuelTank','filler'],joinFuel:['fuelTank','filler'],refuel:['fuelTank'],filler:['joinFuel','ventFuel','fillerCap','neckProtector','fillerShield'],
+    tankVapourSnap:['canisterBL','vapourLine'],vapourLine:['tankVapourSnap','purge']}
+  const serviceInterfaces={flywheel:['clutchDisc','pressurePlate','crankshaft'],pilotBearing:['crankshaft'],
+    clutchDisc:['flywheel','pressurePlate'],pressurePlate:['clutchDisc','flywheel','releaseBearing'],
+    releaseBearing:['clutchFork','pressurePlate'],clutchFork:['releaseBearing','slave','clutchBoot'],
+    diffSealL:['gearbox','shaftFL'],diffSealR:['gearbox','jointShaft'],
+    shaftFL:['hubFL','shaftClipFL','gearbox','diffSealL'],shaftFR:['hubFR','jointShaft'],
+    jointShaft:['shaftFR','gearbox','diffSealR'],shaftClipFL:['shaftFL','gearbox'],
+    pcv:['block','inlet'],actuator:['turbo','wgHose'],wastegate:['turbo','wgHose','wgReturn'],mount3:['bl15','timingCover'],
+    neutralPlug:['neutral'],reversePlug:['reverse'],clutchPlug:['clutch'],
+    clutch:['clutchPedal','clutchPlug'],clutchPedal:['clutch','clutchMaster','interlock'],tpSensor:['throttle'],
+    belt:['crankPulley','acComp','alternator','pumpPulley','beltIdler1','beltIdler2','beltAuto'],
+    crankLock:['crankPulley'],crankPulley:['crankshaft','belt','crankLock'],pumpPulley:['coolPump','belt'],
+    alternator:['belt','timingCover'],beltIdler1:['belt','timingCover'],beltIdler2:['belt','timingCover'],beltAuto:['belt','timingCover']}
+  for(const side of ['FL','FR']){
+    const pipe='brakePipe'+side,hose='brakeHose'+side,clip='brakeClip'+side
+    serviceInterfaces['hub'+side]=['arm'+side,'shaft'+side,'brake'+side,'wheel'+side]
+    serviceInterfaces['ballJoint'+side]=['arm'+side]
+    serviceInterfaces['tieEnd'+side]=['arm'+side,'rack']
+    serviceInterfaces['link'+side]=['strut'+side,'swayF']
+    serviceInterfaces[pipe]=['abs',clip,hose]
+    serviceInterfaces[clip]=[pipe,hose]
+    serviceInterfaces[hose]=[pipe,clip,'caliper'+side,'strut'+side]
+  }
+  Object.assign(required,{neckDust:['neckProtector'],pumpSeal:['fuelpump','fuelTank'],pumpRing:['fuelpump'],tankStraps:['fuelTank'],gearOil:['gearbox']})
+  for(const [id,targets] of Object.entries({...solidInterfaces,...serviceInterfaces}))
     assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),targets.slice().sort(),id+' solid interfaces')
+  // Witness the tube itself at each end. Contact elsewhere in a group
+  // (for instance its clamp) must not mask a detached terminal.
+  const tubeEnds={
+    pcv:[['pcv','inlet']],checkV:[['checkV','purge']],filler:[['joinFuel','fillerCap'],['ventFuel','filler']],
+    fuelLine:[['fuelpump','hpfp']],ventFuel:[['fuelTank','filler']],joinFuel:[['fuelTank','filler']],
+    vapourLine:[['tankVapourSnap','purge']],airPipe:[['turbo','mafHose']],
+    mafHose:[['airPipe','maf'],['airPipe','airPipe']],breather:[['cover','airPipe']],boostPipe:[['turbo','tmic']],
+    coldPipe:[['tmic','throttle']],bpvHose:[['bpv','inlet'],['bpv','airPipe']],
+    vacHose:[['swirl','chamber'],['chamber','inlet']],vacSwirl:[['swirl','vAct']],
+    wgHose:[['actuator','wastegate']],wgReturn:[['wastegate','airPipe']],
+    oilFeed:[['turbo','block']],oilReturn:[['turbo','sump']],
+    brakePipeFL:[['abs','brakeHoseFL']],brakeHoseFL:[['brakePipeFL','caliperFL']],
+    brakePipeFR:[['abs','brakeHoseFR']],brakeHoseFR:[['brakePipeFR','caliperFR']],
+    fresh2:[['fresh1','fresh3']],fresh3:[['fresh2','airbox']]
+  }
+  out.tubeEnds=[]
+  for(const [id,runs] of Object.entries(tubeEnds)){
+    const duct=id.startsWith('fresh')
+    const tubes=duct?[originals[id][0]]:originals[id].filter(g=>g.type==='TubeGeometry')
+    if(id==='bpvHose')tubes.sort((a,b)=>a.parameters.radius-b.parameters.radius)
+    assert.equal(tubes.length,runs.length,id+' unexpected tube count')
+    for(const [i,g] of tubes.entries()){
+      const n=duct?36:g.parameters.tubularSegments,d=duct?24:g.parameters.radialSegments
+      const pos=g.attributes.position
+      assert.equal(pos.count,(n+1)*(d+1))
+      const limit=duct?Math.ceil(n*.33):Math.max(1,Math.ceil(n*Math.min(.33,.58/g.parameters.path.getLength())))
+      for(const [end,target] of runs[i].entries()){
+        const start=end?n-limit:0
+        const p=new T.BufferGeometry(),index=[]
+        p.setAttribute('position',new T.BufferAttribute(pos.array.slice(3*start*(d+1),3*(start+limit+1)*(d+1)),3))
+        for(let j=0;j<limit;j++)for(let k=0;k<d;k++){
+          const a=j*(d+1)+k,b=a+d+1
+          index.push(a,b,a+1,b,b+1,a+1)
+        }
+        p.setIndex(index)
+        const host=id===target?originals[id].filter(other=>other!==g):groups[target]
+        let patch=p
+        const cuff=['joinFuel','ventFuel'].includes(id)
+        if(cuff){
+          // The two open sleeves seat on their inside lips. Their outer
+          // skins are separated from the rigid pipe by the hose wall.
+          patch=originals[id][1+end*2]
+          assert.equal(patch.type,'BufferGeometry')
+          assert.equal(distance([p],[patch]),0,id+' detached inner lip')
+        }
+        const gapMM=distance([patch],host)
+        out.tubeEnds.push({id,run:i+1,end,target,segments:limit,of:n,cuff,gapMM})
+        assert.equal(gapMM,0,id+' tube '+(i+1)+' end '+end+' detached from '+target)
+      }
+    }
+  }
+  assert.equal(out.tubeEnds.length,58)
+  const routeReview=require('./bl-route-baseline.json')
+  assert.equal(new Set(routeReview).size,43)
+  out.routeReview=routeReview.map(pair=>{
+    const [a,b]=pair.split('/')
+    assert(stock.includes(a)&&stock.includes(b)&&[a,b].some(k=>solidInterfaces[k]),pair+' outside route audit')
+    const observed=hits[a].includes(b)
+    const endpoints=intersections(a,b)
+    assert.equal(!!endpoints.length,observed,pair+' scan and witness disagree')
+    const gapMM=observed?0:distance(groups[a],groups[b])
+    if(!observed)assert(gapMM>0,pair+' clearance')
+    return {pair,observed,endpoints,gapMM}
+  })
+  // Duct No. 1 touches its front support only through its mounting tabs.
+  const support=intersections('fresh1','upperTie')
+  assert(support[4]<7.08&&support[1]>6.88,'Intake mouth crosses radiator support')
   for(const [a,b] of [['battery','column'],['column','battery']])
     assert.deepEqual(intersections(a,b),[],a+'/'+b+' spurious crossing coordinates')
   // A piston and its wrist pin have running clearances. Check distinct
@@ -195,10 +307,55 @@ async function scan() {
     assert.deepEqual(hits[piston].filter(k=>separations.includes(k)),[],piston+' crosses the valve or rotating assembly')
     assert(!hits['pin'+i].includes('rod'+i),'Wrist pin crosses rod '+i)
   }
-  out.staticChecks={solidInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
+  out.staticChecks={solidInterfaces,serviceInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
     fittings:['battery','reflectorL','reflectorR','mirrorCab',...cylinders.map(i=>'rings'+i)].map(id=>[id,...required[id]])}
   for(const [k,ids] of Object.entries(required))for(const target of ids)assert(hits[k].includes(target),k+' no surface contact with '+target)
   for(const [k,ids] of Object.entries(forbidden))for(const target of ids)assert(!groups[k].some(f=>groups[target].some(g=>touches(f,g))),k+' intersects '+target)
+  out.staticChecks.pilotRecessMM=+((bounds.crankshaft.max.x-bounds.pilotBearing.max.x)*100).toFixed(4)
+  assert(out.staticChecks.pilotRecessMM>=4&&out.staticChecks.pilotRecessMM<=5,'Pilot bearing outside am3zzw00007712 depth range')
+  // A plane touch at the diaphragm lip is expected in this static pose.
+  // Requiring only a hit would miss several millimetres of penetration.
+  const bearingLip=intersections('releaseBearing','pressurePlate')
+  assert(bearingLip.length===6&&bearingLip[0]===bearingLip[3],'Release collar crosses diaphragm tips')
+  const clip=bounds.shaftClipFL
+  const axis=box(originals.shaftFL[0]).getCenter(new T.Vector3())
+  const clipMM=+(100*(clip.max.z-clip.min.z)).toFixed(3)
+  assert.equal(clipMM,33.2,'Inboard drive shaft clip OD, am3zzw00008761')
+  assert(axis.y-clip.min.y>clip.max.y-axis.y&&Math.abs((clip.min.z+clip.max.z)/2-axis.z)<.00001,'Clip opening faces upwards')
+  out.staticChecks.shaftClipMM=clipMM
+  // Identify the actual stop bead, cuffs and bands by primitive shape.
+  // Both straight terminal sections are parallel to the X axis.
+  const axial=g=>box(g).max.x-box(g).min.x
+  const stop=(id,z)=>{
+    const beads=originals[id].filter(g=>g.type==='TorusGeometry'&&Math.abs(box(g).getCenter(new T.Vector3()).z-z)<.01)
+    assert.equal(beads.length,1,id+' bead at '+z)
+    return box(beads[0])
+  }
+  const sleeve=id=>{
+    const bands=originals[id].filter(g=>g.type==='BufferGeometry'&&axial(g)>.06).map(box).sort((a,b)=>a.min.x-b.min.x)
+    const tubes=originals[id].filter(g=>g.type==='TubeGeometry')
+    assert.equal(bands.length,2,id+' requires two clamp bands')
+    assert.equal(tubes.length,1,id+' requires one continuous tube')
+    return {left:bands[0],right:bands[1],tube:box(tubes[0])}
+  }
+  const vent=sleeve('ventFuel'),joint=sleeve('joinFuel')
+  const tankBreather=stop('fuelTank',-20.48).max.x,neckBreather=stop('filler',-20.48).min.x
+  const tankFiller=stop('fuelTank',-20.77).max.x,neckFiller=stop('filler',-20.77).min.x
+  const axialDimensions=[
+    ['am3uuw00007306','Breather hose, tank stop to hose edge',vent.tube.min.x-tankBreather,0,15],
+    ['am3uuw00007306','Breather hose, tank stop to first band edge',vent.left.min.x-tankBreather,20,20],
+    ['am3uuw00007307','Breather hose, neck stop to hose edge',neckBreather-vent.tube.max.x,0,1],
+    ['am3uuw00007307','Breather hose, neck edge to band edge',vent.tube.max.x-vent.right.max.x,6,6],
+    ['am3zzw00012204','Joint hose, tank stop to hose edge',joint.tube.min.x-tankFiller,0,5],
+    ['am3zzw00012204','Joint hose, tank stop to band center',joint.left.getCenter(new T.Vector3()).x-tankFiller,13,13],
+    ['am3zzw00012204','Joint hose, neck stop to hose edge',neckFiller-joint.tube.max.x,0,5],
+    ['am3zzw00012204','Joint hose, neck stop to band center',neckFiller-joint.right.getCenter(new T.Vector3()).x,13,13]
+  ]
+  out.staticChecks.clampDimensions=axialDimensions.map(([figure,label,delta,min,max])=>{
+    const mm=+(100*delta).toFixed(3)
+    assert(mm>=min&&mm<=max,label+' outside '+min+'–'+max+' mm at '+mm)
+    return {figure,label,mm,min,max}
+  })
   out.staticChecks.surfaceGapsMM={}
   for(const [a,targets] of Object.entries(clearancePairs))for(const b of targets){
     const gap=distance(groups[a],groups[b])

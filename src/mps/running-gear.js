@@ -96,8 +96,9 @@ function suspension(g){
    if(front){
     rod(casting,P(6.736,3.852,-.059),P(6.663,3.827,-.761),.134)
    }else{
+    rod(casting,P(6.838,2.139),P(6.813,2.042,.299),.155)
     rod(casting,P(6.819,2.549,.055),P(6.702,2.595,.568),.164)
-    rod(casting,P(6.79,2.419,-.101),P(6.336,2.42,-.914),.182)
+    rod(casting,P(6.79,2.419,-.101),P(6.336,2.42,-1.17),.182)
    }
    row('endLink','Stabilizer link',id(2))
    link(P(5.932,by,tip),P(front?(bk?6.367:6.018):5.924,front?4.762:2.46,front?.029:-.183),.072)
@@ -133,10 +134,10 @@ function suspension(g){
     }
    }else{
     row('shock','Shock absorber',1)
-    damper(P(6.336,2.42,-.914),P(6.072,bk?7.653:7.028,-1.043),false)
+    damper(P(6.336,2.42,-1.17),P(6.072,bk?7.653:7.028,-1.043),false)
     row('lower','Spring seat and lower arm',bk?3:4)
-    link(P(3.478,2.466,-.37),P(6.873,2.296,-.151),.228)
-    beam(P(3.498,2.462,-.398),P(6.819,2.462,-.192),1.067,.331)
+    link(P(3.478,2.466,-.37),P(6.873,2.296,-.218),.228)
+    beam(P(3.498,2.462,-.398),P(6.819,2.462,-.225),.793,.331)
     beam(P(5.072,2.463,-.228),P(5.072,2.463,-1.264),1.349,.331)
     row('spring','Coil spring',2)
     springUnit(P(5.281,2.686,-1.392),P(5.168,bk?5.39:5.677,-1.331),.655)
@@ -145,8 +146,8 @@ function suspension(g){
     row('lateral','Lateral link',5)
     link(P(3.795,2.734,1.139),P(6.702,2.595,.568),.141)
     row('trailing','Trailing arm',bk?8:6)
-    link(P(6.118,2.643,4.029),P(6.128,2.517,.397),.201)
-    rod(iron,P(6.128,2.517,.397),P(6.813,2.517,.06),.179)
+    link(P(6.118,2.643,4.029),P(6.128,2.011,.667),.201)
+    rod(iron,P(6.128,2.011,.667),P(6.813,2.042,.299),.179)
    }
   }
  }
@@ -181,7 +182,7 @@ function oilSeal(p,axis,r){
 }
 function gearboxDetails({piece,bk}){
  piece('gearSeals','Differential output seals','gear','trans','',{drawingRows:[3]})
- for(const x of [1.371,3.351])oilSeal([x,3.2535,0],'x',.475)
+ for(const x of [1.774,3.351])oilSeal([x,3.2535,0],'x',.475)
  piece('neutral','Neutral switch and connector','gear','trans','',{drawingRows:[4]})
  cyl(steel,[3.848,4.737,-.552],.161,.291,'z',14)
  cyl(casting,[3.848,4.737,-.709],.188,.123,'z',6)
@@ -234,7 +235,7 @@ function awdHarness({piece,A}){
  for(const s of S){
   const sensor=s===1,end=sensor?[.91,3.439,-A-1.475]:[1.207,3.298,-A+1.699]
   const start=[5.154,6.185+s*.124,-6.437]
-  const shared=[start,[4.991+s*.036,6.153+s*.124,-6.476-s*.084],[5.338+s*.109,5.051+s*.111,-6.858-s*.094],[6.944+s*.118,4.096+s*.101,-7.527-s*.098],[6.968+s*.118,3.409,-11.57],[6.899+s*.118,3.587,-15.914],[6.911+s*.118,4.393,-20.244],[6.382+s*.118,4.541,-21.149-s*.064],[6.135+s*.112,4.359,-22.973-s*.064],[5.633+s*.052,3.986,-23.942-s*.084],[2.289,4.034,-24.284-s*.191]]
+  const shared=[start,[4.991+s*.036,6.153+s*.124,-6.476-s*.084],[5.338+s*.109,5.051+s*.111,-6.858-s*.094],[6.944+s*.118,4.096+s*.101,-7.527-s*.098],[6.968+s*.118,3.409,-11.57],[6.899+s*.118,3.587,-15.914],[6.911+s*.118,4.393,-20.244],[6.382+s*.118,4.541,-21.149-s*.064],[6.211+s*.073,4.36,-22.862-s*.083],[6.207+s*.065,3.447,-23.144-s*.083],[6.18+s*.067,3.092,-23.432-s*.107],[5.646,3.046,-23.709-s*.107],[4.683,3.428,-23.934-s*.101],[2.289,4.034,-24.284-s*.191]]
   const branch=sensor?[[1.799,4.142,-A+.386],[1.747,4.112,-A-1.348],[1.308,3.881,-A-2.193],[.91,3.439,-A-1.845],end]:[[1.877,3.792,-A+2.674],[1.632,3.674,-A+2.165],[1.512,3.298,-A+1.699],end]
   piece(sensor?'tempBranch':'clutchBranch',sensor?'Oil temperature sensor branch · 0318-04':'AWD solenoid branch · 0318-02','drive','awdCircuit',
    sensor?'Functional connection through the short cord 0318-03. The path is illustrative.':'Functional connection to the coupling. The path is illustrative.',
@@ -267,7 +268,7 @@ function gear(g){
  }
  piece('frontDiff','Front final drive','drive','trans')
  cyl(iron,[.284,3.2535,0],.295,6.172,'x')
- cyl(casting,[2.366,3.2535,0],1.051,2.074,'x',34)
+ cyl(casting,[2.568,3.2535,0],1.051,1.670,'x',34)
  for(const s of S)axle(g,false,s)
  gearboxDetails(g)
  if(bk)return

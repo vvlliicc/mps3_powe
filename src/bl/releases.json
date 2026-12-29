@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.3.1",
+    "date": "2026-12-29",
+    "title": "Gen 1 under the bonnet",
+    "manualSignOff": "open",
+    "changes": [
+      "Choose the BK or GG and open Engine bay. Inspect the covered or exposed battery, individual cooling layouts and the Gen 1 top-mounted intercooler. Hydraulics shows the master cylinder, DSC feeds and power steering.",
+      "Use Intercooler off to follow the fuel rail, high-pressure pump, coil packs and intake. Internals lets you rotate the crankshaft through 720 degrees. Valves and timing chain are stationary.",
+      "Compare the five-door and sedan mirror mounts, spoilers and rear lamps. Check the BL panel edges and revised brake hoses, clutch and boost control.",
+      "See the technical review on GitHub for measured sections and outstanding items. This is a visualization. The parts, hose paths and service clearances still require verification."
+    ]
+  },
+  {
     "version": "0.3.0",
     "date": "2026-12-29",
     "title": "BK and GG chassis preview",

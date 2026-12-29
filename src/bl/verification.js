@@ -1,5 +1,6 @@
 // Drawing positions map service names to the scene. Their coordinates are estimates.
 import {S,sample,parts,part,cyl,box,rod,tor,line,grid,alloy,chrome,black,plastic,steel,rubber,ivory,blue} from './kit.js'
+import './service.js'
 import checked from './verified.json'
 import catalog from './oem.json'
 import {mazda} from './bodybook.js'
@@ -33,10 +34,12 @@ cyl(ivory,[4.854,4.1,-6.95],.075,.203,'z')
 add('pedalNut','Clutch pedal mounting nuts','cabin')
 for(const s of S)bolt(4.6+s*.203,5.15,-5.55,'z')
 add('mount3','No. 3 engine mount')
-box(steel,[-4.5,5.47,.68],[1.363,.201,.64],.063)
-cyl(steel,[-4.732,5.742,.68],.42,.572)
-cyl(rubber,[-4.732,5.972,.68],.347,.325)
-bolt(-4.732,6.141,.68,'y',.156)
+// The outer bracket crosses above the accessory belt.
+box(steel,[-4.521,5.927,.286],[1.366,.155,.44],.047)
+rod(steel,[-3.87,5.927,.286],[-3.644,5.563,.286],.085)
+cyl(steel,[-4.732,5.742,.286],.42,.572)
+cyl(rubber,[-4.732,5.972,.286],.347,.325)
+bolt(-4.732,6.074,.286,'y',.156)
 add('timingCover','Timing chain cover')
 box(alloy,[-3.572,5.071,.83],[.194,3.119,2.57],.081)
 for(const s of S){
@@ -73,11 +76,11 @@ bolt(3.699,5.079,.117)
 tor(rubber,[3.341,5.201,.117],.128,.047)
 for(const [id,title,s] of [['gearboxBoltTop','Upper',1],['gearboxBoltBase','Lower',-1]]){
  add(id,title+' transaxle mounting bolts')
- for(const q of S)bolt(1.603,4.03+s*1.125,.44+q*.674,'x',.118)
+ for(const q of S)bolt(1.603,3.39+s*1.548,.83+q*.839,'x',.118)
 }
 add('mount1','No. 1 engine mount')
-rod(steel,[1.591,2.87,-.681],[1.52,2.67,-2.305],.208)
-for(let [x,y,z] of [[1.591,2.87,-.681],[1.52,2.67,-2.305]]){
+rod(steel,[1.066,2.349,-.954],[1.52,2.67,-2.305],.208)
+for(let [x,y,z] of [[1.066,2.349,-.954],[1.52,2.67,-2.305]]){
  cyl(steel,[x,y,z],.434,.556,'x')
  cyl(rubber,[x,y,z],.35,.64,'x')
  cyl(alloy,[x,y,z],.143,.711,'x')
@@ -88,8 +91,8 @@ for(const s of S){
  for(const d of S)bolt(4.732*s,2.335,-2.718+d*.438)
 }
 add('jointShaft','Intermediate drive shaft')
-cyl(steel,[-1.018,3.22,.01],.178,5.541,'x')
-for(const x of [-3.43,-3.09,1.448])cyl(alloy,[x,3.22,.01],.268,.222,'x')
+cyl(steel,[-.362,3.015,-1.27],.178,5.002,'x')
+for(const x of [-2.737,-2.411,1.657])cyl(alloy,[x,3.015,-1.27],.268,.222,'x')
 add('batteryBracket','Battery tray support bracket')
 // The two controls pass below the tray. Underside relief is estimated.
 box(steel,[3.877,5.407,-1.698],[1.979,.135,.739],.053)

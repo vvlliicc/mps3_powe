@@ -40,6 +40,25 @@ const rearCut=(z,y)=>z-.953*rise(-28.72,D,z)*rise(8.17,10.16,y)
 const side=(s,z,y,off=0)=>[s*(sideX(z,y)+off),y,rearCut(z,y)]
 const outline=(m,f,a,b,r=.024,n=46)=>line(m,sample(n,u=>f(mix(a,b,u))),r,n+4,false,6)
 const groove=(s,pts,r=.023)=>{let points=new T.CatmullRomCurve3(pts.map(([z,y])=>V([z,y,0]))).getPoints(58);line(seam,points.map(p=>side(s,p.x,p.y,.008)),r,79)}
+// 09-11, am3uuw00007964. Cut the painted panels apart along the actual
+// door silhouettes. Each pair of lips shares a recessed shadow channel.
+const shut=[
+ curve([0,-20.48],[.13,-20.83],[.21,-21.51],[.37,-22.32],[.61,-23.57],[.81,-24.44],[.917,-24.83],[1,-24.52]),
+ curve([0,-15.03],[.35,-15.09],[.61,-15.14],[.79,-15.26],[1,-15.55]),
+ curve([0,-5.21],[.13,-5.12],[.26,-4.69],[.56,-4.49],[.8,-4.62],[1,-4.93])
+]
+const doorHalf=.0175 // 3.5 mm nominal joint
+const doorPoint=(s,z,t,recess=0)=>side(s,z,mix(lo,sill(z),t),-recess)
+// Extra horizontal sections follow the arch exactly. Sample the same
+// trailing door curve as the opposite return at these wheel heights.
+const quarterEdge=t=>shut[0](t)-doorHalf
+const quarterY=t=>mix(lo,sill(quarterEdge(t)),t)
+const quarterRows=sample(96,t=>t).concat(sample(68,u=>{
+ const y=3.18+archR*sin(pi*u/2)
+ let t=.5
+ for(let n=0;n<9;n++)t=(y-lo)/(sill(quarterEdge(t))-lo)
+ return t
+})).sort((a,b)=>a-b)
 const cutZ=2.244,cutY=3.18+Math.sqrt(archR**2-cutZ**2)
 const wingGap=z=>cutY+.212*(z-cutZ)+.021*(z-cutZ)**2
 for(let s of S){
@@ -51,7 +70,27 @@ for(let s of S){
   shell(id+suffix,({quarter:'Rear quarter, ',rearDoor:'Rear door, ',frontDoor:'Front door, ',fender:'Front arch, '})[id]+label)
   const Z=u=>mix(a,b,isArched?(radius(a)>radius(b)?1-cos(u*pi/2):sin(u*pi/2)):u)
   const Y=z=>isArched?3.18+Math.sqrt(Math.max(0,sq(archR)-sq(radius(z)))):lo
-  if(a>=cutZ){
+  if(k===2){
+   // The forward half of the arch and the quarter up to the door form a
+   // single patch. Horizontal sections avoid folding near the wheel lip.
+   const n=quarterRows.length-1
+   grid(paint,40,n,(u,v)=>{
+    const t=quarterRows[Math.round(v*n)],right=quarterEdge(t),h=quarterY(t)
+    const left=a+Math.sqrt(Math.max(0,archR**2-Math.max(0,h-3.18)**2))
+    const z=mix(left,right,u)
+    return side(s,z,h+rise(7,sill(right),h)*(sill(z)-sill(right)))
+   })
+   grid(seal,96,2,(t,r)=>doorPoint(s,quarterEdge(t),t,r*.06))
+   grid(seam,96,3,(t,r)=>doorPoint(s,quarterEdge(t)+2*r*doorHalf,t,.06))
+  }else if(k===3){
+   continue // included in the quarter above
+  }else if(k>=4 && k<=6){
+   const near=t=>shut[k-4](t)+doorHalf
+   const far=t=>k===6?b:shut[k-3](t)-doorHalf
+   grid(paint,[58,72,16][k-4],96,(u,t)=>doorPoint(s,mix(near(t),far(t),u),t))
+   for(const f of k===6?[near]:[near,far])grid(seal,96,2,(t,r)=>doorPoint(s,f(t),t,r*.06))
+   if(k<6)grid(seam,96,3,(t,r)=>doorPoint(s,far(t)+2*r*doorHalf,t,.06))
+  }else if(a>=cutZ){
     const zAt=u=>a===cutZ?mix(a,b,1-(1-u)**2):mix(a,b,u)
     for(const top of [true,false]){
      shell(top?'fender'+suffix:'bumperF',top?undefined:'Front bumper MPS')
@@ -78,7 +117,18 @@ for(let s of S){
   }
   shell((z0?'rearLiner':'frontLiner')+suffix,'Wheel arch liner '+(z0?'rear':'front')+' · '+suffix)
   belt(seam,u=>up(path(u),-s*.2),u=>up(path(u),-s*2.84),92,3)
-  grid(black,42,4,(u,v)=>[s*5.93,mix(1.62,3.2+3.56*sin(pi*u),v),z0+3.56*cos(pi*u)])
+  if(z0)grid(black,42,4,(u,v)=>[s*5.93,mix(1.62,3.2+3.56*sin(pi*u),v),z0+3.56*cos(pi*u)])
+  else{
+   // Inboard liner. Estimated openings for the front shaft, tie rod
+   // and brake union. Leave the painted arch and outer return unchanged.
+   const top=z=>3.2+Math.sqrt(Math.max(0,3.56**2-z*z))
+   for(const [start,end,base,limit] of [[-3.56,-2.77,1.62],[-2.77,-2.405,1.62,4.214],
+     [-2.77,-2.405,4.822],[-2.405,-1.916,1.62],[-1.916,.916,3.918],[.916,3.56,1.62]])
+    grid(black,28,2,(u,v)=>{
+     const z=mix(start,end,u)
+     return [s*5.93,mix(base,limit||top(z),v),z]
+    })
+  }
  }
  shell('skirt'+suffix,'Side skirt · '+suffix)
  const skirt=(z,v)=>{let k=rise(-20.1,-22.93,z),h=2.32+.31*k,x=sideX(z,h);return [s*mix(8.57+.12*k,x+.014,v**2.5)+s*.074*sin(pi*v),mix(1.46,h,v),z]}
@@ -97,10 +147,9 @@ for(let s of S){
   if(s>0&&front)cyl(chrome,[x+.215,y+.113,z-.609],.055,.044,'x',16)
  }
  shell('frontDoor'+suffix)
- groove(s,[[-4.93,sill(-4.93)],[-4.622,7.693],[-4.49,5.78],[-4.693,3.544],[-4.93,2.73],[-5.37,2.51],[-9,2.47],[-15.032,2.47]])
- groove(s,[[-15.547,sill(-15.547)],[-15.261,8.21],[-15.142,6.731],[-15.088,4.52],[-15.032,2.47]])
+ groove(s,[[-5.12,2.51],[-9,2.47],[-15.032,2.47]],.016)
  shell('rearDoor'+suffix)
- groove(s,[[-24.52,sill(-24.52)],[-24.831,9.753],[-24.44,8.728],[-23.57,7.079],[-22.32,4.759],[-21.51,3.34],[-20.832,2.68],[-19.68,2.505],[-15.032,2.47]])
+ groove(s,[[-20.832,2.68],[-19.68,2.505],[-15.032,2.47]],.016)
  if(s>0){shell('fuelLid','Fuel door');outline(seam,t=>side(s,-26.55+.835*cos(t*tau),8.375+.835*sin(t*tau),.018),0,1,.022,55)}
 }
 // A single wrapped bumper surface. The light housings replace the area between the two
@@ -135,9 +184,12 @@ for(let s of S){
  grid(paint,47,32,(u,v)=>{const a=mix(lensMeet,U,u);return F(s*a,mix(parting(a),lowEdge(a),v))})
 }
 shell('bumperF')
-grid(paint,80,15,(u,v)=>{let a=(u*2-1)*ll;return F(a,mix(noseEdge(ll),hoodY(a),v))})
+// 09-10, am3zzw00011661. Return the edge below the leading fold.
+const bumperY=a=>hoodY(a)-.044*rise(hl,ll,abs(a))
+grid(paint,80,15,(u,v)=>{let a=(u*2-1)*ll;return F(a,mix(noseEdge(ll),bumperY(a),v))})
+grid(seal,94,3,(u,v)=>{const a=(u*2-1)*hl;return up(F(a,bumperY(a)),0,0,-v*.12)})
 for(let s of S){
- grid(paint,22,18,(u,v)=>{let a=mix(ll,hl,u);return F(s*a,mix(highEdge(a),hoodY(a),v))})
+ grid(paint,22,18,(u,v)=>{let a=mix(ll,hl,u);return F(s*a,mix(highEdge(a),bumperY(a),v))})
  const lips=(x,v)=>{
   const a=mix(4.736,U,x),y=1.524+.223*v+.112*rise(.22,.66,x),k=rise(0,.17,x)*rise(1,.827,x)
   return F(s*a,y,k*(.124*sin(pi*v)+.021))
@@ -149,7 +201,7 @@ for(let s of S){
 }
 belt(paint,u=>F((2*u-1)*U,lo),u=>up(F((2*u-1)*U,lo),-(2*u-1)*.181,-.045,-.53),90)
 const hoodSide=curve([0,hl],[.23,6.04],[.64,6.778],[.84,6.998],[1,7.18])
-const hoodAt=(u,t)=>{
+const hoodBlank=(u,t)=>{
  let a=abs(u),p=F(u*hl,hoodY(u*hl)),x=u*mix(abs(F(hl,hoodY(hl))[0]),7.18,t)+u*(hoodSide(t)-mix(hl,7.18,t))
  let z=mix(p[2],-3.402-1.758*sq(u),t)
  let y=mix(p[1],9.872-.702*a*a,1-(1-t)**2.13)
@@ -163,16 +215,18 @@ for(let s of S){
  // transition across the lamp, over the wheel and into the base of the windshield
  const outer=t=>t<.316?F(s*mix(hl,U,t/.316),highEdge(mix(hl,U,t/.316))):edge(s,mix(fore,A,(t-.316)/.684))
  const top=(u,t)=>{
-   const a=hoodAt(s,t),b=outer(t),p=lerp(a,b,u),k=sin(pi*u)
+   const a=hoodBlank(s,t),b=outer(t),p=lerp(a,b,u),k=sin(pi*u)
    p[1]+=k*((.153+.169*sin(pi*t))*(1-t**2.9))*(.12+.88*rise(0,.328,t))
    p[0]+=s*.077*u**3*(1-u**8)*rise(.188,.322,t)*rise(1,.744,t)
    p[2]+=.068*k*sin(t*pi)
    return p
  }
  grid(paint,38,125,(u,t)=>top(u,t))
- outline(seam,t=>up(hoodAt(s,t),0,.008),0,1,.024,66)
+ grid(seal,125,2,(t,v)=>up(hoodBlank(s,t),0,-v*.09))
+ grid(seam,125,2,(t,v)=>up(hoodBlank(s,t),-s*.039*v,-.09))
  
 }
+const hoodAt=(u,t)=>up(hoodBlank(u,t),-.037*u**7,0,-.046*rise(.21,0,t))
 shell('hood','Hood MPS')
 grid(paint,100,69,(u,v)=>hoodAt(u*2-1,v))
 grid(black,26,21,(u,v)=>up(hoodAt(u*1.89-.945,.04+.92*v),0,-.114))
@@ -181,7 +235,7 @@ for(let s of S){
  outline(plastic,t=>up(hoodAt(s*.88,t),0,-.134),0,1,.088,32)
 }
 belt(paint,u=>hoodAt(u*2-1,0),u=>up(hoodAt(u*2-1,0),0,-.105),60)
-outline(seam,u=>up(hoodAt(u,0),0,.01,.015),-1,1,.027,72)
+grid(seam,100,2,(u,v)=>up(hoodAt(2*u-1,0),0,-.11*v,-.05))
 // Underside moulding, central charge-cooler duct and catch.
 const innerLid=(x,t,h=.22)=>up(hoodAt(x,t),0,-h)
 const insulator=mat(0x333437,.02,.86)
@@ -358,19 +412,25 @@ function cap(u,z){
  let h=crown(z),y=upperEdge(z),a=abs(u),w=glassWidth(z)
  return [u*w,h+.676*a**2.3*rise(hatchTop,D,z)-(h-y)*(.661*a*a+.339*a**7),mix(centerZ(z),backSeam(z),sq(u))]
 }
-for(let [id,m,z0,z1] of [['roof',paint,hatchTop,frontTop],['windshield',glass,frontTop,A],['backWindow',smoke,D,hatchTop]]){
+// 09-11 am3uuw00007974. Keep the rear glass inside the painted lip.
+// A–A is the joint to the roof under the spoiler, B–B is the quarter return.
+const glassTop=hatchTop-.115,glassSide=.807
+const gateSide=(z,s)=>.844+s*.022/glassWidth(z)
+const gateFace=(u,z)=>up(cap(u,z),0,-.01*rise(glassTop,hatchTop,z),-.06*rise(glassTop,hatchTop,z))
+for(let [id,m,z0,z1] of [['roof',paint,hatchTop,frontTop],['windshield',glass,frontTop,A],['backWindow',smoke,D,glassTop]]){
  shell(id,id)
- grid(m,68,45,(u,t)=>cap(2*u-1,mix(z0,z1,t)))
+ const w=id==='backWindow'?glassSide:1
+ grid(m,68,45,(u,t)=>cap((2*u-1)*w,mix(z0,z1,t)))
  for(let s of S){
   if(id==='roof'){
    outline(seal,z=>up(cap(s*.91,z),0,.004),z0,z1,.052)
    outline(paint,z=>up(cap(s*.975,z),0,.004),z0,z1,.069)
   }else{
-   grid(piano,6,43,(u,v)=>up(cap(s*mix(id==='windshield'?.936:.9,1,u),mix(z0,z1,v)),0,-.029))
-   outline(seal,z=>cap(s*.988,z),z0,z1,.093)
+   grid(piano,6,43,(u,v)=>up(cap(s*w*mix(id==='windshield'?.936:.9,1,u),mix(z0,z1,v)),0,-.029))
+   outline(seal,z=>cap(s*w*.988,z),z0,z1,.093)
   }
  }
- if(id!=='roof')for(let z of [z0,z1])outline(seal,u=>cap(u,z),id==='backWindow'?-.851:-1,id==='backWindow'?.851:1,id==='backWindow'?.041:.087,68)
+ if(id!=='roof')for(let z of [z0,z1])outline(seal,u=>cap(u,z),-w,w,id==='backWindow'?.041:.087,68)
 }
 shell('roof')
 ball(piano,[0,14.151,-26.71],[.292,.144,.581])
@@ -432,7 +492,7 @@ for(let s of S){
  box(black,up(blade(.519),0,.076),[.395,.094,.112],.04)
 }
 shell('backWindow')
-for(let i=1;i<12;i++)outline(ringDark,t=>up(cap(t,mix(D,hatchTop,i/13)),0,.01,-.009),-.836,.836,.005,42)
+for(let i=1;i<12;i++)outline(ringDark,t=>up(cap(t,mix(D,hatchTop,i/13)),0,.01,-.009),-.804,.804,.005,42)
 shell('rearWiper','Rear wiper')
 const bladeR=(t,d=0)=>up(cap(t,D+.225+.721*t),0,.059,-d)
 rod(plastic,bladeR(0,-.048),bladeR(0,.214),.136,30)
@@ -467,15 +527,50 @@ const R=(a,y,d=0)=>{
  return [s*(x+h*d),y,z-(1-h)*d]
 }
 const tailLo=u=>2.038+.918*Math.sqrt(Math.max(0,1-sq((u-6.026)/.666)))-.475*rise(8.3,U2,u)
+// 09-11, am3uuw00007974. The bumper rises on both sides of the
+// liftgate below the lamps (C–C). The sill rolls up at the corners (D–D).
+const tailEdge=a=>5.546+.136*Math.min(1,(a/5.1)**4)
+const gateStart=tailEdge(5.1)+.03
+const gateWidth=curve([gateStart,5.19],[5.835,5.561],[6.115,5.933],[6.665,6.141],[7.171,6.306],[7.93,6.443],[9.56,6.91],[9.92,7.18],[10.16,8.018])
+const capU=a=>mix(a/U2,sin(a*pi/(2*U2)),.379)
+const cheekWidth=h=>gateWidth(h)+.046+.027*rise(9.85,10.16,h)
+const floorPoint=(u,h)=>{
+ const a=u*gateWidth(h)
+ return R(a,h+(tailEdge(a)+.03-gateStart)*rise(6.16,gateStart,h))
+}
+const perimeter=(m,f,depth,n)=>grid(m,n,2,(u,v)=>up(f(u),0,0,v*depth))
 shell('bumperR','Rear bumper')
-grid(paint,130,39,(u,v)=>{let a=(2*u-1)*U2;return R(a,mix(tailLo(abs(a)),5.416,v))})
+grid(paint,160,46,(u,v)=>{
+ const a=(2*u-1)*U2
+ const top=mix(tailEdge(a)-.03,gateStart,rise(gateWidth(gateStart),cheekWidth(gateStart),abs(a)))
+ return R(a,mix(tailLo(abs(a)),top,v))
+})
+const lowerAt=u=>{const a=(u*2-1)*gateWidth(gateStart);return R(a,tailEdge(a)-.03)}
+perimeter(seal,lowerAt,.11,128)
 shell('hatch','Liftgate')
-grid(paint,143,50,(u,v)=>R(U2*(u*2-1),mix(5.416,10.16,v)))
-belt(paint,u=>R(U2*(u*2-1),10.16),u=>cap(mix(2*u-1,sin((2*u-1)*pi/2),.379),D),92)
-outline(seam,t=>R(t,5.546+.136*(t/5.1)**4,.032),-5.1,5.1,.025,90)
+grid(paint,128,88,(u,v)=>floorPoint(2*u-1,mix(gateStart,10.16,v)))
+perimeter(seal,u=>floorPoint(2*u-1,gateStart),.11,128)
+grid(seam,128,3,(u,v)=>up(lerp(lowerAt(u),floorPoint(2*u-1,gateStart),v),0,0,.11))
+belt(paint,u=>floorPoint(2*u-1,10.16),u=>cap((2*u-1)*gateSide(D,-1),D),128)
+for(const s of S){
+ for(const [id,y0,y1] of [['bumperR',gateStart,8.08],[s>0?'quarterL':'quarterR',8.08,10.16]]){
+  shell(id)
+  const cheek=(u,h)=>R(s*mix(cheekWidth(h),U2,u),h)
+  grid(paint,42,54,(u,v)=>cheek(u,mix(y0,y1,v)))
+  perimeter(seal,t=>cheek(0,mix(y0,y1,t)),.09,54)
+  if(y1===10.16)belt(paint,u=>cheek(u,y1),u=>cap(s*mix(gateSide(D,1),1,u),D),42)
+ }
+ shell('hatch')
+ perimeter(seal,t=>floorPoint(s,mix(gateStart,10.16,t)),.09,88)
+ grid(seam,88,3,(t,v)=>{
+  const h=mix(gateStart,10.16,t)
+  return R(s*mix(gateWidth(h),cheekWidth(h),v),h,-.09)
+ })
+ grid(seam,5,3,(u,v)=>up(lerp(R(s*mix(gateWidth(10.16),cheekWidth(10.16),u),10.16),cap(s*gateSide(D,2*u-1),D),v),0,0,.065))
+}
 badge(0,8.026,R(0,8.026)[2]-.076,1.282,-1,.118)
 ball(piano,[0,6.502,R(0,6.502)[2]-.019],[.088,.094,.051])
-box(piano,[0,5.465,R(0,5.465)[2]-.021],[1.422,.128,.194],.063)
+box(piano,[0,5.675,R(0,5.675)[2]-.021],[1.422,.128,.194],.063)
 shell('diffuser','Lower bumper insert')
 const skirtR=(u,v,d=0)=>{
  let a=abs(u),x=u*(7.88+.42*(1-v)),base=tailLo(abs(x)),hi=4.289-.059*a**4-.978*rise(.833,1.035,a)
@@ -604,22 +699,31 @@ for(let s of S){
  dish(.409,.488,.559,true,true)
   
  outline(seam,v=>ta(border,v,.19),0,1,.039,29)
- shell('hatch')
- const under=ta(border,0,.046),over=ta(border,1,.054)
- const hatchLine=curve([5.643,4.785],[5.693,5.116],[5.835,5.561],[6.115,5.933],[6.665,6.141],[7.171,6.306],[low(border),6.443])
- outline(seam,y=>R(s*hatchLine(y),y,.033),5.678,low(border),.026,52)
- line(seam,[over,R(s*7.02,9.931,.042),up(cap(s*.844,D),0,.047,-.046)],.027,25)
+ shell('quarter'+label)
  groove(s,[[D,7.93],[-30.93,7.412],[-30.279,6.64],[-29.43,5.993],[-28.714,5.866]],.021)
-
+ const sidePoint=(u,z)=>gateFace(s*mix(gateSide(z,1),1,u),z)
+ grid(paint,12,88,(u,v)=>sidePoint(u,mix(D,hatchTop,v)))
+ grid(seal,88,3,(u,v)=>up(sidePoint(0,mix(D,hatchTop,u)),0,-.055*v,.055*v))
+ shell('hatch')
+ grid(paint,6,88,(u,v)=>{
+  const z=mix(D,hatchTop,v)
+  return gateFace(s*mix(glassSide,gateSide(z,-1),u),z)
+ })
+ grid(seal,88,3,(u,v)=>{
+  const z=mix(D,hatchTop,u)
+  return up(gateFace(s*gateSide(z,-1),z),0,-.055*v,.055*v)
+ })
+ grid(seam,88,3,(u,v)=>{
+  const z=mix(D,hatchTop,u)
+  return up(gateFace(s*gateSide(z,2*v-1),z),0,-.055,.055)
+ })
 }
 shell('hatch')
-for(let s of S){
- grid(paint,26,18,(u,v)=>{
-  const a=mix(.844,1,v),z=mix(D,hatchTop,u)
-  return up(cap(a*s,z),0,.024,-.035)
- })
- outline(seam,z=>up(cap(s*.844,z),0,.049,-.041),D,hatchTop,.052,49)
-}
+grid(paint,68,12,(u,v)=>gateFace((2*u-1)*glassSide,mix(glassTop,hatchTop,v)))
+grid(seal,68,3,(u,v)=>up(gateFace((2*u-1)*gateSide(hatchTop,-1),hatchTop),0,-.076*v))
+shell('roof')
+grid(seal,68,3,(u,v)=>up(cap(2*u-1,hatchTop),0,-.086*v))
+grid(seam,68,3,(u,v)=>up(cap(2*u-1,hatchTop),0,-.086,-.06*v))
 shell('spoiler','Roof spoiler')
 const wing=(u,v)=>{
  let a=abs(u),p=cap(u,hatchTop)

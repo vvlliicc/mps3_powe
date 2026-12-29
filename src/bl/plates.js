@@ -1,5 +1,5 @@
 import {parts,circuits} from '../js/car.js'
-import {eu,doc,datum,markPt,wpA,wpB,backPts,bareIds,mirror,pdf} from './bodybook.js'
+import {mazda,eu,doc,datum,markPt,wpA,wpB,backPts,bareIds,mirror,pdf} from './bodybook.js'
 import {control,plug,wirelabel} from './ewd.js'
 import {booklet} from './tasks.js'
 export const plates={}
@@ -43,7 +43,7 @@ plates.body=[steelBook,
  ...[room1,room2,room3].map((rows,i)=>measurement(['Cabin · front section','Cabin · center section','Cargo area · 5HB'][i],4589+i,['am3uub00000058','am3uub00000062','am3uub00000022'][i],rows,[split('bl31 bl32 bl37 bl74'),split('bl37 bl45 bl78'),rear][i],[1,.24,.19],'Straight-line measurements. 3D shows the measurement area, values from the original drawing.'))]
 const core=split('block sump head cover oilCap dip gearbox belt alternator starterMotor acComp fuelrail hpfp rail inlet throttle manifold turbo actuator tmic coldPipe boostPipe airPipe maf airbox downpipe bpv')
 const engineFocus=split('block manifold airbox tmic inlet turbo throttle')
-const intake='maf breather boxLid mafHose element airbox fresh1 fresh2 fresh3 shroud tmic tmicStay bpvHose bpv airPipe coldPipe throttle chamber vacHose swirl inlet vacSwirl wastegate boostPipe heatshield oilReturn waterBack turboStay waterBolt oilFeed waterFeed wgHose turbo'
+const intake='maf breather boxLid mafHose element airbox fresh1 fresh2 fresh3 shroud tmic tmicStay bpvHose bpv airPipe coldPipe throttle chamber vacHose+vacSwirl swirl inlet wgReturn wastegate boostPipe heatshield oilReturn waterBack turboStay waterBolt oilFeed waterFeed wgHose turbo'
 const air='tmic app airbox bpv fresh1+fresh2+fresh3 inlet wastegate actuator turbo swirl vAct throttle'
 const exhaust='muffler underTie exhaust gasketB mainCat gasketA o2 af manUpper catShield manLower catStay outerShield preCat turbo manifold manSeal'
 const coolant='coolCap coolant fan radiator coolPump thermo'
@@ -53,7 +53,7 @@ const fuelRear='fuelCouple fuelpump refuel ventFuel filler joinFuel fuelTank'
 import {bayLayout,bayFit,bayLook,coolingParts} from './underhood.js'
 const clean=a=>[...new Set(a.filter(n=>!['downpipe','filter'].includes(n)))]
 const overview=clean(bayLayout)
-const textNames={'fresh1+fresh2+fresh3':'Intake duct · three sections','inj1+inj2+inj3+inj4':'Injectors 1–4',app:'Accelerator pedal',throttle:'Throttle body',turbo:'Turbocharger',actuator:'Wastegate actuator',wastegate:'Wastegate solenoid',tmic:'Top-mount intercooler',bpv:'Bypass valve · BPV',vAct:'Swirl flap actuator',airbox:'Air filter housing',bmc:'Brake and clutch reservoir',ps:'Power steering and reservoir',swirl:'Swirl valve solenoid'}
+const textNames={'brakePipeFL+brakePipeFR':'Front brake pipes','brakeClipFL+brakeClipFR':'Front hose clips','brakeHoseFL+brakeHoseFR':'Front brake hoses','diffSealL+diffSealR':'Differential oil seals','vacHose+vacSwirl':'Vacuum hoses · variable swirl system','fresh1+fresh2+fresh3':'Intake duct · three sections','inj1+inj2+inj3+inj4':'Injectors 1–4',app:'Accelerator pedal',throttle:'Throttle body',turbo:'Turbocharger',actuator:'Wastegate actuator',wastegate:'Wastegate solenoid',tmic:'Top-mount intercooler',bpv:'Bypass valve · BPV',vAct:'Swirl flap actuator',airbox:'Air filter housing',bmc:'Brake and clutch reservoir',ps:'Power steering and reservoir',swirl:'Swirl valve solenoid'}
 const facts={turbo:'Behind the cylinder head, by the firewall. The manifold feeds the turbine. The compressor feeds the intercooler.',throttle:'Between the intercooler outlet and intake manifold. Connector 0140-712.',wastegate:'Boost control solenoid. Signal from PCM 2AA, pneumatic connection to the actuator.',actuator:'The diaphragm and rod operate the wastegate.',bpv:'Recirculates air to the intake.',tmic:'Charge air enters from the compressor. The outlet feeds the throttle body.',app:'Electrical signal to the controller PCM. No mechanical throttle cable.',preCat:'First catalyst near the turbo.',mainCat:'Second catalyst under the body.',shroud:'Directs air from the scoop.'}
 function group(title,ref,fig,list,fit=engineFocus,look=top,context=core,extra={}){
  const rows=split(list).map((k,i)=>{
@@ -64,7 +64,7 @@ function group(title,ref,fig,list,fit=engineFocus,look=top,context=core,extra={}
  return {title,ref,fig,rows,fit,look,info:'Factory configuration. Numbers refer to the selected factory illustration Mazda.',ids:clean([...context,...rows.flatMap(r=>r.ids)]),...extra}
 }
 plates.engine=[
- group('Intake and boost · 12 components',1831,'am3zzw00008691',air,engineFocus,[.51,.82,1],clean([...core,...split(intake)]),{flow:true}),
+ group('Intake and boost · 12 components',1831,'am3zzw00008691',air,engineFocus,[.51,.82,1],clean([...core,...split(intake).flatMap(k=>k.split('+'))]),{flow:true}),
  group('Engine bay · Mazda USA',booklet+'#page=484','8-20','coolant oilCap bmc battery fusebox washer ps dip',bayFit,bayLook,overview,{plain:true,info:'Approximate layout. Labels from page 8-20.'}),
  group('Intake · assembly drawing',1835,'am3zzw00012023',intake,engineFocus,[.521,.769,1],[...core,'actuator','vAct']),
  group('Exhaust · 17 items',2000,'am3zzw00012216',exhaust,split('muffler manifold'),[.224,-1,-.023],['sump','block','subF','subR']),
@@ -74,6 +74,13 @@ plates.engine=[
  group('Fuel · tank',1935,'am3zzw00012070',fuelRear,split('filler fuelTank'),[.753,.816,1],['tank']),
  group('Ventilation and EGR',2066,'am3zzw00008552','checkV purge egr pcv',engineFocus,front,[...core,'vacSwirl','vacHose','vAct','breather','swirl'])
 ]
+// Positions match the checked tables. No workshop image is bundled here.
+for(const [title,key,fig,list,fit,look,context] of [
+ ['Clutch unit','0510008003c4','am3zzw00008404','clutchBoot releaseBearing clutchFork pressurePlate clutchDisc pilotBearing flywheel','flywheel clutchFork',[1,.511,.742],'slave'],
+ ['Transaxle · A26M-R','0515l1800500','am3zzw00005931','gearbox diffSealL+diffSealR reverse neutral gearOil','gearbox',[.845,.374,-1],'shaftFL jointShaft'],
+ ['Front brake hoses','0411001903p3','am3uuw00005749','brakePipeFL+brakePipeFR brakeClipFL+brakeClipFR brakeHoseFL+brakeHoseFR','caliperFL caliperFR',[.264,.677,-1],'abs strutFL strutFR caliperFL caliperFR brakeFL brakeFR'],
+ ['Fuel tank · installation','0114d9801600','am3zzw00012203','tankFeedSnap tankVapourSnap evapSnap tankStraps joinFuel ventFuel fuelLine pumpRing fuelpump pumpSeal fuelTank fillerCap neckProtector neckDust fillerShield filler','fuelTank filler',[.873,.75,1],'rollValve canisterBL']
+])plates.engine.push(group(title,mazda+'esicont/srvc/html/id'+key+'.html',fig,list,split(fit),look,split(context),{info:'Position numbers follow the workshop drawing. Shapes and routing are approximate.'}))
 export const wiredRows=Object.keys(control).map(id=>{
  const c=circuits[id];if(!c)return null
  const key=control[id]

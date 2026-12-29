@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run verify
       - run: git diff --exit-code -- index.html version.json
+      - run: node qa/glb-section.cjs
       - run: npm run models
       - run: git diff --exit-code -- dist/Data
       - name: Check generated export set

@@ -246,3 +246,11 @@ body[data-part] #familyName{display:none!important}
 
 
 #reviewLink{display:inline-block;color:#ffcf39;font-weight:600;margin:12px 0 0}
+
+#genControls:not([hidden]){position:absolute;display:flex;align-items:center;gap:12px;z-index:7;bottom:80px;left:50%;transform:translateX(-50%);padding:6px 13px 6px 6px;color:#f0f5f5;border:1px solid #ffffff23;border-radius:10px;background:#12191ef5}
+#genAngle{width:min(42vw,283px);accent-color:#ffcf39;cursor:ew-resize}
+#genDegree{font-variant-numeric:tabular-nums;font-size:14px;min-width:35px;text-align:right}
+#genPlay{padding:7px 12px;border:0;border-radius:6px;background:#ffcf39;color:#171c20;font-weight:700;min-width:70px}
+#familyViews{scrollbar-width:thin;scrollbar-color:#87959866 transparent}
+@media(max-width:760px){#genControls:not([hidden]){bottom:126px}}
+@media(min-width:1024px) and (max-width:1310px){#familyViews button{padding-inline:8px;font-size:13px}}

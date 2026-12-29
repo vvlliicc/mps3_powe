@@ -1,0 +1,138 @@
+// Additional BL service assemblies. Coordinates are visual estimates in
+// 100 mm units. Use the numbered drawing links for component identification.
+import {S,tau,pi,sin,cos,mix,mat,part,parts,box,cyl,rod,tor,line,grid,black,alloy,steel,seal,chrome,plastic,ivory} from './kit.js'
+import {mazda} from './bodybook.js'
+const service=(article,layer='base')=>(id,title,info='Illustrative geometry. Mounting and running clearances require confirmation.')=>{
+ const url=mazda+'esicont/srvc/html/id'+article+'.html'
+ part(id,title,info,layer)
+ Object.assign(parts[id],{doc:url,manual:url,does:info})
+}
+const ring=(m,[x,y,z],inner,outer,h,axis='x',n=48)=>{
+ const p=(d,r,a)=>axis==='x'?[x+d,y+r*cos(a),z+r*sin(a)]:[x+r*cos(a),y+d,z+r*sin(a)]
+ for(const s of S){
+  grid(m,n,1,(u,v)=>p(s*h/2,mix(inner,outer,v),u*tau))
+  grid(m,n,1,(u,v)=>p((v-.5)*h,s<0?inner:outer,u*tau))
+ }
+}
+const gold=mat(0xa5824e,.68,.47),friction=mat(0x4e4845,.08,.81),cast=mat(0x8e928d,.65,.53)
+const point=(x,r=0,a=0)=>[x,3.39+r*cos(a),.83+r*sin(a)]
+const clutch=service('0510008003c4')
+clutch('pilotBearing','Pilot bearing','Shown 4.5 mm below the crankshaft end face. ESI am3zzw00007712 gives 4.0 to 5.0 mm. Other bearing dimensions are estimates.')
+ring(steel,point(1.501),.118,.156,.12)
+ring(chrome,point(1.501),.081,.098,.12)
+for(let i=0;i<14;i++)cyl(alloy,point(1.506,.108,tau*i/14),.011,.106,'x',8)
+clutch('flywheel','Flywheel and starter ring')
+ring(cast,point(1.6195),.303,1.426,.21)
+ring(steel,point(1.619),1.415,1.472,.14)
+ring(alloy,point(1.737),.752,1.253,.025)
+for(let i=0;i<98;i++){
+ const a=tau*i/98
+ box(steel,point(1.619,1.496,a),[.139,.067,.047],.007,[a,0,0])
+}
+for(let i=0;i<8;i++)cyl(steel,point(1.732,.378,tau*i/8),.062,.051,'x',6)
+clutch('clutchDisc','Clutch disc')
+ring(steel,point(1.796),.177,1.19,.028)
+for(const s of S)ring(friction,point(1.796+s*.029),.762,1.205,.035)
+ring(steel,point(1.79),.121,.238,.29)
+for(let i=0;i<12;i++){
+ const a=tau*i/12
+ box(steel,point(1.79,.128,a),[.28,.032,.028],.005,[a,0,0])
+ cyl(gold,point(1.796,1.048,a),.029,.079,'x',12)
+}
+for(let i=0;i<6;i++){
+ const a=tau*i/6
+ box(steel,point(1.796,.507,a),[.126,.202,.431],.031,[a,0,0])
+ for(let k=0;k<7;k++){
+  const p=point(1.796,.507,a)
+  tor(gold,[p[0],p[1]-(k-3)*.047*sin(a),p[2]+(k-3)*.047*cos(a)],.076,.016,[a,0,0],18)
+ }
+}
+clutch('pressurePlate','Clutch cover and pressure plate')
+ring(cast,point(1.895),.747,1.243,.105)
+ring(steel,point(1.994),.898,1.34,.108)
+ring(steel,point(1.884),1.297,1.34,.319)
+for(let j=0;j<18;j++){
+ const a=tau*j/18
+ grid(steel,6,4,(u,v)=>point(2.056+.106*(1-v),mix(.31,.984,v),a+.147*(2*u-1)))
+ if(j%3===0){
+  box(cast,point(1.797,1.363,a),[.145,.119,.246],.025,[a,0,0])
+  cyl(chrome,point(1.875,1.361,a),.069,.064,'x',6)
+ }
+}
+clutch('releaseBearing','Clutch release collar')
+ring(chrome,point(2.2155),.178,.356,.107)
+ring(black,point(2.2955),.187,.341,.091)
+ring(steel,point(2.3225),.178,.402,.059)
+clutch('clutchFork','Clutch release fork')
+const forkEnd=[2.27,3.788,1.408]
+for(const s of S)line(steel,[[2.286,3.183+s*.266,1.016-s*.211],[2.323,3.405+s*.294,1.149-s*.186],forkEnd],.082,14,false,12)
+rod(cast,forkEnd,[2.248,4.321,1.992],.089,14)
+rod(cast,[2.248,4.321,1.992],[2.01,4.464,2.158],.089,14)
+cyl(steel,[2.024,4.469,2.157],.133,.124,'x')
+clutch('clutchBoot','Clutch release fork boot')
+for(let i=0;i<5;i++)tor(seal,[2.196+.015*i,4.374-.029*i,2.066-.035*i],.174-.013*i,.051,[-.73,0,0],24)
+line(seal,[[2.181,4.369,2.076],[2.251,4.226,1.879]],.123,8,false,18)
+
+const trans=service('0515l1800500')
+for(const s of S){
+ trans(s>0?'diffSealL':'diffSealR','Differential oil seal · '+(s>0?'left':'right'))
+ const c=[s>0?4.307:1.859,3.015,-1.27]
+ ring(black,c,s>0?.169:.177,.329,.106)
+ tor(steel,c,.284,.018,'x')
+}
+trans('gearOil','Transaxle oil level reference','Cutaway indication at the inspection opening. The fluid quantity and hole position are estimates.')
+ring(steel,[4.312,3.83,.852],.112,.158,.108)
+cyl(gold,[4.329,3.83,.852],.123,.017,'x',30)
+
+const fuel=service('0114d9801600','chassis')
+fuel('tankStraps','Fuel tank retaining straps')
+for(const s of S){
+ const path=[[3.064,-19.063],[2.365,-19.189],[2.013,-19.569],[1.978,-20.098],[1.978,-22.754],[2.015,-23.27],[2.452,-23.655],[3.107,-23.771]]
+ for(let i=1;i<path.length;i++)grid(steel,1,1,(u,v)=>[s*2.719+.289*(u-.5),...path[i-1].map((x,j)=>mix(x,path[i][j],v))])
+ for(const [y,z] of [path[0],path.at(-1)]){box(steel,[s*2.719,y,z],[.316,.071,.367],.032);cyl(alloy,[s*2.719,y-.043,z],.095,.094,'y',6)}
+}
+fuel('tankFeedSnap','Tank supply line quick connector')
+cyl(black,[-6.332,1.655,-19.373],.105,.366,'z')
+tor(chrome,[-6.332,1.655,-19.339],.102,.021)
+fuel('tankVapourSnap','Tank vapour line quick connector')
+line(black,[[3.516,4.43,-24.428],[3.507,4.594,-24.528],[3.335,4.634,-24.563],[2.798,4.634,-24.563]],.068,14,false,14)
+cyl(black,[3.021,4.634,-24.563],.083,.31,'x')
+tor(steel,[3.021,4.634,-24.563],.083,.01,'x')
+part('vapourLine','Canister purge line','The valve and canister connections are shown schematically. The route under the vehicle and through the engine bay is an estimate.','chassis',{doc:mazda+'esicont/srvc/html/id0116f3804300.html'})
+line(black,[[2.937,4.634,-24.563],[2.374,4.634,-24.563],[1.793,4.635,-24.543],[.553,4.627,-24.559],[-3.628,4.629,-24.537],[-4.663,4.546,-24.37],[-4.798,4.452,-22.689],[-5.612,4.175,-21.769],[-6.319,3.866,-21.502],[-6.495,3.293,-21.224],[-6.556,2.186,-20.941],[-6.556,1.689,-20.476],[-6.556,1.645,-18.26],[-6.556,1.644,-13.974],[-6.556,1.645,-8.571],[-6.524,1.646,-5.208],[-6.074,1.788,-4.482],[-5.129,2.221,-4.468],[-4.951,3.557,-4.407],[-4.67,5.917,-4.363],[-3.291,7.107,-4.542],[-1.258,7.156,-4.535],[.726,7.143,-4.081],[1.058,7.115,-3.588],[1.297,7.074,-2.581],[1.622,7.017,-1.701],[2.066,6.889,-1.042],[2.341,6.803,-.268],[2.522,6.92,.302],[2.297,6.974,1.64],[1.836,6.92,2.199]],.039,221,false,10)
+fuel('pumpRing','Fuel pump retaining plate')
+ring(steel,[-3.449,4.489,-21.049],.671,.916,.108,'y')
+for(let j=0;j<8;j++)cyl(alloy,[-3.449+.833*cos(j*pi/4),4.552,-21.049+.833*sin(j*pi/4)],.048,.053,'y',6)
+fuel('pumpSeal','Fuel pump O-ring')
+tor(seal,[-3.449,4.093,-21.049],.826,.046,'y',48)
+fuel('neckProtector','Fuel filler neck protector')
+ring(plastic,[8.243,7.927,-26.486],.211,.344,.194)
+fuel('neckDust','Fuel filler neck dust cover')
+tor(seal,[8.159,7.927,-26.486],.366,.087,'x')
+fuel('fillerShield','Optional fuel filler pipe protector','ESI position 15 applies to vehicles fitted with the protector. Fitment unknown. The shield shape and mounting locations are approximate.')
+const shield=[[6.494,4.318,-21.302],[6.498,5.623,-22.083],[6.511,6.767,-22.922],[6.513,7.411,-23.981]]
+for(let k=1;k<shield.length;k++)grid(plastic,2,5,(u,v)=>shield[k-1].map((q,j)=>mix(q,shield[k][j],v)+(j===0?.764*(u-.12):j===1?.09*sin(pi*u):-.244)))
+for(const [x,y,z] of [shield[1],shield[3]])rod(steel,[x,y,z-.239],[x+.235,y,z+.076],.038)
+
+// 04-11 front brake hose and rigid line. The clip sits at the wheelhouse
+// fitting. The strut carries the middle ferrule. Bends are illustrative.
+const brake=service('0411001903p3','chassis')
+for(const s of S){
+ const code=s>0?'FL':'FR'
+ const stop=[s*5.961,4.573,-2.583]
+ const pipe=s>0?[[5.409,3.539,-4.482],[5.391,3.469,-4.263],[5.493,3.055,-3.813],[5.646,3.024,-3.429],[5.714,3.624,-2.866],stop]:
+  [[5.185,3.539,-4.482],[5.011,3.39,-4.337],[4.612,3.766,-4.29],[4.145,4.62,-4.265],[3.124,4.956,-4.271],[1.618,4.943,-4.271],[-2.889,4.943,-4.271],[-4.607,4.789,-4.275],[-4.955,3.426,-4.303],[-5.474,3.064,-3.746],[-5.693,3.006,-3.399],[-5.714,3.624,-2.866],stop]
+ brake('brakePipe'+code,'Rigid brake pipe · '+code)
+ line(steel,pipe,.028,72,false,10)
+ cyl(alloy,[pipe[0][0],3.565,-4.482],.055,.134,'y',6)
+ cyl(cast,stop,.092,.184,'x',6)
+ brake('brakeClip'+code,'Brake hose retaining clip · '+code)
+ for(const z of [-2.649,-2.517])box(steel,[s*5.947,4.62,z],[.027,.216,.049],.009)
+ box(steel,[s*5.947,4.713,-2.583],[.029,.048,.179],.007)
+ brake('brakeHose'+code,'Flexible brake hose · '+code)
+ line(seal,[stop,[s*6.167,4.677,-2.441],[s*6.245,4.694,-1.934],[s*6.237,4.503,-1.215],[s*6.233,4.184,-.959],[s*6.22,4.043,-.633],[s*6.479,3.693,-.903],[s*6.958,3.492,-1.363],[s*7.299,3.431,-1.434],[s*7.838,3.431,-1.434]],.054,62,false,14)
+ cyl(steel,[s*6.016,4.596,-2.568],.079,.187,'x',14)
+ cyl(steel,[s*6.22,4.043,-.633],.105,.135,'y',16)
+ box(cast,[s*6.22,4.043,-.418],[.16,.079,.53],.032)
+ cyl(alloy,[s*7.698,3.431,-1.434],.096,.194,'x',6)
+}

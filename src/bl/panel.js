@@ -117,7 +117,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    closePart(true)
    const v=get()
    if(key===mode&&key!=='car'&&!sub)key='car'
-   if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off()
+   if(mode==='bk'||mode==='gg')family.leave();if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off()
    v.showAll();v.stripBody(false);v.raiseHood(false);mode=key
    if(closeups[mode]){distance=0;focus()}else if(mode==='car'){v.modeBL(null);v.overview({from:[35.6,16.23,35.5],at:[0,6.4,-12]})}
    else if(mode==='cooling')coolant.start(sub)
@@ -141,7 +141,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  $('casing').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('shroud')){if(v.isHidden('tmic'))v.unhide('tmic');v.unhide('shroud')}else v.hide('shroud');mark();draw()}
  $('intercooler').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('tmic'))v.unhide('tmic');else v.hide('tmic');mark();draw()}
  mark()
- return {draw,set,mark,manual:family.manual,clear(){if(mode!=='car'){if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
+ return {draw,set,mark,manual:family.manual,clear(){if(mode!=='car'){if(mode==='bk'||mode==='gg')family.leave();if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
 }
 export const sources=cat
 export function paintPicker(store,refresh){

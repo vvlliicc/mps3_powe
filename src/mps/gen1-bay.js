@@ -1,0 +1,168 @@
+import {S,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
+import {hydraulics} from './gen1-hydraulics.js'
+import {relief} from '../bl/relief.js'
+const iron=mat(0x4f555b,.63,.4),copper=mat(0x9d5429,.67,.38),lead=mat(0xa0a1a0,.71,.392)
+const ink=mat(0x101213,.02,.77),silver=mat(0xc9cbd0,.6,.38),warning=mat(0xe48b19,.07,.51)
+function screw(p,r=.061){
+ cyl(iron,p,r*1.46,.037)
+ cyl(lead,p,r,.083,'y',6)
+}
+function decal(x,y,z,w,d,m=ivory){
+ box(m,[x,y,z],[w,.009,d])
+ for(let j=0;j<5;j++)box(ink,[x-.066*w,y+.0059,z+(j-2)*.142*d],[w*(j===1?.462:.72),.004,d*(j===0?.092:.046)])
+}
+function engineElectrics(g,duct){
+ const {piece,bk}=g
+ // GG has an exposed case with a terminal protector. The BK battery is
+ // enclosed and set farther back. Mount envelopes estimated from press views.
+ const a=bk?4.224:4.204,d=bk?-2.507:-2.482,h=bk?7.814:7.576
+ piece('battery','Battery and tray','electrics','charge','',{drawingRows:[1]})
+ box(plastic,[a,h-.941,d],[2.229,1.707,1.546],.091)
+ box(black,[a,h-1.732,d],[2.345,.106,1.714],.044)
+ box(black,[a,h-.106,d],[2.257,.209,1.568],.052)
+ for(const s of S){
+  cyl(lead,[a+.861*s,h+.051,d+.493],.103,.113)
+  tor(s<0?red:steel,[a+.861*s,h+.104,d+.493],.131,.035,'y')
+  screw([a+.86*s,h+.079,d-.554])
+ }
+ box(red,[a-.857,h+.13,d+.48],[.483,.258,.384],.054)
+ for(let j=0;j<6;j++)cyl(ink,[a-.79+j*.31,h,d+.109],.089,.021)
+ decal(a+.62,h+.008,d-.287,.624,.413,yellow)
+ decal(a-.406,h+.008,d-.421,.586,.271)
+ if(bk){
+  piece('batteryLid','Battery box cover','electrics','charge')
+  box(black,[a,h+.35,d],[2.39,.162,1.719],.075)
+  box(plastic,[a,h+.434,d],[2.234,.052,1.601],.025)
+  box(seal,[a,h+.481,d-.175],[2.056,.066,1.118],.032)
+  for(let i=0;i<8;i++)box(plastic,[a,h+.522,d+.277-i*.075],[1.87,.027,.031],.01)
+  box(ink,[a,h+.472,d+.597],[.916,.03,.169],.014)
+  for(const s of S)box(seal,[a+s*.803,h+.336,d+.841],[.343,.226,.1],.042)
+  relief(seal,'BAT',[a+.65,h+.465,d-.517],.09,.622)
+ }else{
+  box(iron,[a,h+.048,d],[.119,.078,1.808],.036)
+  for(const s of S)screw([a,h+.108,d+s*.789])
+ }
+ const fx=bk?6.093:6.153,fz=bk?1.849:1.905,fy=bk?7.714:7.693
+ piece('relay','Engine bay fuse and relay box','electrics','fuel','Fuel pump relay shown by circuit location only.')
+ box(black,[fx,fy-.416,fz],[1.378,.878,1.119],.15)
+ box(plastic,[fx,fy,fz],[1.432,.224,1.214],.097)
+ box(seal,[fx,fy+.098,fz],[1.295,.062,1.075],.03)
+ relief(black,'FUSE',[fx-.32,fy+.139,fz+.124],.143,.542)
+ for(const s of S)box(black,[fx+.461*s,fy-.134,fz+.554],[.265,.259,.114],.028)
+ duct(piece,'batteryLead','Battery positive feed','charge',[[a-.851,h+.126,d+.559],[a-.625,h+.095,d+.842],[a-.072,7.54,d+.934],[4.009,7.399,.04],[4.417,7.392,1.214],[fx-.626,7.221,fz]],.064,'battery','relay',black,'electrics')
+ piece('alternator','Alternator and pulley','engine','charge','',{drawingRows:[2]})
+ const cy=4.816,cz=-.137
+ cyl(iron,[-3.641,cy,cz],.463,.393,'x',36)
+ for(const x of [-3.749,-3.559]){
+  cyl(copper,[x,cy,cz],.482,.181,'x',36)
+  for(let j=0;j<23;j++){
+   const t=tau*j/23
+   box(alloy,[x,cy+.477*cos(t),cz+.477*sin(t)],[.222,.071,.071],.018,[t,.075,0])
+  }
+  for(const s of S)cyl(lead,[x+s*.094,cy,cz],.51,.044,'x',36)
+ }
+ piece('starter','Starter motor and solenoid','engine','starter','',{drawingRows:[1]})
+ cyl(steel,[2.01,3.298,2.796],.302,1.09,'x',28)
+ for(const s of S)cyl(alloy,[2.018+.512*s,3.298,2.796],.324,.152,'x',26)
+ cyl(iron,[2.147,3.241,3.184],.164,.684,'x',24)
+ cyl(copper,[2.505,3.241,3.184],.062,.071,'x',6)
+}
+function panels(g){
+ const {piece,bk,color,F}=g
+ const z=F-2.337,rear=bk?-3.624:-3.83
+ piece('aprons','Upper aprons and strut towers','bay','spec','Front suspension mounting context. Tower profiles are illustrative.')
+ const sx=bk?5.381:5.727,sz=bk?-.308:-.085
+ for(const s of S){
+  const center=[s*sx,7.952,sz]
+  const profile=[[.4,8.013],[.66,8.019],[.91,7.945],[1.137,7.65],[1.19,7.093]]
+  for(let i=1;i<profile.length;i++)grid(color,54,4,(u,v)=>{
+   const [r,y]=profile[i].map((p,j)=>mix(profile[i-1][j],p,v))
+   return [center[0]+r*cos(u*tau),y,sz+r*sin(u*tau)]
+  })
+  tor(ink,center,.426,.065,'y')
+  for(let j=0;j<3;j++)screw([center[0]+.684*cos(tau*j/3),8.035,sz+.684*sin(tau*j/3)],.087)
+  grid(color,56,12,(u,v)=>{
+   const d=mix(rear,z-.94,u),x=6.965+.82*v-.778*u**6
+   return [s*x,7.733+.226*v-.983*u**3-.48*v**6,d]
+  })
+  // Drawn wheelhouse pressing. The centre is open for the strut mount.
+  const wheelHouse=(u,v)=>{
+   const t=tau*u,dx=cos(t),dz=sin(t),r=Math.max(Math.abs(dx),Math.abs(dz))
+   const X=mix(1.189*dx,(dx>0?7.11-sx:1.28)*dx/r,v),Z=mix(1.189*dz,1.291*dz/r,v)
+   return [s*(sx+X),7.098+.191*v+.049*sin(v*pi)+.375*Math.max(0,dx)**4*v,sz+Z]
+  }
+  grid(color,72,12,wheelHouse)
+  grid(iron,72,6,(u,v)=>{const a=wheelHouse(u,1);a[1]-=.162*v;return a})
+  const xr=sx-1.28
+  for(const d of s<0?[-1,1]:[])grid(color,17,11,(u,v)=>{
+   const x=mix(xr,7.086,u)
+   return [s*x,7.289-.442*v+.173*sin(pi*u*v)+.31*u**4,sz+d*(1.291+v*(d<0?.192:.241))]
+  })
+  const back=s>0?5.532:5.862
+  grid(color,13,17,(u,v)=>[s*mix(back,7.151,u),6.82+.578*u+.205*v+.057*sin(pi*u),mix(rear+.141,sz-1.291,v)])
+  grid(iron,9,14,(u,v)=>[s*(back-.082*sin(pi*u)),6.84+.205*v-1.393*u,mix(rear+.141,sz-1.291,v)])
+  grid(iron,24,32,(u,v)=>{
+    const d=mix(sz+1.291,z-2.204,v),a=Math.min(1,u*2)
+    const x=mix(6.996-.058*v,s<0&&!bk?6.601:6.448,a*a*(3-2*a))
+    const arch=3.431+Math.sqrt(Math.max(0,g.arch*g.arch-d*d))
+    return [s*x,Math.max(arch,6.565+.035*cos(2*pi*v)-1.219*Math.max(0,2*u-1)),d]
+  })
+  // Raised return above the wheel and behind the fuse enclosure.
+  grid(color,9,29,(u,v)=>[s*(6.996-.058*v),Math.max(3.431+Math.sqrt(Math.max(0,g.arch*g.arch-mix(sz+1.291,z-2.204,v)**2)),6.565+.035*cos(2*pi*v))+u*(1.021-.341*v),mix(sz+1.291,z-2.204,v)])
+  for(let j=0;j<3;j++){
+   const x=s*(s<0&&!bk?6.582:6.437),d=3.12+.342*j
+   line(iron,[[x,6.366,d],[x,5.927,d+.03],[x,5.495,d+.095]],.019)
+  }
+  for(let j=0;j<4;j++){
+   const x=s*(6.856-j*.263)
+   line(color,[[x,7.137,sz-1.162],[x,7.231,sz-1.621],[x,7.236,rear+.346]],.041)
+  }
+  decal(s*6.448,7.332,sz-.891,.729,.479)
+  for(let j=0;j<8;j++){
+   const u=.1+j*.106,d=mix(rear,z-.94,u)
+   screw([s*(7.219-.778*u**6),7.827-.983*u**3,d])
+  }
+ }
+ piece('bulkhead','Bulkhead, cowl seal and engine loom','bay','wiring','Body boundary and main trunk only. Wire colours and pin locations are unverified.')
+ box(iron,[0,6.91,rear],[14.289,2.604,.146],.069)
+ box(seal,[0,8.196,rear+.039],[14.31,.239,.217],.114)
+ // Acoustic shield, wiring saddles and ribbed scuttle return.
+ grid(ink,72,17,(u,v)=>[(u-.5)*13.81,5.803+2.15*v,rear+.079+.045*sin(20*pi*u)**2])
+ grid(black,60,9,(u,v)=>[(u-.5)*14.2,7.953+.112*v+.09*cos(pi*u),rear+.022+.316*v])
+ for(let i=0;i<108;i++){
+  const x=i/108
+  box(plastic,[(x-.5)*14,8.062+.09*cos(x*pi),rear+.278],[.037,.077,.161],.018)
+ }
+ for(let i=0;i<10;i++)box(ink,[i*1.413-6.33,7.391+.147*cos(tau*i/9),rear+.25],[.161,.447,.14],.061)
+ for(const s of S){
+  grid(ink,26,14,(u,v)=>[s*mix(1.509,5.991,u),5.69+1.001*v-.307*u,rear+.117+.026*sin(23*u)])
+ }
+ line(black,sample(23,t=>[t*13.928-6.964,7.352+.167*cos(tau*t),rear+.119]),.129,48)
+ for(let i=0;i<19;i++)tor(plastic,[-6.758+i*.746,7.352+.167*cos(tau*i/18),rear+.119],.127,.021,'x',18)
+ piece('upperPanel','Upper radiator duct and bonnet latch','bay','bumper')
+ grid(plastic,46,12,(u,v)=>{
+  const x=2*u-1
+  return [x*6.115,6.984+.066*cos(pi*v)+.039*x*x,z-.836+.99*v-.576*x**6]
+ })
+ box(black,[0,7.008,z-.431],[1.517,.131,.71],.057)
+ box(ink,[0,7.081,z-.461],[.746,.057,.364],.028)
+ line(lead,[[-.129,7.122,z-.425],[-.092,7.214,z-.43],[.117,7.192,z-.43],[.223,7.12,z-.431]],.032)
+ for(let i=0;i<10;i++){
+  const x=(i-4.5)*1.276
+  if(Math.abs(x)<.87)continue
+  cyl(black,[x,7.023,z-.461-.571*(x/6.12)**6],.093,.063)
+ }
+ decal(-2.447,7.055,z-.623,.954,.253)
+ decal(.992,7.055,z-.645,.369,.239,warning)
+ piece('washer','Windscreen washer filler and reservoir','bay','spec')
+ const p=[-6.395,6.769,z-1.582]
+ cyl(ivory,[p[0],5.855,p[2]],.182,1.81)
+ box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
+ cyl(yellow,p,.257,.093)
+ box(yellow,[p[0]-.218,p[1],p[2]],[.246,.091,.237],.041)
+}
+export function gen1Bay(g,duct){
+ engineElectrics(g,duct)
+ panels(g)
+ hydraulics(g,duct)
+}

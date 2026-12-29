@@ -50,8 +50,11 @@ for(let i=0;i<5;i++){
  cyl(dark,[x,yc+.25,zc],.026,.013,'y',16)
 }
 cyl(steel,[-3.558,yc,zc],.193,.654,'x',34)
-cyl(chrome2,[1.386,yc,zc],.298,.44,'x',36)
-cyl(steel,[1.448,yc,zc],.494,.133,'x',42)
+// Blind pilot-bearing bore. The ESI 07712 depth is axial. Bearing
+// diameter, backstop and flange profile are illustrative.
+cyl(chrome2,[1.291,yc,zc],.298,.25,'x',36)
+revolve(chrome,[0,yc,zc],'x',[[.298,1.416],[.298,1.606],[.156,1.606],[.156,1.416]],0,tau,48)
+revolve(steel,[0,yc,zc],'x',[[.295,1.3815],[.494,1.3815],[.494,1.5145],[.295,1.5145]],0,tau,42)
 for(let i=0;i<8;i++)cyl(dark,[1.516,yc+.378*cos(i*pi/4),zc+.378*sin(i*pi/4)],.042,.015,'x',16)
 for(let i=0;i<4;i++){
  let {x,y,z,py,tilt}=pose(i,0),sg=i===0||i===3?1:-1

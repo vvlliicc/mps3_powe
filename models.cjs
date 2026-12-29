@@ -1,4 +1,4 @@
-const {parts,models,circuits,eu,datum,bareIds,plates,doc,control,mapColor,terminals,coolingLinks,grounds,strands,checked,catalog}=require('./check.cjs')
+const {parts,models,gen1Pose,circuits,eu,datum,bareIds,plates,doc,control,mapColor,terminals,coolingLinks,grounds,strands,checked,catalog}=require('./check.cjs')
 const fs=require('fs'),path=require('path'),validator=require('gltf-validator')
 const dir='dist/Models'
 fs.mkdirSync(dir,{recursive:true})
@@ -8,7 +8,7 @@ async function exportModel(filename,accept){
  const chunks=[],cache=new Map(),groups={}
  let n=0
  function data(a,target,type,min,max){
-  const count=a.length/(type==='VEC3'?3:1),buf=Buffer.from(a.buffer,a.byteOffset,a.byteLength)
+  const count=a.length/(type==='VEC3'?3:type==='VEC4'?4:1),buf=Buffer.from(a.buffer,a.byteOffset,a.byteLength)
   const bufferView=root.bufferViews.push({buffer:0,byteOffset:n,byteLength:buf.length,target})-1
   chunks.push(buf,Buffer.alloc(align(buf.length)-buf.length));n+=align(buf.length)
   return root.accessors.push({bufferView,componentType:a instanceof Float32Array?5126:a instanceof Uint16Array?5123:5125,count,type,min,max})-1
@@ -39,17 +39,48 @@ async function exportModel(filename,accept){
   }
   return {attributes:{POSITION:data(pos,34962,'VEC3',lo,hi),NORMAL:data(normal,34962,'VEC3')},indices:data(geo.index.array,34963,'SCALAR'),material:material(o.material)}
  }
+ const sectionNodes=new Map()
+ let engineCar
  for(let [id,p] of Object.entries(parts)){
   if(!accept(id,p))continue
   let k=p.system&&p.vehicle?p.system:bareIds.includes(id)?'BIW':p.file
   if(!groups[k]){
    groups[k]={name:k,children:[],scale:[.1,.1,.1]}
-   root.scenes[0].nodes.push(root.nodes.push(groups[k])-1)
+   if(p.sectionOnly)root.scenes.push({name:'Gen 1 · rotating assembly',nodes:[]})
+   root.scenes[p.sectionOnly?1:0].nodes.push(root.nodes.push(groups[k])-1)
   }
   const name=id+' · '+p.name,primitives=models[p.file].getObjectByName(id).children.map(primitive)
   const mesh=root.meshes.push({name,primitives})-1
   const meta=eu.find(r=>r.ids.includes(id))
+  if(p.sectionOnly){
+   engineCar=p.vehicle
+   sectionNodes.set(id,root.nodes.length)
+  }
   groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||(p.vehicle?p.manual:undefined)}})-1)
+ }
+ // The cutaway is an alternative to the assembled car. Animate only the
+ // moving groups from the same pose function as the site's angle control.
+ if(engineCar){
+  const count=721,duration=9,frames=Array.from({length:count},(_,i)=>gen1Pose(engineCar,i*Math.PI/180))
+  const time=data(Float32Array.from(frames,(_,i)=>duration*i/(count-1)),undefined,'SCALAR',[0],[duration])
+  const animation={name:'Gen 1 · 720° · fixed valves and chain',samplers:[],channels:[]}
+  for(const [k,[id]] of frames[0].entries()){
+   const node=sectionNodes.get(id)
+   if(node===undefined)throw Error('Missing section mesh '+id)
+   const pos=[],quat=[]
+   for(const frame of frames){
+    const [,y0,z0,y,z,angle]=frame[k]
+    pos.push(0,y-y0*Math.cos(angle)+z0*Math.sin(angle),z-y0*Math.sin(angle)-z0*Math.cos(angle))
+    quat.push(Math.sin(angle/2),0,0,Math.cos(angle/2))
+   }
+   for(const [channel,values,type] of [['translation',pos,'VEC3'],['rotation',quat,'VEC4']]){
+    if(channel==='rotation'&&id.includes('_piston'))continue
+    const output=data(new Float32Array(values),undefined,type)
+    const sampler=animation.samplers.push({input:time,output,interpolation:'LINEAR'})-1
+    animation.channels.push({sampler,target:{node,path:channel}})
+   }
+  }
+  root.animations=[animation]
  }
  root.buffers[0].byteLength=n
  let json=Buffer.from(JSON.stringify(root)),jsonLength=align(json.length)

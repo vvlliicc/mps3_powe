@@ -102,11 +102,13 @@ for (const [id,name,x,y,p] of service) {
 }
 console.log({servicePoints:service.length,nodes:Object.keys(parts).length,rows,mm,assignments:points,controlled:Object.keys(control).length})
 const {checked,catalog,pose,strands,grounds,stroke}=output.exports
-assert.equal(checked.length,25)
+assert.equal(checked.length,29)
 const items=checked.flatMap(page=>page.items)
-assert.equal(items.length,214)
-assert.equal(items.filter(r=>r.group).length,18)
+assert.equal(items.length,245)
+assert.deepEqual(items.filter(r=>r.group).map(r=>r.ids),[['block'],['heaterCore','evaporator']])
 for(const page of checked){
+ const plate=plates.engine.find(p=>p.fig===page.fig)
+ if(plate)assert.deepEqual(plate.rows.map(r=>r.ids),page.items.map(r=>r.ids),page.fig+' visible part links')
  for(const [i,row] of page.items.entries()){
   assert.equal(row.n,i+1)
   assert(row.ids.length)

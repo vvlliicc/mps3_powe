@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "drawings": [
     {
       "k": "id0110d9800100",
@@ -33,9 +33,9 @@
         {
           "n": 4,
           "ids": [
-            "belt"
+            "beltIdler2"
           ],
-          "group": true,
+          "group": false,
           "digest": "588889c2864e578c"
         },
         {
@@ -49,9 +49,24 @@
         {
           "n": 6,
           "ids": [
-            "tappetin1"
+            "tappetin1",
+            "tappetin2",
+            "tappetin3",
+            "tappetin4",
+            "tappetin5",
+            "tappetin6",
+            "tappetin7",
+            "tappetin8",
+            "tappetex1",
+            "tappetex2",
+            "tappetex3",
+            "tappetex4",
+            "tappetex5",
+            "tappetex6",
+            "tappetex7",
+            "tappetex8"
           ],
-          "group": true,
+          "group": false,
           "digest": "6375c6bf07c34a68"
         },
         {
@@ -89,9 +104,9 @@
         {
           "n": 11,
           "ids": [
-            "belt"
+            "beltAuto"
           ],
-          "group": true,
+          "group": false,
           "digest": "f7714dee61e07dd9"
         }
       ],
@@ -660,9 +675,9 @@
         {
           "n": 2,
           "ids": [
-            "throttle"
+            "tpSensor"
           ],
-          "group": true,
+          "group": false,
           "digest": "31d2512614770011"
         },
         {
@@ -821,41 +836,41 @@
         {
           "n": 2,
           "ids": [
-            "belt"
+            "crankLock"
           ],
-          "group": true,
+          "group": false,
           "digest": "63394307b1e8f699"
         },
         {
           "n": 3,
           "ids": [
-            "belt"
+            "crankPulley"
           ],
-          "group": true,
+          "group": false,
           "digest": "9e4f6dcb0df70511"
         },
         {
           "n": 4,
           "ids": [
-            "belt"
+            "pumpPulley"
           ],
-          "group": true,
+          "group": false,
           "digest": "b166e56837addccf"
         },
         {
           "n": 5,
           "ids": [
-            "belt"
+            "beltIdler1"
           ],
-          "group": true,
+          "group": false,
           "digest": "588889c2864e578c"
         },
         {
           "n": 6,
           "ids": [
-            "belt"
+            "beltIdler2"
           ],
-          "group": true,
+          "group": false,
           "digest": "588889c2864e578c"
         },
         {
@@ -1198,7 +1213,8 @@
         {
           "n": 19,
           "ids": [
-            "vacHose"
+            "vacHose",
+            "vacSwirl"
           ],
           "group": false,
           "digest": "48f9d9046ebae58d"
@@ -1222,7 +1238,7 @@
         {
           "n": 22,
           "ids": [
-            "vacSwirl"
+            "wgReturn"
           ],
           "group": false,
           "digest": "48f9d9046ebae58d"
@@ -1574,9 +1590,9 @@
         {
           "n": 3,
           "ids": [
-            "clutch"
+            "clutchPlug"
           ],
-          "group": true,
+          "group": false,
           "digest": "3d939a5fb6f667b7"
         },
         {
@@ -1598,9 +1614,9 @@
         {
           "n": 6,
           "ids": [
-            "clutch"
+            "clutchPedal"
           ],
-          "group": true,
+          "group": false,
           "digest": "cc85aee0ab1b0ea2"
         },
         {
@@ -1622,17 +1638,17 @@
         {
           "n": 1,
           "ids": [
-            "neutral"
+            "neutralPlug"
           ],
-          "group": true,
+          "group": false,
           "digest": "97f1b683f53a24e0"
         },
         {
           "n": 2,
           "ids": [
-            "reverse"
+            "reversePlug"
           ],
-          "group": true,
+          "group": false,
           "digest": "87f0dc3dd49bf577"
         },
         {
@@ -1702,9 +1718,10 @@
         {
           "n": 11,
           "ids": [
-            "rack"
+            "tieEndFL",
+            "tieEndFR"
           ],
-          "group": true,
+          "group": false,
           "digest": "ad0f18cd3da4f667"
         },
         {
@@ -1713,16 +1730,16 @@
             "linkFL",
             "linkFR"
           ],
-          "group": true,
+          "group": false,
           "digest": "30daa68aa2f4574c"
         },
         {
           "n": 13,
           "ids": [
-            "armFL",
-            "armFR"
+            "ballJointFL",
+            "ballJointFR"
           ],
-          "group": true,
+          "group": false,
           "digest": "9460c3bb8a961ec0"
         },
         {
@@ -1930,6 +1947,290 @@
         }
       ],
       "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id071100803000.html"
+    },
+    {
+      "k": "id0114d9801600",
+      "fig": "am3zzw00012203",
+      "name": "Fuel tank installation",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "tankFeedSnap"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "tankVapourSnap"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "evapSnap"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "tankStraps"
+          ],
+          "group": false,
+          "digest": "b510f07e92822d1a"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "joinFuel"
+          ],
+          "group": false,
+          "digest": "7bda42a0bd41f330"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "ventFuel"
+          ],
+          "group": false,
+          "digest": "2858dff00a1d8c7e"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "fuelLine"
+          ],
+          "group": false,
+          "digest": "00f8918f3da1278f"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "pumpRing"
+          ],
+          "group": false,
+          "digest": "3e56004c11275a4a"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "fuelpump"
+          ],
+          "group": false,
+          "digest": "dec535a1181ba1fa"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "pumpSeal"
+          ],
+          "group": false,
+          "digest": "c1da2633e061a9f2"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "fuelTank"
+          ],
+          "group": false,
+          "digest": "80bc443f6ace0a73"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "fillerCap"
+          ],
+          "group": false,
+          "digest": "566383746c9f8a0a"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "neckProtector"
+          ],
+          "group": false,
+          "digest": "8644ee60b5525bca"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "neckDust"
+          ],
+          "group": false,
+          "digest": "cfddad9999af50fd"
+        },
+        {
+          "n": 15,
+          "ids": [
+            "fillerShield"
+          ],
+          "group": false,
+          "digest": "051924022f76e16b"
+        },
+        {
+          "n": 16,
+          "ids": [
+            "filler"
+          ],
+          "group": false,
+          "digest": "24ed3c9ec3328b26"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9801600.html"
+    },
+    {
+      "k": "id0411001903p3",
+      "fig": "am3uuw00005749",
+      "name": "Front brake hose",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "brakePipeFL",
+            "brakePipeFR"
+          ],
+          "group": false,
+          "digest": "a5ab172028523296"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "brakeClipFL",
+            "brakeClipFR"
+          ],
+          "group": false,
+          "digest": "67905ad3cc2dd52b"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "brakeHoseFL",
+            "brakeHoseFR"
+          ],
+          "group": false,
+          "digest": "376b523ce90434ca"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001903p3.html"
+    },
+    {
+      "k": "id0510008003c4",
+      "fig": "am3zzw00008404",
+      "name": "Clutch unit",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "clutchBoot"
+          ],
+          "group": false,
+          "digest": "4509beb0ab401d71"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "releaseBearing"
+          ],
+          "group": false,
+          "digest": "c328917c20a82dd9"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "clutchFork"
+          ],
+          "group": false,
+          "digest": "dccc9903bdb6873e"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "pressurePlate"
+          ],
+          "group": false,
+          "digest": "cbaab6de1a260535"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "clutchDisc"
+          ],
+          "group": false,
+          "digest": "4dd5f58ddf685876"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "pilotBearing"
+          ],
+          "group": false,
+          "digest": "00f032d01695f4ca"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "flywheel"
+          ],
+          "group": false,
+          "digest": "249fcd5879ee2bb2"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008003c4.html"
+    },
+    {
+      "k": "id0515l1800500",
+      "fig": "am3zzw00005931",
+      "name": "A26M-R differential and switches",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "gearbox"
+          ],
+          "group": false,
+          "digest": "f2caf411cf9d606f"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "diffSealL",
+            "diffSealR"
+          ],
+          "group": false,
+          "digest": "e6a671c798b0abfd"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "reverse"
+          ],
+          "group": false,
+          "digest": "6feae0e2e315c178"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "neutral"
+          ],
+          "group": false,
+          "digest": "adb6ff12c9aa08df"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "gearOil"
+          ],
+          "group": false,
+          "digest": "b0afbda285c02556"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l1800500.html"
     }
   ],
   "referenceNumbers": [

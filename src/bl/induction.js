@@ -56,6 +56,13 @@ for(let s of S){
 box(seal,xyz(-.034,-.5,.696),[.136,.035,.167],.008)
 box(jet,xyz(-.034,-.603,.731),[.311,.131,.017],.007)
 for(let i=0;i<6;i++)cyl(gold,xyz(-.159+i*.05,-.59,.743),.01,.076,'z',6)
+// Integrated TP sensor inside the actuator cover. The sensing element
+// is represented schematically, not as a separate service replacement.
+part('tpSensor','Throttle position sensor','Integrated into the throttle body. Sensor internals are schematic.')
+cyl(shaft,xyz(.045,-.541,0),.164,.114,'y',36)
+cyl(copper,xyz(.045,-.594,0),.119,.019,'y',36)
+tor(gold,xyz(.045,-.607,0),.095,.011,'y')
+for(const s of S)rod(gold,xyz(.045+.056*s,-.601,.05),xyz(.045+.056*s,-.601,.539),.012)
 O=[.038,4.806,-2.466]
 part('turbo')
 function snail(x,r,m,dir){
@@ -117,9 +124,9 @@ cyl(zinc,xyz(-.171,-.622,-.581),.301,.495,'x',42)
 ball(alloy,xyz(.06,-.622,-.581),[.143,.299,.298])
 tor(rim,xyz(.023,-.622,-.581),.307,.037,'x',40)
 cyl(steel,xyz(.186,-.622,-.58),.114,.139,'x')
-rod(zinc,xyz(-.371,-.622,-.581),xyz(-1.423,-.622,-.581),.044,13)
+rod(zinc,xyz(-.371,-.622,-.581),xyz(-1.203,-.622,-.581),.044,13)
 cyl(brass(),xyz(-1.069,-.622,-.581),.073,.195,'x',6)
-rod(iron,xyz(-1.432,-.623,-.581),xyz(-1.412,-.387,-.281),.061)
+rod(iron,xyz(-1.192,-.623,-.581),xyz(-1.206,-.387,-.281),.061)
 rod(steel,xyz(-.234,-.552,-.51),xyz(-.254,-.201,-.323),.09)
 line(seal,[xyz(.202,-.618,-.581),xyz(.358,-.674,-.606),xyz(.286,-1.034,-.19),xyz(.097,-.973,.345),xyz(-.018,-.739,.595)],.055,49,false,14)
 rod(zinc,xyz(-.018,-.739,.595),xyz(-.042,-.517,.461),.050,19)

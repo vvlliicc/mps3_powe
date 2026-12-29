@@ -8,16 +8,28 @@ function underfloor({bk,piece,R,A}){
  // Provisional pressed panels. Keep these distinct from the BL bodyshop datums.
  const width=curve([R+.47,6.447],[R+2.01,6.806],[-A-3.52,6.138],[-A,6.102],[-A+3.65,6.136],[-A+4.993,7.939],[-10,8.05],[-6.407,7.967],[-4.187,6.707])
  const height=curve([R+.47,4.17],[-A-4,4.33],[-A-2,4.918],[-A,5.04],[-A+2.85,4.478],[-A+6.654,3.919],[-A+9.404,2.877],[-11.23,2.725],[-6.421,2.797],[-4.187,4.87])
- const Y=(x,z)=>height(z)+smooth(1-(Math.abs(x)-(bk?.616:1.276))/.866)*Math.max(0,(bk?3.748:4.081)-height(z))+.048*cos(x*4.2)
+ const z=-A+6.168,span=bk?4.568:5.303
+ const Y=(x,d)=>{
+  const h=height(d)
+  const tunnel=smooth(1-(Math.abs(x)-(bk?.616:1.276))/.866)*Math.max(0,(bk?3.748:4.081)-h)
+  const recess=smooth((span/2+1.29-Math.abs(d-z))/.818)*smooth((6.261-Math.abs(x))/.421)
+  return Math.max(h+tunnel,h+recess*Math.max(0,4.41-h))+.048*cos(x*4.2)
+ }
  piece('floor','Floor pan and centre tunnel','structure','spec','Illustrative sheet metal. No bodyshop datum match.')
  for(const s of S){
   grid(painted,45,90,(u,v)=>{
-   const z=R+.47+(-4.187-R-.47)*v,x=s*u*width(z)
+   const rear=R+.62+.742*smooth((u-.513)/.452)
+   const z=rear+(-4.187-rear)*v,x=s*u*(width(z)-.411*smooth((1.31-Math.abs(z+A+1.084))/.708))
    const dome=smooth((Math.abs(x)-4.017)/.811)*smooth((3.536-Math.abs(z+A+1.082))/2.173)
    return [x,Y(x,z)+.859*dome,z]
   })
+  // The sheet turns up inboard of the damper and meets its upper mount.
+  const top=bk?7.653:7.028
+  box(painted,[s*5.603,(top+5.725)/2,-A-1.043],[.171,top-5.725,.749],.063)
+  box(painted,[s*5.926,top+.097,-A-1.043],[.811,.223,.816],.085)
+  for(const d of [-.28,.28])fastener(s*6.011,top+.208,-A-1.043+d)
   for(const x of [2.768,3.267,3.729,4.196,6.141,6.593]){
-   const length=x>5?7.07:9.45,z=-13.195
+   const length=x>5?7.07:8.29,z=-13.195
    box(painted,[s*x,2.705,z],[.263,.246,length],.103)
   }
   for(const z of [-8.4,-11.76,-15.951])box(painted,[s*4.783,2.691,z],[5.738,.213,.519],.084)
@@ -26,18 +38,17 @@ function underfloor({bk,piece,R,A}){
  for(const s of S){
   box(zinc,[s*7.826,2.496,-A/2],[.749,.87,A-8.13],.107)
   box(painted,[s*7.974,2.118,-A/2],[.115,.712,A-8.13],.053)
-  box(zinc,[s*5.026,2.556,-12.038],[.885,.698,12.164],.152)
+  box(zinc,[s*5.026,2.556,-11.251],[.885,.698,10.59],.152)
   for(const z of [-16.218,-13.576,-9.536,-6.513])fastener(s*5.026,2.204,z)
-  const p=[ [s*4.46,3.096,6.467],[s*5.088,3.731,4.787],[s*5.213,3.782,2.404],[s*5.263,4.292,1.418],[s*5.264,4.614,-2.498],[s*5.026,2.542,-6.277],[s*5.026,2.544,-17.732],[s*6.152,3.925,-21.625],[s*4.416,4.761,-A+2.49],[s*3.592,4.696,-A],[s*(bk?2.798:3.042),4.174,R+2.161],[s*(bk?2.798:3.042),4.172,R+.763] ]
-  for(let i=0;i<p.length-1;i++)rod(zinc,p[i],p[i+1],i<5?.264:.344,8)
-  for(const z of [-20.242,-22.63,-A+1.187,-A-1.028])fastener(s*5.166,z>-21?3.03:3.715,z)
+  const p=[ ...(bk?[[s*5.957,3.096,7.672],[s*5.949,3.163,6.355]]:[[s*4.46,3.096,6.467]]),[s*5.088,3.731,4.787],[s*5.213,3.782,2.404],[s*5.263,4.292,1.418],[s*5.264,4.614,-2.498],[s*5.026,2.542,-6.277],[s*5.026,2.544,-16.257],[s*6.13,2.862,-17.553],[s*5.939,3.524,-21.625],[s*5.884,3.774,-23.423],[s*4.416,4.761,-A+2.49],[s*3.592,4.696,-A],[s*(bk?2.798:3.042),4.174,R+2.161],[s*(bk?2.798:3.042),4.172,R+.763] ]
+  for(let i=0;i<p.length-1;i++)rod(zinc,p[i],p[i+1],i<5?.264:p[i][2]<=-17.553&&p[i][2]>-24?.186:.344,8)
+  for(const [x,y,z] of p.slice(7,-1))fastener(x,y-(z<=-17.553&&z>-24?.163:.308),z)
  }
  piece('floorShield','Tunnel heat shield','structure','exhaust','Thin shield over the centre exhaust route.')
  const x=bk?-.5:-1.384
  grid(zinc,20,126,(u,v)=>[x+(u-.5)*(bk?1.767:1.384),2.793+.61*sin(pi*u)+.025*sin(tau*v*52)+(bk?0:.917*u*u*(smooth(1-Math.abs(v-.228)/.136)+smooth(1-Math.abs(v-.781)/.136))),-5.436-13.617*v])
  for(const s of S)for(const z of [-5.68,-10.077,-14.221,-18.683])fastener(x+s*(bk?.814:.66),2.812,z)
  piece('tank','Fuel tank','fuel','tank','Tank outline and clearances remain unmeasured.')
- const z=-A+6.168,span=bk?4.568:5.303
  const inner=bk?1.438:2.382
  for(const s of S){
   const x1=s>0?(bk?.798:1.123):inner
@@ -56,10 +67,10 @@ function underfloor({bk,piece,R,A}){
   for(const q of S){
    const outer=z+q*(span/2+.088)
    const a=[x,2.313,z+q*(span/2-.371)],b=[x,2.742,outer]
-   const v=[x,3.935,outer]
+   const v=[x,Y(x,outer)+.062,outer]
    rod(zinc,a,b,.081,8)
    rod(zinc,b,v,.081,8)
-   fastener(x,3.847,outer)
+   fastener(x,v[1]-.113,outer)
   }
  }
 }
@@ -75,10 +86,11 @@ function support({bk,piece,F}){
  for(let i=0;i<58;i++)box(alloy,[0,2.423+.07*i,z+.216],[10.335,.025,.044])
  piece('carrier','Radiator support and bumper beam','structure','bumper','Support shape is estimated.')
  for(const s of S){
+  if(bk)box(zinc,[s*5.192,3.061,z+.637],[1.673,.627,.451],.112)
   box(painted,[s*4.674,4.088,z+.476],[.588,4.765,.471],.114)
-  box(zinc,[s*4.46,3.044,z+.334],[.821,.786,1.726],.136)
+  box(zinc,[s*4.46,3.044,z+.579],[.821,.786,1.326],.136)
  }
- box(painted,[0,6.655,z+.046],[12.644,.355,.77],.122)
+ box(painted,[0,6.816,z+.046],[12.644,.355,.77],.122)
  box(zinc,[0,2.077,z+.226],[11.973,.367,.606],.115)
  for(let j=0;j<10;j++)fastener(-5.412+j*1.2,1.888,z+.226)
  grid(zinc,37,14,(u,v)=>[(u-.5)*12.16,3.223+.593*cos(v*tau),F-.829-(u-.5)**2*2.128+.314*sin(v*tau)])

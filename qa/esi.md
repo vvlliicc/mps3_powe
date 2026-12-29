@@ -2,9 +2,11 @@
 
 **Open for manual review.** This comparison checks [the BL service index](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html) against [the numbered figure map](../src/bl/verified.json). An article without a numbered match can already have model geometry, a section link, a separate body datum or an engineering test. One mapped figure does not close the rest of its chapter.
 
-Of 4,595 service articles, this selection covers **230 candidates**. The 25 mapped figures belong to 21 distinct articles. **209 articles have no numbered figure match**, including 132 installation, layout or replacement candidates and 77 other review items. Those counts describe articles, never unique parts.
+Of 4,595 service articles, this selection covers **230 candidates**. The 29 mapped figures belong to 25 distinct articles. **205 articles have no numbered figure match**, including 128 installation, layout or replacement candidates and 77 other review items. Those counts describe articles, never unique parts.
 
 The scope includes 170 titles naming the turbo variant, 7 additional A26M-R articles and 53 selected common articles. Explicit diesel gearbox variants, turbo exclusions and right-hand-drive-only articles were excluded. The title filter also set aside 165 diagnostic, precaution and tool entries. Confirm LHD, five-door body, electronics and installed options in each shared article. The A13 engine book is [audited separately](ENGINE.md).
+
+The [baseline review](esi-review.md) covers the original 209 candidates and the related closure tolerances. Its ledger retains articles that have since entered the app.
 
 ## Start with these figures
 
@@ -19,16 +21,12 @@ Each image identifier was resolved in the named article and checked against the 
 | 01-14 | Injectors and rail | `id0114d9800600` | `am3zzw00016446` |
 | 01-14 | Tank pump | `id0114d9800900` | `am3uuw00005778` |
 | 01-14 | High-pressure pump detail | `id0114d9801400` | `am3uuw00005787` |
-| 01-14 | Tank fittings and lines | `id0114d9801600` | `am3zzw00012203` |
 | 01-14 | Fuel coupler | `id0114d9801700` | `am3uuw00005845` |
 | 01-16 | Vapour routes | `id0116f3800200` | `am3zzw00008316` |
 | 01-16 | Crankcase vent | `id0116f3819800` | `am3zzw00012149` |
-| 04-11 | Front flexible brake line | `id0411001903p3` | `am3uuw00005749` |
 | 04-11 | LHD booster vacuum branch | `id0411008016p3` | `am3zzw00010584` |
-| 05-10 | Clutch stack | `id0510008003c4` | `am3zzw00008404` |
 | 05-10 | Clutch layout, A26M-R | `id051000800400` | `am3zzw00007331` |
 | 05-10 | LHD pedal | `id051000801200` | `am3zzw00006225` |
-| 05-15 | A26M-R ports and switches | `id0515l1800500` | `am3zzw00005931` |
 | 05-15 | Neutral signal | `id0515l1800700` | `am3zzw00008744` |
 | 05-15 | Reverse signal | `id0515l1800800` | `am3zzw00008745` |
 | 05-16 | A26M-R selector layout | `id051600800100` | `am3zzw00005937` |
@@ -52,7 +50,7 @@ The first ID column prioritizes fitting, location, replacement, routing and body
 | 01-11 Oil circuit | 6 | `id011106800200` `id011106800400` `id011106800600` `id011106800700` | `id011106800300` `id011106800500` |
 | 01-12 Cooling | 12 | `id011209800600` `id011209800700` `id011209801000` `id011209801200` `id011209801600` `id011209802100` | `id011209050100` `id011209800300` `id011209800400` `id011209800500` `id011209801300` `id011209801500` |
 | 01-13 Air and boost | 14 | `id0113d7800200` `id0113d7800300` `id0113d7801400` `id0113d7801600` | `id0113d7800500` `id0113d7800600` `id0113d7800700` `id0113d7800800` `id0113d7800900` `id0113d7801000` `id0113d7801100` `id0113d7801200` `id0113d7801500` `id0113d7802600` |
-| 01-14 Fuel | 16 | `id0114d9800200` `id0114d9800600` `id0114d9800900` `id0114d9801000` `id0114d9801200` `id0114d9801400` `id0114d9801600` `id0114d9801700` `id0114d9803000` | `id0114d9800500` `id0114d9800700` `id0114d9801100` `id0114d9801300` `id0114d9801500` `id0114d9803200` `id0114d9815300` |
+| 01-14 Fuel | 15 | `id0114d9800200` `id0114d9800600` `id0114d9800900` `id0114d9801000` `id0114d9801200` `id0114d9801400` `id0114d9801700` `id0114d9803000` | `id0114d9800500` `id0114d9800700` `id0114d9801100` `id0114d9801300` `id0114d9801500` `id0114d9803200` `id0114d9815300` |
 | 01-15 Exhaust | 1 | — | `id0115d5800100` |
 | 01-16 Vents and emissions | 18 | `id0116f3096400` `id0116f3099700` `id0116f3800200` `id0116f3801000` `id0116f3804300` `id0116f3804600` `id0116f3805500` `id0116f3810000` `id0116f3819800` `id0116f3832300` | `id0116f3093700` `id0116f3736400` `id0116f3800400` `id0116f3800500` `id0116f3800900` `id0116f3801100` `id0116f3801400` `id0116f3804500` |
 | 01-17 Charging | 7 | `id011709800200` `id011709800400` `id011709800500` `id011709800800` | `id011709800300` `id011709800600` `id011709800700` |
@@ -63,11 +61,11 @@ The first ID column prioritizes fitting, location, replacement, routing and body
 | 01-50 Engine specifications | 1 | — | `id0150d7800100` |
 | 02-13 Front suspension | 2 | `id0213008004d8` `id0213008010e1` | — |
 | 03-13 Drive shafts | 5 | `id031300800100`† `id0313008009l1` `id0313008010k7` `id0313008011k7` `id031300801900`† | — |
-| 04-11 Hydraulic brakes | 9 | `id0411001903p3` `id041100800100`† `id0411008007p3` `id0411008009p3` `id0411008010p3` `id0411008013p3` `id0411008016p3` `id0411008037p3` | `id0411008015q8` |
+| 04-11 Hydraulic brakes | 8 | `id041100800100`† `id0411008007p3` `id0411008009p3` `id0411008010p3` `id0411008013p3` `id0411008016p3` `id0411008037p3` | `id0411008015q8` |
 | 04-12 Parking brake | 1 | `id0412008017f4` | — |
 | 04-15 Stability control | 4 | `id041500800100`† `id041500800300`† `id041500801000`† `id041500802100`† | — |
-| 05-10 Clutch | 8 | `id0510008003c4` `id051000800400`† `id051000801200`† | `id0510008001c4` `id0510008002c4` `id0510008008c4` `id0510008009c4` `id0510008010c4` |
-| 05-15 Transaxle | 7 | `id0515l1800100` `id0515l1800200` `id0515l1800300` `id0515l1800500` `id0515l1800700` `id0515l1800800` | `id0515l1800000` |
+| 05-10 Clutch | 7 | `id051000800400`† `id051000801200`† | `id0510008001c4` `id0510008002c4` `id0510008008c4` `id0510008009c4` `id0510008010c4` |
+| 05-15 Transaxle | 6 | `id0515l1800100` `id0515l1800200` `id0515l1800300` `id0515l1800700` `id0515l1800800` | `id0515l1800000` |
 | 05-16 Gear selection | 2 | `id051600800100`† `id051600800200`† | — |
 | 06-14 Steering | 2 | `id0614008009d3`† `id061400805000`† | — |
 | 07-11 Heating and A/C | 8 | `id071100360100`† `id071100800200`† `id071100800400`† `id071100800900`† `id071100801000`† `id071100801200`† `id071100801400`† `id071100801800`† | — |

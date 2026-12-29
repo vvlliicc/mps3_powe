@@ -3,6 +3,7 @@ import {relief} from '../bl/relief.js'
 const enamel=mat(0xc50c1b,.37,.18),ruby=mat(0x96000b,.34,.123),stop=mat(0xe91e24,.34,.16)
 const reflector=mat(0xc6cbd4,.739,.21),lens=mat(0xb5d3e1,.351,.075,{transparent:true,opacity:.195,depthWrite:false})
 const projector=mat(0x405269,.71,.084),bowl=mat(0x34393f,.622,.185),mesh=mat(0x23282c,.45,.357)
+const smoke=mat(0x171b22,.45,.207),blue=mat(0x24374b,.429,.061),quartz=mat(0xdde5ee,.68,.134),silver=mat(0x868b94,.81,.254)
 const path=(m,f,r=.022,n=28)=>line(m,sample(n,f),r,n*2)
 const surround=(m,f,r=.025,d=.0)=>{
  for(const b of [0,1]){
@@ -13,19 +14,32 @@ const surround=(m,f,r=.025,d=.0)=>{
 // Glass, stepped bezels, individual reflector flutes and projector optics are
 // drawn in the same curved coordinate system as the quarter panel.
 function optic(at,x,y,r,kind='beam',scale=1){
- const tail=kind==='red',dark=kind==='beam',turn=kind==='turn'
+ const tail=kind==='red'||kind==='ring',dark=kind==='beam',turn=kind==='turn'
+ const clear=kind==='clear'||kind==='ring',park=kind==='park'
  const point=(t,a,d)=>at(x+cos(t*tau)*r*a*.118*scale,y+sin(t*tau)*r*a,d)
  const ring=(a,b,d,e,m,n=44)=>grid(m,n,2,(u,v)=>point(u,mix(a,b,v),mix(d,e,v)))
- ring(.86,1,.091,.057,black)
+ ring(.83,1.02,.091,.057,smoke)
  ring(.82,.953,.13,.099,chrome)
  ring(.72,.82,.093,.129,tail?ruby:bowl)
- ring(.01,.734,.084,.111,tail?enamel:turn?amber:reflector)
+ ring(.01,.734,.084,.111,tail?enamel:turn?amber:dark?smoke:reflector)
  for(let i=0;i<26;i++){
-  grid(tail?stop:turn?amber:i%2?steel:chrome,1,1,(u,v)=>point((i+u*.649)/26,mix(.447,.743,v),.116+.009*u))
+  // Alternating specular faces around a recessed projector and stepped reflector.
+  grid(tail?i%2?stop:ruby:turn?amber:i%2?silver:quartz,2,2,(u,v)=>point((i+u*.911)/26,mix(.407,.755,v),.111+.019*sin(pi*u)+.009*v))
  }
- ring(.384,.507,.146,.118,tail?ruby:chrome)
- ring(0,.397,.178,.143,tail?stop:dark?projector:turn?amber:reflector)
- ring(0,.345,.188,.15,lens)
+ ring(.384,.49,.146,.118,tail&&!clear?ruby:chrome)
+ ring(0,.397,.174,.143,clear?quartz:tail?stop:dark?projector:turn||park?amber:reflector)
+ if(tail){
+  for(let i=0;i<15;i++){
+   grid(i%3===1?enamel:stop,8,3,(u,v)=>point((i+v*.383*cos(tau*u))/15,.62+.107*v*sin(tau*u),.153-.021*v*v))
+  }
+ }else if(dark){
+  ring(.292,.397,.152,.151,smoke)
+  ring(.009,.303,.182,.153,blue)
+  path(quartz,t=>point(.153+.218*t,.239,.174),.012,14)
+ }else{
+  for(let i=1;i<5;i++)ring(.084*i,.084*i+.032,.178-.007*i,.175-.007*i,i%2?chrome:steel)
+ }
+ ring(0,.36,.185,.15,lens)
  path(chrome,t=>point(t,.907,.135),.011,34)
 }
 function lamps(g,dir,s){
@@ -43,20 +57,21 @@ function lamps(g,dir,s){
   const x=mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
   return at(x,mix(lower(x),upper(x),v),d)
  }
- grid(front?piano:bowl,47,12,(u,v)=>project(u,v,.041))
+ grid(bk?smoke:front?bowl:silver,47,12,(u,v)=>project(u,v,.041))
  surround(black,project,.051,.051)
  surround(steel,project,.019,.094)
  for(let i=0;i<64;i++){
   const x=i/64
-  grid(i%3===0?alloy:steel,1,3,(u,v)=>project(x+.011*u,v,.047+.008*u))
+  const m=bk?(i%3===0?bowl:piano):front?(i%3===0?silver:bowl):(i%3===0?reflector:steel)
+  grid(m,2,3,(u,v)=>project(x+.014*u,v,.047+.008*sin(pi*u)))
  }
  path(chrome,u=>project(u,.079,.073),.027)
- path(front?chrome:alloy,u=>project(u,.902,.072),.022)
+ path(bk?bowl:chrome,u=>project(u,.935,.082),bk?.031:.022)
  if(front){
   if(bk){
-   optic(at,.602,5.744,.527,'reflector')
-   optic(at,.748,5.94,.629)
-   optic(at,.88,6.068,.508,'turn',.869)
+   optic(at,.609,5.754,.514,'reflector')
+   optic(at,.749,5.933,.621)
+   optic(at,.88,6.11,.499,'turn',.853)
   }else{
    optic(at,.566,5.768,.519,'reflector')
    optic(at,.704,5.872,.537)
@@ -64,11 +79,22 @@ function lamps(g,dir,s){
    optic(at,.922,6.133,.303,'turn',.84)
   }
  }else{
-  optic(at,.541,7.76,.731,bk?'reflector':'red')
-  optic(at,.711,7.832,.746,bk?'turn':'reflector',.908)
-  optic(at,.864,7.961,.696,'red',.886)
-  for(let i=0;i<18;i++)path(enamel,t=>project(.667+i*.0172,t*.69+.173,.079),.017,6)
-  path(seam,t=>at(.624-.04*t,mix(lower(.624),upper(.584),t),.2),.034)
+  if(bk){
+   optic(at,.546,7.787,.712,'ring')
+   optic(at,.714,7.872,.661,'park',.892)
+   optic(at,.866,8.026,.753,'ring',.887)
+  }else{
+   // The boot carries the inboard red and reverse optics. The other pair stays on the wing.
+   optic(at,.492,7.677,.621,'clear',.816)
+   optic(at,.605,7.769,.711,'red',.845)
+   optic(at,.738,7.761,.568,'park',.836)
+   optic(at,.863,7.869,.734,'red',.826)
+  }
+  for(let i=0;i<13;i++)path(bk?bowl:ruby,t=>project(.753+i*.016,t*.63+.196,.089),.013,6)
+  path(seam,t=>{
+   const x=bk?.636-.021*t:.67+.033*t
+   return at(x,mix(lower(x),upper(x),t),.228)
+  },.024)
  }
  grid(lens,43,14,(u,v)=>project(u,v,.183+.048*sin(v*pi)*sin(u*pi)))
 }
@@ -117,8 +143,10 @@ function nose(g){
   path(bk?color:steel,v=>bar(e,v,.147),.059)
  }
  if(!bk)honeycomb(bar,33,7)
- for(const y of (bk?[.561]:[.339,.698]))path(bk?color:steel,u=>bar(u,y,.155),bk?.102:.065)
- path(bk?color:steel,u=>bar(u,0,.136),.067)
+ const blade=(u,v,d)=>bar(u,(bk?.46:.397)+v*(bk?.149:.105)+(bk?.037:.269)*abs(u*2-1)**1.238,d+.02*sin(v*pi))
+ grid(bk?color:chrome,42,6,(u,v)=>blade(u,v,.156))
+ path(bk?color:steel,u=>blade(u,1,.151),.031)
+ path(bk?color:chrome,u=>bar(u,0,.136),bk?.067:.037)
  badge(0,bk?5.559:5.52,bar(.5,.52,.223)[2],1.42,1,.225)
  piece('lowerGrille','Lower air intake','skin','bumper')
  const inlet=(u,v,d=.089)=>{
@@ -128,9 +156,9 @@ function nose(g){
  }
  intake(inlet,.065,bk?piano:mesh)
  if(bk){
-  grid(mesh,46,4,(u,v)=>inlet(u,.699+.301*v,.121))
-  for(let i=1;i<=5;i++)path(mesh,u=>inlet(u,.119*i,.086),.041)
-  for(let i=1;i<15;i++)path(black,v=>inlet(i/15,.691*v,.092),.019,8)
+  honeycomb(inlet,53,11)
+  for(let i=1;i<=4;i++)path(black,u=>inlet(u,.165*i,.093),.022)
+  path(color,u=>inlet(u,1,.128),.072)
  }else honeycomb(inlet,35,10)
  path(color,u=>inlet(u,0,.128),.063)
  plate(g,true,bk?3.86:3.712)
@@ -178,6 +206,15 @@ function stern(g){
   path(seam,f,.021)
   path(seam,t=>end(-1,s*t*.494,(bk?5.615:5.871)+.024*t*t,.021),.024)
   path(color,t=>end(-1,s*t*.392,(bk?6.51:7.855)-.061*t*t,.086),.075)
+  const mx=bk?.423:.419,my=bk?6.321:6.42
+  const text=s>0?(bk?'MAZDA3':'MAZDA6'):'MPS'
+  const span=s>0?1.52:.944
+  // Split into letters to follow the curvature of each hatch or boot lid.
+  for(let i=0;i<text.length;i++){
+   const x=s*mx+span*(.5-(i+.5)/text.length)/8.38
+   const pt=end(-1,x,my+.051*(x*s-mx),.062)
+   relief(chrome,text[i],pt,.214,.855*span/text.length,'-z',.072,.186)
+  }
  }
  if(!bk){
   const edge=(u,v,d)=>end(-1,(u*2-1)*(.321+.065*v),6.276+1.611*v+.064*(u*2-1)**2,d)

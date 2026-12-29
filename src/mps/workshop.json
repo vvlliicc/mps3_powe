@@ -35,7 +35,24 @@
    "thermo": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Service%20and%20Repair/",
    "awdRoute": "Transmission%20and%20Drivetrain/Locations/AWD%20Control%20Module/",
    "awdCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200318%20%28Electronic%20AWD%20Control%20System%29/",
-   "awdModule": "Transmission%20and%20Drivetrain/Service%20and%20Repair/AWD%20Control%20Module%20Removal%2FInstallation/"
+   "awdModule": "Transmission%20and%20Drivetrain/Service%20and%20Repair/AWD%20Control%20Module%20Removal%2FInstallation/",
+   "charge": "Starting%20and%20Charging/Charging%20System/Locations/",
+   "crank": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Crankshaft%20Inspection/",
+   "head": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+   "hpfp": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%20and%20Installation/",
+   "ignition": "Powertrain%20Management/Ignition%20System/Locations/",
+   "lower": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+   "lubrication": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+   "mechanism": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+   "pistons": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Piston%20Inspection/",
+   "starter": "Starting%20and%20Charging/Starting%20System/Locations/",
+   "timing": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Timing%20Chain%20Assembly/Timing%20Chain%20Assembly/",
+   "valves": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+   "mount": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Procedures/Engine%20Mounting%2FDismounting%20%20L3%20With%20TC/Installation/",
+   "absHydraulic": "Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+   "boostServo": "Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
+   "master": "Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/Removal%2FInstallation/",
+   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/"
   },
   "bk": {
    "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
@@ -60,7 +77,26 @@
    "tank": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/",
    "frontShaft": "Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Removal%20and%20Replacement/Drive%20Shaft%20Removal%2FInstallation/",
    "bottle": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
-   "pump": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/"
+   "pump": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+   "charge": "Starting%20and%20Charging/Charging%20System/Locations/",
+   "crank": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Crankshaft%20Inspection/",
+   "head": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28I%29%20Assembly/Cylinder%20Head%20%28I%29%20Assembly/",
+   "hpfp": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Removal%2FInstallation/",
+   "ignition": "Powertrain%20Management/Ignition%20System/Locations/",
+   "lower": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+   "lubrication": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Locations/",
+   "mechanism": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28I%29%20Assembly/Cylinder%20Block%20%28I%29%20Assembly/",
+   "pistons": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Piston%20Inspection/",
+   "starter": "Starting%20and%20Charging/Starting%20System/Locations/",
+   "timing": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Timing%20Chain%20Assembly/Timing%20Chain%20Assembly/",
+   "turboMount": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Service%20and%20Repair/",
+   "valves": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Head%20%28II%29%20Assembly/Cylinder%20Head%20%28II%29%20Assembly/",
+   "mount": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Procedures/Engine%20Mounting%2FDismounting%20%20L3%20With%20TC/Installation/",
+   "vacuumHose": "Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Service%20and%20Repair/Vacuum%20Hose%20Removal%2FInstallation/",
+   "absHydraulic": "Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+   "boostServo": "Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
+   "master": "Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/",
+   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/"
   }
  },
  "figures": {
@@ -200,6 +236,86 @@
    ],
    "awdModule": [
     "545262440"
+   ],
+   "charge": [
+    "565088924"
+   ],
+   "crank": [
+    "364024795",
+    "364027103",
+    "364029388",
+    "364030546",
+    "364033825"
+   ],
+   "head": [
+    "364217766"
+   ],
+   "hpfp": [
+    "449770790",
+    "449778687",
+    "449786488",
+    "449790345"
+   ],
+   "ignition": [
+    "261777832"
+   ],
+   "lower": [
+    "364171360"
+   ],
+   "lubrication": [
+    "333731945"
+   ],
+   "mechanism": [
+    "364097396"
+   ],
+   "pistons": [
+    "363996259",
+    "363998817",
+    "364001077"
+   ],
+   "starter": [
+    "567195087"
+   ],
+   "timing": [
+    "364263651"
+   ],
+   "valves": [
+    "364234763"
+   ],
+   "mount": [
+    "359230789",
+    "359233938",
+    "359235398"
+   ],
+   "absHydraulic": [
+    "189586970",
+    "189595819",
+    "189598437",
+    "189602507",
+    "189605205"
+   ],
+   "boostServo": [
+    "558478826",
+    "558483085"
+   ],
+   "master": [
+    "557614319",
+    "557619453",
+    "557621744",
+    "557623152",
+    "557625725",
+    "557627208",
+    "557629344"
+   ],
+   "powerSteering": [
+    "573170842",
+    "573190225",
+    "573193487",
+    "573195954",
+    "573198596",
+    "573201093",
+    "573203253",
+    "573205622"
    ]
   },
   "bk": {
@@ -324,6 +440,98 @@
    "pump": [
     "380597959",
     "380602134"
+   ],
+   "charge": [
+    "655224375"
+   ],
+   "crank": [
+    "364531361",
+    "364533669",
+    "364535954",
+    "364537112",
+    "364540391"
+   ],
+   "head": [
+    "386394387"
+   ],
+   "hpfp": [
+    "467428359",
+    "467435939",
+    "467443872",
+    "467447708"
+   ],
+   "ignition": [
+    "295965803"
+   ],
+   "lower": [
+    "386347881"
+   ],
+   "lubrication": [
+    "374436749"
+   ],
+   "mechanism": [
+    "386271209"
+   ],
+   "pistons": [
+    "364909159",
+    "364911717",
+    "364913977"
+   ],
+   "starter": [
+    "269242675"
+   ],
+   "timing": [
+    "386441219"
+   ],
+   "turboMount": [
+    "374952638",
+    "374980793",
+    "374985974",
+    "374991177",
+    "374993658",
+    "374996136",
+    "374999566",
+    "375006201",
+    "375011056",
+    "375017290",
+    "375020151",
+    "375023357",
+    "375026126",
+    "375031176",
+    "375039840",
+    "375042021"
+   ],
+   "valves": [
+    "386411484"
+   ],
+   "mount": [
+    "383937272",
+    "383940421",
+    "383941881"
+   ],
+   "vacuumHose": [
+    "651051278",
+    "651053310",
+    "651054855",
+    "651056313"
+   ],
+   "absHydraulic": [
+    "629757814",
+    "629768277",
+    "629769873",
+    "629773994",
+    "629776309"
+   ],
+   "boostServo": [
+    "650940073"
+   ],
+   "master": [
+    "650366650",
+    "650379529",
+    "650381771"
+   ],
+   "powerSteering": [
+    "681712452"
    ]
   }
  }

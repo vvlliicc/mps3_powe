@@ -24,6 +24,7 @@ const chars={
  '3':[.95,'00 80 A2 A4 85 A6 A8 8A 0A 08 78 76 36 34 74 72 02'],
  '4':[.9,'00 20 26 66 60 90 9A 6A 68 08'],
  '5':[.95,'00 A0 A2 22 24 84 A6 A8 8A 0A 08 78 76 06'],
+ '6':[.9,'20 90 92 32 34 74 96 98 7A 2A 08 02','36 76 78 38'],
  '8':[.9,'20 70 92 94 75 96 98 7A 2A 08 06 25 04 02','22 72 74 24','26 76 78 28'],
  '.':[.24,'08 28 2A 0A'],'/':[.51,'40 60 2A 0A'],' ':[.437]
 }
@@ -48,6 +49,7 @@ export function relief(m,text,center,h,w,axis='y',thick=.009,slant=.085,arc=0){
    }
    if(axis==='y')geom.rotateX(pi/2)
    else if(axis==='z')geom.rotateX(pi)
+   else if(axis==='-z')geom.rotateX(pi).rotateY(pi)
    else geom.rotateX(pi).rotateY(axis==='x'?pi/2:-pi/2)
    put(m,geom,center)
   }

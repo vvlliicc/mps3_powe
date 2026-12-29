@@ -15,6 +15,11 @@ export const vehicles={
   notes:{wiring:'00G-a to 00G-c · routing views',bumper:'L3 with TC',backBumper:'L3 with TC',trans:'A26MX-R · third drawing',rear:'AWD · skip the 2WD drawing',front:'Upper arm and separate lower links',exhaust:'L3 with TC',diff:'Rear differential and seals',awd:'AWD coupling and oil temperature sensor',cooling:'Water pump · L3 with TC',transfer:'Transfer unit · oil seal, cooler and case'}}
 }
 export const titles={
+ boostServo:'Power brake unit',master:'Master cylinder',powerSteering:'Power steering pump',mount:'Engine installation',absHydraulic:'DSC hydraulic unit',vacuumHose:'Power brake vacuum hose',
+ ignition:'Ignition coils and plugs',charge:'Battery and alternator',starter:'Starter motor',hpfp:'High-pressure pump and unions',
+ mechanism:'Cylinder block I · crankshaft, pistons and rods',lower:'Cylinder block II · covers and sump',
+ head:'Cylinder head I · valves',valves:'Cylinder head II · camshafts',timing:'Timing chain drive',
+ pistons:'Piston inspection',crank:'Crankshaft inspection',lubrication:'Lubrication system',turboMount:'Intake and turbo removal',
  fan:'Dual cooling fans',thermo:'Thermostat and housing',bottle:'Coolant reservoir',pump:'Water pump',
  bumper:'Front bumper',backBumper:'Rear bumper',front:'Front suspension',rear:'Rear suspension',
  frontShaft:'Front drive shafts',axle:'Front axle',backAxle:'Rear axle',trans:'Manual transaxle',steering:'Steering gear',brakes:'Brakes',

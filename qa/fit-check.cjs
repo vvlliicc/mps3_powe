@@ -88,12 +88,12 @@ function gap(a,b){
  for(const k of ['x','y','z'])n+=Math.max(0,a.min[k]-b.max[k],b.min[k]-a.max[k])**2
  return n
 }
-function measure(a,b,maxMm=Infinity,port=null){
+function measure(a,b,maxMm=Infinity,port=null,reach=1.2){
  witness=null
  let best=(maxMm/100)**2
  const walk=(x,y)=>{
   if(best===0||gap(x.box,y.box)>=best)return
-  if(port&&(x.box.distanceToPoint(port)>1.2||y.box.distanceToPoint(port)>1.2))return
+  if(port&&(x.box.distanceToPoint(port)>reach||y.box.distanceToPoint(port)>reach))return
   const L=children(x),R=children(y)
   if(L||R){
    let pairs
@@ -104,10 +104,10 @@ function measure(a,b,maxMm=Infinity,port=null){
   }else{
    for(const i of x.ids){
     read(x,i,A)
-    if(port&&A.closestPointToPoint(port,p).distanceTo(port)>1.2)continue
+    if(port&&A.closestPointToPoint(port,p).distanceTo(port)>reach)continue
     for(const j of y.ids){
      read(y,j,B)
-     if(port&&B.closestPointToPoint(port,p).distanceTo(port)>1.2)continue
+     if(port&&B.closestPointToPoint(port,p).distanceTo(port)>reach)continue
      best=Math.min(best,face(A,B))
      if(best===0)return
     }
@@ -117,7 +117,7 @@ function measure(a,b,maxMm=Infinity,port=null){
  walk(a,b)
  return Math.sqrt(best)*100
 }
-function build(c,key){
+function build(c,key,below=Infinity,pose=null){
  const id=c+(key==='MPS'?'':'_')+key
  const node=models.body.getObjectByName(id)
  if(!node)throw Error('No mesh '+id)
@@ -125,12 +125,21 @@ function build(c,key){
  const box=new T.Box3()
  const children=node.children.map(m=>{
   const pos=m.geometry.attributes.position.clone().applyMatrix4(m.matrixWorld)
+  if(pose){
+   const [,y,z,ty,tz,angle]=pose
+   const tr=new T.Matrix4().makeTranslation(0,ty,tz)
+   tr.multiply(new T.Matrix4().makeRotationX(angle)).multiply(new T.Matrix4().makeTranslation(0,-y,-z))
+   pos.applyMatrix4(tr)
+  }
   const index=m.geometry.index.array
-  const group=cluster(pos,index,Array.from({length:index.length/3},(_,i)=>i))
+  const ids=Array.from({length:index.length/3},(_,i)=>i)
+  const kept=Number.isFinite(below)?ids.filter(i=>[0,1,2].every(j=>pos.getY(index[3*i+j])<below)):ids
+  if(!kept.length)return null
+  const group=cluster(pos,index,kept)
   box.union(group.box)
   return group
  })
- return {box,children}
+ return {box,children:children.filter(Boolean)}
 }
 
 
@@ -148,8 +157,9 @@ function investigate(k){
  // may be intentional. Keep them visible in --all and never call a
  // zero-distance sample a confirmed manufacturing defect.
  return (has(/^(tyre|wheel|cv)[FR][LR]$/)&&has(/^(interior|trailing|strut|shock|spring|belt|rails|rack|sump|block|floor|tank|straps)/))
+  ||(has(/^aprons$/)&&has(/^(tyre|wheel|belt|trans)/))
   ||(has(/^prop$/)&&has(/^(rack|stabilizer|floor|interior|tank|rails|straps)/))
-  ||has(/^(lowerHose|upperHose|ventHose|boost|cold|suction)$/)
+  ||has(/^(lowerHose|upperHose|ventHose|boost|cold|suction|tbFeed|tbReturn|tbBypass|pressureLine|batteryLead|recirc|vacuum|breather|wgSource|wgReturn|actuatorLine|psFeed|psPressure|psReturn|servoLine|brakePipe[12])$/)
   ||(has(/^tb$/)&&has(/^(trans|airbox|belt|rack|rails|sump)/))
   ||(has(/^(rack|belt)$/)&&has(/^(rails|stabilizer|transfer|thermostat)/))
   ||(has(/^(spring|shock|lower)[RF][LR]$/)&&has(/^stabilizerR$/))
@@ -158,14 +168,16 @@ const all=process.argv.includes('--all')
 const review=require('./fit-review.json')
 const {figures}=require('../src/mps/workshop.json')
 const report=process.argv.includes('--review')
+const snapshot=process.argv.includes('--snapshot')
 // The ledger records an audited snapshot. Never automatically accept a
 // newly overlapping pair or convert a formerly open pair to "verified".
 function rescan(c,current,groups){
- const baseline=review.contacts.filter(([code])=>code===c)
+ const initial=review.contacts.filter(([code])=>code===c)
+ assert.equal(initial.length,c==='bk'?92:114)
+ const baseline=[...initial,...review.gen1.filter(([code])=>code===c)]
  for(const [section,figure] of Object.entries(review.references[c]))assert(figures[c][section].includes(figure),c+' '+section+' figure changed')
- const records=new Map(baseline.map(([,pair,criterion,,status])=>[pair,{criterion,status}]))
+ const records=new Map(baseline.map(([,pair,criterion,,previous,status=previous])=>[pair,{criterion,status}]))
  assert.equal(records.size,baseline.length)
- assert.equal(records.size,c==='bk'?92:114)
  const flags=[],unknown=current.filter(key=>!records.has(key))
  const counts={priority:0,overlay:0,joint:0,uncertain:0,separated:0}
  for(const [key,{criterion,status}] of records){
@@ -182,10 +194,72 @@ function rescan(c,current,groups){
  if(unknown.length)console.log('Unreviewed contacts:',unknown.join(' '))
  return [...flags,...unknown]
 }
+// Evaluate the same slider-crank pose function used by the interactive view.
+function poseFunction(){
+ const es=require('esbuild'),path=require('path')
+ const root=path.resolve(__dirname,'..')
+ const body=es.buildSync({bundle:true,entryPoints:[path.join(root,'src/mps/gen1-section.js')],write:false,
+  alias:{three:path.join(root,'src/lib/three.module.min.js')},platform:'node',format:'cjs'}).outputFiles[0].text
+ const out={}
+ Function('module',body)(out)
+ return out.exports.gen1Pose
+}
+const poseAt=poseFunction()
+function sectionCheck(c,internal,mesh,validate){
+ const p=[1,2,3,4]
+ const keys=internal.map(g=>g.key)
+ validate('crank','mechanism',3)
+ for(const i of p){
+  for(const n of [7,8,9,10])validate('piston'+i,'mechanism',n)
+  for(const n of [6,11,13,14])validate('conrod'+i,'mechanism',n)
+  const size=mesh('piston'+i).box.getSize(new T.Vector3())
+  for(const d of [size.x,size.z])assert(Math.abs(d*100-87.5)<.01,c+' ring envelope '+i)
+ }
+ const strokes=p.map(()=>[]),samples=new Map()
+ for(let deg=0;deg<=720;deg+=5){
+  const t=deg*Math.PI/180
+  const pose=new Map(poseAt(c,t).map(row=>[row[0].slice(3),row]))
+  if(deg%90===0)samples.set(deg,pose)
+  const C=pose.get('crank')
+  assert(Math.abs(C[5]-t)<1e-8)
+  for(const key of ['inCam','exCam'])assert(Math.abs(pose.get(key)[5]-t/2)<1e-8,c+' cam ratio')
+  for(const i of p){
+   const [,py,pz,ty,tz]=pose.get('piston'+i)
+   const [,ry,rz,uy,uz,a]=pose.get('conrod'+i)
+   const l=Math.hypot(py-ry,pz-rz)
+   assert(Math.abs(Math.hypot(uy-C[3],uz-C[4])*100-47)<.01,c+' crank throw '+i)
+   assert(Math.hypot(uy+l*Math.cos(a)-ty,uz+l*Math.sin(a)-tz)<1e-5,c+' wrist pin '+i+' at '+deg)
+   strokes[i-1].push(100*ty)
+  }
+  for(const [i,j] of [[0,3],[1,2]])assert(Math.abs(strokes[i].at(-1)-strokes[j].at(-1))<1e-5)
+ }
+ for(const heights of strokes)assert(Math.abs(Math.max(...heights)-Math.min(...heights)-94)<.01,c+' stroke')
+ console.log(c,'section groups',keys.length,'145 sampled crank angles, 87.5 mm ring envelope, 94 mm stroke')
+ const passes=process.argv.includes('--motion')?[...samples].slice(0,-1):[[0,samples.get(0)]]
+ for(const [deg,pose] of passes){
+  const M=Object.fromEntries(keys.map(k=>[k,deg?build(c,k,Infinity,pose.get(k)):mesh(k)]))
+  const hits=[]
+  for(const [i,k] of keys.entries())for(const j of keys.slice(i+1)){
+   if(gap(M[k].box,M[j].box)>.03**2)continue
+   if(measure(M[k],M[j],3)<=eps)hits.push([k,j].sort().join('/'))
+  }
+  const intended=['crank/timing','exCam/timing','inCam/timing','exCam/valves','inCam/valves']
+  for(const i of p)intended.push('conrod'+i+'/crank','conrod'+i+'/piston'+i)
+  const missing=intended.filter(pair=>!hits.includes(pair)),extra=hits.filter(pair=>!intended.includes(pair))
+  if(extra.length||missing.length)console.log(c,'section angle',deg,'missing',missing,'unexpected',extra)
+  failures+=missing.length+extra.length
+  if(process.argv.includes('--motion')){
+   const gaps=p.map(i=>measure(M['piston'+i],M.valves))
+   console.log(c,'section angle',deg,'minimum piston to valve mm',Math.min(...gaps).toFixed(3))
+  }
+ }
+}
 let failures=0
 for(const c of ['bk','gg']){
  const cache=new Map()
- const car=Object.values(parts).filter(p=>p.vehicle===c)
+ const allGroups=Object.values(parts).filter(p=>p.vehicle===c)
+ const car=allGroups.filter(p=>p.system!=='internal')
+ const internal=allGroups.filter(p=>p.system==='internal')
  const mesh=k=>{if(!cache.has(k))cache.set(k,build(c,k));return cache.get(k)}
  for(const [section,entries] of Object.entries(rows[c])){
   entries.forEach((pattern,index)=>{
@@ -198,6 +272,43 @@ for(const c of ['bk','gg']){
  const validate=(k,section,row)=>{
   const p=parts[c+'_'+k]
   assert(p?.section===section&&p.drawingRows?.includes(row),c+' '+k+' '+section+' row '+row)
+ }
+ sectionCheck(c,internal,mesh,validate)
+ for(const [k,i] of Object.entries({cooler:0,bypass:1,tb:2,manifold:3,wgSolenoid:4,snail:5})){
+  validate(k,'intake',(c==='bk'?[9,10,13,16,17,18]:[4,5,6,8,9,10])[i])
+ }
+ for(const i of [1,2,3,4]){
+  validate('coil'+i,'ignition',1)
+  validate('plug'+i,'ignition',2)
+  validate('injector'+i,'fuel',1)
+ }
+ validate('neck','head',1)
+ validate('thermostat',c==='bk'?'cooling':'thermo',c==='bk'?4:3)
+ validate('rail','fuel',2)
+ validate('fuelSensor','fuel',3)
+ validate('battery','charge',1)
+ validate('alternator','charge',2)
+ validate('starter','starter',1)
+ validate('belt','engine',1)
+ validate('block','engine',3)
+ assert.equal(parts[c+'_block'].generation,1,c+' block generation')
+ // The two workshop manuals use different steering reservoir mountings,
+ // booster rows and DSC assemblies. Keep route identity independent of labels.
+ validate('servo','boostServo',c==='bk'?5:6)
+ validate('master','master',c==='bk'?7:5)
+ validate('dsc','absHydraulic',c==='bk'?3:4)
+ for(const key of ['brakePipe1','brakePipe2'])validate(key,'absHydraulic',2)
+ validate('psPump','powerSteering',c==='bk'?5:1)
+ validate('psBottle','powerSteering',c==='bk'?6:8)
+ if(c==='bk'){
+  validate('master','master',8)
+  validate('psPressure','powerSteering',2)
+  validate('psFeed','powerSteering',3)
+  validate('psFeed','powerSteering',4)
+  assert.equal(parts.bk_servoLine.section,'vacuumHose')
+ }else{
+  validate('servoLine','boostServo',1)
+  assert(!parts.gg_psFeed,'GG uses a pump-mounted reservoir')
  }
  validate('trans','trans',1)
  validate('gearSeals','trans',3)
@@ -223,16 +334,28 @@ for(const c of ['bk','gg']){
  }
  const mandatory={
   lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion','rad'],
-  boost:['snail','cooler'],cold:['cooler','tb'],suction:['airbox','snail']
+  tbFeed:['tb','neck'],tbReturn:['tb','tbBypass'],tbBypass:['thermostat','tbReturn'],
+  boost:['snail','cooler'],cold:['cooler','tb'],suction:['airbox','snail'],
+  pressureLine:['pumpHP','rail'],batteryLead:['battery','relay'],
+  recirc:['bypass','suction'],vacuum:['bypass','manifold'],breather:['camCover','suction'],
+  wgSource:['snail','wgSolenoid'],wgReturn:['wgSolenoid','suction'],actuatorLine:['snail','wgSolenoid'],
+  servoLine:['servo','manifold'],brakePipe1:['master','dsc'],brakePipe2:['master','dsc'],
+  psPressure:['psPump','rack'],psReturn:['rack','psBottle'],...(c==='bk'?{psFeed:['psBottle','psPump']}:{})
  }
  for(const [key,ends] of Object.entries(mandatory))assert.deepEqual(parts[c+'_'+key]?.connects,ends,c+' '+key+' topology')
  const ports=[]
+ // Keep the two pressure line regions disjoint on both the master and DSC.
+ for(const i of [0,1]){
+  const p=['brakePipe1','brakePipe2'].map(k=>new T.Vector3(...parts[c+'_'+k].ends[i]))
+  assert(p[0].distanceTo(p[1])>.16,c+' brake feeds terminate at the same modeled port')
+ }
  for(const x of car)if(x.connects||x.ends){
   assert.equal(x.connects.length,x.ends.length)
   for(const [i,m] of x.connects.entries()){
    link(x.key,m)
    const port=new T.Vector3(...x.ends[i])
-   const mm=measure(mesh(x.key),mesh(m),Infinity,port)
+   const reach=/^brakePipe[12]$/.test(x.key)?.08:x.system==='hydraulics'?.24:1.2
+   const mm=measure(mesh(x.key),mesh(m),Infinity,port,reach)
    ports.push({from:x.key,to:m,port:i+1,gapMm:Number.isFinite(mm)?Number(mm.toFixed(4)):'no local face',open:mm>eps})
   }
  }
@@ -240,9 +363,31 @@ for(const c of ['bk','gg']){
  console.log(c,car.length,'mesh groups,',ports.length,'endpoint checks,',open.length,'open')
  if(all||open.length)console.table(all?ports:open)
  failures+=open.length
+ for(const i of [1,2,3,4]){
+  link('coilLoom','coil'+i)
+  link('coil'+i,'plug'+i)
+  link('plug'+i,'head')
+  link('injector'+i,'head')
+  link('injector'+i,'rail')
+ }
+ // The bypass inlet seats on the cold-side charge pipe. Its return hose
+ // and vacuum reference have their own pair of endpoint probes.
+ link('bypass','cold')
+ link('roof','aerial')
+ // The wing crown stays on the body when the bonnet is removed.
+ const corner=measure(mesh('MPS'),mesh('screen'),30)
+ assert(corner>eps&&corner<30,c+' wing crown must clear the screen and wiper base')
+ console.log(c,'wing crown to screen group, mm',corner.toFixed(3))
+ link('bulkhead','servo')
+ link('bulkhead','dsc')
+ link('master','servo')
+ link('psPump','belt')
+ if(c==='gg')link('psBottle','psPump')
+ else link('psBottle','aprons')
+ for(const [a,b] of [['fuelSensor','rail'],['pumpHP','head'],['camCover','head'],['camCover','filler'],['cooler','icCover'],['block','dipstick'],['starter','trans'],['alternator','belt']])link(a,b)
  for(const [a,b] of [['block','trans'],['block','sump'],['block','head'],['block','belt'],['head','manifold'],['tb','manifold'],['head','hotManifold'],['hotManifold','snail'],['trans','frontDiff'],['dump','precatalyst'],['dump','catalyst']])link(a,b)
  if(c==='gg')for(const [a,b] of [['transfer','frontDiff'],['transfer','transferCooler'],['coupling','rearDiff']])link(a,b)
- for(const [k,m] of [['gearSeals','frontDiff'],['neutral','trans'],['straps','tank'],['rad','carrier'],['memberR','stabilizerR'],['shroud','rad']])link(k,m)
+ for(const [k,m] of [['gearSeals','trans'],['gearSeals','frontDiff'],['neutral','trans'],['straps','tank'],['rad','carrier'],['memberR','stabilizerR'],['shroud','rad']])link(k,m)
  if(c==='gg'){
   for(const [k,m] of [['oilTemp','rearDiff'],['solenoid','coupling'],['pinionSeal','rearDiff'],['transferSeal','transfer'],['rearSeals','rearDiff'],['awdControl','interior']])link(k,m)
  }else link('shift','trans')
@@ -272,6 +417,24 @@ for(const c of ['bk','gg']){
  }
  console.log(c,'intended adjacencies',pairs.size,'separated surfaces in mm',gaps)
  failures+=gaps.length
+ // Check the damper body separately. The upper mounting seat is allowed
+ // to touch the tower, but the moving barrel must clear the floor.
+ for(const key of ['shockRL','shockRR']){
+  const lower=build(c,key,mesh(key).box.max.y-.3)
+  const barrel=measure(lower,mesh('floor'))
+  assert(lower.children.length&&barrel>eps&&Number.isFinite(barrel),c+' '+key+' through wheelhouse')
+  assert(measure(mesh(key),mesh('floor'))<=eps,c+' '+key+' unseated upper mount')
+  console.log(c,key,'barrel to floor mm',barrel.toFixed(3))
+ }
+ // Independent check for separation of service lines. The measured values
+ // describe this static routing only. No clearance standard is inferred.
+ const hydraulicClearances=[['brakePipe1','brakePipe2'],['psPressure','psReturn'],['psPressure','belt'],['psReturn','belt'],['servoLine','cold']]
+ if(c==='bk')hydraulicClearances.push(['psFeed','belt'])
+ for(const [a,b] of hydraulicClearances){
+  const mm=measure(mesh(a),mesh(b))
+  assert(Number.isFinite(mm)&&mm>eps,c+' '+a+'/'+b+' service line interference')
+  if(all||snapshot)console.log(c,'hydraulic clearance mm',a+'/'+b,mm.toFixed(3))
+ }
  const extra=[],near=[]
  const keys=car.map(x=>x.key)
  let broad=0,examined=0
@@ -288,6 +451,21 @@ for(const c of ['bk','gg']){
   }
   else if(mm<2.999999)near.push(key+' '+mm.toFixed(2))
  }
+ if(snapshot||process.argv.includes('--gaps')){
+  for(const [code,key,,,,status,saved] of review.contacts.concat(review.gen1)){
+   if(c!==code)continue
+   const mm=measure(...key.split('/').map(mesh))
+   assert(Number.isFinite(mm)&&mm>=0,c+' '+key+' invalid gap')
+   if(snapshot){
+    const state=mm<=eps?'open':'separated'
+    if(status!==state||!Number.isFinite(saved)||Math.abs(mm-saved)>.001){
+     console.log('Ledger changed',c,key,status,saved,'now',state,mm.toFixed(3))
+     failures++
+    }
+   }
+   if(process.argv.includes('--gaps'))console.log('Gap-mm',c,key,mm.toFixed(3))
+  }
+ }
  const candidates=[...new Set([...extra.filter(investigate),...rescan(c,extra,keys)])]
  console.log(c,'pairs',examined+pairs.size,'additional close candidates',broad,'additional contacts',extra.length,'priority review',candidates.length)
  console.log('Review:',candidates.join(' '))
@@ -298,5 +476,5 @@ for(const c of ['bk','gg']){
   console.log('Additional pairs within 3 mm:',near.join(' '))
  }
 }
-console.log('Static scene screening only. Manual fitment, service limits and motion clearances remain open.')
+console.log('Scene screening only. Manual fitment, service limits and operating clearances remain open.')
 if(failures&&process.argv.includes('--strict'))process.exitCode=1

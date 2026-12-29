@@ -1,5 +1,7 @@
 import {S,parts,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow} from '../bl/kit.js'
-import {relief} from '../bl/relief.js'
+import {gen1Bay} from './gen1-bay.js'
+import {firstHead,chargeCooler,recirculation} from './gen1.js'
+import {gen1Section} from './gen1-section.js'
 
 // The L3 turbo installation is transverse in both cars. These are estimated
 // centre lines between component ports, not shop dimensions or hose lengths.
@@ -26,35 +28,29 @@ export function duct(piece,key,label,section,pts,r,from,to,m=seal,sys='air'){
 function motor(g){
  const {piece,bk}=g
  const x=-.876,z=bk?1.238:1.061
- piece('block','L3 DISI cylinder block','engine','engine')
+ piece('block','Gen 1 · L3 DISI Turbo cylinder block','engine','engine','2,261 cc · transverse direct-injection four.',{generation:1,drawingRows:[3]})
  box(cast,[x,4.884,z],[4.967,1.914,2.716],.323)
  for(let i=0;i<4;i++){
-  cyl(cast,[x+(i-1.5)*1.019,4.141,z+.819],.698,2.749)
-  for(const s of S)box(alloy,[x+(i-1.5)*1.083,4.716,z+(s>0?1.361:.363)],[.117,1.769,.276],.047)
+  cyl(cast,[x+(i-1.5)*1.019,4.141,z+.687],.664,2.749)
+  for(const s of S)box(alloy,[x+(i-1.5)*1.083,4.716,z+(s>0?1.217:.363)],[.117,1.769,.276],.047)
  }
- piece('sump','Oil pan and lower housing','engine','engine')
+ piece('sump','Oil pan and lower housing','engine','lower')
  box(alloy,[x,2.838,z+.543],[5.016,.368,1.875],.153)
  box(cast,[x-.441,2.313,z+.584],[3.896,1.123,2.039],.276)
  for(let i=0;i<9;i++)box(steel,[x-1.957+i*.381,1.763,z+.431],[.078,.087,1.438],.028)
  for(const s of S)for(let j=0;j<9;j++)stud([x-2.26+.569*j,2.635,z+.543+.812*s])
  stud([x+.995,1.751,z+1.021],'y',.131)
- piece('head','Cylinder head and cam cover','engine','engine')
+ piece('head','Cylinder head','engine','head')
  box(alloy,[x,5.993,z],[5.047,1.258,3.241],.224)
- box(steel,[x,6.598,z],[5.262,.098,3.338],.042)
- box(cast,[x,6.788,z],[5.18,.315,3.27],.131)
- for(const s of S){
-  box(cast,[x,6.922,z+.863*s],[4.886,.258,1.066],.123)
-  for(let j=0;j<7;j++)stud([x-2.329+.775*j,6.963,z+1.492*s])
- }
- cyl(black,[-3.255,7.154,z+1.008],.326,.292)
- box(plastic,[-3.255,7.303,z+1.008],[.183,.165,.58],.051)
- tor(yellow,[-2.68,6.947,z+2.136],.174,.048,'z',24)
- line(steel,[[-2.68,6.801,z+2.136],[-2.669,5.784,z+1.86],[-2.632,4.175,z+1.183]],.043)
- piece('belt','Accessory drive','engine','engine')
- const pulleys=[[4.189,1.04,.776],[4.331,2.872,.568],[6.007,2.482,.572],[6.243,.421,.643],[4.947,-.112,.533]]
+ firstHead(g,duct,x,z)
+ gen1Section(g)
+ gen1Bay(g,duct)
+ piece('belt','Accessory drive','engine','engine','',{drawingRows:[1]})
+ const pulleys=[[4.269,.894,.776],[4.331,2.872,.568],[6.007,2.482,.572],[6.243,.421,.643],[4.816,-.137,.533]]
  const path=[]
  for(const [y,d,r] of pulleys){
-  cyl(cast,[-3.624,y,d],r*.893,.856,'x')
+  cyl(cast,[-3.743,y,d],r*.871,.489,'x')
+  if(d===.894)cyl(steel,[-3.428,y,d],.211,.394,'x')
   cyl(black,[-4.006,y,d],r,.219,'x')
   tor(steel,[-4.123,y,d],r*.817,.046,'x')
   stud([-4.133,y,d],'x',.152)
@@ -65,7 +61,7 @@ function motor(g){
   }
  }
  for(const shift of [-.061,0,.061])line(black,path.map(([x,y,z])=>[x+shift,y,z]),.047,88,true)
- piece('manifold','Intake manifold and runners','air','intake')
+ piece('manifold','Intake manifold and runners','air','intake','',{drawingRows:[bk?16:8]})
  for(let j=0;j<4;j++){
   const u=x+(j-1.5)*1.043
   line(cast,[[u,5.871,z+1.439],[u,5.878,z+2.112],[u,5.499,z+2.687],[u,4.751,z+2.763],[u,4.38,z+2.172]],.328,26,false,19)
@@ -74,7 +70,7 @@ function motor(g){
  }
  cyl(alloy,[x+.236,4.311,z+2.52],.612,4.285,'x')
  for(const s of S)cyl(cast,[x+.236+2.116*s,4.311,z+2.52],.688,.139,'x')
- piece('tb','Electronic throttle body','air','intake')
+ piece('tb','Electronic throttle body','air','intake','',{drawingRows:[bk?13:6]})
  const tb=[2.414,4.311,z+2.52]
  cyl(cast,[1.933,tb[1],tb[2]],.494,1.045,'x',32)
  for(const x of [1.553,2.267,2.369])tor(chrome,[x,tb[1],tb[2]],.496,.036,'x')
@@ -83,12 +79,24 @@ function motor(g){
  piece('hotManifold','Exhaust manifold','exhaust','exhaust','',{drawingRows:[bk?13:11]})
  for(let j=0;j<4;j++){
   const u=x+(j-1.5)*1.04
-  line(hot,[[u,5.945,z-1.479],[u,5.88,-.891],[mix(u,-.873,.51),5.518,-1.061],[-.873,5.257,-1.361]],.239,26,false,12)
+  line(hot,[[u,5.945,z-1.479],[u,5.88,-.891],[mix(u,-.873,.703),5.698,-1.038],[-.873,5.257,-1.361]],.239,26,false,12)
  }
- piece('snail','Turbocharger and wastegate actuator','air','turbo')
+ piece('snail','Turbocharger and wastegate actuator','air','intake','',{drawingRows:[bk?18:10]})
  const p=[-.879,5.052,-1.623],q=[.158,5.052,-1.623]
  for(const [a,m] of [[p,hot],[q,alloy]]){
   tor(m,a,.602,.293,'x')
+  // Cast volute, flange rib and split-housing bolts.
+  grid(m,68,16,(u,v)=>{
+   const f=u*tau-.977,r=.222+.084*u
+   return [a[0]+r*sin(tau*v),a[1]+(.595+r*cos(tau*v))*cos(f),a[2]+(.595+r*cos(tau*v))*sin(f)]
+  })
+  for(const s of S){
+   tor(steel,[a[0]+s*.269,a[1],a[2]],.592,.027,'x')
+   for(let i=0;i<8;i++){
+    const t=i*pi*.25
+    cyl(steel,[a[0]+s*.282,a[1]+.556*cos(t),a[2]+.556*sin(t)],.059,.088,'x',6)
+   }
+  }
   cyl(m,a,.579,.655,'x',36,.441)
   tor(steel,[a[0]+.327,...a.slice(1)],.442,.059,'x')
  }
@@ -96,26 +104,31 @@ function motor(g){
  cyl(cast,[.624,5.052,-1.623],.381,.465,'x')
  cyl(alloy,[-.699,5.892,-2.191],.222,.634,'x')
  rod(steel,[-.961,5.893,-2.191],[-1.413,5.457,-1.804],.045)
- piece('cooler','Top-mounted charge air cooler','air','intercooler')
  const cx=bk?-.703:-.83,cz=bk?.925:.692
- box(steel,[cx,7.537,cz],[3.345,.645,3.48],.099)
- for(let j=0;j<27;j++)box(alloy,[cx,7.871,cz+1.519-j*.117],[3.157,.051,.046])
- for(let j=0;j<46;j++)box(cast,[cx+1.511-j*.067,7.855,cz],[.015,.033,3.099])
- for(const s of S){
-  box(cast,[cx+1.812*s,7.528,cz],[.53,.76,3.482],.188)
-  box(black,[cx+1.869*s,7.897,cz],[.712,.157,3.895],.071)
-  box(plastic,[cx,7.932,cz+1.771*s],[4.398,.251,.481],.084)
-  for(const k of S)stud([cx+s*1.93,8.069,cz+k*1.76])
- }
- relief(ivory,'MZR 2.3 DISI TURBO',[cx,8.066,cz+1.77],.174,2.589,'y',.009)
+ chargeCooler(g,cx,cz)
  duct(piece,'boost','Compressor outlet hose','turbo',[[.149,5.63,-1.945],[.139,6.453,-1.95],[.394,7.269,-1.666],[.909,7.491,-1.432],[cx+1.781,7.496,cz-1.694]],.277,'snail','cooler')
- duct(piece,'cold','Charge pipe to throttle','intake',[[cx+2.042,7.462,cz+1.172],[1.985,7.462,cz+1.172],[2.645,6.991,cz+1.153],[2.802,6.155,cz+1.941],[2.91,4.888,tb[2]],[2.841,4.35,tb[2]],tb],.352,'cooler','tb')
+ duct(piece,'cold','Charge pipe to throttle','intake',[[cx+2.042,7.423,cz+1.172],[1.985,7.474,cz+1.172],[2.739,7.017,cz+1.331],[2.802,6.155,cz+1.941],[2.91,4.888,tb[2]],[2.841,4.35,tb[2]],tb],.352,'cooler','tb')
  const u=bk?4.732:4.864,w=bk?3.674:3.978
  piece('airbox','Filter housing and intake snorkel','air','turbo')
  box(plastic,[u,5.311,w],[2.475,1.966,2.152],.215)
  box(black,[u,6.166,w],[2.592,.217,2.237],.094)
- box(plastic,[u,6.508,w],[2.526,.591,2.189],.248)
- for(let j=0;j<9;j++)box(seal,[u-.966+j*.24,6.824,w],[.074,.096,1.667],.039)
+ // Folded intake lids. The GG outlet is offset inboard, the BK has a peaked crown.
+ const lid=(a,b,d=0)=>{
+  const X=a*2-1,Z=b*2-1
+  const crest=bk?Math.max(Math.abs(X-.133*Z),Math.abs(Z*.888)):Math.max(Math.abs(X*.872),Math.abs(Z),-.47*X+.18*Z)
+  return [u+1.247*X,6.255+.925*(1-Math.min(1,crest)**(bk?1.12:3))+.305*(1-b)-.128*X+d,w+1.076*Z]
+ }
+ grid(plastic,42,42,(a,b)=>lid(a,b))
+ for(const e of [0,1]){
+  for(const flip of [false,true]){
+   const edge=t=>flip?lid(t,e):lid(e,t)
+   grid(plastic,24,3,(t,v)=>{const p=edge(t);p[1]=mix(p[1],6.168,v);return p})
+   line(seal,sample(28,edge),.019,38)
+  }
+ }
+ for(let j=0;j<9;j++)box(black,[u+1.235,5.602,w-.87+j*.217],[.092,1.063,.051],.019)
+ if(!bk)for(const s of S)line(seal,sample(28,t=>lid(.5+s*.311,t,.013)),.026,42)
+ else line(seal,sample(19,t=>lid(.5+.0665*(2*t-1),t,.013)),.018,22)
  for(const s of S)box(chrome,[u+.781*s,6.224,w+1.106],[.146,.377,.096],.046)
  box(black,[u,5.949,w+1.512],[1.606,.677,1.134],.156)
  box(plastic,[u,5.967,w+2.039],[1.926,.808,.237],.097)
@@ -123,6 +136,7 @@ function motor(g){
  duct(piece,'suction','Air cleaner to compressor','turbo',[[u,6.302,w-.986],[u,6.303,w-1.689],[u-.298,6.53,.729],[3.227,6.604,-.419],[2.167,6.192,-1.443],[1.494,5.066,-1.625],[.833,5.052,-1.623]],.369,'airbox','snail')
  for(let j=0;j<10;j++)tor(black,[u,6.294,w-1.32-j*.074],.363,.041)
  box(black,[u,6.735,w-1.579],[.463,.232,.367],.049)
+ recirculation(g,duct,cx,cz)
  return p
 }
 
@@ -204,9 +218,9 @@ function emissions({piece,bk}){
  identify('heat','Exhaust manifold heat shield',bk?6:7)
  grid(galv,50,24,(u,v)=>{
   const x=(u-.5)*4.624
-  return [x-.876,6.518-.124*x*x-.634*v**3+.012*cos(23*tau*u),z-.115-v*(1.028-.166*x*x)]
+  return [x-.876,6.593-.046*x*x-.275*v**3+.012*cos(23*tau*u),z-.115-v*(1.028-.166*x*x)]
  })
- for(const x of [-2.547,-.165,.745])stud([x,6.51-.124*(x+.876)**2,z-.223])
+ for(const x of [-2.547,-.165,.745])stud([x,6.593-.046*(x+.876)**2,z-.223])
  for(const [front,o,row] of [[true,[-1.599,5.027,-1.978],9],[false,[bk?-.502:-1.273,2.051,-4.922],4]]){
   identify(front?'preSensor':'postSensor',front?'Front oxygen sensor':'Rear oxygen sensor',row)
   const a=t=>[o[0]-.976*t,o[1]+.217*t,o[2]]
