@@ -1,3 +1,4 @@
+import {linkModel} from './model-picker.js'
 import {motionUI} from './motion.js'
 import {coolingUI} from './cool-view.js'
 import {bareIds} from './bodybook.js'
@@ -46,6 +47,8 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    $('brand').textContent=other?parts[mode+'MPS'].name:'2013 Mazda 3 MPS BL'
    $('modelHome').textContent=other?'Back to BL':'Whole car'
    $('familyName').textContent=other?(mode==='bk'?'BK · Hatchback':'GG · Sedan')+'  /  Exterior study':''
+   const previous=document.body.dataset.preset
+   if(!other&&(previous==='bk'||previous==='gg')&&location.hash==='#'+previous)linkModel('bl')
    document.body.dataset.preset=mode;slot.scrollLeft=0
  }
  function addPins(){

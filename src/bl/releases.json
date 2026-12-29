@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.2.0",
+    "date": "2026-12-29",
+    "title": "Choose a Mazda from the top bar",
+    "changes": [
+      "Open Model to switch directly between the Mazda 3 MPS BL, Mazda 3 MPS BK and Mazda 6 MPS GG. The check mark shows the current car.",
+      "Open BL settings in the same menu to change paint and intake options. BK and GG show the exterior only.",
+      "Reload or share the page to reopen the selected model."
+    ]
+  },
+  {
     "version": "0.1.1",
     "date": "2026-12-29",
     "title": "Visible release history",

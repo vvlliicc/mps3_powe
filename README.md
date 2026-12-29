@@ -2,13 +2,13 @@
 
 [Open the garage](https://api.mps.powe.pro/garage/) · [What's new](https://api.mps.powe.pro/garage/#updates) · [Manual checks](https://api.mps.powe.pro/garage/#audit) · [Version manifest](https://api.mps.powe.pro/garage/version.json)
 
-Explore a 2013 Mazdaspeed3 / Mazda 3 MPS BL with the 2.3 DISI Turbo and six-speed manual transaxle. Rotate the model, hide parts, follow a circuit or search by part name, OEM number and PCM pin. Open the version badge to see the date, changes and corresponding GitHub tag.
+Explore a 2013 Mazdaspeed3 / Mazda 3 MPS BL with the 2.3 DISI Turbo and six-speed manual transaxle. Rotate the model, hide parts, follow a circuit or search by part name, OEM number and PCM pin. Use **Model** in the top bar to switch between Mazda 3 BL, Mazda 3 BK and Mazda 6 GG. The check mark shows the active vehicle. **Model → BL settings** opens the paint and intake options. Model selection updates the URL so the same vehicle opens on refresh. Open the version badge to see the date, changes and corresponding GitHub tag.
 
 ## Views
 
 | Vehicle | Start here | Scope |
 | --- | --- | --- |
-| Mazda 3 MPS BL | [Front](https://api.mps.powe.pro/garage/#front) · [Fender](https://api.mps.powe.pro/garage/#wing) · [Rear](https://api.mps.powe.pro/garage/#back) | Body, cabin, running gear and service views |
+| Mazda 3 MPS BL | [BL](https://api.mps.powe.pro/garage/#bl) · [Front](https://api.mps.powe.pro/garage/#front) · [Fender](https://api.mps.powe.pro/garage/#wing) · [Rear](https://api.mps.powe.pro/garage/#back) | Body, cabin, running gear and service views |
 | Mazda 3 MPS BK | [Hatchback](https://api.mps.powe.pro/garage/#bk) | Exterior study |
 | Mazda 6 MPS GG | [Sedan](https://api.mps.powe.pro/garage/#gg) | Exterior study |
 

@@ -28,6 +28,15 @@ assert(html.includes('<meta name="garage-version" content="'+version+'">'))
 assert(html.includes('<html lang="en"'))
 assert(!/[\u0400-\u04FF]/.test(html),'Untranslated content')
 assert(!/(?:\bJM[1Z][A-HJ-NPR-Z\d]{14}\b|BEGIN (?:OPENSSH|RSA) PRIVATE KEY|\/Users\/|libfile_|\bAGM\b)/.test(html),'Check public content')
+const pickerSource=es.buildSync({entryPoints:['src/bl/model-picker.js'],bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text
+const picker={};Function('module',pickerSource)(picker)
+const {currentModel,modelChoices,modelPreset}=picker.exports
+assert.deepEqual(modelChoices.map(c=>c.code),['bl','bk','gg'])
+assert.deepEqual(modelChoices.map(c=>modelPreset(c.code)),['car','bk','gg'])
+for(const c of modelChoices)assert.equal(currentModel(modelPreset(c.code)),c.code)
+for(const mode of ['mechanism','bay','cooling','wiring','study'])assert.equal(currentModel(mode),'bl')
+assert.throws(()=>modelPreset('unknown'))
+assert(html.includes('aria-controls="modelPicker">Model</button>')&&html.includes('id="configureBL"'))
 const moduleBody=html.split('<script type="module">')[1].split('</script>')[0]
 // Exercise the actual browser import order up to the release button initialization.
 const vm=require('node:vm')

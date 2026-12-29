@@ -5,10 +5,15 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="bl/atlas.css">
 </head><body data-mode="home">
-<div id="bar"><button id="brand"></button><div id="sections" role="navigation" aria-label="Sections"><button data-section="jobs">Jobs</button><button data-section="car">BL model</button><button data-section="wiring">Wiring</button><button data-section="cars">Garage</button></div>
+<div id="bar"><button id="brand"></button><div id="sections" role="navigation" aria-label="Sections"><button data-section="jobs">Jobs</button><button id="chooseModel" data-section="car" aria-expanded="false" aria-controls="modelPicker">Model</button><button data-section="wiring">Wiring</button><button data-section="cars">Garage</button></div>
 <button id="release" aria-haspopup="dialog" title="What's new">Updates</button>
 <button id="join">Manual</button>
 <label id="find"><input id="search" type="search" placeholder="Part, job or pin" aria-label="Part, job or pin" autocomplete="off"><kbd>/</kbd></label></div>
+<div id="modelPicker" role="group" aria-labelledby="pickerTitle" hidden>
+  <div class="pickerTitle" id="pickerTitle">Choose a model</div>
+  <div class="modelOptions"></div>
+  <div class="modelSettings"><button id="configureBL" type="button">BL settings<span>Body color &amp; intake</span></button></div>
+</div>
 <div id="side" hidden><header><button id="up" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg><span id="upText"></span></button><h1 id="title"></h1><p id="sub"><span id="stage"></span><span id="count" aria-live="polite"></span></p><i id="far"></i></header>
 <section id="sheet" aria-label="Jobs and steps"></section></div>
 <dialog id="updates" aria-labelledby="updateTitle"><header><h2 id="updateTitle">What's new</h2><button id="closeUpdates" aria-label="Close updates">×</button></header>

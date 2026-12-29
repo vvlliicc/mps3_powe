@@ -188,3 +188,24 @@ body:is([data-preset=bk],[data-preset=gg],[data-preset=record]) #quick{display:n
 @media(min-width:1200px) and (max-width:1450px){#bar{gap:15px}#find{width:220px}}
 @media(max-width:700px){#bar #brand{max-width:53%}#bar #release{margin-left:auto}}
 @media(max-width:380px){#bar #brand{max-width:62%;font-size:14px}}
+
+/* Model switcher in the main navigation. */
+#chooseModel::after{content:"";display:inline-block;margin:0 0 3px 9px;width:6px;height:6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+#bar #sections #chooseModel[aria-expanded=true]{background:var(--over);border-bottom-color:#ffcf39}
+#chooseModel[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+#modelPicker{position:fixed;z-index:1000;width:min(338px,calc(100vw - 16px));padding:7px;overflow:auto;overscroll-behavior:contain;background:#1c2224;color:#f2f6f6;border-radius:11px;border:1px solid #566163;box-shadow:0 16px 52px #090d0f88,0 3px 10px #0c101044}
+#modelPicker .pickerTitle{margin:7px 10px 8px;letter-spacing:.1em;text-transform:uppercase;color:#b4bfc0;font-size:12px;font-weight:700}
+#modelPicker button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:11px 10px;border:1px solid transparent;border-radius:6px;min-height:46px;line-height:1.25}
+#modelPicker button:hover{background:#343d40}
+#modelPicker button:focus-visible{outline:2px solid #8ecbdc;outline-offset:-2px}
+#modelPicker button[aria-pressed=true]{background:#313a3d;border-color:#606e70}
+#modelPicker strong{display:block;font-size:17px;font-weight:700}
+#modelPicker small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:#bfcacc}
+#modelPicker .modelOptions button>svg:first-child{width:75px;flex:none}
+#modelPicker .selectedMark{width:20px;flex:none;margin-left:auto;color:#ffcf39;visibility:hidden}
+#modelPicker button[aria-pressed=true] .selectedMark{visibility:visible}
+#modelPicker .modelSettings{border-top:1px solid #40494b;margin-top:6px;padding-top:5px}
+#configureBL{justify-content:space-between;font-size:15px}
+#configureBL span{font-size:14px;color:#bfcacc;font-weight:500}
+#configureBL span::after{content:"›";display:inline-block;margin-left:9px;color:#fff;font-size:19px;line-height:12px}
+@media(max-width:365px){#modelPicker button{gap:9px;padding-inline:7px}#modelPicker .modelOptions button>svg:first-child{width:58px}#modelPicker small{font-size:13px}#modelPicker strong{font-size:16px}#chooseModel::after{margin-left:6px}}
