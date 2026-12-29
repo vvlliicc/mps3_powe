@@ -333,7 +333,7 @@ for(const c of ['bk','gg']){
   else contacts.push(key)
  }
  const mandatory={
-  lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion','rad'],
+  lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion',c==='gg'?'fillerNeck':'rad'],
   tbFeed:['tb','neck'],tbReturn:['tb','tbBypass'],tbBypass:['thermostat','tbReturn'],
   boost:['snail','cooler'],cold:['cooler','tb'],suction:['airbox','snail'],
   pressureLine:['pumpHP','rail'],batteryLead:['battery','relay'],
@@ -343,6 +343,22 @@ for(const c of ['bk','gg']){
   psPressure:['psPump','rack'],psReturn:['rack','psBottle'],...(c==='bk'?{psFeed:['psBottle','psPump']}:{})
  }
  for(const [key,ends] of Object.entries(mandatory))assert.deepEqual(parts[c+'_'+key]?.connects,ends,c+' '+key+' topology')
+ if(c==='gg'){
+  const targets={
+   batteryEarth:['battery','aprons'],engineFeed:['bulkhead','coilLoom'],
+   injectorSpine:['engineFeed','fuelSensor'],mafLead:['relay','maf'],
+   throttleLead:['injectorSpine','tb'],dscLoom:['bulkhead','dsc'],
+   fanHarness:['dscLoom','fanMotor0'],fanBridge:['fanMotor0','fanMotor1'],
+   heaterFeed:['heaterPorts','head'],heaterReturn:['heaterPorts','block'],
+   acLow:['acPorts','acCompressor'],acHigh:['acCompressor','condenser'],acLiquid:['condenser','acPorts']
+  }
+  for(let i=1;i<=4;i++)targets['injectorTail'+i]=['injectorSpine','injector'+i]
+  for(const [key,pair] of Object.entries(targets))assert.deepEqual(parts['gg_'+key]?.connects,pair,'GG '+key+' endpoints')
+  for(const [key,row] of Object.entries({acPorts:3,heaterPorts:3,acCompressor:5,condenser:6,heaterFeed:7,heaterReturn:7,acLow:8,acHigh:8,acLiquid:8}))validate(key,'hvac',row)
+  assert(mesh('dsc').box.min.z>mesh('aprons').box.min.z && mesh('dsc').box.min.z>2.5 && mesh('dsc').box.max.x<mesh('psBottle').box.min.x,'GG DSC belongs beside the washer filler')
+  assert(mesh('expansion').box.min.z>mesh('manifold').box.max.z && mesh('expansion').box.min.x>mesh('psBottle').box.max.x,'GG bottle belongs inboard and ahead of the manifold')
+  assert(mesh('battery').box.getSize(v()).z>mesh('battery').box.getSize(v()).x,'GG battery is longitudinal')
+ }
  const ports=[]
  // Keep the two pressure line regions disjoint on both the master and DSC.
  for(const i of [0,1]){
@@ -354,7 +370,7 @@ for(const c of ['bk','gg']){
   for(const [i,m] of x.connects.entries()){
    link(x.key,m)
    const port=new T.Vector3(...x.ends[i])
-   const reach=/^brakePipe[12]$/.test(x.key)?.08:x.system==='hydraulics'?.24:1.2
+   const reach=/^brakePipe[12]$/.test(x.key)?.08:x.bayBranch||x.system==='hvac'?.15:x.system==='hydraulics'?.24:1.2
    const mm=measure(mesh(x.key),mesh(m),Infinity,port,reach)
    ports.push({from:x.key,to:m,port:i+1,gapMm:Number.isFinite(mm)?Number(mm.toFixed(4)):'no local face',open:mm>eps})
   }
@@ -379,7 +395,20 @@ for(const c of ['bk','gg']){
  assert(corner>eps&&corner<30,c+' wing crown must clear the screen and wiper base')
  console.log(c,'wing crown to screen group, mm',corner.toFixed(3))
  link('bulkhead','servo')
- link('bulkhead','dsc')
+ if(c==='gg'){
+  link('dscMount','dsc')
+  link('dscMount','aprons')
+  link('fillerNeck','rad')
+  link('maf','suction')
+  link('rhMount','camCover')
+  link('rhMount','aprons')
+  link('acCompressor','belt')
+  link('condenser','carrier')
+  link('bulkhead','heaterPorts')
+  link('bulkhead','acPorts')
+  link('batteryBar','battery')
+  link('batteryBar','aprons')
+ }else link('bulkhead','dsc')
  link('master','servo')
  link('psPump','belt')
  if(c==='gg')link('psBottle','psPump')

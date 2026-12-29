@@ -33,12 +33,12 @@ export function firstHead(g,duct,x,z){
  }
  box(aluminium,[-3.146,6.859,z],[.607,.389,2.889],.181)
  piece('filler','Oil filler and cap','engine','lubrication')
- const cap=[-3.192,7.151,z+.907]
- cyl(aluminium,[cap[0],6.997,cap[2]],.29,.224)
+ const cap=[bk?-3.192:-3.586,bk?7.151:7.311,z+(bk?.907:-.987)]
+ cyl(aluminium,[cap[0],bk?6.997:7.104,cap[2]],.29,bk?.224:.303)
  cyl(black,cap,.312,.194)
  for(let j=0;j<18;j++)cyl(black,[cap[0]+.303*cos(j*tau/18),cap[1],cap[2]+.303*sin(j*tau/18)],.029,.161,'y',8)
- tor(seal,[cap[0],7.252,cap[2]],.226,.017,'y')
- line(yellow,[[-.16,-.071],[.04,-.071],[.153,-.113],[.066,.049],[.007,.085],[-.097,.085],[-.16,-.071]].map(([a,b])=>[cap[0]+a,7.262,cap[2]+b]),.013,20)
+ tor(seal,[cap[0],cap[1]+.101,cap[2]],.226,.017,'y')
+ line(yellow,[[-.16,-.071],[.04,-.071],[.153,-.113],[.066,.049],[.007,.085],[-.097,.085],[-.16,-.071]].map(([a,b])=>[cap[0]+a,cap[1]+.111,cap[2]+b]),.013,20)
  piece('dipstick','Oil dipstick and guide tube','engine','lubrication')
  tor(yellow,[-2.819,6.83,z+2.066],.158,.043,'z',30)
  cyl(yellow,[-2.819,6.61,z+2.066],.086,.184)
@@ -115,6 +115,7 @@ export function chargeCooler({piece,bk},cx,cz){
   for(const d of S)box(alloy,[cx+1.851*s,7.331,cz+d*1.641],[.447,.152,.437],.03)
  }
  piece('icCover','Gen 1 intercooler cover and grille','air','intake','Two front retainers and a mesh guard.',{drawingRows:bk?[8]:[]})
+ if(!bk)return ggCover(cx,cz)
  const o=[cx,8.013,cz],wing=[cx,8.171,cz-2.033]
  for(const s of S){
   box(cover,[cx+1.884*s,8.034,cz-.129],[.738,.219,4.979],.147)
@@ -161,4 +162,42 @@ export function recirculation({piece,bk},duct,cx,cz){
  duct(piece,'wgReturn','Solenoid to inlet hose','turbo',[[1.229,5.981,-1.799],[1.312,6.052,-1.628],[1.608,5.899,-1.622],[1.911,5.967,-1.504]],.032,'wgSolenoid','suction')
  duct(piece,'actuatorLine','Wastegate actuator hose','turbo',[[-.447,5.93,-2.263],[-.271,6.098,-2.34],[.466,6.145,-2.284],[.791,6.054,-2.192],[.913,6.027,-2.008]],.034,'snail','wgSolenoid')
  duct(piece,'breather','Cam cover to inlet breather','intake',[[1.346,6.778,-.278],[1.538,6.912,-.324],[2.052,6.997,-.437],[2.52,6.693,-.78],[2.783,6.398,-.864]],.068,'camCover','suction')
+}
+
+// GG air guide. The skirt extends over the manifold with two recessed
+// retainers in the forward lip. The cooler core stays independently selectable.
+function ggCover(cx,cz){
+ const rim=mat(0x262728,.08,.59)
+
+ for(const s of S){
+  box(cover,[cx+1.992*s,8.079,.97],[.888,.146,6.389],.107)
+  box(lip,[cx+2.344*s,7.739,s>0?.026:1.283],[.153,.557,s>0?1.809:5.141],.069)
+  box(cover,[cx+2.277*s,7.551,3.352],[.23,.735,1.474],.114)
+  box(rim,[cx,7.497,s<0?-1.247:3.975],[s<0?2.682:4.391,.552,.172],.086)
+ }
+ box(cover,[cx,7.993,-1.585],[4.737,.306,1.324],.141)
+ box(cover,[cx,7.961,3.201],[4.83,.368,1.979],.168)
+ box(rim,[cx,7.539,4.008],[4.702,.715,.242],.119)
+ box(lip,[cx,7.159,3.944],[4.76,.124,.418],.052)
+ box(rim,[cx,7.88,-2.317],[4.217,.258,.406],.122)
+ groove(lip,[cx,7.947,.946],4.84,6.462,.312,.046,-.014)
+ groove(rim,[cx,8.124,.948],4.662,6.259,.269,.034,.015)
+ groove(cover,[cx,8.015,cz],3.294,3.207,.189,.077,.094)
+ groove(lip,[cx,8.013,cz],3.14,3.039,.144,.042,.062)
+ for(let i=-8;i<=8;i++)for(let j=-6;j<=6;j++){
+  const x=cx+i*.181,z=cz+(j+(i%2===0?.5:0))*.221
+  const p=k=>[x+.122*cos(k*pi/3),8.058,z+.128*sin(k*pi/3)]
+  for(let k=0;k<3;k++)rod(cover,p(k),p(k+1),.023,7)
+ }
+ for(const s of S){
+  const x=cx+s*1.807
+  cyl(rim,[x,8.156,3.283],.215,.117,'y',32,.244)
+  tor(lip,[x,8.219,3.283],.159,.051,'y',28)
+  fasten([x,8.224,3.283],zinc,'y',.084)
+ }
+ wingMark(chrome,[cx,8.154,-1.582],.889)
+ relief(ivory,'MZR 2.3 DISI TURBO',[cx,8.151,3.365],.184,2.718,'y',.011)
+ box(cover,[cx+3.157,7.993,2.357],[1.397,.151,3.606],.112)
+ box(rim,[cx+3.157,7.791,3.631],[1.397,.253,1.062],.122)
+ groove(lip,[cx+3.157,7.995,2.357],1.385,3.598,.136,.023,-.041)
 }

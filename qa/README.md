@@ -1,4 +1,4 @@
-# Technical review · v0.3.1
+# Technical review · v0.3.2
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -6,9 +6,9 @@
 | --- | ---: | ---: | --- | --- |
 | 2007 Mazdaspeed3 · BK | 184 | 155 | [58 route ends, 155 adjacent pairs](FIT.md) · 67 additional contacts open | Open |
 | 2013 Mazdaspeed3 · BL | 683 | 495 | [98 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
-| 2006 Mazdaspeed6 · GG | 208 | 179 | [72 route ends, 182 adjacent pairs](FIT.md) · 78 additional contacts open | Open |
+| 2006 Mazdaspeed6 · GG | 234 | 205 | [106 route ends, 227 adjacent pairs](FIT.md) · 78 additional contacts open | Open |
 
-One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,075 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
+One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,101 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
 
 ## Review the evidence
 

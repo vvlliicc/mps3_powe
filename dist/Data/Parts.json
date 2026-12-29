@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -13269,7 +13269,7 @@
     {
       "id": "gg_battery",
       "name": "Battery and tray · GG",
-      "description": "Battery and alternator. Shape and location are estimates.",
+      "description": "Long axis fore and aft. The hold-down runs out to the apron. Battery and alternator. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "charge",
       "system": "electrics",
@@ -13281,41 +13281,25 @@
       "status": "Grouped drawing reference"
     },
     {
+      "id": "gg_batteryBar",
+      "name": "Battery hold-down and mounting stud · GG",
+      "description": "Battery and alternator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "charge",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
       "id": "gg_relay",
       "name": "Engine bay fuse and relay box · GG",
-      "description": "Fuel pump relay shown by circuit location only. Fuel system. Shape and location are estimates.",
+      "description": "The outer cover sits between the apron and air cleaner. Internal fuses are not mapped. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
-      "status": "Workshop section reference"
-    },
-    {
-      "id": "gg_batteryLead",
-      "name": "Battery positive feed · GG",
-      "description": "Approximate path between the two assemblies. Battery and alternator. Shape and location are estimates.",
-      "vehicle": "gg",
-      "section": "charge",
-      "system": "electrics",
-      "connects": [
-        "battery",
-        "relay"
-      ],
-      "ends": [
-        [
-          3.3529999999999998,
-          7.702,
-          -1.923
-        ],
-        [
-          5.526999999999999,
-          7.221,
-          1.905
-        ]
-      ],
-      "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
       "status": "Workshop section reference"
     },
     {
@@ -13344,6 +13328,563 @@
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_batteryLead",
+      "name": "Positive terminal to fuse box · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Battery and alternator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "charge",
+      "system": "electrics",
+      "connects": [
+        "battery",
+        "relay"
+      ],
+      "ends": [
+        [
+          3.697,
+          7.708,
+          -1.361
+        ],
+        [
+          4.896,
+          7.119,
+          1.866
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_batteryEarth",
+      "name": "Battery earth to inner wing · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "wiring",
+      "system": "electrics",
+      "connects": [
+        "battery",
+        "aprons"
+      ],
+      "ends": [
+        [
+          3.444,
+          7.708,
+          -3.109
+        ],
+        [
+          5.807,
+          7.034,
+          -2.625
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_engineFeed",
+      "name": "Engine loom at the firewall · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "wiring",
+      "system": "electrics",
+      "connects": [
+        "bulkhead",
+        "coilLoom"
+      ],
+      "ends": [
+        [
+          1.115,
+          7.21,
+          -3.707
+        ],
+        [
+          2.413,
+          7.152,
+          0.458
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injectorSpine",
+      "name": "Injector harness across the fuel rail · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "connects": [
+        "engineFeed",
+        "fuelSensor"
+      ],
+      "ends": [
+        [
+          2.466,
+          7.276,
+          0.253
+        ],
+        [
+          -3.143,
+          6.432,
+          3.013
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injectorTail1",
+      "name": "Injector connector 1 · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "connects": [
+        "injectorSpine",
+        "injector1"
+      ],
+      "ends": [
+        [
+          -2.4044999999999996,
+          6.862,
+          3.212
+        ],
+        [
+          -2.4044999999999996,
+          6.542,
+          3.02
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injectorTail2",
+      "name": "Injector connector 2 · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "connects": [
+        "injectorSpine",
+        "injector2"
+      ],
+      "ends": [
+        [
+          -1.3855,
+          6.862,
+          3.212
+        ],
+        [
+          -1.3855,
+          6.542,
+          3.02
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injectorTail3",
+      "name": "Injector connector 3 · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "connects": [
+        "injectorSpine",
+        "injector3"
+      ],
+      "ends": [
+        [
+          -0.36650000000000005,
+          6.862,
+          3.212
+        ],
+        [
+          -0.36650000000000005,
+          6.542,
+          3.02
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_injectorTail4",
+      "name": "Injector connector 4 · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fuel",
+      "system": "electrics",
+      "connects": [
+        "injectorSpine",
+        "injector4"
+      ],
+      "ends": [
+        [
+          0.6524999999999997,
+          6.862,
+          3.212
+        ],
+        [
+          0.6524999999999997,
+          6.542,
+          3.02
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_mafLead",
+      "name": "MAF sensor connector and loom · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "turbo",
+      "system": "electrics",
+      "connects": [
+        "relay",
+        "maf"
+      ],
+      "ends": [
+        [
+          4.915,
+          7.093,
+          2.635
+        ],
+        [
+          4.495,
+          7.21,
+          3.124
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_throttleLead",
+      "name": "Electronic throttle branch · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Intake manifold. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "intake",
+      "system": "electrics",
+      "connects": [
+        "injectorSpine",
+        "tb"
+      ],
+      "ends": [
+        [
+          1.012,
+          6.862,
+          3.209
+        ],
+        [
+          1.645,
+          5.177,
+          3.763
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_dscLoom",
+      "name": "DSC plug and right apron loom · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "absHydraulic",
+      "system": "electrics",
+      "connects": [
+        "bulkhead",
+        "dsc"
+      ],
+      "ends": [
+        [
+          -5.956,
+          7.487,
+          -3.643
+        ],
+        [
+          -6.022,
+          6.476,
+          4.432
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_fanHarness",
+      "name": "Radiator fan harness · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Dual cooling fans. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fan",
+      "system": "electrics",
+      "connects": [
+        "dscLoom",
+        "fanMotor0"
+      ],
+      "ends": [
+        [
+          -6.138,
+          6.902,
+          4.034
+        ],
+        [
+          -2.333,
+          4.607,
+          6.728
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_fanBridge",
+      "name": "Second fan motor branch · GG",
+      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Dual cooling fans. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fan",
+      "system": "electrics",
+      "connects": [
+        "fanMotor0",
+        "fanMotor1"
+      ],
+      "ends": [
+        [
+          -2.163,
+          4.286,
+          6.714
+        ],
+        [
+          2.178,
+          4.273,
+          6.716
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_acCompressor",
+      "name": "A/C compressor and clutch · GG",
+      "description": "Clutch aligned to the front accessory pulley. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_condenser",
+      "name": "A/C condenser and receiver · GG",
+      "description": "The condenser sits ahead of the radiator. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        6
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_acPorts",
+      "name": "Evaporator line connections · GG",
+      "description": "Connection block at the bulkhead. The cabin unit is outside this section. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_heaterPorts",
+      "name": "Heater matrix connections · GG",
+      "description": "Hose stubs at the bulkhead. Heater core and air ducts remain outside the section. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_heaterFeed",
+      "name": "Heater hose · head side · GG",
+      "description": "Estimated path in the engine bay. Junctions and clearances require confirmation. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        7
+      ],
+      "connects": [
+        "heaterPorts",
+        "head"
+      ],
+      "ends": [
+        [
+          -2.429,
+          6.216,
+          -3.366
+        ],
+        [
+          -3.272,
+          6.194,
+          -0.477
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_heaterReturn",
+      "name": "Heater hose · engine return side · GG",
+      "description": "Estimated path in the engine bay. Junctions and clearances require confirmation. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        7
+      ],
+      "connects": [
+        "heaterPorts",
+        "block"
+      ],
+      "ends": [
+        [
+          -2.074,
+          6.216,
+          -3.366
+        ],
+        [
+          -3.009,
+          5.152,
+          -0.21
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_acLow",
+      "name": "A/C suction line and insulated hose · GG",
+      "description": "Estimated path in the engine bay. Junctions and clearances require confirmation. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        8
+      ],
+      "connects": [
+        "acPorts",
+        "acCompressor"
+      ],
+      "ends": [
+        [
+          -3.782,
+          6.477,
+          -3.361
+        ],
+        [
+          -3.428,
+          4.477,
+          3.37
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_acHigh",
+      "name": "A/C discharge line to condenser · GG",
+      "description": "Estimated path in the engine bay. Junctions and clearances require confirmation. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        8
+      ],
+      "connects": [
+        "acCompressor",
+        "condenser"
+      ],
+      "ends": [
+        [
+          -3.273,
+          4.295,
+          3.351
+        ],
+        [
+          -4.137,
+          4.161,
+          8.021
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_acLiquid",
+      "name": "A/C liquid line to evaporator · GG",
+      "description": "Estimated path in the engine bay. Junctions and clearances require confirmation. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        8
+      ],
+      "connects": [
+        "condenser",
+        "acPorts"
+      ],
+      "ends": [
+        [
+          -4.155,
+          5.077,
+          8.022
+        ],
+        [
+          -3.444,
+          6.477,
+          -3.35
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
       "status": "Grouped drawing reference"
     },
     {
@@ -13421,7 +13962,7 @@
     {
       "id": "gg_dsc",
       "name": "DSC hydraulic unit and control module · GG",
-      "description": "Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "Front right beside the washer neck. Four wheel circuits are exposed at the block only. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -13433,9 +13974,24 @@
       "status": "Grouped drawing reference"
     },
     {
+      "id": "gg_dscMount",
+      "name": "DSC carrier, studs and nuts · GG",
+      "description": "Side bracket against the right apron. DSC hydraulic unit. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "absHydraulic",
+      "system": "hydraulics",
+      "drawingRows": [
+        3,
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
+      "status": "Grouped drawing reference"
+    },
+    {
       "id": "gg_brakePipe1",
       "name": "Master cylinder to DSC · 1 · GG",
-      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "Modeled feed to the hydraulic unit. Pipe bends and individual port assignments require confirmation. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -13453,9 +14009,9 @@
           -2.805
         ],
         [
-          -4.519,
-          6.813,
-          -2.446
+          -5.146,
+          6.711,
+          3.7359999999999998
         ]
       ],
       "group": "body",
@@ -13465,7 +14021,7 @@
     {
       "id": "gg_brakePipe2",
       "name": "Master cylinder to DSC · 2 · GG",
-      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "Modeled feed to the hydraulic unit. Pipe bends and individual port assignments require confirmation. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -13483,9 +14039,9 @@
           -2.5250000000000004
         ],
         [
-          -4.694,
-          6.813,
-          -2.446
+          -5.491,
+          6.711,
+          3.7359999999999998
         ]
       ],
       "group": "body",
@@ -13778,9 +14334,9 @@
       ],
       "ends": [
         [
-          4.864,
-          6.302,
-          2.992
+          4.814,
+          6.768,
+          3.95
         ],
         [
           0.833,
@@ -13790,6 +14346,28 @@
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_maf",
+      "name": "Mass airflow sensor and housing · GG",
+      "description": "Mounted at the air cleaner outlet before the ribbed inlet boot. Intake air system and turbocharger. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "turbo",
+      "system": "air",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_rhMount",
+      "name": "Right engine mount and bracket · GG",
+      "description": "Illustrated location on the timing cover side. Rubber isolation and bolt centres remain approximate. Engine installation. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "mount",
+      "system": "engine",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Procedures/Engine%20Mounting%2FDismounting%20%20L3%20With%20TC/Installation/",
       "status": "Workshop section reference"
     },
     {
@@ -14560,7 +15138,7 @@
           2.947
         ],
         [
-          0.009,
+          0.318,
           6.108,
           7.321000000000001
         ]
@@ -14598,8 +15176,19 @@
     },
     {
       "id": "gg_expansion",
-      "name": "Coolant reservoir · GG",
-      "description": "Bottle contour and mount are estimates. Radiator. Shape and location are estimates.",
+      "name": "Coolant recovery reservoir · GG",
+      "description": "Front centre behind the upper tie bar. Owner book, page 8-11. Radiator. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "radiator",
+      "system": "cooling",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_fillerNeck",
+      "name": "Radiator filler neck and pressure cap · GG",
+      "description": "Separate from the reservoir cap. Owner book, page 8-11. Radiator. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "radiator",
       "system": "cooling",
@@ -14609,25 +15198,25 @@
     },
     {
       "id": "gg_ventHose",
-      "name": "Radiator to reservoir hose · GG",
-      "description": "Approximate path between the two assemblies. Radiator. Shape and location are estimates.",
+      "name": "Radiator overflow to recovery reservoir · GG",
+      "description": "Estimated run between the neck and the bottle. Radiator. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "radiator",
       "system": "cooling",
       "connects": [
         "expansion",
-        "rad"
+        "fillerNeck"
       ],
       "ends": [
         [
-          -5.746,
-          6.641,
-          4.927
+          -0.722,
+          6.692,
+          6.066
         ],
         [
-          -4.532,
-          6.192,
-          7.362
+          1.046,
+          6.926,
+          6.315
         ]
       ],
       "group": "body",

@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id)
 const views={
  overview:['3/4',[.888,.295,1],.724],
  bay:['Engine bay',[-.278,1,.706],1.024],
+ wiring:['Bay wiring',[.06,1,.711],.774],
+ hvac:['A/C & heater',[-.276,.827,1],.72],
  engine:['Gen 1',[.446,.784,1],.78],
  core:['Intercooler off',[.383,.931,.721],.663],
  internals:['Internals',[-.466,.336,1],.574],
@@ -18,7 +20,10 @@ const views={
  hydraulics:['Hydraulics',[.344,1,.956],.739],
  suspension:['Suspension',[.673,.439,1],.737]
 }
-export const validFamilyView=key=>Object.hasOwn(views,key)
+const ggOnly=new Set(['wiring','hvac'])
+export const validFamilyView=(key,car)=>Object.hasOwn(views,key)&&(!ggOnly.has(key)||car==='gg')
+const routeView=(key,p)=>key==='wiring'?p.bayBranch||p.key==='coilLoom':p.system==='hvac'
+const bayAngle=[.001,1,.556]
 
 export function familyControls({parts,set,get,openPart}){
  let car='',active='',frame=0,angleDeg=0
@@ -28,6 +33,26 @@ export function familyControls({parts,set,get,openPart}){
   b.type='button';b.textContent=label;b.dataset.angle=key
   b.onclick=()=>set(car,key)
   nav.append(b)
+ }
+ const routeBox=$('bayRoutes'),choice=$('routeChoice'),inspect=$('routeInspect')
+ function traceRoute(){
+  const ids=visible(car,active)
+  const id=choice.value,p=parts[id],selected=id?[id,...(p.connects||[]).map(k=>car+'_'+k)]:ids.filter(k=>routeView(active,parts[k]))
+  const [,angle,zoom]=views[active]
+  inspect.hidden=!id
+  $('routeNote').textContent=id?p.connects.map(k=>parts[car+'_'+k].name.replace(' · GG','')).join(' ↔ ')+' · Illustrative':
+   active==='wiring'?'Display colours only · Pin assignments unverified':'Estimated line paths · Cabin internals omitted'
+  const focus=id?[id]:selected
+  get().modeBL(ids,focus,angle,id ? .665 : zoom,selected,true)
+ }
+ choice.onchange=traceRoute
+ inspect.onclick=()=>{if(choice.value)openPart(choice.value)}
+ function routes(ids){
+  const keys=ids.filter(k=>routeView(active,parts[k])&&parts[k].connects)
+  choice.replaceChildren(new Option(active==='wiring'?'All bay branches':'All A/C and heater lines',''))
+  for(const k of keys)choice.add(new Option(parts[k].name.replace(' · GG',''),k))
+  routeBox.hidden=false
+  traceRoute()
  }
  const section=$('genControls'),play=$('genPlay'),angle=$('genAngle')
  const position=deg=>{
@@ -43,6 +68,7 @@ export function familyControls({parts,set,get,openPart}){
  }
  function leave(){
   stop()
+  routeBox.hidden=true
   if(!section.hidden){get().moveCrank(gen1Pose(car,0));get().moveCrank([])}
   section.hidden=true
  }
@@ -85,6 +111,10 @@ export function familyControls({parts,set,get,openPart}){
    link('Mazda specifications',spec.specification)
    link('Mazda press photo',car==='gg'?'https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html':'https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html')
    link('Workshop index',source(car))
+   if(car==='gg'){
+    link('Mazda engine bay · owner’s manual 8-11','https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263')
+    link('Mazda engine bay · stock photo','https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg')
+   }
    add('h3','Technical review in progress')
    add('p','The geometry test measures axles, tyre diameter, track, brake discs and the body envelope. It also checks the drive layout. A link to a drawing identifies the assembly. It does not confirm dimensions, exact routing or fitment.')
    add('p','The links below use the US Mazdaspeed manual. Dimensions use European Mazda literature. The cutaway shows crank and cam rotation with stationary valves and chain. Hose paths, wire locations, internal clearances and VIN-specific fitment remain under review. BL procedures are available only with the BL selected.')
@@ -104,7 +134,7 @@ export function familyControls({parts,set,get,openPart}){
    const p=parts[id],button=add('button',p.name)
    button.onclick=()=>{
     dialog.close()
-    if(!visible(car,active).includes(id))set(car,p.sectionOnly?'internals':powerUnit(p)?'engine':p.system==='bay'?'bay':'overview')
+    if(!visible(car,active).includes(id))set(car,p.sectionOnly?'internals':p.bayBranch?'wiring':p.system==='hvac'?'hvac':powerUnit(p)?'engine':['bay','electrics'].includes(p.system)?'bay':'overview')
     openPart(id)
    }
   }
@@ -116,12 +146,12 @@ export function familyControls({parts,set,get,openPart}){
  dialog.addEventListener('keydown',e=>e.stopPropagation())
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
  const powerUnit=p=>['engine','air','fuelRail','ignition'].includes(p.system)||['hotManifold','heat','manifoldGasket','neck','thermostat','tbFeed','tbReturn','tbBypass','psPump'].includes(p.key)
- const removed=new Set(['icCover','cooler','boost','cold','bypass','recirc','vacuum','airbox','suction','breather','wgReturn','heat'])
+ const removed=new Set(['icCover','cooler','boost','cold','bypass','recirc','vacuum','airbox','suction','maf','breather','wgReturn','heat'])
  function visible(code,view){
   return familyIds(parts,code,p=>view==='internals'?p.sectionOnly:
    p.sectionOnly?false:
-   view==='bay'?p.key!=='hood':
-   view==='engine'?powerUnit(p)||['psPump','psBottle','psFeed'].includes(p.key):
+   (view==='bay'||ggOnly.has(view))?p.key!=='hood':
+   view==='engine'?powerUnit(p)||['acCompressor'].includes(p.key)||['psPump','psBottle','psFeed'].includes(p.key):
    view==='core'?powerUnit(p)&&!removed.has(p.key):
    view==='cooling'?p.system==='cooling'||['head','tb','block'].includes(p.key):
    view==='exhaust'?p.system==='exhaust'||p.key==='snail':
@@ -133,14 +163,19 @@ export function familyControls({parts,set,get,openPart}){
  function show(code,key){
   leave()
   car=code
-  active=validFamilyView(key)?key:'overview'
+  active=validFamilyView(key,car)?key:'overview'
   const f=vehicles[code],ids=visible(code,active),[,angle,zoom]=views[active]
   $('familyName').textContent=f.year+'  /  Gen 1   ·   '+f.drive+'  ·  '+f.gear+'   ›'
-  for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.angle===active))
+  for(const b of nav.children){
+   b.hidden=!validFamilyView(b.dataset.angle,car)
+   b.setAttribute('aria-pressed',String(b.dataset.angle===active))
+  }
   const hash='#'+car+(active==='overview'?'':'-'+active)
   if(location.hash!==hash)try{history.replaceState(history.state,'',hash)}catch{}
   const focus=active==='bay'?['aprons','upperPanel','bulkhead','icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
-  get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,angle,zoom,null,true,active==='bay')
+  const photo=active==='bay'
+  if(ggOnly.has(active))routes(ids)
+  else get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:angle,zoom,null,true,photo&&car)
   const current=nav.querySelector('[aria-pressed=true]')
   nav.scrollLeft=current.offsetLeft+current.offsetWidth/2-nav.clientWidth/2
   if(active==='internals'){section.hidden=false;position(26)}

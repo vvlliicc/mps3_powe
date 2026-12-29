@@ -212,7 +212,7 @@ body:is([data-preset=bk],[data-preset=gg],[data-preset=record]) #quick{display:n
 
 /* Model-specific controls are kept out of BL jobs, wiring and search. */
 #familyViews{display:none}
-body:is([data-preset=bk],[data-preset=gg]) :is(#bar #find,#presets,#sections [data-section=jobs],#sections [data-section=wiring]){display:none!important}
+body:is([data-preset=bk],[data-preset=gg]) :is(#bar #find,#presets,#sections [data-section=jobs]),body[data-preset=bk] #sections [data-section=wiring]{display:none!important}
 body:is([data-preset=bk],[data-preset=gg]) #familyName{z-index:4;cursor:pointer;font-size:14px}
 body:is([data-preset=bk],[data-preset=gg]) #familyName:hover{color:#ffcf39}
 body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyViews{display:flex;position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 232px);overflow:auto;padding:4px;border:1px solid #d7e1e029;border-radius:9px;background:#151c1df5;gap:2px}
@@ -254,3 +254,14 @@ body[data-part] #familyName{display:none!important}
 #familyViews{scrollbar-width:thin;scrollbar-color:#87959866 transparent}
 @media(max-width:760px){#genControls:not([hidden]){bottom:126px}}
 @media(min-width:1024px) and (max-width:1310px){#familyViews button{padding-inline:8px;font-size:13px}}
+
+/* The GG loom and HVAC views have their own endpoints, separate from BL. */
+#familyViews button[hidden],#bayRoutes[hidden],#bayRoutes button[hidden],body[data-part] #bayRoutes{display:none!important}
+#bayRoutes{position:absolute;right:16px;top:14px;z-index:5;width:min(340px,46%);padding:10px 12px;border-radius:9px;border:1px solid #ffffff20;background:#151c1df5;box-shadow:0 6px 24px #0002;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;color:#f5f7f6}
+#bayRoutes select,#bayRoutes button{line-height:1.4;font-family:inherit;font-size:14px;font-weight:600;background:#2c3435;color:inherit;min-width:0;border:1px solid #ffffff24;border-radius:5px;padding:7px;cursor:pointer}
+#bayRoutes button{background:#ffcf39;color:#171c20}
+#bayRoutes small{grid-column:1/-1;color:#c1c9cb;font-size:12px;line-height:1.35}
+@media(max-width:740px){
+ #bayRoutes{right:12px;left:12px;width:auto;top:10px}
+ body:has(#bayRoutes:not([hidden])) #familyName{display:none!important}
+}

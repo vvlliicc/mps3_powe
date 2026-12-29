@@ -4,7 +4,7 @@
 
 [![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-**Preview v0.3.1** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+**Preview v0.3.2** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
 
 ## Pick a chassis
 
@@ -22,12 +22,17 @@ The two hatchbacks use separate body geometry. BK has a single rear exhaust outl
 
 | [BK · open the bonnet](https://api.mps.powe.pro/garage/#bk-bay) | [GG · open the bonnet](https://api.mps.powe.pro/garage/#gg-bay) |
 | --- | --- |
-| [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay with the exposed battery](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
+| [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay, offline render from the 0.3.2 geometry](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
 | [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#bk-core) · [Hydraulics](https://api.mps.powe.pro/garage/#bk-hydraulics) | [Engine](https://api.mps.powe.pro/garage/#gg-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#gg-core) · [Hydraulics](https://api.mps.powe.pro/garage/#gg-hydraulics) |
 | [![BK crankshaft, rods, pistons and camshafts](docs/images/bk-internals.jpg)](https://api.mps.powe.pro/garage/#bk-internals) | [![GG intake, intercooler and steering pump tank](docs/images/gg-engine.jpg)](https://api.mps.powe.pro/garage/#gg-engine) |
 | [Rotate the BK crankshaft](https://api.mps.powe.pro/garage/#bk-internals) | [Rotate the GG crankshaft](https://api.mps.powe.pro/garage/#gg-internals) |
 
 The Gen 1 cutaway shows a complete 720° crank cycle. The rods, pistons and cams move. The valves and chain hold their illustrated position. Each BK and GG GLB has two scenes. The first opens on the assembled car. Select **Gen 1 · rotating assembly** in a multi-scene glTF viewer to play the cutaway. [The export test](qa/glb-section.cjs) checks all 721 poses against crank throw and rod geometry.
+
+In the [GG engine bay](https://api.mps.powe.pro/garage/#gg-bay), look for the pressure cap beside the coolant reservoir and the hydraulic unit next to the washer neck. Compare the [factory photograph](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg) and [Mazda owner’s manual, page 8-11](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263).
+
+- [Bay wiring](https://api.mps.powe.pro/garage/#gg-wiring) highlights the modeled branches. Choose one to see both endpoints. The colours are a visual guide. Connector pins remain unconfirmed.
+- [A/C & heater](https://api.mps.powe.pro/garage/#gg-hvac) shows the compressor, condenser, refrigerant lines and heater hoses up to the bulkhead. The cabin unit is represented by its connections only.
 
 The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. **Hydraulics** follows both master cylinder feeds to the DSC unit. The remaining wheel circuits and routing details are under review.
 
@@ -61,7 +66,7 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 
 | Scope | Evidence for this preview |
 | --- | --- |
-| BK and GG | [Static fit](qa/FIT.md) covers 130 modeled route ends and 337 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 189 are now separated and 145 remain open. |
+| BK and GG | [Static fit](qa/FIT.md) covers 164 modeled route ends and 382 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 189 are now separated and 145 remain open. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
 | BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 155 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
 | BL installation | [Static fit](qa/BL.md) covers 98 ends of 49 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
@@ -102,9 +107,9 @@ python3 verify-esi.py /path/to/mazdabl-esi.zip --check
 
 Use one semantic version for the package, in-app history, Git tag and website. Each tagged build has a matching [version.json](version.json) containing the version, release date, tag and SHA-256 of index.html. The live page checks this small file every three minutes while visible and on returning to the tab. Users decide when to reload. The **Check for updates** button checks immediately.
 
-1. Run `npm run release:prepare -- 0.3.1 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
+1. Run `npm run release:prepare -- 0.3.2 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.1 -m "Garage v0.3.1"`. Push the branch and that tag together with `git push --atomic origin main v0.3.1`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.2 -m "Garage v0.3.2"`. Push the branch and that tag together with `git push --atomic origin main v0.3.2`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 
@@ -114,6 +119,6 @@ GitHub Actions runs checks on pushes and pull requests. Production deployment us
 
 The interface adapts [Garage by iprotsiuk and contributors](https://github.com/iprotsiuk/garage). See [credits and license notices](src/THIRD-PARTY.md) for assets and dependencies.
 
-Mazda published vehicle references for the [2006 Axela / Mazda3](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 Mazdaspeed3](https://news.mazdausa.com/vehicles-2013-mazdapeed3) and [Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html). The gallery shows captures of the WebGL viewer.
+Mazda published vehicle references for the [2006 Axela / Mazda3](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 Mazdaspeed3](https://news.mazdausa.com/vehicles-2013-mazdapeed3) and [Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html). The gallery pairs captures of the WebGL viewer with an offline render of the updated GG engine bay. Lighting in the browser will differ.
 
 The BL references include the [2013 Mazda owner's manual](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf), [Mazda Canada specifications](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf) and a [Mazda ESI mirror](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). BK and GG use the [Mazda 3 MPS UK brochure](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda 6 MPS specifications](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17).

@@ -57,6 +57,11 @@
  <input id="genAngle" type="range" aria-label="Crankshaft angle in degrees" min="0" max="720" step="1" value="26"/>
  <output id="genDegree" for="genAngle">26°</output>
 </div>
+<div id="bayRoutes" hidden>
+ <select id="routeChoice" aria-label="Highlight a Mazda6 engine bay route"></select>
+ <button type="button" id="routeInspect">Inspect</button>
+ <small id="routeNote"></small>
+</div>
 <nav id="familyViews" aria-label="Vehicle views"></nav>
 <dialog id="familyManual" aria-labelledby="familyHeading"><article>
 <header><h2 id="familyHeading"></h2><button id="familyClose" aria-label="Close workshop manual">×</button></header>

@@ -1,3 +1,4 @@
+import {ggBottle} from './gg-bay.js'
 import {S,tau,sin,cos,grid,cyl,rod,line,box,tor,steel,alloy,seal,black,plastic,ivory} from '../bl/kit.js'
 import {duct} from './powertrain.js'
 export function coolingCircuit({piece,F,bk}){
@@ -5,7 +6,10 @@ export function coolingCircuit({piece,F,bk}){
  const fan=(key,label,number)=>piece(key,label,'cooling',fanPage,'',{drawingRows:[bk?2:number]})
  fan('shroud','Cooling fan carrier',6)
  for(const s of S){
-  box(black,[0,4.439+s*2.024,fanZ],[10.479,.183,.532],.058)
+  // Leave an opening for the GG filler neck in the upper fan carrier.
+  if(!bk&&s>0){
+   for(const [l,h] of [[-5.2395,.982],[1.42,5.2395]])box(black,[(l+h)/2,6.463,fanZ],[h-l,.183,.532],.058)
+  }else box(black,[0,4.439+s*2.024,fanZ],[10.479,.183,.532],.058)
   box(black,[s*5.044,4.439,fanZ],[.291,4.21,.531],.058)
  }
  const fans=bk?[1.727]:[-2.326,2.326]
@@ -76,10 +80,12 @@ export function coolingCircuit({piece,F,bk}){
   }
   line(material,route,radius,46,false,16)
  }
- D('upperHose','Upper radiator hose',[upper,[1.506,6.112,upper[2]+.375],[1.275,6.208,4.708],[.664,6.159,z-1.487],[.009,6.108,z-1.045],[.009,6.108,z-.616],[.009,6.108,z-.162]],.155,'neck','rad',bk?'radiator':'fan')
+ const radX=bk?.009:.318
+ D('upperHose','Upper radiator hose',[upper,[1.506,6.112,upper[2]+.375],[1.275,6.208,4.708],[.664,6.159,z-1.487],[radX,6.108,z-1.045],[radX,6.108,z-.616],[radX,6.108,z-.162]],.155,'neck','rad',bk?'radiator':'fan')
  D('lowerHose','Lower radiator hose',[lower,[-2.933,3.349,lower[2]+.361],[-3.275,3.327,4.305],[-3.681,2.868,z-1.408],[-3.815,2.75,z-1.13],[-3.815,2.75,z-.701],[-3.815,2.75,z-.111]],.169,'thermostat','rad')
- piece('expansion','Coolant reservoir','cooling',bk?'bottle':'radiator','Bottle contour and mount are estimates.')
- const x=bk?-5.177:-5.746
+ if(!bk)return ggBottle({piece})
+ piece('expansion','Coolant reservoir','cooling','bottle','Bottle contour and mount are estimates.')
+ const x=-5.177
  box(ivory,[x,6.296,4.145],[1.567,1.337,1.626],.274)
  box(ivory,[x,6.396,4.145],[1.601,.097,1.693],.043)
  cyl(black,[x,7.05,4.066],.329,.269)

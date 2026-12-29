@@ -691,7 +691,7 @@ const toggleModels = initModelPicker({
   trigger: $('chooseModel'), panel: $('modelPicker'), select: chooseModel,
   settings: () => { linkModel('bl'); openFitted() }
 })
-const sections = { jobs: openJobs, car: toggleModels, wiring: openWiring, cars: openCars }; if (shown !== cars[0]) document.title = shown.name; for (const b of $('sections').children) b.onclick = sections[b.dataset.section];
+const sections = { jobs: openJobs, car: toggleModels, wiring: ()=>document.body.dataset.preset==='gg'?chooseModel('gg','wiring'):openWiring(), cars: openCars }; if (shown !== cars[0]) document.title = shown.name; for (const b of $('sections').children) b.onclick = sections[b.dataset.section];
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = e.target.matches?.('input:not([type=checkbox]):not([type=radio]),textarea');
   if (['bk','gg'].includes(document.body.dataset.preset) && !typing) {
@@ -765,7 +765,7 @@ try {
 
 function partRecord(id,p){
  if(p.vehicle){
-  const basis=p.drawingRows?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'
+  const basis=p.drawingRows?.length?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'
   return el('div',{className:'partRef'},el('strong',{textContent:basis}),
    el('small',{textContent:'Technical review open. Exact geometry, routing and OEM fitment are unconfirmed.'}))
  }

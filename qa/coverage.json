@@ -1862,7 +1862,7 @@
   "gg": {
     "bySystem": {
       "air": {
-        "total": 17,
+        "total": 18,
         "withoutWorkshopLink": []
       },
       "axles": {
@@ -1887,7 +1887,7 @@
         ]
       },
       "cooling": {
-        "total": 15,
+        "total": 16,
         "withoutWorkshopLink": []
       },
       "drive": {
@@ -1895,11 +1895,11 @@
         "withoutWorkshopLink": []
       },
       "electrics": {
-        "total": 3,
+        "total": 16,
         "withoutWorkshopLink": []
       },
       "engine": {
-        "total": 9,
+        "total": 10,
         "withoutWorkshopLink": []
       },
       "exhaust": {
@@ -1918,8 +1918,12 @@
         "total": 3,
         "withoutWorkshopLink": []
       },
+      "hvac": {
+        "total": 9,
+        "withoutWorkshopLink": []
+      },
       "hydraulics": {
-        "total": 10,
+        "total": 11,
         "withoutWorkshopLink": []
       },
       "ignition": {
@@ -1982,9 +1986,7 @@
       "awdRoute",
       "cooling",
       "crank",
-      "hvac",
       "intercooler",
-      "mount",
       "pistons"
     ],
     "gearboxSpecReviewQueue": [
@@ -1992,15 +1994,15 @@
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%20A26MX-R/",
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%2C%20A26MX-R/"
     ],
-    "groups": 208,
+    "groups": 234,
     "index": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
     "indexEntries": {
       "entries": 3023,
-      "linked": 40,
-      "unlinked": 2983
+      "linked": 42,
+      "unlinked": 2981
     },
     "indexPathsSha256": "9d8342daae899d49b74d2907220a2452d34935ace21d8439a3c86a6c66a63f91",
-    "linkedGroups": 179,
+    "linkedGroups": 205,
     "nonLinkFolders": 751,
     "perChapter": {
       "A L L  Diagnostic Trouble Codes ( DTC )": {
@@ -2045,13 +2047,13 @@
       },
       "Engine, Cooling and Exhaust": {
         "entries": 252,
-        "linked": 12,
-        "unlinked": 240
+        "linked": 13,
+        "unlinked": 239
       },
       "Heating and Air Conditioning": {
         "entries": 97,
-        "linked": 0,
-        "unlinked": 97
+        "linked": 1,
+        "unlinked": 96
       },
       "Instrument Panel, Gauges and Warning Indicators": {
         "entries": 66,
@@ -2145,11 +2147,15 @@
         "groups": [
           "gg_brakePipe1",
           "gg_brakePipe2",
-          "gg_dsc"
+          "gg_dsc",
+          "gg_dscLoom",
+          "gg_dscMount"
         ],
         "modelRowNumbers": [
           2,
-          4
+          3,
+          4,
+          5
         ],
         "relation": "descendant"
       },
@@ -2253,6 +2259,7 @@
         "groups": [
           "gg_alternator",
           "gg_battery",
+          "gg_batteryBar",
           "gg_batteryLead"
         ],
         "modelRowNumbers": [
@@ -2334,6 +2341,8 @@
         "groups": [
           "gg_fan0",
           "gg_fan1",
+          "gg_fanBridge",
+          "gg_fanHarness",
           "gg_fanMotor0",
           "gg_fanMotor1",
           "gg_shroud",
@@ -2392,6 +2401,11 @@
           "gg_injector2",
           "gg_injector3",
           "gg_injector4",
+          "gg_injectorSpine",
+          "gg_injectorTail1",
+          "gg_injectorTail2",
+          "gg_injectorTail3",
+          "gg_injectorTail4",
           "gg_rail",
           "gg_relay"
         ],
@@ -2426,8 +2440,24 @@
         "relation": "direct"
       },
       "hvac": {
-        "groups": [],
-        "modelRowNumbers": [],
+        "groups": [
+          "gg_acCompressor",
+          "gg_acHigh",
+          "gg_acLiquid",
+          "gg_acLow",
+          "gg_acPorts",
+          "gg_condenser",
+          "gg_heaterFeed",
+          "gg_heaterPorts",
+          "gg_heaterReturn"
+        ],
+        "modelRowNumbers": [
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
         "relation": "direct"
       },
       "ignition": {
@@ -2462,6 +2492,7 @@
           "gg_tbBypass",
           "gg_tbFeed",
           "gg_tbReturn",
+          "gg_throttleLead",
           "gg_vacuum",
           "gg_wgSolenoid"
         ],
@@ -2530,7 +2561,9 @@
         "relation": "direct"
       },
       "mount": {
-        "groups": [],
+        "groups": [
+          "gg_rhMount"
+        ],
         "modelRowNumbers": [],
         "relation": "direct"
       },
@@ -2562,6 +2595,7 @@
       "radiator": {
         "groups": [
           "gg_expansion",
+          "gg_fillerNeck",
           "gg_lowerHose",
           "gg_rad",
           "gg_ventHose"
@@ -2680,6 +2714,8 @@
           "gg_actuatorLine",
           "gg_airbox",
           "gg_boost",
+          "gg_maf",
+          "gg_mafLead",
           "gg_suction",
           "gg_wgReturn",
           "gg_wgSource"
@@ -2697,7 +2733,9 @@
       },
       "wiring": {
         "groups": [
-          "gg_bulkhead"
+          "gg_batteryEarth",
+          "gg_bulkhead",
+          "gg_engineFeed"
         ],
         "modelRowNumbers": [],
         "relation": "descendant"
@@ -2741,5 +2779,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

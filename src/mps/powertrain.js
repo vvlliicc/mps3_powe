@@ -1,4 +1,5 @@
 import {S,parts,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow} from '../bl/kit.js'
+import {ggInduction,ggTrim,ggMount} from './gg-bay.js'
 import {gen1Bay} from './gen1-bay.js'
 import {firstHead,chargeCooler,recirculation} from './gen1.js'
 import {gen1Section} from './gen1-section.js'
@@ -112,30 +113,34 @@ function motor(g){
  piece('airbox','Filter housing and intake snorkel','air','turbo')
  box(plastic,[u,5.311,w],[2.475,1.966,2.152],.215)
  box(black,[u,6.166,w],[2.592,.217,2.237],.094)
- // Folded intake lids. The GG outlet is offset inboard, the BK has a peaked crown.
- const lid=(a,b,d=0)=>{
-  const X=a*2-1,Z=b*2-1
-  const crest=bk?Math.max(Math.abs(X-.133*Z),Math.abs(Z*.888)):Math.max(Math.abs(X*.872),Math.abs(Z),-.47*X+.18*Z)
-  return [u+1.247*X,6.255+.925*(1-Math.min(1,crest)**(bk?1.12:3))+.305*(1-b)-.128*X+d,w+1.076*Z]
- }
- grid(plastic,42,42,(a,b)=>lid(a,b))
- for(const e of [0,1]){
-  for(const flip of [false,true]){
-   const edge=t=>flip?lid(t,e):lid(e,t)
-   grid(plastic,24,3,(t,v)=>{const p=edge(t);p[1]=mix(p[1],6.168,v);return p})
-   line(seal,sample(28,edge),.019,38)
+ if(!bk){
+  ggInduction(g,duct,u,w)
+  ggTrim(g);ggMount(g)
+ }else{
+  // The BK lid has a peaked crown.
+  const lid=(a,b,d=0)=>{
+   const X=a*2-1,Z=b*2-1
+   const crest=Math.max(Math.abs(X-.133*Z),Math.abs(Z*.888))
+   return [u+1.247*X,6.255+.925*(1-Math.min(1,crest)**1.12)+.305*(1-b)-.128*X+d,w+1.076*Z]
   }
+  grid(plastic,42,42,(a,b)=>lid(a,b))
+  for(const e of [0,1]){
+   for(const flip of [false,true]){
+    const edge=t=>flip?lid(t,e):lid(e,t)
+    grid(plastic,24,3,(t,v)=>{const p=edge(t);p[1]=mix(p[1],6.168,v);return p})
+    line(seal,sample(28,edge),.019,38)
+   }
+  }
+  for(let j=0;j<9;j++)box(black,[u+1.235,5.602,w-.87+j*.217],[.092,1.063,.051],.019)
+  line(seal,sample(19,t=>lid(.5+.0665*(2*t-1),t,.013)),.018,22)
+  for(const s of S)box(chrome,[u+.781*s,6.224,w+1.106],[.146,.377,.096],.046)
+  box(black,[u,5.949,w+1.512],[1.606,.677,1.134],.156)
+  box(plastic,[u,5.967,w+2.039],[1.926,.808,.237],.097)
+  box(black,[u,5.967,w+2.147],[1.709,.56,.092],.035)
+  duct(piece,'suction','Air cleaner to compressor','turbo',[[u,6.302,w-.986],[u,6.303,w-1.689],[u-.298,6.53,.729],[3.227,6.604,-.419],[2.167,6.192,-1.443],[1.494,5.066,-1.625],[.833,5.052,-1.623]],.369,'airbox','snail')
+  for(let j=0;j<10;j++)tor(black,[u,6.294,w-1.32-j*.074],.363,.041)
+  box(black,[u,6.735,w-1.579],[.463,.232,.367],.049)
  }
- for(let j=0;j<9;j++)box(black,[u+1.235,5.602,w-.87+j*.217],[.092,1.063,.051],.019)
- if(!bk)for(const s of S)line(seal,sample(28,t=>lid(.5+s*.311,t,.013)),.026,42)
- else line(seal,sample(19,t=>lid(.5+.0665*(2*t-1),t,.013)),.018,22)
- for(const s of S)box(chrome,[u+.781*s,6.224,w+1.106],[.146,.377,.096],.046)
- box(black,[u,5.949,w+1.512],[1.606,.677,1.134],.156)
- box(plastic,[u,5.967,w+2.039],[1.926,.808,.237],.097)
- box(black,[u,5.967,w+2.147],[1.709,.56,.092],.035)
- duct(piece,'suction','Air cleaner to compressor','turbo',[[u,6.302,w-.986],[u,6.303,w-1.689],[u-.298,6.53,.729],[3.227,6.604,-.419],[2.167,6.192,-1.443],[1.494,5.066,-1.625],[.833,5.052,-1.623]],.369,'airbox','snail')
- for(let j=0;j<10;j++)tor(black,[u,6.294,w-1.32-j*.074],.363,.041)
- box(black,[u,6.735,w-1.579],[.463,.232,.367],.049)
  recirculation(g,duct,cx,cz)
  return p
 }

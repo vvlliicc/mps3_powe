@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.2",
+    "manualSignOff": "open",
+    "date": "2026-12-29",
+    "title": "Mazda6 MPS · Engine bay and connections",
+    "changes": [
+      "Compare the GG engine bay with the Mazda photo. The DSC block is by the washer filler. The battery, air guide, air cleaner and cooling caps have revised shapes and positions.",
+      "Open Wiring on the GG to trace a branch to the throttle, injector, MAF, DSC or fan. Display colours identify paths only. Pin assignments are unverified.",
+      "Use A/C & heater to follow five lines between the engine, compressor, condenser and firewall. Port locations and bends are estimates. Technical review remains open."
+    ]
+  },
+  {
     "version": "0.3.1",
     "date": "2026-12-29",
     "title": "Gen 1 under the bonnet",

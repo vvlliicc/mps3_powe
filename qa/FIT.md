@@ -6,23 +6,29 @@ Run `node qa/fit-check.cjs --all` from the repository root for the endpoint tabl
 
 | Static review | BK | GG |
 | --- | ---: | ---: |
-| Groups in assembled scene | 171 | 195 |
+| Groups in assembled scene | 171 | 221 |
 | Groups in separate engine section | 13 | 13 |
-| Distinct assembled group pairs screened | 14,535 | 18,915 |
+| Distinct assembled group pairs screened | 14,535 | 24,310 |
 | Distinct section pairs per sampled position | 78 | 78 |
-| Declared route ends checked locally | 58 | 72 |
-| Expected assembled adjacencies checked | 155 | 182 |
+| Declared route ends checked locally | 58 | 106 |
+| Expected assembled adjacencies checked | 155 | 227 |
 | Front and rear suspension rows mapped | 6 + 9 | 9 + 8 |
 
-The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and 24 mm for the remaining hydraulic and booster routes. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
+The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
 
-The reviewed scene had no separated expected pairs or open route ends in the static scan. The test checks 23 named routes on BK and 22 on GG against independently declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and two GG electrical branches. The endpoint count does not describe every physical line in a car.
+The reviewed scene had no separated expected pairs or open route ends in the static scan. The test checks 23 named routes on BK and 39 on GG against independently declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and two GG electrical branches. The endpoint count does not describe every physical line in a car.
 
 ## Fender crowns and scuttle
 
 The wing crowns now belong to the body. Lifting the bonnet leaves both sides of the engine opening in place. The minimum measured separation from the screen and wiper group is 3.844 mm on BK and 4.012 mm on GG. These are static mesh distances. The 30 mm search window in the regression test is a software bound. Neither value is a factory gap. The BK hood-to-cabin and body-to-bulkhead samples were measured again after the split.
 
-## Follow-up measurements · v0.3.1
+## GG engine compartment · v0.3.2
+
+The [Mazda US overview, page 8-11](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263) shows separate coolant reservoir and pressure caps. Compare the [factory photo](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg) for the battery strap, intake, air guide and position of the DSC block by the right washer filler. The DSC mount check now targets the apron bracket. The BK keeps its own checks.
+
+[HVAC drawing 593118482](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/) identifies the unit, compressor, condenser, heater hoses and refrigerant lines at positions 3, 5, 6, 7 and 8. The two bulkhead connections represent the cabin side. Bends and engine-side junctions are estimates. The route tests cover five HVAC runs and twelve additional wiring runs, with four separate injector legs. The loom is an installation study. Display colours distinguish branches only. They cannot establish a wire colour, pin or electrical continuity.
+
+## Follow-up measurements · v0.3.2
 
 The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. The 97 priority crossings and 92 other pairs now have a positive static distance. The 145 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
 
@@ -37,7 +43,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 67 | 78 | 145 |
 
-The ledger retains the 0.3.0 observation and adds the 0.3.1 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.2 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -54,9 +60,9 @@ The ledger retains the 0.3.0 observation and adds the 0.3.1 status and minimum t
 | Throttle heating hose to bypass vacuum hose | 14.229 | 14.235 |
 | Dipstick guide to cylinder head | 14.446 | 14.446 |
 | Front apron to front tyre, each side | 46.791 | 48.898 |
-| Relay enclosure to apron | 14.456 | 8.927 |
-| Battery group to bulkhead | 1.300 | 24.400 |
-| Brake pipe 1 to brake pipe 2 | 4.003 | 5.141 |
+| Relay enclosure to apron | 14.456 | 22.074 |
+| Battery group to bulkhead | 1.300 | 12.400 |
+| Brake pipe 1 to brake pipe 2 | 4.003 | 6.604 |
 | Steering pressure line to return | 2.050 | 2.045 |
 | Steering pressure line to accessory drive | 15.601 | 15.601 |
 | Steering return to accessory drive | 36.457 | 31.960 |

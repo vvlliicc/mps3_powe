@@ -374,8 +374,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     return [p, p.clone().addScaledVector(z, mid / Math.max(1, k) - d)];
   }
   const place = v => { if(v.photo){
-    const aim=V([-.38,7.49,1.38]), a=camera.aspect, z=V(v.look).normalize()
-    const visible=Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
+    const gg=v.photo==='gg', aim=V(gg?[0,7.23,2.25]:[-.38,7.49,1.38]), a=camera.aspect, z=V(v.look).normalize()
+    const visible=gg?Math.max(11.96,16.05/a):Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
     return [aim.clone().addScaledVector(z,visible/(2*Math.tan(camera.fov*Math.PI/360))),aim]
   }
   if (v.fit) { if (v.fit.length && v.fit.some(k=>nodes[k])) return around(v); v = areas.car.view; } const a = v.flip ? new THREE.Vector3(-v.at[0], v.at[1], v.at[2]) : V(v.at), p = v.flip ? new THREE.Vector3(-v.from[0], v.from[1], v.from[2]) : V(v.from); p.sub(a).multiplyScalar(1.394).add(a); if (v.wide) p.sub(a).multiplyScalar(Math.max(1, 1.3 / camera.aspect)).add(a); return [p, a]; };
@@ -392,10 +392,36 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   function hold(set, k = 1, from) { for (const id in set) { const mat = stance(set[id], id, k, from?.[id]); for (const o of of(id)) pose(o, mat); } }
 
   // light whatever the screen is about: the selected part if there is one, otherwise the step's or job's part
+  // Diagram colours apply only to the dedicated GG traces. Preserve the
+  // original jacket materials in the assembled vehicle and model export.
+  const traceColours={
+    batteryLead:0xfd7759,batteryEarth:0x99b4d7,engineFeed:0xf1bf42,coilLoom:0xf1bf42,
+    injectorSpine:0x57e2ab,throttleLead:0x58bdfb,mafLead:0x58bdfb,dscLoom:0xfb8bd3,
+    fanHarness:0xbb9cff,fanBridge:0xbb9cff,acLow:0x67beff,acHigh:0xff8a56,
+    acLiquid:0x87e89f,heaterFeed:0xf1be47,heaterReturn:0x57d8d5
+  }
+  function traceColour(id){
+    const part=parts[id]
+    if(part?.vehicle!=='gg')return
+    const colour=part.key.startsWith('injectorTail')?0x57e2ab:traceColours[part.key]
+    if(!colour)return
+    for(const m of nodes[id]?.meshes||[]){
+      const base=m.userData.base
+      if(base.metalness>.45&&part.system!=='hvac')continue
+      if(!m.userData.routeColour){
+        const c=m.userData.routeColour=base.clone()
+        c.color.setHex(colour)
+        c.metalness=.13
+        c.emissive.setHex(colour).multiplyScalar(.27)
+      }
+      wear(m,m.userData.routeColour,plain)
+    }
+  }
   function mark() {
     clearLight(); restPose(); arrow.visible = dim.visible = false; settle(); const lead = pre?.id || sel?.id || step?.part || focus?.id;
     for (const id of ghosts) if (id !== lead && id !== sel?.id) ghost(id);
     if (sel) { if (sel.apart) light(step.part); if (!panels.has(lead) || pre || sel.apart) light(lead); if (pre) calmly(sel.id); return; }
+    if(trace && !iso && onlyBL?.has('ggMPS')) trace.forEach(traceColour)
     const id = step?.part || focus?.id; if (id) light(id); if (step?.motion?.out) (step.with || []).forEach(calmly); arrow.visible = step?.motion?.kind === 'turn'; dim.visible = !!step?.measure; t0 = performance.now() / 1000 + .5;
   }
 

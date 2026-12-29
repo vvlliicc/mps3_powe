@@ -1,3 +1,4 @@
+import {ggDSC} from './gg-bay.js'
 import {parts,S,tau,sin,cos,box,cyl,rod,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
 const zinc=mat(0x8d9293,.65,.327),lineMetal=mat(0x686963,.624,.344),poly=mat(0xddd8b1,.01,.398)
 function lid(x,y,z,r,oil=false){
@@ -36,32 +37,35 @@ export function hydraulics({piece,bk,code},duct){
  cyl(ivory,[sx+.062,sy+.909,sz+.912],.221,.155)
  lid(sx+.062,sy+1.009,sz+.912,.261)
  box(black,[sx+.427,sy+.561,sz+.897],[.141,.211,.295],.027)
- part('dsc','DSC hydraulic unit and control module','absHydraulic',bk?[3]:[4],'Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete.')
- const dx=bk?-4.576:-4.957,dz=bk?-2.574:-2.446,dy=bk?6.445:6.362
- box(zinc,[dx,dy,dz],[1.144,.806,.74],.069)
- box(black,[dx,dy,dz-.464],[1.243,.976,.305],.069)
- cyl(steel,[dx,dy,dz+.543],.365,.467,'z',32)
- cyl(black,[dx,dy,dz+.767],.311,.048,'z',32)
- for(const s of S){
-  box(steel,[dx+s*.558,dy-.531,dz],[.186,.298,.866],.037)
-  bolt([dx+s*.558,dy-.367,dz+.352])
- }
- // The rear legs return to the bulkhead below the brake pipes.
- for(const s of S){
-  const x=dx+s*.558,h=dy-.558
-  box(zinc,[x,h,(dz+rear)/2+.108],[.182,.095,dz-rear+.027],.039)
-  box(steel,[x,h+.071,rear+.145],[.266,.373,.131],.046)
-  cyl(alloy,[x,h+.14,rear+.207],.083,.089,'z',6)
- }
- for(let n=0;n<6;n++){
-  const x=dx+.438-n*.175
-  cyl(steel,[x,dy+.442,dz],.071,.128,'y',6)
-  cyl(black,[x,dy+.506,dz],.031,.006)
- }
- for(let j=0;j<2;j++){
-  const x=dx+.438-j*.175,y=6.779+j*.127,z=sz+.719+j*.28,d=rear+.429+j*.112
-  hose('brakePipe'+(j+1),'Master cylinder to DSC · '+(j+1),'absHydraulic',
-    [[sx-.143,sy,z],[sx-.354,sy,z],[1.188,sy-.073,z],[.835,y,d],[.188,y,d],[-2.845,y,d],[x,y+.274,d],[x,y+.279,dz],[x,dy+.451,dz]],.021,'master','dsc',[2],lineMetal)
+ if(!bk)ggDSC({piece})
+ else{
+  part('dsc','DSC hydraulic unit and control module','absHydraulic',[3],'Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete.')
+  const dx=-4.576,dz=-2.574,dy=6.445
+  box(zinc,[dx,dy,dz],[1.144,.806,.74],.069)
+  box(black,[dx,dy,dz-.464],[1.243,.976,.305],.069)
+  cyl(steel,[dx,dy,dz+.543],.365,.467,'z',32)
+  cyl(black,[dx,dy,dz+.767],.311,.048,'z',32)
+  for(const s of S){
+   box(steel,[dx+s*.558,dy-.531,dz],[.186,.298,.866],.037)
+   bolt([dx+s*.558,dy-.367,dz+.352])
+  }
+  // The rear legs return to the bulkhead below the brake pipes.
+  for(const s of S){
+   const x=dx+s*.558,h=dy-.558
+   box(zinc,[x,h,(dz+rear)/2+.108],[.182,.095,dz-rear+.027],.039)
+   box(steel,[x,h+.071,rear+.145],[.266,.373,.131],.046)
+   cyl(alloy,[x,h+.14,rear+.207],.083,.089,'z',6)
+  }
+  for(let n=0;n<6;n++){
+   const x=dx+.438-n*.175
+   cyl(steel,[x,dy+.442,dz],.071,.128,'y',6)
+   cyl(black,[x,dy+.506,dz],.031,.006)
+  }
+  for(let j=0;j<2;j++){
+   const x=dx+.438-j*.175,y=6.779+j*.127,z=sz+.719+j*.28,d=rear+.429+j*.112
+   hose('brakePipe'+(j+1),'Master cylinder to DSC · '+(j+1),'absHydraulic',
+     [[sx-.143,sy,z],[sx-.354,sy,z],[1.188,sy-.073,z],[.835,y,d],[.188,y,d],[-2.845,y,d],[x,y+.274,d],[x,y+.279,dz],[x,dy+.451,dz]],.021,'master','dsc',[2],lineMetal)
+  }
  }
  const mz=(bk?1.238:1.061)+2.52
  hose('servoLine','Brake booster vacuum hose',bk?'vacuumHose':'boostServo',

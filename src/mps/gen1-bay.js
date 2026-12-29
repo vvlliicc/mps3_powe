@@ -1,3 +1,6 @@
+import {ggHVAC} from './gg-hvac.js'
+import {ggBranches,ggEngineLoom} from './gg-lines.js'
+import {ggSupply} from './gg-bay.js'
 import {S,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
 import {hydraulics} from './gen1-hydraulics.js'
 import {relief} from '../bl/relief.js'
@@ -13,23 +16,22 @@ function decal(x,y,z,w,d,m=ivory){
 }
 function engineElectrics(g,duct){
  const {piece,bk}=g
- // GG has an exposed case with a terminal protector. The BK battery is
- // enclosed and set farther back. Mount envelopes estimated from press views.
- const a=bk?4.224:4.204,d=bk?-2.507:-2.482,h=bk?7.814:7.576
- piece('battery','Battery and tray','electrics','charge','',{drawingRows:[1]})
- box(plastic,[a,h-.941,d],[2.229,1.707,1.546],.091)
- box(black,[a,h-1.732,d],[2.345,.106,1.714],.044)
- box(black,[a,h-.106,d],[2.257,.209,1.568],.052)
- for(const s of S){
-  cyl(lead,[a+.861*s,h+.051,d+.493],.103,.113)
-  tor(s<0?red:steel,[a+.861*s,h+.104,d+.493],.131,.035,'y')
-  screw([a+.86*s,h+.079,d-.554])
- }
- box(red,[a-.857,h+.13,d+.48],[.483,.258,.384],.054)
- for(let j=0;j<6;j++)cyl(ink,[a-.79+j*.31,h,d+.109],.089,.021)
- decal(a+.62,h+.008,d-.287,.624,.413,yellow)
- decal(a-.406,h+.008,d-.421,.586,.271)
- if(bk){
+ if(!bk)ggSupply(g)
+ else{
+  const a=4.224,d=-2.507,h=7.814
+  piece('battery','Battery and tray','electrics','charge','',{drawingRows:[1]})
+  box(plastic,[a,h-.941,d],[2.229,1.707,1.546],.091)
+  box(black,[a,h-1.732,d],[2.345,.106,1.714],.044)
+  box(black,[a,h-.106,d],[2.257,.209,1.568],.052)
+  for(const s of S){
+   cyl(lead,[a+.861*s,h+.051,d+.493],.103,.113)
+   tor(s<0?red:steel,[a+.861*s,h+.104,d+.493],.131,.035,'y')
+   screw([a+.86*s,h+.079,d-.554])
+  }
+  box(red,[a-.857,h+.13,d+.48],[.483,.258,.384],.054)
+  for(let j=0;j<6;j++)cyl(ink,[a-.79+j*.31,h,d+.109],.089,.021)
+  decal(a+.62,h+.008,d-.287,.624,.413,yellow)
+  decal(a-.406,h+.008,d-.421,.586,.271)
   piece('batteryLid','Battery box cover','electrics','charge')
   box(black,[a,h+.35,d],[2.39,.162,1.719],.075)
   box(plastic,[a,h+.434,d],[2.234,.052,1.601],.025)
@@ -38,18 +40,15 @@ function engineElectrics(g,duct){
   box(ink,[a,h+.472,d+.597],[.916,.03,.169],.014)
   for(const s of S)box(seal,[a+s*.803,h+.336,d+.841],[.343,.226,.1],.042)
   relief(seal,'BAT',[a+.65,h+.465,d-.517],.09,.622)
- }else{
-  box(iron,[a,h+.048,d],[.119,.078,1.808],.036)
-  for(const s of S)screw([a,h+.108,d+s*.789])
+  const fx=6.093,fz=1.849,fy=7.714
+  piece('relay','Engine bay fuse and relay box','electrics','fuel','Fuel pump relay shown by circuit location only.')
+  box(black,[fx,fy-.416,fz],[1.378,.878,1.119],.15)
+  box(plastic,[fx,fy,fz],[1.432,.224,1.214],.097)
+  box(seal,[fx,fy+.098,fz],[1.295,.062,1.075],.03)
+  relief(black,'FUSE',[fx-.32,fy+.139,fz+.124],.143,.542)
+  for(const s of S)box(black,[fx+.461*s,fy-.134,fz+.554],[.265,.259,.114],.028)
+  duct(piece,'batteryLead','Battery positive feed','charge',[[a-.851,h+.126,d+.559],[a-.625,h+.095,d+.842],[a-.072,7.54,d+.934],[4.009,7.399,.04],[4.417,7.392,1.214],[fx-.626,7.221,fz]],.064,'battery','relay',black,'electrics')
  }
- const fx=bk?6.093:6.153,fz=bk?1.849:1.905,fy=bk?7.714:7.693
- piece('relay','Engine bay fuse and relay box','electrics','fuel','Fuel pump relay shown by circuit location only.')
- box(black,[fx,fy-.416,fz],[1.378,.878,1.119],.15)
- box(plastic,[fx,fy,fz],[1.432,.224,1.214],.097)
- box(seal,[fx,fy+.098,fz],[1.295,.062,1.075],.03)
- relief(black,'FUSE',[fx-.32,fy+.139,fz+.124],.143,.542)
- for(const s of S)box(black,[fx+.461*s,fy-.134,fz+.554],[.265,.259,.114],.028)
- duct(piece,'batteryLead','Battery positive feed','charge',[[a-.851,h+.126,d+.559],[a-.625,h+.095,d+.842],[a-.072,7.54,d+.934],[4.009,7.399,.04],[4.417,7.392,1.214],[fx-.626,7.221,fz]],.064,'battery','relay',black,'electrics')
  piece('alternator','Alternator and pulley','engine','charge','',{drawingRows:[2]})
  const cy=4.816,cz=-.137
  cyl(iron,[-3.641,cy,cz],.463,.393,'x',36)
@@ -155,14 +154,15 @@ function panels(g){
  decal(-2.447,7.055,z-.623,.954,.253)
  decal(.992,7.055,z-.645,.369,.239,warning)
  piece('washer','Windscreen washer filler and reservoir','bay','spec')
- const p=[-6.395,6.769,z-1.582]
- cyl(ivory,[p[0],5.855,p[2]],.182,1.81)
+ const p=bk?[-6.395,6.769,z-1.582]:[-6.055,7.03,5.196]
+ cyl(ivory,[p[0],bk?5.855:6.056,p[2]],.182,bk?1.81:1.964)
  box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
  cyl(yellow,p,.257,.093)
  box(yellow,[p[0]-.218,p[1],p[2]],[.246,.091,.237],.041)
 }
 export function gen1Bay(g,duct){
  engineElectrics(g,duct)
+ if(!g.bk){ggBranches(g);ggEngineLoom(g);ggHVAC(g)}
  panels(g)
  hydraulics(g,duct)
 }
