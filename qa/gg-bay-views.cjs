@@ -23,12 +23,12 @@ global.history={replaceState(a,b,url){location.hash=url}}
 let call,opened
 const viewer={modeBL(...args){call=args},moveCrank(){}}
 const app=library.exports.familyControls({parts,get:()=>viewer,set:(...a)=>app.show(...a),openPart:id=>opened=id})
-for(const [k,count] of [['wiring',13],['hvac',5]]){
- app.show('gg',k)
- assert.equal(location.hash,'#gg-'+k)
+for(const [car,k,count] of [['gg','wiring',14],['gg','hvac',5],['bk','hvac',5]]){
+ app.show(car,k)
+ assert.equal(location.hash,'#'+car+'-'+k)
  const {routeChoice,routeInspect,bayRoutes}=nodes
  assert(!bayRoutes.hidden&&routeInspect.hidden)
- assert(!call[0].includes('gg_hood')&&call[0].every(id=>parts[id].vehicle==='gg'&&!parts[id].sectionOnly))
+ assert(!call[0].includes(car+'_hood')&&call[0].every(id=>parts[id].vehicle===car&&!parts[id].sectionOnly))
  assert(call[4].length>=count)
  assert.equal(routeChoice.children.length,count+1)
  for(const {value} of routeChoice.children.slice(1)){
@@ -36,19 +36,28 @@ for(const [k,count] of [['wiring',13],['hvac',5]]){
   routeChoice.value=value
   routeChoice.onchange()
   assert.deepEqual(call[1],[value])
-  assert.deepEqual(call[4],[value,...parts[value].connects.map(name=>'gg_'+name)])
+  assert.deepEqual(call[4],[value,...parts[value].connects.map(name=>car+'_'+name)])
   assert(call[4].every(id=>call[0].includes(id)))
   assert(!routeInspect.hidden)
   routeInspect.onclick()
   assert.equal(opened,value)
  }
- app.show('bk',k)
- assert(nodes.bayRoutes.hidden&&call[0].includes('bk_hood')&&!call[4])
- assert(call[0].every(id=>parts[id].vehicle==='bk'))
+ assert(routeChoice.children.slice(1).every(({value})=>value.startsWith(car+'_')))
 }
+app.show('bk','wiring')
+assert(nodes.bayRoutes.hidden&&call[0].includes('bk_hood')&&!call[4])
+assert(call[0].every(id=>parts[id].vehicle==='bk'))
+app.show('gg','cooling')
+for(const id of ['transferCooler','snail','transferPipe','transferTurbo','transferWater','oilFilter','oilCooler','oilThermo','oilWater','egr','egrWater'])assert(call[0].includes('gg_'+id))
+app.show('bk','cooling')
+for(const id of ['reservoirBleed','reservoirReturn','rad','oilAdapter','oilFilter','oilCooler','oilCoolerWater','oilCoolerPipe','egr','turboEgr','turboWater','turboPipe'])assert(call[0].includes('bk_'+id))
+const egr=parts.gg_egrLead
+assert.equal(egr.connector,'0140-316')
+assert.deepEqual(egr.cavityRows,[['R/G','W','P'],['Y','W','GY']])
+assert.deepEqual(egr.controlRows,[['4D','supply','4G'],['4M','supply','4J']])
 app.show('gg','bay')
 assert.equal(call[6],'gg')
 for(const id of ['dsc','washer','expansion','fillerNeck','rhMount','batteryBar','maf','acLow','injectorSpine','throttleLead'])assert(call[0].includes('gg_'+id))
 app.show('gg','core')
 assert(!call[0].includes('gg_maf')&&!call[0].includes('gg_icCover'))
-console.log('GG controls · 13 harness runs, 5 HVAC lines, bay and core, BK isolation')
+console.log('Gen 1 controls · GG bay wiring, 5 HVAC lines per model, cooling circuits and vehicle isolation')

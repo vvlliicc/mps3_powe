@@ -30,9 +30,9 @@ function sideX(z,y){
  const dy=Math.max(0,y-3.18),r=Math.hypot(z,dy)-archR
  const lineY=6.41+.176*bell(z+.35,3.24)-.064*z
  const t=clamp((y-lineY)/(height-lineY))
- const lip=.073*bell(r-.06,.189)-.043*bell(r-.294,.163)
+ const lip=.068*bell(r-.074,.204)-.03*bell(r-.325,.201)+.054*bell(r-1.25,.891)
  const front=w-.191*(1-roll)+.034*bell(y-5.47,1.67)+lip*rise(fore,2.88,z)
- const casting=mix(front,shoulder(z),t*t*(1.99-.99*t))
+ const casting=mix(front,shoulder(z),t*t*(1.53-.53*t))
  return mix(side0,casting,rise(A,-2.22,z))
 }
 // Both the rear light wrap and the C-pillar follow the same swept seam.
@@ -117,7 +117,18 @@ for(let s of S){
   }
   shell((z0?'rearLiner':'frontLiner')+suffix,'Wheel arch liner '+(z0?'rear':'front')+' · '+suffix)
   belt(seam,u=>up(path(u),-s*.2),u=>up(path(u),-s*2.84),92,3)
-  if(z0)grid(black,42,4,(u,v)=>[s*5.93,mix(1.62,3.2+3.56*sin(pi*u),v),z0+3.56*cos(pi*u)])
+  if(z0){
+   // The rear pipe union and retaining clip pass through the liner.
+   // Clearance is estimated from the 280 mm rear brake illustration.
+   const top=z=>3.2+Math.sqrt(Math.max(0,3.56**2-(z-z0)**2))
+   for(const [a,b,lo,hi] of [[-3.56,-2.31,1.62],[-2.31,-1.92,1.62,3.01],
+     [-2.31,-1.92,3.446],[-1.92,3.56,1.62]]){
+    grid(black,32,3,(u,v)=>{
+     const z=z0+mix(a,b,u)
+     return [s*5.93,mix(lo,hi||top(z),v),z]
+    })
+   }
+  }
   else{
    // Inboard liner. Estimated openings for the front shaft, tie rod
    // and brake union. Leave the painted arch and outer return unchanged.
@@ -158,8 +169,9 @@ const U=11.48, ll=4.524, hl=5.423, tip=10.31
 const edgeX=curve([0,0],[3,3],[4.6,4.6],[5.6,5.585],[6.84,6.701],[7.9,7.535],[8.73,8.03],[9.7,8.342],[10.7,8.473],[U,8.5])
 const edgeZ=curve([0,9.688],[1.5,9.632],[3.6,9.35],[4.9,9.063],[6.7,8.402],[7.96,7.716],[8.91,6.927],[10.1,5.513],[11,4.419],[U,fore])
 const setback=curve([1.5,-.505],[1.778,-.129],[2.095,-.063],[2.443,-.199],[3.127,-.051],[4.148,0],[5.347,-.07],[5.69,-.134],[6.16,-.378],[6.85,-.773],[7.5,-1.378],[8.38,-2.82])
-const lowEdge=curve([ll,6.031],[5.33,6.093],[6.38,6.164],[7.47,6.254],[8.18,6.402],[8.86,6.711],[9.44,7.155],[9.92,7.707],[tip,8.349],[U,sill(fore)])
-const highEdge=curve([ll,6.031],[4.926,6.846],[hl,7.435],[6.36,7.932],[7.64,8.24],[9.21,8.364],[tip,8.349],[U,sill(fore)])
+const lampBottom=curve([ll,6.031],[5.33,6.093],[6.38,6.164],[7.47,6.254],[8.18,6.402],[8.86,6.711],[9.44,7.155],[9.92,7.707],[tip,8.349],[U,sill(fore)])
+const highEdge=curve([ll,6.031],[4.926,6.846],[hl,7.435],[6.36,7.932],[7.64,8.147],[9.21,8.334],[tip,8.349],[U,sill(fore)])
+const lowEdge=a=>a<tip?lampBottom(a):highEdge(a)
 const hoodY=u=>7.572-.137*sq(u/hl)
 const lipLine=curve([0,6.822],[3.7,6.424],[4.58,6.258],[5.42,6.12],[6.55,5.9],[7.9,5.535],[8.98,5.072],[10.31,4.385],[U,fore])
 const F=(a,y,off=0)=>{
@@ -196,8 +208,8 @@ for(let s of S){
  }
  grid(paint,83,12,lips)
  const cut=[...sample(52,t=>{const a=mix(lensMeet,U,t);return F(s*a,parting(a),.006)}),...sample(29,t=>{const z=mix(fore,cutZ,t);return side(s,z,wingGap(z),.007)}).slice(1)]
- line(seam,cut,.019,96,false,9)
- for(let n of S)line(paint,cut.map(pt=>up(pt,-.004*s,n*.03)),.011,82,false,7)
+ line(seam,cut,.015,116,false,9)
+ for(let n of S)line(paint,cut.map(pt=>up(pt,-.004*s,n*.022)),.007,97,false,7)
 }
 belt(paint,u=>F((2*u-1)*U,lo),u=>up(F((2*u-1)*U,lo),-(2*u-1)*.181,-.045,-.53),90)
 const hoodSide=curve([0,hl],[.23,6.04],[.64,6.778],[.84,6.998],[1,7.18])
@@ -205,7 +217,7 @@ const hoodBlank=(u,t)=>{
  let a=abs(u),p=F(u*hl,hoodY(u*hl)),x=u*mix(abs(F(hl,hoodY(hl))[0]),7.18,t)+u*(hoodSide(t)-mix(hl,7.18,t))
  let z=mix(p[2],-3.402-1.758*sq(u),t)
  let y=mix(p[1],9.872-.702*a*a,1-(1-t)**2.13)
- y+=.256*bell(a-.831,.121)*sin(pi*t)+.081*bell(a-.566,.138)*sin(pi*t)
+ y+=.194*bell(a-.831,.135)*sin(pi*t)+.081*bell(a-.566,.138)*sin(pi*t)
  y+=.23*(1-rise(.414,.645,a))*sin(pi*t)
  return [x,y,z]
 }
@@ -216,12 +228,12 @@ for(let s of S){
  const outer=t=>t<.316?F(s*mix(hl,U,t/.316),highEdge(mix(hl,U,t/.316))):edge(s,mix(fore,A,(t-.316)/.684))
  const top=(u,t)=>{
    const a=hoodBlank(s,t),b=outer(t),p=lerp(a,b,u),k=sin(pi*u)
-   p[1]+=k*((.153+.169*sin(pi*t))*(1-t**2.9))*(.12+.88*rise(0,.328,t))
+   p[1]+=k*((.099+.117*sin(pi*t))*(1-t**2.9))*(.19+.81*rise(0,.391,t))
    p[0]+=s*.077*u**3*(1-u**8)*rise(.188,.322,t)*rise(1,.744,t)
-   p[2]+=.068*k*sin(t*pi)
+   p[2]+=.051*k*sin(t*pi)
    return p
  }
- grid(paint,38,125,(u,t)=>top(u,t))
+ grid(paint,54,180,(u,t)=>top(u,t))
  grid(seal,125,2,(t,v)=>up(hoodBlank(s,t),0,-v*.09))
  grid(seam,125,2,(t,v)=>up(hoodBlank(s,t),-s*.039*v,-.09))
  
@@ -256,7 +268,7 @@ line(steel,[innerLid(-.033,.092,.119),innerLid(-.032,.092,.398),innerLid(.032,.0
 shell('scoop','Hood scoop')
 const scoop=(a,b)=>{
  let t=.211+.648*b+.038*a*a,x=a*(3.934+.16*b),p=hoodAt(x/(abs(hoodAt(1,t)[0])),t)
- let lip=(.498-.044*sq(a))*(1-rise(.632,1,abs(a)))*(1-smooth(b))
+ let lip=(.541-.062*sq(a))*(1-rise(.632,1,abs(a)))*(1-smooth(b))
  return up(p,0,lip+.008+.094*bell(b-.093,.19)*(1-rise(.78,1,abs(a))))
 }
 grid(paint,78,26,(u,v)=>scoop(2*u-1,v))
@@ -305,9 +317,10 @@ for(let h of [0,1]){
 shell('displayPlate','Display plate MPS','No registration data. Can be hidden separately.')
 box(black,[0,4.329,9.948],[5.238,1.183,.154],.075)
 box(steel,[0,4.331,10.023],[5.074,1.089,.034],.017)
-box(piano,[0,4.331,10.045],[4.98,.997,.038],.016)
-relief(ivory,'MPS',[0,4.335,10.083],.598,2.934,'z',.024,.21)
-for(let s of S)cyl(steel,[s*2.248,4.358,10.078],.053,.034,'z',13)
+box(plateRear(),[0,4.331,10.045],[5.153,1.128,.058],.016)
+box(blue,[-2.393,4.331,10.078],[.341,1.112,.029],.014)
+relief(black,'3 MPS',[.142,4.335,10.108],.712,3.314,'z',.022,.061)
+for(let s of S)cyl(steel,[s*2.044,4.358,10.093],.053,.034,'z',13)
 shell('smile')
 grid(piano,94,10,(t,v)=>{
  let u=2*t-1,y=mix(1.426+.05*u*u,1.556+.294*(1-rise(.44,.711,abs(u))),v)
@@ -318,7 +331,7 @@ shell('frontBadge','Badge Mazda')
 const noseZ=F(0,6.531)[2]
 ball(piano,[0,6.531,noseZ+.072],[.727,.658,.107],[-.58,0,0],42)
 wingMark(chrome,[0,6.531,noseZ+.163],1.394,'z',.659)
-const lens=mat(0x657484,.29,.086,{transparent:true,opacity:.102,depthWrite:false}),projector=mat(0x24344a,.404,.132),beam=mat(0xe4e5e6,.634,.178),glint=mat(0xb9c8da,.55,.108)
+const lens=mat(0x8da2b6,.19,.119,{transparent:true,opacity:.178,depthWrite:false}),projector=mat(0x24344a,.404,.132),beam=mat(0xe4e5e6,.634,.178),glint=mat(0xb9c8da,.55,.108)
 const reflector=mat(0xcdced0,.935,.155),polished=mat(0x90969b,.896,.206),ringDark=mat(0x27292e,.543,.182), optic=mat(0x495974,.22,.062,{transparent:true,opacity:.352,depthWrite:false})
 for(const s of S){
  let suffix=s===1?'L':'R'
@@ -393,7 +406,7 @@ for(const s of S){
    let a=8.081+.078*j
    grid(j%5===0?bright:reflector,2,10,(u,v)=>lensAt(a+.038*u+.282*(1-v),.192+.631*v,.028+.024*sin(u*pi)))
  }
- grid(lens,83,29,(u,v)=>lensAt(mix(ll,tip,u),v,.052+.242*sin(pi*u)**.56*sin(pi*v)))
+ grid(lens,99,32,(u,v)=>lensAt(mix(ll,tip,u),v,.063+.257*sin(pi*u)**.56*sin(pi*v)))
 
 }
 // Continuous roof, windscreen and hatch glass. The upper side rail is the common boundary.
@@ -410,7 +423,7 @@ function windowAt(s,z,y,off=0){
 }
 function cap(u,z){
  let h=crown(z),y=upperEdge(z),a=abs(u),w=glassWidth(z)
- return [u*w,h+.676*a**2.3*rise(hatchTop,D,z)-(h-y)*(.661*a*a+.339*a**7),mix(centerZ(z),backSeam(z),sq(u))]
+ return [u*w,h+.273*a**2.3*(1-a**8)*rise(hatchTop,D,z)-(h-y)*(.661*a*a+.339*a**7),mix(centerZ(z),backSeam(z),sq(u))]
 }
 // 09-11 am3uuw00007974. Keep the rear glass inside the painted lip.
 // A–A is the joint to the roof under the spoiler, B–B is the quarter return.
@@ -576,16 +589,17 @@ const skirtR=(u,v,d=0)=>{
  let a=abs(u),x=u*(7.88+.42*(1-v)),base=tailLo(abs(x)),hi=4.289-.059*a**4-.978*rise(.833,1.035,a)
  return R(x,mix(base,hi,v),.08+.14*bell(v-.918,.128)+d)
 }
-grid(paint,166,29,(u,v)=>skirtR(2*u-1,v))
+const valance=mat(0x33363a,.243,.402)
+grid(valance,166,29,(u,v)=>skirtR(2*u-1,v))
 outline(seal,u=>skirtR(u,1,.032),-1,1,.026,94)
 grid(divider,60,8,(u,v)=>R((u*2-1)*(4.157+.63*v),1.806+.557*v,.096+.103*sin(pi*v)))
 for(const s of S){
  const arc=(t,r,d)=>R(s*(6.026+r*cos(t)),2.062+r*sin(t),d)
- grid(seal,36,5,(u,v)=>arc(pi*u,.766*v,.162))
- grid(paint,44,6,(u,v)=>arc(pi*u,.721+.223*v,.144+.105*sin(pi*v)))
+ grid(seal,36,5,(u,v)=>arc(pi*u,.638+.128*v,.162))
+ grid(valance,44,6,(u,v)=>arc(pi*u,.721+.223*v,.144+.105*sin(pi*v)))
  outline(piano,a=>arc(a,.727,.169),0,pi,.026,35)
  const e=t=>R(s*(3.06+.517*t),2.449+1.713*t,.321)
- grid(paint,7,14,(u,t)=>up(e(t),s*u*.256,0,.273*u))
+ grid(valance,7,14,(u,t)=>up(e(t),s*u*.256,0,.273*u))
 }
 grid(piano,62,9,(u,v)=>R((u*2-1)*(3.069+.524*v),2.419+v*1.731,.259+.088*v))
 box(black,[0,3.284,-35.636],[5.312,1.379,.196],.067)
@@ -602,7 +616,7 @@ const mps=(x,y,z,w,dir,m)=>{
    for(let q of p)ball(m,q,[.081*w,.081*w,.081*w],undefined,9)
  }
 }
-mps(-.11,3.281,-35.797,.693,-1,black)
+relief(black,'3 MPS',[-.132,3.281,-35.805],.712,3.314,'-z',.022,.061)
 shell('hatch')
 mps(-4.704,6.591,R(-4.704,6.591)[2]-.168,.407,-1,chrome)
 const script=[[[0,0],[0,.84],[.85,.84],[.85,0]],[[.421,0],[.421,.82]],[[1.08,.84],[1.79,.84],[1.79,0],[1.08,0],[1.08,.45],[1.79,.45]],[[2,.84],[2.761,.84],[2,0],[2.783,0]],[[3,.84],[3.754,.84],[3.754,0],[3,0],[3,.84]],[[3.754,.84],[3.754,1.21]],[[4,.84],[4.75,.84],[4.75,0],[4,0],[4,.45],[4.75,.45]],[[5.12,1.176],[6,1.176],[6,.61],[5.287,.61],[6,.61],[6,0],[5.12,0]]]
@@ -631,12 +645,12 @@ for(let s of S){
  shell('tail'+label,'Tail lamp · '+label)
  // Clear, split BL tail lights. The inboard reverse lamp sits in the hatch
  // and the brake / indicator optics wrap around the quarter panel.
- const low=curve([0,7.552],[.077,7.6],[.29,7.93],[.457,8.082],[.687,8.441],[.848,8.849],[1,9.533])
- const high=curve([0,7.692],[.062,8.616],[.146,9.08],[.294,9.577],[.491,9.858],[.737,9.94],[.887,9.839],[1,9.641])
- const border=.28
+ const low=curve([0,7.393],[.073,7.433],[.29,7.6],[.447,7.713],[.652,7.935],[.822,8.173],[.941,8.531],[1,8.945])
+ const high=curve([0,7.534],[.064,8.304],[.158,8.794],[.295,9.164],[.487,9.431],[.681,9.507],[.872,9.463],[.965,9.344],[1,9.121])
+ const border=.315
  function ta(u,v,d=.149){
   const y=mix(low(u),high(u),v)
-  const a=3.963+8.645*u+.524*v*bell(u-border,.238)+.158*v*(1-u)**4
+  const a=3.73+8.38*u+.474*v*bell(u-border,.238)+.117*v*(1-u)**4
   const q=a>U2?side(s,D+a-U2,y):R(s*a,y)
   const theta=pi*.5*rise(6.048,10.046,a)
   return up(q,s*d*sin(theta),0,-d*cos(theta))
@@ -662,23 +676,26 @@ for(let s of S){
   const count=out?52:26
   for(let n=0;n<count;n++){
     const start=mix(a+.014,b-.013,n/count),end=mix(a+.014,b-.013,(n+1)/count)
-    grid(n%4===0?chromeGrey:reflector,2,8,(u,v)=>ta(mix(start,end,u),.114+.773*v,.144+.011*sin(u*pi)+.016*sin(v*pi)))
+    grid(n%6===0?polished:brightWhite,2,8,(u,v)=>ta(mix(start,end,u),.114+.773*v,.144+.011*sin(u*pi)+.016*sin(v*pi)))
   }
   grid(ice,64,22,(u,v)=>ta(mix(a,b,u),v,.142+.166*(sin(pi*u)*sin(pi*v))**.657))
  }
- // Red side-return reflector and a thin border to the clear lens
- grid(ruby,34,16,(u,v)=>ta(mix(.716-.071*v,.992,u),.051+.888*v,.167))
- for(let i=0;i<23;i++)grid(i%2?red:deep,2,6,(u,v)=>ta(.746-.071*v+.229*(i+u)/23,.13+.752*v,.17+.022*sin(u*pi)))
- for(let v of [.104,.89])outline(ruby,u=>ta(u,v,.178),.514,.983,.027,53)
- grid(ruby,28,8,(u,v)=>ta(.026+.122*u+.028*v,.193+.433*v,.185))
- for(let j=0;j<6;j++)outline(brightWhite,u=>ta(u,.183+.092*j,.206),.048,.174,.009,18)
- for(let i=0;i<4;i++)outline(steel,u=>ta(u,.406+.106*i,.174),.068,.154,.018,20)
+ // The clear BL hatch lamp has an elongated inboard insert and a red
+ // return around the outside of the wing. Keep the hatch split visible.
+ const sideRed=(u,v)=>ta(mix(.784-.032*v,.985,u),.06+.872*v,.171+.032*sin(pi*v))
+ grid(ruby,24,14,sideRed)
+ for(let k=0;k<14;k++)grid(k%3?red:deep,2,6,(u,v)=>sideRed(.034+.914*(k+u)/14,.083+.822*v))
+ outline(polished,t=>sideRed(0,t),.02,.99,.021)
+ grid(ringDark,44,6,(u,v)=>ta(.029+.262*u,.061+.142*v,.181))
+ grid(ruby,29,8,(u,v)=>ta(.027+.147*u+.032*v,.185+.216*v,.195))
+ for(let k=0;k<5;k++)outline(k%2?brightWhite:chrome,u=>ta(u,.206+.042*k,.207),.044,.163,.007,18)
+ for(let j=0;j<9;j++)grid(j%2?beam:reflector,2,7,(u,v)=>ta(.192+.011*(j+u),.252+.509*v,.208+.017*sin(u*pi)))
  const dish=(t,v,radius,isRed,led=false)=>{
   // Fit circular reflectors in a rear elevation while following the lens depth.
   const [xc,yc]=ta(t,v,.211)
   const ring=(a,r,d)=>{
    const x=s*xc+radius*r*cos(a),y=yc+radius*r*sin(a)
-   let left=isRed?border+.014:.028,right=isRed?.607:border-.014,p
+   let left=t>border?border+.011:.035,right=t>border?.708:border-.013,p
    for(let i=0;i<13;i++){
     const q=(left+right)/2,w=clamp((y-low(q))/(high(q)-low(q)))
     p=ta(q,w,d)
@@ -689,18 +706,18 @@ for(let s of S){
   grid(ringDark,52,4,(u,w)=>ring(tau*u,w,.18))
   for(let j=0;j<36;j++)grid(isRed?j%2?deep:ruby:j%3?reflector:brightWhite,2,4,(u,w)=>ring(tau*(j+u)/36,.035+.879*w,.183+.049*w*w+.012*sin(u*pi)))
   for(let [r,d,m,w] of [[.979,.203,steel,.028],[.89,.231,brightWhite,.022],[.763,.237,isRed?ruby:polished,.038],[.435,.231,chrome,.021]])outline(m,a=>ring(a,r,d),0,tau,w,46)
-  grid(isRed?ruby:beam,40,6,(u,w)=>ring(tau*u,.412*w,.235+.041*(1-w*w)))
+  grid(isRed?ruby:polished,40,6,(u,w)=>ring(tau*u,.412*w,.235+.041*(1-w*w)))
   for(let j=0;j<(led?16:8);j++){
    let a=tau*j/(led?16:8)
    ball(brightWhite,ring(a,.59,.24),led?[.043,.041,.041]:[.028,.028,.026],undefined,8)
   }
  }
- dish(.215,.504,.294,false)
- dish(.409,.488,.559,true,true)
+ dish(.246,.519,.348,false)
+ dish(.451,.51,.719,false,true)
   
  outline(seam,v=>ta(border,v,.19),0,1,.039,29)
  shell('quarter'+label)
- groove(s,[[D,7.93],[-30.93,7.412],[-30.279,6.64],[-29.43,5.993],[-28.714,5.866]],.021)
+ groove(s,[[D,7.988],[-30.93,7.387],[-30.355,6.652],[-29.672,6.011],[-28.618,5.846]],.016)
  const sidePoint=(u,z)=>gateFace(s*mix(gateSide(z,1),1,u),z)
  grid(paint,12,88,(u,v)=>sidePoint(u,mix(D,hatchTop,v)))
  grid(seal,88,3,(u,v)=>up(sidePoint(0,mix(D,hatchTop,u)),0,-.055*v,.055*v))

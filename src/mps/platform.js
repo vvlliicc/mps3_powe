@@ -1,4 +1,5 @@
 import {S,curve,smooth,pi,tau,cos,sin,grid,box,cyl,tor,rod,line,mat,steel,chrome,alloy,plastic,seal,black} from '../bl/kit.js'
+import {bkRadiatorPorts} from './bk-cooling.js'
 const zinc=mat(0x737782,.67,.449),painted=mat(0x35393e,.524,.531)
 const fastener=(x,y,z)=>{
  cyl(steel,[x,y,z],.119,.055,'y',16)
@@ -84,6 +85,7 @@ function support({bk,piece,F}){
   box(alloy,[0,4.442+s*2.123,z],[10.492,.132,.514],.054)
  }
  for(let i=0;i<58;i++)box(alloy,[0,2.423+.07*i,z+.216],[10.335,.025,.044])
+ if(bk)bkRadiatorPorts(z)
  piece('carrier','Radiator support and bumper beam','structure','bumper','Support shape is estimated.')
  for(const s of S){
   if(bk)box(zinc,[s*5.192,3.061,z+.637],[1.673,.627,.451],.112)

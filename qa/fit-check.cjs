@@ -342,6 +342,19 @@ for(const c of ['bk','gg']){
   servoLine:['servo','manifold'],brakePipe1:['master','dsc'],brakePipe2:['master','dsc'],
   psPressure:['psPump','rack'],psReturn:['rack','psBottle'],...(c==='bk'?{psFeed:['psBottle','psPump']}:{})
  }
+ const climate={
+  heaterFeed:['heaterPorts','head'],heaterReturn:['heaterPorts','block'],
+  acLow:['acPorts','acCompressor'],acHigh:['acCompressor','condenser'],acLiquid:['condenser','acPorts']
+ }
+ Object.assign(mandatory,climate,c==='bk'?{
+  reservoirBleed:['expansion','neck'],reservoirReturn:['expansion','lowerHose'],
+  oilCoolerWater:['oilCooler','thermostat'],oilCoolerPipe:['oilCooler','tbBypass'],
+  turboEgr:['snail','egr'],turboWater:['snail','turboPipe'],turboPipe:['turboWater','block']
+ }:{
+  transferTurbo:['snail','transferCooler'],transferWater:['transferCooler','transferPipe'],
+  transferPipe:['transferWater','block'],oilThermo:['oilCooler','thermostat'],
+  oilWater:['oilCooler','tbBypass'],egrWater:['snail','egr']
+ })
  for(const [key,ends] of Object.entries(mandatory))assert.deepEqual(parts[c+'_'+key]?.connects,ends,c+' '+key+' topology')
  if(c==='gg'){
   const targets={
@@ -349,8 +362,7 @@ for(const c of ['bk','gg']){
    injectorSpine:['engineFeed','fuelSensor'],mafLead:['relay','maf'],
    throttleLead:['injectorSpine','tb'],dscLoom:['bulkhead','dsc'],
    fanHarness:['dscLoom','fanMotor0'],fanBridge:['fanMotor0','fanMotor1'],
-   heaterFeed:['heaterPorts','head'],heaterReturn:['heaterPorts','block'],
-   acLow:['acPorts','acCompressor'],acHigh:['acCompressor','condenser'],acLiquid:['condenser','acPorts']
+   egrLead:['engineFeed','egr']
   }
   for(let i=1;i<=4;i++)targets['injectorTail'+i]=['injectorSpine','injector'+i]
   for(const [key,pair] of Object.entries(targets))assert.deepEqual(parts['gg_'+key]?.connects,pair,'GG '+key+' endpoints')
@@ -390,11 +402,24 @@ for(const c of ['bk','gg']){
  // and vacuum reference have their own pair of endpoint probes.
  link('bypass','cold')
  link('roof','aerial')
+ // Door skins bear against the recessed channels and the beltline weatherstrips.
+ // Independent paint-to-paint gaps are measured in gen1-gaps.cjs.
+ for(const key of ['doorFL','doorFR','doorRL','doorRR']){
+  link('MPS',key)
+  link('roof',key)
+ }
  // The wing crown stays on the body when the bonnet is removed.
  const corner=measure(mesh('MPS'),mesh('screen'),30)
  assert(corner>eps&&corner<30,c+' wing crown must clear the screen and wiper base')
  console.log(c,'wing crown to screen group, mm',corner.toFixed(3))
  link('bulkhead','servo')
+ link('waterPump','belt')
+ link('waterPump','block')
+ if(c==='bk')link('maf','airbox')
+ // Additional seats of the oil filter module and the EGR flange.
+ const mounts=c==='bk'?[['oilAdapter','block'],['oilAdapter','oilFilter'],['oilAdapter','oilCartridge'],['oilAdapter','oilCooler'],['oilFilter','oilCartridge']]:[['oilFilter','block'],['oilFilter','oilCooler']]
+ for(const [a,b] of [...mounts,['egr','head']])link(a,b)
+ for(const [a,b] of [['acCompressor','belt'],['condenser','carrier'],['bulkhead','heaterPorts'],['bulkhead','acPorts']])link(a,b)
  if(c==='gg'){
   link('dscMount','dsc')
   link('dscMount','aprons')
@@ -402,10 +427,6 @@ for(const c of ['bk','gg']){
   link('maf','suction')
   link('rhMount','camCover')
   link('rhMount','aprons')
-  link('acCompressor','belt')
-  link('condenser','carrier')
-  link('bulkhead','heaterPorts')
-  link('bulkhead','acPorts')
   link('batteryBar','battery')
   link('batteryBar','aprons')
  }else link('bulkhead','dsc')
@@ -457,8 +478,10 @@ for(const c of ['bk','gg']){
  }
  // Independent check for separation of service lines. The measured values
  // describe this static routing only. No clearance standard is inferred.
+ for(const s of ['L','R'])assert(measure(mesh('fog'+s),mesh('bumperF'),5)<=eps,c+' fog bezel seat '+s)
  const hydraulicClearances=[['brakePipe1','brakePipe2'],['psPressure','psReturn'],['psPressure','belt'],['psReturn','belt'],['servoLine','cold']]
- if(c==='bk')hydraulicClearances.push(['psFeed','belt'])
+ if(c==='bk')hydraulicClearances.push(['psFeed','belt'],['neck','trans'],['psReturn','reservoirReturn'])
+ else hydraulicClearances.push(['oilFilter','brace'],['oilFilter','memberF'],['egrLead','suction'],['oilThermo','tbBypass'],['oilThermo','lowerHose'])
  for(const [a,b] of hydraulicClearances){
   const mm=measure(mesh(a),mesh(b))
   assert(Number.isFinite(mm)&&mm>eps,c+' '+a+'/'+b+' service line interference')

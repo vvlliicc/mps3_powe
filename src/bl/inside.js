@@ -16,10 +16,14 @@ for(let s of S){
 }
 box(plastic,[0,2.97,-12.231],[2.34,.37,13.032],.16)
 for(let s of S)box(steel,[1.14*s,2.47,-12.138],[.17,1.16,13.216],.06)
-frame('cargo','Cargo floor and spare tire well')
-box(dark,[0,3.77,-28.35],[11.61,.48,10.44],.227)
-cyl(steel,[0,3.453,-30.15],3.28,.9)
-box(plastic,[0,4.13,-28.55],[11.38,.46,10.36],.18)
+frame('cargo','Cargo floor','Rear floor above the suspension. Tire well profile is estimated.')
+// One floor aperture and a separate pressed recess. Keep the panel over the
+// tank, canister and spring tops. Body illustration am3zzb00000055.
+const rearDeck=new T.Shape(),wellLip=new T.Path()
+rearDeck.moveTo(-5.38,-7.14);rearDeck.lineTo(5.38,-7.14);rearDeck.lineTo(5.38,3.46);rearDeck.lineTo(-5.38,3.46);rearDeck.closePath()
+wellLip.absarc(0,0,3.158,0,tau,false);rearDeck.holes.push(wellLip)
+put(dark,new T.ExtrudeGeometry(rearDeck,{depth:.022,bevelEnabled:false,curveSegments:40}),[0,4.726,-30.27],[-pi/2,0,0])
+box(plastic,[0,4.769,-28.52],[10.69,.029,10.31],.013)
 // Reuse the same estimated apertures in the body-in-white dash panel.
 export const firewallOpenings=[[.749,5.655,.516],[-1.747,5.706,.471],[4.832,5.46,.759],[2.102,3.986,.552]]
 frame('firewall','Firewall')
@@ -35,16 +39,38 @@ for(const [m,y,z,w,h,t] of [[dark,5.14,-5.407,14.47,6.34,.32],[plastic,5.71,-5.0
  const geo=new T.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:14}).translate(0,0,-t/2)
  put(m,geo,[0,y,z],[-.15,0,0])
 }
+// 2.3 DISI Turbo wheel table id0212008001d1. Both axles share the
+// 114.3 mm PCD and the same clocking as wheels.js, including the 0.4 mm
+// difference between the old shaft datum and the unloaded tire radius.
+function studs(s,z){
+ for(let k=0;k<5;k++){
+  const a=k*tau/5+pi/5
+  cyl(steel,[s*(z?8.167:8.217),3.186+.5715*cos(a),z+.5715*sin(a)],.057,.429,'x',12)
+ }
+}
 for(let z of [0,-26.4]){
  frame('sub'+(z?'R':'F'),z?'Rear subframe':'Front subframe')
  for(let s of S){
-  line(dark,[[s*4.25,!z&&s<0?2.165:2.34,z+2.01],[s*4.54,2.35,z+.22],[s*4.07,2.24,z-2.07],[s*2.69,2.15,z-2.58],[0,2.17,z-2.68]],.346,29)
+  line(dark,[[s*4.25,!z&&s<0?2.165:2.34,z+2.01],[s*4.54,2.35,z+.22],[s*4.07,2.24,z-2.07],[s*2.69,2.15,z-2.58],...(z?[[s*1.645,2.235,z-2.66],[s*.846,2.809,z-2.69],[0,2.863,z-2.68]]:[[0,2.17,z-2.68]])],.346,29)
   box(steel,[s*4.27,!z&&s<0?2.281:2.4,z-.18],[1.17,.43,4.18],.17)
  }
- if(z)box(dark,[0,2.29,z+1.46],[8.72,.44,.67],.174)
+ // Estimated raised centre of each rear crossmember above the centre pipe.
+ if(z)line(dark,[[-4.35,2.29,z+1.46],[-1.642,2.29,z+1.46],[-.788,2.737,z+1.46],[0,2.768,z+1.46],[.788,2.737,z+1.46],[1.642,2.29,z+1.46],[4.35,2.29,z+1.46]],.286,48,false,16)
  else line(dark,[[-4.237,2.221,1.46],[-1.117,2.29,1.49],[.911,2.29,2.614],[2.591,2.29,2.591],[4.237,2.29,1.46]],.231,46,false,16)
  frame('sway'+(z?'R':'F'),z?'Rear anti-roll bar':'Front anti-roll bar')
- line(iron,[-1,1].flatMap(s=>{let pts=[[s*6.06,3.28,z+(z?.15:.695)],...(z?[]:[[s*5.834,2.525,-.173]]),[s*5.95,2.94,z-1.57],[s*5.41,2.61,z-1.89],[s*2.97,2.59,z-1.86],[s*1.12,2.83,z-1.98]];return s>0?pts.reverse():pts}),.117,41)
+ // ESI am3uuw00005740. The front bar sits behind the rack and
+ // has paired bushes and retainers on the rear of the crossmember.
+ line(iron,S.flatMap(s=>{
+  const pts=z?[[s*6.06,3.28,z+.15],[s*5.95,2.94,z-1.57],[s*5.41,2.61,z-1.89],[s*2.97,2.59,z-1.86],[s*1.12,3.022,z-1.91]]:
+   [[s*6.06,3.28,.695],[s*5.961,2.763,.201],[s*5.822,2.734,-.211],[s*5.71,2.742,-1.07],[s*5.261,2.672,-2.207],[s*4.168,2.725,-2.37],[s*3.042,2.756,-2.496],[s*2.041,2.833,-3.018],[s*1.38,2.893,-3.132]]
+  return s>0?pts.reverse():pts
+ }),.117,z?41:76)
+ if(!z)for(let s of S){
+  cyl(rubber,[s*3.042,2.756,-2.496],.191,.364,'x',20)
+  cyl(steel,[s*3.042,2.756,-2.496],.211,.236,'x',20)
+  box(dark,[s*3.042,2.52,-2.561],[.268,.144,.551],.046)
+  cyl(alloy,[s*3.042,2.51,-2.42],.079,.377,'y',6)
+ }
  for(let s of S){
   let code=(z?'R':'F')+(s===1?'L':'R'),side=code,x=s*6.02
   frame('strut'+code,z?'Rear shock absorber · '+side:'Strut McPherson · '+side)
@@ -59,7 +85,15 @@ for(let z of [0,-26.4]){
   frame('arm'+code,z?'Rear control arms · '+side:'Lower arm · '+side)
   let joint=[6.49*s,2.419,z]
   for(let t of S){let p=[s*3.92,2.319,z+1.59*t];rod(steel,joint,p,.2);cyl(black,p,.369,.394);cyl(alloy,p,.158,.417)}
-  if(z)rod(iron,joint,[s*6.69,3.765,z],.312)
+  if(z){
+   rod(iron,joint,[s*6.69,3.765,z],.312)
+   frame('hub'+code,'Rear wheel hub · '+code,'Five studs on 114.3 mm PCD. Bearing and carrier profile estimated.')
+   cyl(iron,[s*7.303,3.186,z],.351,1.155,'x',44)
+   cyl(steel,[s*7.918,3.186,z],.643,.141,'x',48)
+   cyl(black,[s*7.014,3.186,z],.382,.153,'x',38)
+   studs(s,z)
+   frame('arm'+code)
+  }
   else{
    // Upright with an annular wheel bearing, separate from the ball joint.
    const p=(w,r,t)=>[s*(6.939+w),3.19+r*cos(t*tau),r*sin(t*tau)]
@@ -93,10 +127,7 @@ for(let z of [0,-26.4]){
    frame('hub'+code,'Front wheel hub · '+side,'Bearing seat, splines and offsets estimated.')
    cyl(iron,[s*7.542,3.19,0],.343,.808,'x',44)
    cyl(steel,[s*7.968,3.19,0],.643,.141,'x',48)
-   for(let k=0;k<5;k++){
-    const a=k*tau/5+pi/5
-    cyl(steel,[s*8.217,3.186+.496*cos(a),.496*sin(a)],.057,.429,'x',12)
-   }
+   studs(s,0)
    part('shaft'+code)
    for(let i=0;i<6;i++){
     const t=i*.072
@@ -112,19 +143,30 @@ for(let z of [0,-26.4]){
  }
 }
 frame('rack','Steering rack')
-cyl(iron,[0,2.93,-2.11],.27,9.32,'x')
+// ESI am3uuw00002291, LHD. Pinion, pressure connections and mount
+// bosses are above the subframe, clear of the No. 1 mount.
+cyl(iron,[0,3.182,-1.955],.168,7.949,'x',25)
+for(let s of S){
+ const p=[s*3.36,3.182,-1.955]
+ cyl(steel,p,.185,.356,'x')
+ box(dark,[s*3.36,2.705,-2.068],[.315,.624,.347],.061)
+ cyl(alloy,[s*3.36,2.852,-2.115],.098,.822,'y',6)
+}
+rod(iron,[2.908,3.182,-1.955],[2.95,3.398,-2.21],.224,24)
+for(let i of S)cyl(steel,[2.745,3.347+.092*i,-2.151-.052*i],.078,.26,'x',6)
 for(let s of S){
  frame('rack','Steering rack')
- rod(steel,[s*4.21,2.93,-2.11],[s*5.503,2.97,-1.668],.118)
+ rod(steel,[s*3.91,3.182,-1.955],[s*5.503,2.97,-1.668],.118)
  rod(steel,[s*5.503,2.97,-1.668],[s*6.574,3.16,-.677],.092)
- for(let i=0;i<9;i++)cyl(seal,[s*(4.41+i*.132),2.97,-2.11+i*.051],.227,.103,'x',15)
+ const boot=t=>[s*(4.014+t*1.417),3.129-t*.14,-1.955+.287*t*t]
+ for(let i=0;i<10;i++)rod(seal,boot(i/10),boot((i+.76)/10),.154-i*.002,18)
  frame('tieEnd'+(s>0?'FL':'FR'),'Tie-rod end · '+(s>0?'FL':'FR'))
  rod(iron,[s*6.496,3.141,-.748],[s*6.935,3.152,-.358],.093)
  cyl(seal,[s*6.899,3.159,-.409],.137,.169)
  cyl(steel,[s*6.899,3.265,-.409],.083,.2,'y',6)
 }
 interior('column','Steering shaft')
-rod(iron,[3.74,3.085,-2.1],[3.73,7.52,-9.31],.169)
+rod(iron,[2.95,3.398,-2.21],[3.73,7.52,-9.31],.151)
 interior('wheelSteer','Steering wheel')
 const wheel=[3.76,7.877,-9.39]
 tor(trim,wheel,1.659,.172,[-.275,0,0],61,10)
@@ -399,12 +441,14 @@ part('coolCap','Coolant pressure cap')
 part('coolant','Coolant reservoir')
 part('washer','Washer tank')
 part('ps','Electrohydraulic steering · EHPAS','Pump and fluid reservoir.')
-for(let s of S)line(dark,[[-5.006,4.193,3.692],[-4.598,2.977,3.02],[-4.62+s*.13,2.605,.091],[-3.793,2.653,-1.466],[-1.69,2.769,-1.941]],.076,24)
+
 part('bmc','Brake master cylinder')
 part('abs','Hydraulic unit ABS / DSC')
-box(alloy,[5.96,6.41,-3.35],[1.247,1.771,1.265],.148)
-cyl(black,[5.955,6.213,-2.594],.548,.674,'z')
-for(let i=0;i<5;i++)line(alu,[[5.542+.19*i,7.288,-3.329],[5.525+.206*i,7.704,-3.347],[5.427+.198*i,7.774,-4.033],[5.346+.214*i,6.498,-4.405],[5.185+.224*i,3.532,-4.482]],.042,20)
+box(alloy,[5.534,6.42,-3.31],[.98,1.261,.792],.091)
+cyl(black,[5.534,6.352,-2.722],.388,.514,'z')
+// Two front outlets. The two rear outlets and master feeds are in
+// service.js. No unconnected fifth stub on the hydraulic unit.
+for(let i=0;i<2;i++)line(alu,[[5.216+.19*i,7.014,-3.329],[5.136+.123*i,7.475,-3.347],[5.062+.119*i,7.491,-4.033],[5.346+.214*i,6.498,-4.405],[5.185+.224*i,3.532,-4.482]],.042,20)
 part('radiator','Radiator')
 box(black,[0,4.308,5.946],[10.53,4.346,.698],.249)
 box(steel,[0,4.227,6.275],[9.75,3.751,.112])
@@ -420,7 +464,7 @@ for(let s of [1]){let x=2.197*s;tor(black,[x,4.252,5.415],1.925,.127);cyl(plasti
 for(let i=0;i<8;i++)box(black,[-2.071,2.62+.43*i,5.55],[4.257,.213,.18],.053)
 box(steel,[-4.362,4.275,5.556],[.163,4.041,.117])
 frame('fuelTank','Fuel tank','Nominal volume 60 L.')
-for(let s of S)box(dark,[s*2.965,3.04,-21.405],[5.269,2.101,4.524],.721)
+for(let s of S)box(dark,[s*3.125,3.04,-21.405],[4.949,2.101,4.524],.721)
 box(steel,[0,3.679,-21.439],[9.402,.277,3.714],.132)
 // The tank outlets and pipe stubs are open. The joint and breather
 // sleeves are separate groups in systems.js. The arch contour is estimated.
@@ -449,7 +493,7 @@ part('downpipe','Downpipe',' Pipe and catalyst details are unknown.')
 line(heat,[[-1.777,4.864,-2.533],[-1.779,4.323,-3.306],[-1.111,3.074,-3.991],[0,2.148,-4.931],[0,2.039,-7.833]],.363,35,false,17)
 tor(iron,[0,2.036,-7.831],.408,.091)
 frame('exhaust','Center exhaust section','Pipe routing and resonator shape are approximate.')
-line(heat,[[0,2.039,-7.831],[0,2.011,-15.571],[0,2.003,-19.394],[-.008,2.002,-21.288],[.012,1.997,-22.758],[.138,2.028,-23.66],[.683,2.442,-24.5],[1.561,3.421,-25.762],[1.235,2.367,-30.287]],.331,47,false,16)
+line(heat,[[0,2.039,-7.831],[0,2.011,-15.571],[0,2.003,-19.394],[0,2.002,-21.288],[0,1.997,-22.758],[0,2.028,-23.66],[0,2.033,-24.94],[.064,2.139,-26.162],[.051,2.021,-27.637],[0,2.018,-29.032],[0,2.105,-29.482],[0,2.307,-30.287]],.331,94,false,16)
 cyl(iron,[0,2.143,-13.421],.533,4.882,'z')
 frame('muffler','Rear muffler and tips')
 box(iron,[0,2.406,-30.881],[9.89,1.421,2.771],.689)

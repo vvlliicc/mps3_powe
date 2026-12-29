@@ -52,7 +52,16 @@
    "absHydraulic": "Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
    "boostServo": "Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
    "master": "Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/Removal%2FInstallation/",
-   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/"
+   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
+   "hoodGap": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Adjustments/Hood%20Adjustment%20%28L3%20WITH%20TC%29/",
+   "lidGap": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Trunk%20%2F%20Liftgate/Adjustments/Trunk%20Lid%20Adjustment/",
+   "wheels": "Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+   "oilCooler": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+   "egr": "Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+   "frontDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+   "rearDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+   "oilFilter": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
+   "egrWiring": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3g%20%28Control%20System%29/"
   },
   "bk": {
    "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
@@ -96,7 +105,14 @@
    "absHydraulic": "Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
    "boostServo": "Brakes%20and%20Traction%20Control/Power%20Brake%20Assist/Vacuum%20Brake%20Booster/Service%20and%20Repair/",
    "master": "Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/Service%20and%20Repair/",
-   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/"
+   "powerSteering": "Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+   "oilCooler": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+   "egr": "Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+   "hoodGap": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Adjustments/Gap%20Adjustment/",
+   "lidGap": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Trunk%20%2F%20Liftgate/Adjustments/Liftgate%20Adjustment/",
+   "wheels": "Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+   "frontDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+   "rearDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/"
   }
  },
  "figures": {
@@ -316,6 +332,38 @@
     "573201093",
     "573203253",
     "573205622"
+   ],
+   "hoodGap": [
+    "681103615",
+    "681105762",
+    "681108626",
+    "681113072"
+   ],
+   "lidGap": [
+    "683457049"
+   ],
+   "wheels": [
+    "291110116"
+   ],
+   "oilCooler": [
+    "328236511",
+    "328239727"
+   ],
+   "egr": [
+    "445794573"
+   ],
+   "frontDoor": [
+    "678238423"
+   ],
+   "rearDoor": [
+    "678238423"
+   ],
+   "oilFilter": [
+    "275385884",
+    "275388591"
+   ],
+   "egrWiring": [
+    "463750615"
    ]
   },
   "bk": {
@@ -532,6 +580,29 @@
    ],
    "powerSteering": [
     "681712452"
+   ],
+   "oilCooler": [
+    "369644712",
+    "369648125"
+   ],
+   "egr": [
+    "463787706"
+   ],
+   "hoodGap": [
+    "903169967",
+    "903173003"
+   ],
+   "lidGap": [
+    "904724860"
+   ],
+   "wheels": [
+    "340680523"
+   ],
+   "frontDoor": [
+    "898528867"
+   ],
+   "rearDoor": [
+    "898539223"
    ]
   }
  }

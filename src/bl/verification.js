@@ -3,6 +3,7 @@ import {S,sample,parts,part,cyl,box,rod,tor,line,grid,alloy,chrome,black,plastic
 import './service.js'
 import checked from './verified.json'
 import catalog from './oem.json'
+import context from './review-links.json'
 import {mazda} from './bodybook.js'
 export {checked,catalog}
 const add=(id,name,file='base')=>part(id,name,'Approximate placement. Use the linked drawing to identify the component.',file)
@@ -55,10 +56,19 @@ for(const s of S){
  cyl(rubber,[s*4.1,6.402,5.965],.242,.181)
  bolt(s*4.1,6.505,5.965)
 }
-const shields=[['Rear 1',-31.79,-29.17,3.3,3.73],['Rear 2',-29.25,-25.4,1.31,3.53],['Rear 3',-25.41,-19.12,1.04,3.31],['Middle 1',-19.12,-13.7,1.22,3.11],['Middle 2',-13.68,-8.31,1.142,3.086],['Front',-8.29,-4.7,1.203,3.279]]
+const shields=[['Rear 1',-32.381,-29.475,4.824,3.397],['Rear 2',-29.447,-25.4,1.31,3.436],['Rear 3',-24.492,-19.12,.538,3.016],['Middle 1',-19.12,-13.7,1.22,3.11],['Middle 2',-13.68,-8.31,1.142,3.086],['Front',-8.29,-4.7,1.203,3.279]]
 shields.forEach(([name,z0,z1,w,h],i)=>{
  add('shield'+(i+1),name+' exhaust heat shield','chassis')
- const panel=(u,v)=>[(2*u-1)*w,h-.48*(2*u-1)**4+.03*Math.cos(v*54),z0+(z1-z0)*v]
+ // Estimated tabs on the upper face of the subframe crossmembers.
+ if(i===1)for(let s of S){
+  box(steel,[.441*s,3.303,-29.047],[.172,.343,.171],.041)
+  bolt(.441*s,3.465,-29.047)
+ }
+ if(i===2)for(let s of S){
+  box(steel,[.313*s,2.943,-24.613],[.103,.119,.448],.036)
+  bolt(.313*s,2.997,-24.464)
+ }
+ const panel=(u,v)=>[(2*u-1)*w,h-(i<2?.142:.48)*(2*u-1)**4+.03*Math.cos(v*54),z0+(z1-z0)*v]
  grid(alloy,11,56,panel)
  for(let u of [.06,.94]){
   line(steel,sample(28,v=>panel(u,v)),.022)
@@ -131,5 +141,17 @@ for(const sku of catalog){
  if(!row||row.group||row.digest!==sku.digest||!sku.ids.every(id=>row.ids.includes(id))||new Set(sku.urls.map(u=>new URL(u).hostname)).size<2)throw Error('Review catalog match '+sku.code)
  for(const id of sku.ids){
   const p=parts[id];p.oem=sku;p.search+=' '+sku.code+' '+sku.code.replaceAll('-','')
+ }
+}
+
+// Provide an assembly section for groups lacking a dedicated reference.
+// Never replace a part-specific source or infer a catalog number from it.
+for(const [page,names] of Object.entries(context))for(const id of names.split(' ')){
+ const p=parts[id]
+ if(!p.doc&&!p.manual&&!p.esi?.length){
+  // Two steering-column variants need vehicle equipment identification.
+  if(id==='column'||id==='wheelSteer')continue
+  p.manual=mazda+'esicont/srvc/html/id'+page+'.html'
+  p.search=[p.search||'',page].join(' ')
  }
 }

@@ -117,7 +117,7 @@ bcm Body control module · BCM
 blower Heater blower
 horn Horn
 audio Head unit
-lamp Front dome light`
+lamp Front map light`
 function label(id,name,desc=''){
  let p=parts[id];if(!p)throw Error(id);p.search=(p.search||'')+' '+p.name;p.name=name;p.does=desc
 }
@@ -134,7 +134,7 @@ for(let side of ['L','R']){
  }
 }
 const phrases={'Power':'Power','Sensors':'Sensors','Fuel':'Fuel','Cooling':'Cooling','Ground':'Ground','Exhaust':'Exhaust','Engine':'Engine','Ignition':'Ignition','Boost':'Boost','Electrical system':'Electrical system','Lighting':'Lighting','Doors and mirrors':'Doors and mirrors','Chassis and ABS':'Chassis and ABS','Connectors':'Connectors','Wiring diagrams':'Wiring diagrams','Engine / manual transmission':'Engine / mechanical','Engine / control':'Engine / control','Suspension':'Suspension','Locations':'Locations','HVAC / heater':'Climate and heating','Brakes':'Brakes','Gearbox / clutch':'Transmission and clutch','Drive shafts / hubs':'Drive shafts and hubs','Steering':'Steering','Body / cabin':'Body and cabin'}
-let names=['Main power','Battery ground','Engine start','Fuel pump','Engine cooling','Power steering pump','Instrument cluster','Data link CAN','ABS / DSC','Body electronics','Wiper','Washer','Hatch latch','Rear window defroster','Horn','Dome light','Audio system','HVAC','Air conditioning']
+let names=['Main power','Battery ground','Engine start','Fuel pump','Engine cooling','Power steering pump','Instrument cluster','Data link CAN','ABS / DSC','Body electronics','Wiper','Washer','Hatch latch','Rear window defroster','Horn','Front map light','Audio system','HVAC','Air conditioning']
 for(let [id,c] of Object.entries(circuits)){
  c.system=phrases[c.system]||c.system;c.search=(c.search||'')+' '+c.name
  if(c.pins){

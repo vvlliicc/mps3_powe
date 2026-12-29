@@ -119,7 +119,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    if(key===mode&&key!=='car'&&!sub)key='car'
    if(mode==='bk'||mode==='gg')family.leave();if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off()
    v.showAll();v.stripBody(false);v.raiseHood(false);mode=key
-   if(closeups[mode]){distance=0;focus()}else if(mode==='car'){v.modeBL(null);v.overview({from:[35.6,16.23,35.5],at:[0,6.4,-12]})}
+   if(closeups[mode]){distance=0;focus()}else if(mode==='car'){v.modeBL(null);v.overview({from:[36.7,12.88,36.85],at:[0,6.4,-12]})}
    else if(mode==='cooling')coolant.start(sub)
    else if(mode==='mechanism')motion.start(sub)
    else if(mode==='bay'){factory=true;photo=true;showBay()}

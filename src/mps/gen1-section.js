@@ -1,8 +1,9 @@
 // Engine section in 100 mm units. Nominal bore and stroke from the two
-// market specifications. Rod length, pitch and the diagrams' offsets are
-// illustrative. This section is displayed instead of the external castings.
+// market specifications. The 150.70 mm rod follows the inspection range midpoint.
+// Pitch and the drawings' offsets are approximate. This section is displayed instead of the external castings.
 import {S,tau,pi,sin,cos,sample,mix,put,T,grid,box,cyl,tor,line,rod,mat,alloy,steel,chrome,black,seal} from '../bl/kit.js'
-const Y=4.269,Z=.894,X=-.876,pitch=1.019,throwR=.47,rodL=1.5
+const journal=.25995
+const Y=4.269,Z=.894,X=-.876,pitch=1.019,throwR=.47,rodL=1.507
 const pin=i=>X+(i-1.5)*pitch
 const oil=mat(0x796447,.76,.314),iron=mat(0x485263,.736,.374),skirt=mat(0xaeb4b9,.72,.29)
 const offset=(i,t)=>{
@@ -21,18 +22,18 @@ export function gen1Pose(car,t){
 }
 export function gen1Section({piece,bk}){
  const section=(k,label,ref,rows,note='')=>piece(k,label,'internal',ref,note,{drawingRows:rows,sectionOnly:true})
- section('crank','Crankshaft · 94 mm stroke','mechanism',[3],'Five main journals. Nominal stroke from Mazda specifications.')
+ section('crank','Crankshaft · 94 mm stroke','mechanism',[3],'Five main journals and four crankpins, Ø51.99 mm. Standard size in Crankshaft Inspection, step 3. Bearing fits are illustrative.')
  for(let i=0;i<=4;i++){
   const x=X+(i-2)*pitch
-  cyl(steel,[x,Y,Z],.273,.366,'x',36)
-  for(const s of S)cyl(chrome,[x+s*.123,Y,Z],.283,.021,'x',36)
+  cyl(steel,[x,Y,Z],journal,.366,'x',80)
+  for(const s of S)cyl(chrome,[x+s*.171,Y,Z],.269,.021,'x',60)
  }
  cyl(steel,[X-2.29,Y,Z],.187,.519,'x',30)
  cyl(iron,[X+2.266,Y,Z],.392,.179,'x',40)
  for(let i=0;i<8;i++)cyl(steel,[X+2.365,Y+.295*cos(i*tau/8),Z+.295*sin(i*tau/8)],.046,.047,'x',6)
  for(let i=0;i<4;i++){
   const x=pin(i),{y,z}=offset(i,0),s=Math.sign(y-Y)
-  cyl(chrome,[x,y,z],.237,.451,'x',36)
+  cyl(chrome,[x,y,z],journal,.451,'x',80)
   for(const k of S){
    const h=x+.279*k
    // Forged webs taper up to the journal and fan out at the counterweight.
@@ -48,36 +49,47 @@ export function gen1Section({piece,bk}){
   const x=pin(i),{y,z,piston:p}=offset(i,0),n=i+1
   section('piston'+n,'Piston '+n+' · pin, clips and rings','mechanism',[7,8,9,10],'Nominal bore 87.5 mm. The crown and ring profiles are illustrative.')
   // Open bowl, crown lip, two compression rings and a slotted oil ring.
-  const profile=[[0,.221],[.18,.216],[.244,.245],[.301,.303],[.41,.303],[.434,.289],[.434,.054],[.419,.023],[.419,-.253],[.399,-.28],[.334,-.28],[.324,.134],[0,.139]]
+  const profile=[[0,.221],[.18,.216],[.244,.245],[.301,.303],[.41,.303],[.434,.289],[.434,.054],[.43735,.023],[.43735,-.253],[.399,-.28],[.334,-.28],[.324,.134],[0,.139]]
   put(skirt,new T.LatheGeometry(profile.map(a=>new T.Vector2(...a)),52),[x,p,Z])
   for(const dy of [.222,.166,.104,.081])cyl(iron,[x,p+dy,Z],.4375,.019,'y',48)
+  cyl(steel,[x,p,Z],.11249,.826,'x',120)
   for(const s of S){
-   cyl(steel,[x+s*.39,p,Z],.116,.078,'x')
    tor(black,[x+s*.424,p,Z],.098,.011,'x',24)
    cyl(iron,[x+s*.424,p,Z],.069,.004,'x')
   }
   for(let a=0;a<18;a++)cyl(iron,[x+.419*sin(a*tau/18),p+.051,Z+.419*cos(a*tau/18)],.014,.026,[pi/2,a*tau/18,0],8)
   section('conrod'+n,'Connecting rod '+n+' · cap and bearings','mechanism',[6,11,13,14])
-  const c=[x,y,z]
-  cyl(steel,c,.314,.287,'x',34)
+  // Open big end with a distinct bearing shell around the crankpin.
+  const bore=(d,r,a)=>[x+d,y+r*cos(a*tau),z+r*sin(a*tau)]
+  for(const [r,m] of [[journal,oil],[.323,steel]])grid(m,80,1,(u,v)=>bore(.287*(v-.5),r,u))
+  for(const k of S)for(const [inR,outR,m] of [[journal,.275,oil],[.275,.323,steel]]){
+   grid(m,80,1,(u,v)=>bore(k*.1435,mix(inR,outR,v),u))
+  }
   for(const k of S){
-   tor(oil,[x+.147*k,y,z],.25,.014,'x')
+   tor(oil,[x+.147*k,y,z],.268,.008,'x',64)
    box(alloy,[x,y+.817,Z+k*.084],[.218,1.068,.046],.016,[k*-.027,0,0])
-   box(iron,[x,y-.025,Z+.286*k],[.215,.133,.114],.017)
-   cyl(chrome,[x,y-.113,Z+.286*k],.066,.082,'y',6)
+   box(iron,[x,y-.025,Z+.313*k],[.215,.133,.099],.017)
+   cyl(chrome,[x,y-.113,Z+.327*k],.062,.082,'y',6)
   }
   box(steel,[x,y+.803,Z],[.089,1.112,.155],.03)
-  cyl(steel,[x,p,Z],.168,.227,'x')
+  for(const r of [.112575,.168])grid(steel,120,1,(u,v)=>[x+(v-.5)*.227,p+r*cos(tau*u),Z+r*sin(tau*u)])
+  for(const k of S)grid(oil,120,2,(u,v)=>{
+   const r=mix(.112575,.168,v)
+   return [x+k*.1135,p+r*cos(tau*u),Z+r*sin(tau*u)]
+  })
  }
  for(const s of S){
   const z=Z+s*.374,y=6.949
   section(s===1?'inCam':'exCam',s===1?'Intake camshaft and VVT rotor':'Exhaust camshaft and sprocket','valves',[])
   cyl(iron,[X,y,z],.084,4.821,'x',24)
-  for(let i=0;i<=4;i++)cyl(chrome,[X+(i-2)*pitch,y,z],.124,.173,'x')
+  for(let i=0;i<=4;i++)cyl(chrome,[X+(i-2)*pitch,y,z],.12485,.173,'x')
   for(let i=0;i<4;i++)for(const k of S){
    const phase=([0,3,1,2][i]*pi/2+s*1.13)
-   grid(steel,42,2,(u,v)=>{
-    const a=u*tau,r=.128+.054*Math.max(0,cos(a-phase))**4
+   // The base circle and profile are approximate. Peak to heel follows
+   // the intake/exhaust lobe height in Camshaft Inspection, step 3.
+   const base=.168, lift=(s===1?.4244:.4118)-2*base
+   grid(steel,72,2,(u,v)=>{
+    const a=u*tau+phase,r=base+lift*Math.max(0,cos(a-phase))**4
     return [pin(i)+k*.198+(v-.5)*.137,y+r*cos(a),z+r*sin(a)]
    })
   }

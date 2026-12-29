@@ -45,6 +45,8 @@ function suspension(g){
    if(front&&j>0){
     // Rise around the front and lateral walls of the oil pan.
     path.splice(1,3,[-3.721,cy,z+3.617],[0,cy,z+3.665],[3.313,cy,z+3.627])
+    // GG filter access. The contour between mounting points is estimated.
+    if(!bk)path.splice(2,0,[-2.55,cy,4.066],[-1.082,cy,4.066])
    }
    if(!front||!bk&&j<0){
     // Clearance around the differential nose and the transfer flange.
@@ -67,13 +69,14 @@ function suspension(g){
    }
   if(!bk&&front){
    mark('brace','Transverse member',ref,9)
-   beam([-4.57,2.065,3.069],[4.57,2.065,3.069],.421,.205)
+   const edge=[-4.57,3.069,-3.174,3.069,-2.48,3.797,-1.103,3.797,-.415,3.069,4.57,3.069]
+   for(let i=2;i<edge.length;i+=2)beam([edge[i-2],2.065,edge[i-1]],[edge[i],2.065,edge[i+1]],.421,.205)
    for(const k of S)beam([k*(half+.135),1.882,1.696],[k*half,2.037,3.075],.325,.243)
   }
   mark('stabilizer'+pref,label+' anti-roll bar',ref,id(1))
   const by=front?3.212:1.904,tip=front?-1.04:-.052,mid=front?-2.593:-2.658
   const barY=front?1.842:2.947,span=front?5.416:5.725
-  line(iron,[[-5.932,by,z+tip],[-(front?5.655:5.898),front?barY:1.887,z+(front?-1.848:-1.121)],[-span,front?barY:1.997,z+mid],[-3.683,barY,z+mid],[-2.32,barY,z+mid],[0,front?1.997:barY,z+mid],[2.32,!front&&bk?2.156:barY,z+mid],[3.683,!front&&bk?2.061:barY,z+mid],[span,front?barY:1.997,z+mid],[front?5.655:5.898,front?barY:1.887,z+(front?-1.848:-1.121)],[5.932,by,z+tip]],.121,58)
+  line(iron,[[-5.932,by,z+tip],[-(front?5.655:5.898),front?barY:1.887,z+(front?-1.848:-1.121)],[-span,front?barY:1.997,z+mid],[-3.683,barY,z+mid],[-2.32,barY,z+mid],[0,front?1.997:barY,z+mid],[2.32,!front&&bk?2.156:barY,z+mid],[3.683,!front&&bk?2.061:barY,z+mid],[span,front?barY:1.997,z+mid],[front?5.655:5.898,front?barY:1.887,z+(front?-1.848:-1.121)],[5.932,by,z+tip]],bk?.121:front?.12:.115,58)
   for(const s of S){
    const anchor=!front&&bk&&s===1?[2.471,2.127]:[3.728,barY]
    const [x,y]=anchor

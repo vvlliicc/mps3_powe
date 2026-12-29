@@ -52,7 +52,7 @@ module.exports=function report(x){
     const host=e=>e.target===e.id?'Same assembly, separate primitive':code(e.target)
     return '| '+code(first.id)+' · '+first.run+' | '+host(first)+' | '+host(last)+' | '+(first.cuff?'Inner lips':first.segments+' / '+first.of)+' |'
   })
-  assert.equal(terminals.length,29)
+  assert.equal(terminals.length,38)
   return [
     '# BL fuel and intake follow-up','',
     '**Review remains open.** The previous stock scan flagged 20 fuel pairs and 23 intake pairs. The same [43 pairs](bl-route-baseline.json) now show 39 static separations and four retained contacts. The full [inventory](bl-contacts.csv) also includes electrical overlays, connected parts and unrelated contacts.','',
@@ -60,11 +60,11 @@ module.exports=function report(x){
     'Source keys refer to the BL workshop archive d9e3-1a-22c v17, section '+code('esicont/srvc/html')+'. The short numbers 05758 and 08464 stand for '+code('am3uuw00005758')+' and '+code('am3uuw00008464')+'. The others use the prefix '+code('am3zzw000')+'. The drawings identify parts and routing relationships. Body reliefs, clearances and exact coordinates remain estimates. No Mazda acceptance limit is assigned to the separations below.','',
     ...list('Fuel and EVAP',fuel),...list('Air, boost and vacuum',air),
     '## Connection corrections','',
-    '- The two swirl hoses share item 19 on '+code('am3zzw00012023')+'. The wastegate solenoid now has a separate inlet-duct return at item 22 and an actuator hose at item 32. The purge check valve follows '+code('am3zzw00008552')+'.',
+    '- The two swirl hoses share item 19 on '+code('am3zzw00012023')+'. The wastegate solenoid now has a separate inlet-duct return at item 22 and an actuator hose at item 32. The purge check valve and both adjacent hose runs follow '+code('am3zzw00012147')+' and '+code('am3zzw00008552')+'.',
     '- The bypass valve sits on the intercooler. Its smaller reference line and larger recirculation hose remain one selectable group. The metal breather pipe belongs to the filler neck. The tank breather hose and filler joint are separate sleeved connections.',
     '- A schematic fuel feed connects the pump and high-pressure pump through the represented connectors. The EVAP line reaches the purge solenoid from the canister. Connector internals and actual hose bore continuity still require inspection.','',
     '## Hose and pipe ends','',
-    'Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All 58 ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.','',
+    'Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All '+x.tubeEnds.length+' ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.','',
     '| Group and tube | First host | Last host | End segments / total |','| --- | --- | --- | --- |',...terminals,'',
     '## Axial installation measurements','',
     'The check measures the original model surfaces before merging. Each stop is the bead face nearest the hose. The two breather dimensions use the band edge. The filler dimensions use the band center. The filler reference is applied at both ends as a modeling assumption. Nominal values below have no added factory tolerance.','',

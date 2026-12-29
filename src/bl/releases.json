@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.3.3",
+    "date": "2026-12-30",
+    "title": "Bodywork, cooling and Gen 1 engines",
+    "changes": [
+      "Select all four door skins separately on the BK hatchback and GG saloon. Inspect the revised BL fenders, rear lamps and bumper from the rear three-quarter view.",
+      "Trace BK steering cooling and heater lines or inspect the two different oil coolers in the GG. The GG engine bay includes an EGR connector and coolant hose.",
+      "Inspect the Gen 1 pump drives, pistons and spark plugs. BL now shows the rear brake hardware, steering pipes and additional wiring.",
+      "Open Workshop review on a part to see its evidence and outstanding checks. All three cars remain under review."
+    ],
+    "manualSignOff": "open"
+  },
+  {
     "version": "0.3.2",
     "manualSignOff": "open",
     "date": "2026-12-29",

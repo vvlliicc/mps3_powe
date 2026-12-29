@@ -1,3 +1,4 @@
+import {bkSteeringReturn} from './bk-cooling.js'
 import {ggDSC} from './gg-bay.js'
 import {parts,S,tau,sin,cos,box,cyl,rod,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
 const zinc=mat(0x8d9293,.65,.327),lineMetal=mat(0x686963,.624,.344),poly=mat(0xddd8b1,.01,.398)
@@ -92,6 +93,7 @@ export function hydraulics({piece,bk,code},duct){
  }
  hose('psPressure','Steering pump to rack','powerSteering',
   [[-3.773,6.154,3.293],[-3.812,6.063,3.559],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],[-4.279,4.739,-1.289],[-3.583,4.463,-1.579],[-3.227,4.019,-1.58]],.046,'psPump','rack',bk?[2]:[])
+ if(bk)return bkSteeringReturn(piece)
  hose('psReturn','Steering rack return · routing study','powerSteering',
   [[-2.839,4.025,-1.566],[-2.992,4.387,-1.587],[-4.151,4.627,-1.753],[-4.617,5.216,-1.408],[-4.588,5.862,.619],[-4.573,6.077,1.565],bk?[-4.734,6.449,1.763]:[-4.403,6.944,2.626],bk?[-4.979,6.54,2.008]:[-4.131,6.923,3.216]],.049,'rack','psBottle')
 }

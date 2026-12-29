@@ -92,13 +92,21 @@ for(const [index,n] of pcm.nodes.entries()){
    // O2 runs down the firewall, clear of the shifter cables.
    if(id==='o2')return [start,mid,[2.349+k,6.729,-2.632],[.514+k,4.883,-4.054],[.401+k,3.926,-5.878],hop(p,.166,.424,.26),hop(p,.046*j,0,0)]
    if(id==='ground')return [start,mid,[2.266+k,7.042,-1.772],[1.338+k,6.825,-2.289],[.295+k,6.705,-1.645],p]
-   if(pin==='2X')return id==='throttle'?[start,mid,[2.95+k,6.452,1.737+v],[2.97+k,5.844,3.978+v],[3.08+k,4.567,4.457+v]]:[start,mid,...path.slice(0,-1)]
+   if(pin==='2X')return [start]
    if(id==='throttle'){
     let dx=pin==='2A'?0:pin==='2B'?1:pin==='2AL'?2:pin==='2AO'?3:pin==='2AJ'?4:5
     return [start,[start[0],7.737,start[2]],mid,[2.95+k,6.452,1.737+v],[2.97+k,5.844,3.978+v],[3.08+k,4.567,4.457+v],[2.313+k,3.716,4.576+v],[1.454+.05*dx,3.79,4.652],hop(p,.05*dx,0,0)]
    }
    return [start,[start[0],7.691,start[2]],mid,...path,hop(p,.046*j,0,0)]
  })
+ // EWD 0140-7. 2X is the common screen drain. Terminate the screen on
+ // the signal jacket just before the plug, never at a spare sensor pin.
+ const drain=n.pins.indexOf('2X')
+ if(drain>=0){
+  const pair={cmp:'2S',ckp:'2W',knock:'2U',af:'2AD',throttle:'2AK'}[id]
+  const signal=routes[n.pins.indexOf(pair)],start=routes[drain][0]
+  routes[drain]=[start,[start[0],7.77,start[2]],...signal.slice(2,-2).map(p=>hop(p,0,.045,0)),hop(signal.at(-2),0,.022,0)]
+ }
  let links=n.pins.map((pin,j)=>{
    if(!terminals[pin])throw Error(pin)
    let w=harness(id+'_'+pin,'PCM '+pin+' · '+n.title,'pcm',id==='ground'?'gndG07':id,[routes[j]],[hues[j]],terminals[pin]+'. '+warn)
@@ -109,13 +117,22 @@ for(const [index,n] of pcm.nodes.entries()){
  circuits[id]={name:n.title,system:n.category,does:'PCM '+label+'. '+warn,look:isRear?[.65,1,.5]:[.4,1,.63],legs:[{path:[{node:'pcm',note:label},...links.map((node,j)=>({node,name:n.pins[j]+' · '+terminals[n.pins[j]]})),{node:id,note:n.search}]}],pins:n.pins,links,manual:table,sheet:sheet===null?null:catalog.sheets[sheet],search:sub.search}
 }
 const bodyWarn='Components of the same system. Simplified route, intermediate connectors and grounds omitted. Varies by equipment.'
-const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.766,7.85,-7.416],abs:[5.974,6.58,-3.104],ps:[-5.123,4.331,3.645],pcm:[3.23,7.309,-.722],starterMotor:[2.184,5.478,2.581],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.747,10.014,-32.282],hatch:[0,5.879,-34.181],washer:[-5.84,3.936,4.971],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
-for(let [id,n] of Object.entries({bcm:'Body control module · BCM',blower:'Blower motor',horn:'Horn',audio:'Head unit',lamp:'Front dome light'})){
+const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.82,7.873,-7.748],abs:[5.786,6.571,-3.708],ps:[-4.622,4.331,3.645],pcm:[3.23,7.309,-.722],starterMotor:[2.184,5.478,2.581],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.86,10.621,-32.69],hatch:[0,5.879,-34.181],washer:[-5.726,3.936,4.971],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
+for(let [id,n] of Object.entries({bcm:'Body control module · BCM',blower:'Blower motor',horn:'Horn',audio:'Head unit',lamp:'Front map light'})){
  let p=dots[id];part(id,n,bodyWarn,id==='lamp'?'body':id==='horn'?'base':'cabin')
  if(id==='horn'||id==='blower')cyl(black,p,id==='horn'?.511:1.013,.62,'z');else box(id==='lamp'?ivory:plastic,p,id==='lamp'?[1.272,.132,.48]:[1.78,1.003,.852],.064)
 }
+// Draw the harness connectors on the outside of the module cases.
+dots.blower=[-4.517,5.756,-6.511]
+dots.audio=[0,6.662,-7.519]
+dots.bcm=[5.496,6.47,-6.631]
+part('bcm')
+box(connector,[5.496,6.47,-6.691],[1.409,.502,.134],.033)
+part('abs')
+box(connector,[5.474,6.617,-3.73],[.766,.325,.116],.033)
+for(let i=0;i<4;i++)box(lock,[5.197+i*.184,6.617,-3.79],[.142,.202,.032],.008)
 const systems=[
- ['battery','fusebox','Main power',12],['battery','ground','Battery ground',9],['starter','starterMotor','Starting circuit',25],['pumpRelay','fuelpump','Fuel pump',7],['fusebox','fan','Engine cooling',4],['fusebox','ps','Power steering pump',6],['can','cluster','Instrument cluster',10],['can','pcm','Data link CAN',3],['can','abs','ABS / DSC',1],['fusebox','bcm','Body electronics',2],['bcm','wipers','Front wiper',26],['bcm','washer','Washer',26],['bcm','hatch','Hatch latch',27],['bcm','backWindow','Rear defroster',20],['bcm','horn','Signal',22],['bcm','lamp','Cabin light',11],['bcm','audio','Audio',24],['bcm','blower','HVAC',0],['ac','acComp','Air conditioning',0]]
+ ['battery','fusebox','Main power',12],['battery','ground','Battery ground',9],['starter','starterMotor','Starting circuit',25],['pumpRelay','fuelpump','Fuel pump',7],['fusebox','fan','Engine cooling',4],['fusebox','ps','Power steering pump',6],['can','cluster','Instrument cluster',10],['can','pcm','Data link CAN',3],['can','abs','ABS / DSC',1],['fusebox','bcm','Body electronics',2],['bcm','wipers','Front wiper',26],['bcm','washer','Washer',26],['bcm','hatch','Hatch latch',27],['bcm','backWindow','Rear defroster',20],['bcm','horn','Signal',22],['bcm','lamp','Front map light',11],['bcm','audio','Audio',24],['bcm','blower','HVAC',0],['ac','acComp','Air conditioning',0]]
 for(let s of S){
  let k=s>0?'L':'R',suffix=s>0?' · left':' · right'
  for(let [id,p,n,idx,from] of [
@@ -124,6 +141,50 @@ for(let s of S){
  for(let z of [0,-26.4]){
   let q='speed'+(z?'R':'F')+k,p=z?[6.35*s,3.52,z-.09]:[6.814*s,3.844,-.184]
   dots[q]=p;part(q,'Sensor ABS '+(z?'rear':'front')+suffix,bodyWarn,'chassis');appear(q,p);systems.push(['abs',q,parts[q].name,1])
+ }
+}
+// Receivers are grouped with their parent assemblies. Housing shapes,
+// offsets and pivots are illustrative. +X is vehicle left.
+part('wipers') // LHD motor and two links, ESI am3zzw00009752
+const motor=dots.wipers
+box(connector,hop(motor,.128,0,0),[.288,.239,.297],.036)
+cyl(alloy,hop(motor,.449,0,0),.335,.31,'z',24)
+cyl(steel,hop(motor,1.052,.092,0),.243,.949,'x',24)
+cyl(boot,hop(motor,1.506,.092,0),.25,.089,'x')
+for(let s of S){
+ const toe=s===1?[6.069,9.428,-4.66]:[-.662,9.428,-4.66]
+ const tip=s===1?[6.069,10.123,-4.38]:[-.662,10.062,-3.428]
+ const arm=hop(toe,-.321,0,.227)
+ rod(steel,hop(motor,.449,0,.128),arm,.047)
+ rod(alloy,arm,toe,.07)
+ rod(boot,toe,tip,.097)
+ cyl(alloy,arm,.102,.137)
+}
+part('hatch') // liftgate latch and lock actuator, am3uuw00002984
+const latch=dots.hatch
+box(connector,hop(latch,0,.023,-.129),[.651,.389,.236],.041)
+box(steel,hop(latch,0,-.145,-.119),[.858,.092,.255],.015)
+for(let s of S)cyl(alloy,hop(latch,s*.37,-.112,-.119),.053,.052,'y',6)
+for(let s of S){
+ const side=s>0?'L':'R'
+ part('tail'+side)
+ const q=dots['tail'+side]
+ rod(boot,hop(q,-s*.036,.078,.028),hop(q,-s*.12,.269,.117),.144,16)
+ cyl(connector,hop(q,-s*.12,.269,.117),.204,.14,'z',24)
+ for(const prefix of ['frontDoor','rearDoor']){
+  // Vertical drive and round regulator case, am3uuw00005136 / 5137.
+  const id=prefix+side,p=dots[id],r=hop(p,.301*s,-.074,-.289)
+  part(id)
+  box(connector,hop(p,.163*s,.016,0),[.233,.221,.288],.033)
+  cyl(boot,r,.394,.253,'x',28)
+  cyl(steel,hop(r,.138*s,0,0),.281,.061,'x',26)
+  cyl(alloy,hop(r,0,.431,.264),.151,.535,'y',18)
+  cyl(boot,hop(r,0,.702,.264),.153,.062)
+  for(let i=0;i<3;i++){
+   const a=i*tau/3,t=hop(r,0,.325*cos(a),.325*sin(a))
+   rod(plastic,hop(t,.088*s,0,0),hop(t,.18*s,0,0),.079)
+   cyl(alloy,hop(t,-.131*s,0,0),.065,.047,'x',6)
+  }
  }
 }
 // The service diagrams identify components and zones. These control points
@@ -161,6 +222,10 @@ function bodyRoute(i,a,b,p,q){
 }
 for(let [i,[a,b,name,idx]] of systems.entries()){
  let id='sys'+i,p=dots[a],q=dots[b]
+ // Split the schematic breakout over the connector face. These
+ // offsets have no correlation to a vehicle's terminal numbering.
+ if(a==='bcm')p=hop(p,(i%7-3)*.167,((i/7|0)%3-1)*.132,0)
+ if(a==='abs')p=[5.197+.184*[25,26,33,34].indexOf(i),6.617,-3.795]
  let pts=bodyRoute(i,a,b,p,q)
  let code=i===18?'emP':Object.keys(colors)[i%8],w=harness(id,'Harness · '+name,a,b,[pts],[code],bodyWarn)
  let doc=catalog.items.filter(m=>m.category==='Wiring diagrams')[idx]

@@ -43,7 +43,7 @@ const moduleBody=html.split('<script type="module">')[1].split('</script>')[0]
 // Exercise the actual browser import order up to the release button initialization.
 const vm=require('node:vm')
 const halt=Error('UI ready')
-const context={matchMedia:()=>({matches:false,addEventListener(){}}),URL,TextDecoder,TextEncoder,atob,btoa,console,AbortController,performance,document:{getElementById(id){if(id==='release')throw halt;throw Error('Unexpected element '+id)}}}
+const context={matchMedia:()=>({matches:false,addEventListener(){}}),URL,URLSearchParams,location:new URL('https://api.mps.powe.pro/garage/'),TextDecoder,TextEncoder,atob,btoa,console,AbortController,performance,document:{getElementById(id){if(id==='release')throw halt;throw Error('Unexpected element '+id)}}}
 const test=vm.runInNewContext('(async()=>{'+moduleBody+'})()',context,{timeout:85000})
 assert.rejects(test,e=>e===halt).then(()=>console.log('Browser model initialization passed')).catch(e=>{console.error('Initialization failed',e.cause?.message||e.actual?.message||e.message.slice(0,160));process.exitCode=1})
 es.transformSync(html.split('<script type="module">')[1].split('</script>')[0],{format:'esm',target:'es2022'})

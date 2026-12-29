@@ -11,16 +11,16 @@ Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/s
 | Model pair | Gap (mm) | ESI figure and positions | Interpretation |
 | --- | ---: | --- | --- |
 | `bl44/filler` | 59.35 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
-| `bl77/filler` | 207.56 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
-| `bl77/joinFuel` | 285.11 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
+| `bl77/filler` | 211.99 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
+| `bl77/joinFuel` | 300.35 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
 | `bl80/filler` | 65.25 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
 | `bl80/joinFuel` | 61.37 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
 | `bl81/filler` | 82.29 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
 | `bl81/joinFuel` | 54.78 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
 | `bl83/filler` | 114.21 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
 | `bl83/joinFuel` | 95.20 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
-| `cargo/filler` | 196.65 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
-| `cargo/joinFuel` | 212.94 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
+| `cargo/filler` | 159.76 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
+| `cargo/joinFuel` | 241.67 | 12203 #5 | Short coupling at the tank. Body clearance estimated. |
 | `filler/fillerCap` | Contact | 12203 #12, 16 | Cap at the outer end of the filler neck. |
 | `filler/fuelTank` | 12.20 | 12070 #5–7 | Rubber joint spans the gap between pipe and tank. |
 | `filler/rearBody` | 65.90 | 12203 #16 | Filler neck follows the arch. Body clearance estimated. |
@@ -29,7 +29,7 @@ Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/s
 | `joinFuel/refuel` | 11.95 | 12070 #3, 5–7 | Non-return valve inside the tank per id0114d9815300. |
 | `joinFuel/ventFuel` | 47.00 | 12203 #5–6 | Separate filler and breather stubs. |
 | `rearBody/ventFuel` | 233.17 | 12203 #6 | Short breather coupling to the integral metal pipe. |
-| `rearLinerL/ventFuel` | 236.99 | 12203 #6 | Short breather coupling to the integral metal pipe. |
+| `rearLinerL/ventFuel` | 240.61 | 12203 #6 | Short breather coupling to the integral metal pipe. |
 
 ## Air, boost and vacuum
 
@@ -61,18 +61,19 @@ Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/s
 
 ## Connection corrections
 
-- The two swirl hoses share item 19 on `am3zzw00012023`. The wastegate solenoid now has a separate inlet-duct return at item 22 and an actuator hose at item 32. The purge check valve follows `am3zzw00008552`.
+- The two swirl hoses share item 19 on `am3zzw00012023`. The wastegate solenoid now has a separate inlet-duct return at item 22 and an actuator hose at item 32. The purge check valve and both adjacent hose runs follow `am3zzw00012147` and `am3zzw00008552`.
 - The bypass valve sits on the intercooler. Its smaller reference line and larger recirculation hose remain one selectable group. The metal breather pipe belongs to the filler neck. The tank breather hose and filler joint are separate sleeved connections.
 - A schematic fuel feed connects the pump and high-pressure pump through the represented connectors. The EVAP line reaches the purge solenoid from the canister. Connector internals and actual hose bore continuity still require inspection.
 
 ## Hose and pipe ends
 
-Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All 58 ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.
+Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All 76 ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.
 
 | Group and tube | First host | Last host | End segments / total |
 | --- | --- | --- | --- |
 | `pcv` · 1 | Same assembly, separate primitive | `inlet` | 8 / 22 |
-| `checkV` · 1 | Same assembly, separate primitive | `purge` | 5 / 22 |
+| `evapHose2` · 1 | `checkV` | `purge` | 7 / 22 |
+| `evapHose3` · 1 | `checkV` | `inlet` | 8 / 22 |
 | `filler` · 1 | `joinFuel` | `fillerCap` | 5 / 72 |
 | `filler` · 2 | `ventFuel` | Same assembly, separate primitive | 5 / 58 |
 | `fuelLine` · 1 | `fuelpump` | `hpfp` | 3 / 162 |
@@ -98,6 +99,14 @@ Each row below checks both ends of the original tube mesh before group merging. 
 | `brakeHoseFL` · 1 | `brakePipeFL` | `caliperFL` | 9 / 62 |
 | `brakePipeFR` · 1 | `abs` | `brakeHoseFR` | 3 / 72 |
 | `brakeHoseFR` · 1 | `brakePipeFR` | `caliperFR` | 9 / 62 |
+| `brakePipeRL` · 1 | `abs` | `brakeHoseRL` | 4 / 220 |
+| `brakeHoseRL` · 1 | `brakePipeRL` | `caliperRL` | 12 / 51 |
+| `brakePipeRR` · 1 | `abs` | `brakeHoseRR` | 3 / 220 |
+| `brakeHoseRR` · 1 | `brakePipeRR` | `caliperRR` | 12 / 51 |
+| `psPressure` · 1 | `ps` | `rack` | 6 / 115 |
+| `psReturn` · 1 | `ps` | `rack` | 6 / 115 |
+| `masterPrimary` · 1 | `bmc` | `abs` | 10 / 52 |
+| `masterSecondary` · 1 | `bmc` | `abs` | 11 / 52 |
 | `fresh2` · 1 | `fresh1` | `fresh3` | 12 / 36 |
 | `fresh3` · 1 | `fresh2` | `airbox` | 12 / 36 |
 
@@ -170,5 +179,17 @@ The test requires exactly these solid contacts in the assembled pose. A listed c
 | `brakePipeFR` | `abs`, `brakeClipFR`, `brakeHoseFR` |
 | `brakeClipFR` | `brakePipeFR`, `brakeHoseFR` |
 | `brakeHoseFR` | `brakePipeFR`, `brakeClipFR`, `caliperFR`, `strutFR` |
+| `hubRL` | `armRL`, `brakeRL`, `wheelRL` |
+| `brakePipeRL` | `abs`, `brakeClipRL`, `brakeHoseRL` |
+| `brakeClipRL` | `brakePipeRL`, `brakeHoseRL` |
+| `brakeHoseRL` | `brakePipeRL`, `brakeClipRL`, `caliperRL` |
+| `hubRR` | `armRR`, `brakeRR`, `wheelRR` |
+| `brakePipeRR` | `abs`, `brakeClipRR`, `brakeHoseRR` |
+| `brakeClipRR` | `brakePipeRR`, `brakeHoseRR` |
+| `brakeHoseRR` | `brakePipeRR`, `brakeClipRR`, `caliperRR` |
+| `psPressure` | `ps`, `rack` |
+| `psReturn` | `ps`, `rack` |
+| `masterPrimary` | `bmc`, `abs` |
+| `masterSecondary` | `bmc`, `abs` |
 
 Referenced drawings include `am3zzw00008404` for the clutch, `am3zzw00005931` and `am3zzw00013321` for the A26M-R, `am3uuw00005749` for front brake hoses and `am3zzw00008594` and `am3zzw00021083` for the drive system. The brake liner openings and seven-pulley belt geometry are estimates. The detailed transmission fluid reference is illustrative.

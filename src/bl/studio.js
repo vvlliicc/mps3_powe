@@ -19,8 +19,12 @@ export function studio(){
       vec3 c=texture2D(env,at).rgb*vec3(1.14,1.,1.084);
       float floorFactor=smoothstep(-.45,.085,d.y);
       vec3 lift=mix(vec3(.19,.20,.22),vec3(.6,.64,.69),smoothstep(.09,.88,d.y));
-      c=c*mix(.25,.845,floorFactor);
-      c+=lift*.24;
+      // Wide diffused light across the shoulder, a dark horizon and a soft
+      // floor bounce. Keep the workshop map in the metal and glass.
+      vec3 studio=c*mix(.22,.59,floorFactor);
+      float ribbon=exp(-pow(abs((d.y-.272+.112*d.z)/.115),2.));
+      float bounce=exp(-pow(abs((d.y+.214)/.182),2.));
+      c=studio+lift*.19+ribbon*vec3(.54,.59,.66)+bounce*vec3(.17,.174,.18);
       gl_FragColor=vec4(c,1.);
     }`})
  s.add(new T.Mesh(new T.SphereGeometry(36,32,16),material))
@@ -29,12 +33,12 @@ export function studio(){
   m.position.set(...q);m.lookAt(0,0,0);m.rotateZ(r);s.add(m)
  }
  card(18,4.25,[-4,11,2],4.44,-.15)
- card(18,1.27,[12,4.37,1.2],6.23,-.054)
- card(19,1.9,[12,1.91,.24],.048,-.036)
+ card(20,2.66,[12,4.07,1.2],4.79,-.054)
+ card(23,1.85,[12,1.09,.24],.028,-.036)
  card(18,2.36,[-10,5.8,-.7],4.2,.013)
  card(16,2.18,[1,9.74,-10],4.34,.075)
  card(18,1.45,[.8,4.92,13],3.5,.04)
- card(3.18,10,[8,4,-10],.098,.07)
+ card(4.51,11,[8,4,-10],.098,.07)
  card(4,11,[-10,3,8],.061,.07)
  return s
 }

@@ -1,5 +1,6 @@
+import {bkCooling,bkHVAC,bkOutlet} from './bk-cooling.js'
 import {ggBottle} from './gg-bay.js'
-import {S,tau,sin,cos,grid,cyl,rod,line,box,tor,steel,alloy,seal,black,plastic,ivory} from '../bl/kit.js'
+import {S,tau,sin,cos,grid,cyl,rod,line,box,tor,steel,alloy,seal,black,plastic} from '../bl/kit.js'
 import {duct} from './powertrain.js'
 export function coolingCircuit({piece,F,bk}){
  const z=F-2.337,fanZ=z-.449,fanPage=bk?'radiator':'fan'
@@ -42,10 +43,13 @@ export function coolingCircuit({piece,F,bk}){
  }
  const D=(key,label,path,r,from,to,ref='radiator')=>duct(piece,key,label,ref,path,r,from,to,seal,'cooling')
  const blockZ=bk?1.238:1.061
- piece('neck','Cylinder head water outlet','cooling','head','Approximate outlet position.',{drawingRows:[1]})
+ piece('neck',bk?'Cylinder head water outlet case and gasket':'Cylinder head water outlet','cooling','head',bk?'Case, gasket and hose fittings. Port orientation, fastener positions and internal passages are provisional.':'Approximate outlet position.',{drawingRows:[1]})
  const upper=[1.506,6.112,blockZ+1.886]
- cyl(alloy,[1.436,6.112,blockZ+1.651],.215,.575,'z')
- tor(steel,upper,.21,.039)
+ if(bk)bkOutlet(upper)
+ else{
+  cyl(alloy,[1.436,6.112,blockZ+1.651],.215,.575,'z')
+  tor(steel,upper,.21,.039)
+ }
  piece('thermostat','Thermostat housing','cooling',bk?'cooling':'thermo','Engine side of the radiator return.',{drawingRows:[bk?4:3]})
  const lower=[-2.933,3.349,blockZ+1.79]
  cyl(alloy,[-2.933,3.349,blockZ+1.521],.298,.758,'z')
@@ -80,15 +84,9 @@ export function coolingCircuit({piece,F,bk}){
   }
   line(material,route,radius,46,false,16)
  }
- const radX=bk?.009:.318
- D('upperHose','Upper radiator hose',[upper,[1.506,6.112,upper[2]+.375],[1.275,6.208,4.708],[.664,6.159,z-1.487],[radX,6.108,z-1.045],[radX,6.108,z-.616],[radX,6.108,z-.162]],.155,'neck','rad',bk?'radiator':'fan')
+ if(bk){bkCooling(piece,z,upper,lower);return bkHVAC(piece)}
+ const radX=.318
+ D('upperHose','Upper radiator hose',[upper,[1.506,6.112,upper[2]+.375],[1.275,6.208,4.708],[.664,6.159,z-1.487],[radX,6.108,z-1.045],[radX,6.108,z-.616],[radX,6.108,z-.162]],.155,'neck','rad','fan')
  D('lowerHose','Lower radiator hose',[lower,[-2.933,3.349,lower[2]+.361],[-3.275,3.327,4.305],[-3.681,2.868,z-1.408],[-3.815,2.75,z-1.13],[-3.815,2.75,z-.701],[-3.815,2.75,z-.111]],.169,'thermostat','rad')
- if(!bk)return ggBottle({piece})
- piece('expansion','Coolant reservoir','cooling','bottle','Bottle contour and mount are estimates.')
- const x=-5.177
- box(ivory,[x,6.296,4.145],[1.567,1.337,1.626],.274)
- box(ivory,[x,6.396,4.145],[1.601,.097,1.693],.043)
- cyl(black,[x,7.05,4.066],.329,.269)
- for(let j=0;j<14;j++)cyl(black,[x+.321*cos(j*tau/14),7.082,4.066+.321*sin(j*tau/14)],.047,.194)
- D('ventHose','Radiator to reservoir hose',[[x,6.641,4.927],[x,6.641,5.227],[x+.695,6.48,z-1.193],[-4.532,6.192,z-.87],[-4.532,6.192,z-.451],[-4.532,6.192,z-.121]],.054,'expansion','rad')
+ return ggBottle({piece})
 }

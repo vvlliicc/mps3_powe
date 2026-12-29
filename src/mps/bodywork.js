@@ -1,6 +1,7 @@
+import {doorSkins} from './door-skins.js'
 import {S,abs,clamp,smooth,curve,mix,pi,tau,sin,cos,sample,grid,box,ball,line,tor,rod,mat,black,chrome,piano,plastic,seal,seam,steel,alloy} from '../bl/kit.js'
-const smoke=mat(0x1a2b35,.31,.114,{transparent:true,opacity:.69,depthWrite:false})
-const windscreen=mat(0x293945,.28,.084,{transparent:true,opacity:.49,depthWrite:false})
+const smoke=mat(0x16232c,.19,.129,{envMapIntensity:.623,transparent:true,opacity:.82,depthWrite:false})
+const windscreen=mat(0x14222c,.13,.12,{envMapIntensity:.41,transparent:true,opacity:.734,depthWrite:false})
 const mirror=mat(0xcfd8df,.956,.063),charcoal=mat(0x25262a,.07,.73),piping=mat(0x393d42,.08,.74)
 const seamPath=(fn,r=.021,m=seam,n=42)=>line(m,sample(n,fn),r,n*2)
 const flankName=s=>s===1?'left':'right'
@@ -8,19 +9,22 @@ const flankName=s=>s===1?'left':'right'
 export function bodywork(g){
  const {W,code,F,R,cowl,tail,header,hinge,axRear,axFront,A,H,bk,sill,belt,arch,color,spec,side,cap,roof,piece,greenhouse,windows:w}=g
  const at=(s,z,v,d)=>greenhouse(s,z,v,d)
- const topGlass=curve([w.far,0],[w.far+1.05,bk?.35:.265],[w.apex,.86],[w.apex+1.72,.935],[w.b,.95],[header,.92],[header+2.6,.86],[w.front-1.31,.56],[w.front,0])
- const lowGlass=z=>.045+(bk?.507*smooth((w.split-.5-z)/5.41):.085*smooth((w.split-z)/3.8))
- const endWindow=bk?w.far+1.35:w.far+.44
- const split=bk?w.split:w.split+1.14
+ const topGlass=bk?
+  curve([w.far,.557],[-28.55,.784],[-25.16,.918],[w.b,.955],[header,.925],[header+2.6,.881],[w.front-1.31,.595],[w.front,0]):
+  curve([w.far,.055],[-27.83,.415],[-26.48,.717],[-24.26,.882],[w.apex,.92],[w.b,.957],[header,.93],[header+2.6,.87],[w.front-1.31,.575],[w.front,0])
+ const lowGlass=z=>.037+(bk?.496*smooth((w.split-.456-z)/5.7):.102*smooth((w.split-z)/4.2))
+ const endWindow=bk?w.far+.139:w.far+.24
+ const split=bk?w.split:w.split+.67
  piece('MPS',spec.title+' · Body','skin','spec',spec.type+' · '+spec.drive+' · '+spec.dimensions.slice(0,3).join(' × ')+' mm. Wheelbase '+spec.dimensions[3]+' mm.',{dimensions:spec.dimensions})
  for(const s of S){
   const outer=(z,y,d)=>side(s,z,y,d)
+  const panels=doorSkins(g,s)
   const stations=[axRear,-A-arch,-A+arch,-arch,arch,axFront]
   for(let i=0;i<5;i++){
    const a=stations[i],b=stations[i+1],arc=i%2
    const zAt=t=>mix(a,b,arc?.5-.5*cos(pi*t):t)
    const edge=t=>arc?3.28+arch*sin(t*pi):sill
-   grid(color,arc?84:Math.ceil((b-a)*7),39,(u,v)=>{
+   panels.patch(arc?84:Math.ceil((b-a)*7),48,(u,v)=>{
     const z=zAt(u)
     return outer(z,mix(edge(u),belt(z),1-(1-v)**1.47))
    })
@@ -29,22 +33,22 @@ export function bodywork(g){
   for(const z of [0,-A]){
    const lip=(u,v)=>outer(z-arch*cos(u*pi),3.28+arch*sin(u*pi),-v)
    grid(color,80,3,(u,v)=>lip(u,.125*v))
-   grid(seam,72,2,(u,v)=>lip(u,.122+2.3*v))
+   grid(seam,72,2,(u,v)=>lip(u,.122+(bk&&z<0?2.141:2.3)*v))
    for(const t of [1,-1]){
     const q=z+t*arch
     grid(black,3,6,(u,v)=>outer(q,mix(sill,3.28,v),-2.3*u))
     grid(color,3,6,(u,v)=>outer(q,mix(sill,3.28,v),-.104*u))
    }
    // Sharp stamped ridge with a flat return into the wheel housing.
-   seamPath(u=>lip(u,.033),.035,color,60)
+   seamPath(u=>lip(u,.033),.031,color,60)
   }
   const skirt=(u,v)=>{
    const z=mix(-A+arch+.04,-arch-.04,u)
-   return outer(z,sill+v*.62-.129*sin(pi*u),.065+.102*sin(pi*v)+.091*(1-v))
+   return outer(z,sill+v*.62-.129*sin(pi*u),.065+.102*sin(pi*v)+.091*(1-v)-.041*(2*u-1)**8)
   }
   grid(color,56,8,skirt)
   seamPath(t=>skirt(t,.08),.04,black)
-  seamPath(t=>skirt(t,.91),.02,steel)
+  seamPath(t=>skirt(t,.98),.016,seal)
   // Body-side repeater in the wing, ahead of the door cut.
   const sideLamp=outer(bk?-4.34:-4.64,bk?6.98:6.85,.007)
   ball(seal,sideLamp,[.057,.157,.306])
@@ -53,43 +57,72 @@ export function bodywork(g){
    const [x,y,z]=sideLamp
    line(steel,[[x+s*.082,y-.081,z+.061*k],[x+s*.092,y+.075,z+.061*k]],.009,2)
   }
-  const seamStops=[[g.door[0],g.door[0]+.471,sill+.501],[g.door[1],g.door[1]+.099,sill+.48],[g.door[2],-A+arch-.48,3.28+Math.sqrt(arch**2-(arch-.48)**2)]]
-  for(const [j,[z,base,low]] of seamStops.entries()){
-   seamPath(t=>outer(mix(z,base,j===2?t**1.46:t)+(.198-j*.17)*sin(pi*t),mix(belt(z),low,t),.014),.019)
-  }
-  for(const z of g.handles){
+  for(const [n,z] of g.handles.entries()){
+   panels.choose(n+1)
    const y=belt(z)-.76
-   ball(piano,outer(z,y,-.029),[.075,.218,.658],[.045,0,0])
-   ball(color,outer(z,y,.015),[.075,.188,.635],[.045,0,0])
+   ball(piano,outer(z,y,-.029),[.093,.291,.645],[.045,0,0])
+   ball(color,outer(z,y,.015),[.07,.257,.617],[.045,0,0])
    const pull=t=>outer(z+1.554*(t-.5),y-.046*(t-.5),.036+.144*sin(pi*t)**.49)
-   seamPath(pull,.088,bk?color:chrome,26)
+   grid(bk?color:chrome,36,16,(t,v)=>{
+    const [x,h,q]=pull(t),swell=.73+.27*sin(pi*t)
+    return [x+s*.102*swell*cos(v*tau),h+.131*swell*sin(v*tau),q]
+   })
    for(const k of [0,1])ball(color,pull(k),[.114,.12,.166])
    ball(black,pull(.088),[.09,.024,.033])
   }
-  seamPath(t=>{const z=mix(-A+arch+.22,-arch-.24,t);return outer(z,(bk?4.64:3.05)-z*.018,.014)},bk?.047:.026,color)
-  if(s===1)seamPath(t=>outer(-A-1.43+.76*cos(t*tau),7.65+.745*sin(t*tau),.025),.018)
-  for(const [start,stop,dir] of [[axFront,3.55,-1],[axRear,-A-3.59,1]]){
-   seamPath(u=>{const z=mix(start,stop,u);return outer(z,(dir<0?5.68:5.81)-.458*u,.021)},.018)
+  // End the two rub strips at the door cuts.
+  const railY=z=>(bk?4.64:3.05)-z*.018
+  const cuts=panels.edges.slice(0,2).map(zAt=>{
+   let z=zAt(4)
+   for(let k=0;k<4;k++)z=zAt(railY(z))
+   return z
+  })
+  for(const n of [1,2]){
+   panels.choose(n)
+   const z0=n===1?cuts[1]+.048:-A+arch+.22,z1=cuts[n-1]-.048
+   seamPath(t=>{const z=mix(z0,z1,t);return outer(z,railY(z),.014)},bk?.047:.026,color)
+  }
+  panels.choose(0)
+  if(s===1)grid(seam,84,2,(t,u)=>outer(-A-1.43+(.76+.034*(u-.5))*cos(t*tau),7.65+(.745+.034*(u-.5))*sin(t*tau),.004))
+  // End the bumper cuts at the actual wheel opening rather than at a
+  // constant z, which leaves a loose line where the arch is circular.
+  for(const dir of S){
+   const front=dir===1, start=front?axFront:axRear
+   const y0=front?(bk?5.81:5.63):(bk?5.47:5.85), y1=front?(bk?5.56:5.48):(bk?5.35:5.45)
+   const stop=(front?0:-A)+dir*Math.sqrt(arch**2-(y1-3.28)**2)
+   grid(seam,72,2,(t,u)=>{
+    const y=front?mix(y0,y1,smooth(t/.61)):
+     mix(y1,bk?6.434:6.564,(1-t)**5)
+    return outer(mix(start,stop,t),y+.034*(u-.5),.004)
+   })
+   const bottom=t=>outer(mix(start,front?arch:-A-arch,t),sill+.11,.022)
+   seamPath(bottom,front?.063:.049,front?seal:color)
   }
  }
- // The fender crown remains attached to the wing when removing the bonnet.
- // Both skins sample the same rolled surface and share the same longitudinal stations.
- const crownEdge=u=>g.hoodJoint(1-u)
- const wingZ=u=>mix(cowl+.125,F,u)
- const joint=(s,u,d=0)=>cap(s,wingZ(u),crownEdge(u),d)
- for(const s of S){
-  grid(color,65,22,(u,v)=>cap(s,wingZ(u),mix(crownEdge(u),1,sin(v*pi/2))))
-  seamPath(u=>joint(s,u,.009),.018,seam,78)
-  grid(color,65,5,(u,v)=>joint(s,u,-.079*v*sin(pi*u)))
-  seamPath(u=>cap(s,wingZ(0),mix(crownEdge(0),1,u),.012),.029)
+ // Cut the bonnet and boot panels away from their fixed shoulders.
+ // Seat the dark weatherstrip below the gap between the folded edges.
+ for(const f of [true,false]){
+  const [start,end]=f?[cowl,F]:[tail,R]
+  const startWing=f?.125/(end-start):0
+  const title=f?'Bonnet':bk?'Liftgate':'Boot lid'
+  const note=f?(bk?'Smooth upper skin between the flared fender shoulders.':'Raised central panel over the top-mounted intercooler.'):''
+  for(const s of S){
+   const edge=(t,k,h=0)=>cap(s,mix(start,end,t),g.seamU(f,t,k),h)
+   const station=t=>mix(startWing,1,t)
+   piece('MPS')
+   grid(color,108,40,(t,u)=>{
+    const a=station(t)
+    return cap(s,mix(start,end,a),mix(g.seamU(f,a,1),1,sin(u*pi/2)))
+   })
+   grid(color,80,3,(t,v)=>edge(station(t),1,-v*.081))
+   grid(seam,80,2,(t,v)=>edge(station(t),v*2-1,-.078))
+   if(f)seamPath(u=>cap(s,cowl+.125,mix(g.seamU(f,startWing,1),1,u),.012),.029)
+   piece(f?'hood':'boot',title,'skin',f?'hoodGap':'lidGap',note)
+   grid(color,80,49,(t,u)=>cap(s,mix(start,end,t),g.seamU(f,t,-1)*u))
+   grid(color,80,3,(t,v)=>edge(t,-1,-v*.081))
+   if(f)seamPath(t=>cap(s,cowl,t*g.seamU(true,0,-1),.012),.029)
+  }
  }
- piece('hood','Bonnet','skin','spec',bk?'Smooth upper skin between the flared fender shoulders.':'Raised central panel over the top-mounted intercooler.')
- for(const s of S){
-  grid(color,65,44,(u,v)=>cap(s,mix(cowl,F,u),crownEdge(u)*v))
-  seamPath(t=>cap(s,cowl,t*crownEdge(0),.012),.029)
- }
- piece('boot',bk?'Liftgate':'Boot lid','skin','spec')
- for(const s of S)grid(color,31,44,(u,v)=>cap(s,mix(tail,R,u),sin(v*pi/2)))
  piece('roof','Roof and pillars')
  piece('aerial','Roof antenna and base','skin','spec')
  // Flexible mast is outside the nominal body envelope.
@@ -105,7 +138,7 @@ export function bodywork(g){
  piece('roof','Roof and pillars')
  for(const s of S){
   grid(color,60,24,(u,v)=>roof(s,mix(hinge,header,u),v))
-  seamPath(u=>roof(s,mix(hinge,header,u),.953,.008),.026,seal)
+  seamPath(u=>roof(s,mix(hinge,header,u),.953,.008),.019,seal)
   for(const [a,b] of [[tail,hinge],[header,cowl]]){
    grid(color,48,7,(u,v)=>roof(s,mix(a,b,u),mix(.921,1,v)))
    seamPath(u=>roof(s,mix(a,b,u),.922,.015),.043,seal)
@@ -161,25 +194,27 @@ export function bodywork(g){
   line(piano,[[s*(a+.083),foot[1],foot[2]],[s*8.811,y-.261,z-.074],[s*9.094,y+.076,z-.153]],.125)
   const housing=(t,v,d=0)=>{
    const r=Math.sqrt(Math.max(0,1-v*v))
-   return [s*(9.46+.985*cos(t*tau)*r+.076*v),y+.202+.498*r*sin(t*tau)+.108*r*cos(t*tau),z-.464+.866*v-.204*r*cos(t*tau)+d]
+   const round=n=>Math.sign(n)*Math.pow(Math.abs(n),bk?.834:.69)
+   const a=round(cos(t*tau))*r,b=round(sin(t*tau))*r
+   return [s*(9.459+1.035*a+.081*v-.042*b),y+.179+.518*b-.038*a-.038*a*b,z-.368+.879*v-.211*a+d]
   }
   grid(color,48,20,housing)
-  grid(black,48,3,(u,v)=>housing(u,v*.119,.002))
-  grid(mirror,44,6,(u,v)=>housing(u,v,-.029-v*1.006))
-  seamPath(t=>housing(t,0),.054,seal)
+  grid(black,48,4,(u,v)=>housing(u,v*.148,.0025))
+  grid(mirror,44,10,(u,v)=>housing(u,v,-.03-v*.957))
+  seamPath(t=>housing(t,0),.051,seal)
  }
  piece('spoiler',bk?'Hatch spoiler and high stop lamp':'Boot lip and high stop lamp')
  const blade=(u,v)=>{
   const q=u*2-1
-  return bk?[q*6.868,H-.28-.42*q*q-.127*v+.066*sin(pi*v),hinge+.411-v*2.08+.659*q*q]:
-    [q*7.09,10.106-.147*q*q-.115*v+.081*sin(pi*v),R+2.41-1.229*v+1.235*q**4]
+  return bk?[q*6.868,H-.346-.48*q*q-.127*v+.066*sin(pi*v),hinge+.411-v*2.08+.659*q*q]:
+    [q*(5.395+.092*sin(pi*v)),9.908-.042*q*q+.153*v+.084*sin(pi*v),R+2.049-.873*v+.616*q**4]
  }
  grid(color,54,10,blade)
- grid(color,54,8,(u,v)=>{const p=blade(u,v);p[1]-=bk?.199:.266;return p})
+ grid(color,54,8,(u,v)=>{const p=blade(u,v);p[1]-=bk?.199:.269+.101*(1-v);return p})
  const stop=mat(0xb30913,.37,.141)
  for(const v of [0,1]){
-  grid(color,53,3,(u,h)=>{const p=blade(u,v);p[1]-=(bk?.2:.267)*h;return p})
-  grid(color,12,4,(u,h)=>{const p=blade(v,u);p[1]-=(bk?.2:.267)*h;return p})
+  grid(color,53,3,(u,h)=>{const p=blade(u,v);p[1]-=(bk?.2:.269+.101*(1-v))*h;return p})
+  grid(color,12,4,(u,h)=>{const p=blade(v,u);p[1]-=(bk?.2:.269+.101*(1-u))*h;return p})
  }
  seamPath(t=>{const p=blade(.358+.284*t,1);p[1]-=.103;p[2]-=.011;return p},.067,stop)
  if(bk){
@@ -200,8 +235,8 @@ export function bodywork(g){
    return p.map((k,i)=>mix(k,q[i],v))})
  }
  piece('interior','Cabin · seats and instrument panel','cabin')
- const dashZ=cowl-(bk?2.129:1.047)
- box(black,[0,7.628,dashZ],[bk?15.203:15.887,2.109,3.324],.644)
+ const dashZ=cowl-(bk?2.129:1.459)
+ box(black,[0,7.628,dashZ],[bk?15.203:14.72,2.109,3.324],.644)
  box(black,[0,5.24,-16.922],[2.16,1.338,10.1],.36)
  box(black,[0,8.766,tail+(bk?4.73:2.81)],[13.58,1.124,4.51],.481)
  for(const s of S){

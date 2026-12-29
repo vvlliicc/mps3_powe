@@ -13,7 +13,7 @@ import { bodyPanels, hood, together, isWiring } from './car.js';
 const V = a => new THREE.Vector3(...a);
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('motion') === 'off';
 const LOOP = 5.4, panels = new Set(bodyPanels); // sheet metal: a tap or a look goes past it to what it carries
 
 export async function createViewer(canvas, { paths, parts, areas, files, inside, onFrame, onMoved, onPick, onHover, onPeel, absent = () => false, resting = () => ({}) }) {

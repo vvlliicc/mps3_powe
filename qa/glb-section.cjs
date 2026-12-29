@@ -32,6 +32,8 @@ for(const [code,name] of [['bk','Mazda3_MPS_BK'],['gg','Mazda6_MPS_GG']]){
   ;(tracks[id.slice(3)]??={})[path]=values
  }
  assert.equal(Object.keys(tracks).length,11)
+ // 150.70 mm at the centre of the two 150.65–150.75 inspection ranges.
+ const rodLength=1.507
  const close=(a,b)=>assert(Math.abs(a-b)<.00001,code+' animation '+a+' vs '+b)
  for(let j=0;j<=720;j++){
   const t=j*Math.PI/180
@@ -42,12 +44,12 @@ for(const [code,name] of [['bk','Mazda3_MPS_BK'],['gg','Mazda6_MPS_GG']]){
   for(let i=1;i<=4;i++){
    const piston=tracks['piston'+i].translation,rod=tracks['conrod'+i]
    const sign=i===1||i===4?1:-1,dy=.47*sign*(Math.cos(t)-1),dz=.47*sign*Math.sin(t)
-   close(piston[3*j+1],dy+Math.sqrt(1.5**2-dz*dz)-1.5)
+   close(piston[3*j+1],dy+Math.sqrt(rodLength**2-dz*dz)-rodLength)
    // Transform both ends of each rod through the stored quaternion and translation.
    const q=rod.rotation[4*j],w=rod.rotation[4*j+3],cos=1-2*q*q,sin=2*w*q,y=4.269+sign*.47
    const y1=rod.translation[3*j+1]+y*cos-.894*sin,z1=rod.translation[3*j+2]+y*sin+.894*cos
    close(y1,y+dy);close(z1,.894+dz)
-   close(y1+1.5*cos,y+1.5+piston[3*j+1]);close(z1+1.5*sin,.894)
+   close(y1+rodLength*cos,y+rodLength+piston[3*j+1]);close(z1+rodLength*sin,.894)
   }
  }
  console.log(name,'· 2 scenes · 11 moving parts · 721 poses checked')

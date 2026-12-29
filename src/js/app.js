@@ -495,7 +495,7 @@ function openPart(id, point, tapped) {
   const shut = el('button', { id: 'shut', on: closePart, title: 'Close (Esc)' }); shut.setAttribute('aria-label', 'Close');
   shut.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>');
   unpeek(); document.body.dataset.part = id; $('tag').textContent = p.name;
-  sheet.replaceChildren(...[el('div', { id: 'part' }, el('h2', { textContent: p.name }), shut), p.does && el('p', { id: 'does', textContent: p.does }), (p.mechanism||['head','cover','block','sump'].includes(id))&&el('button',{className:'inspectWater',textContent:'View engine internals',on:()=>{home();extrasBL.set('mechanism',id)}}),(p.coolantLine||['heaterCore','evaporator','gearbox','throttle','thermo','radiator','waterNeck','coolant','turbo','oilHX','waterRail'].includes(id))&&el('button',{className:'inspectWater',textContent:'Trace connections',on:()=>{home();extrasBL.set('cooling',id)}}),partRecord(id,p),jobBlock(work), partSpecs(id, near),reference(p.doc,'Manual section'),reference(p.manual,p.pins?'Table PCM':'Source'),
+  sheet.replaceChildren(...[el('div', { id: 'part' }, el('h2', { textContent: p.name }), shut), p.does && el('p', { id: 'does', textContent: p.does }), (p.mechanism||['head','cover','block','sump'].includes(id))&&el('button',{className:'inspectWater',textContent:'View engine internals',on:()=>{home();extrasBL.set('mechanism',id)}}),(p.coolantLine||['heaterCore','evaporator','gearbox','throttle','thermo','radiator','waterNeck','coolant','turbo','oilHX','waterRail'].includes(id))&&el('button',{className:'inspectWater',textContent:'Trace connections',on:()=>{home();extrasBL.set('cooling',id)}}),partRecord(id,p),reviewCard(id,p),jobBlock(work), partSpecs(id, near),reference(p.doc,'Manual section'),reference(p.manual,p.pins?'Table PCM':'Source'),
     el('div', { id: 'peelPart' }, withKey('H', { id: 'hide', textContent: 'Hide', on: hidePart }), withKey('I', { id: 'isolate', textContent: 'Isolate', on: isolatePart }), withKey('F', { id: 'zoom', textContent: 'Zoom in', on: zoomPart })),
     near.length > 0 && block('Related parts', ...brief(near.map(n => { const li = row(parts[n.id].name, n.how, () => openPart(n.id), n.unsure); li.firstChild.dataset.peek = n.id; return li; }))),
     runs.length > 0 && block('Wiring', ...brief(runs.map(circuitRow), 4))].filter(Boolean));
@@ -751,7 +751,7 @@ try {
      '#side':[['bumperF','roof','bumperR','tyreFL','tyreRL'],[1,.07,.005],.922],
      '#back':[['bumperR','backWindow','spoiler','tyreRR','tyreRL','tailL','tailR'],[.0001,.068,-1],.718],
      '#tail':[['tailL','bumperR','backWindow','spoiler'],[.45,.21,-1],.815],
-     '#rear':[['bumperR','roof','bumperF','tyreFL','tyreRR','spoiler'],[.82,.46,-1],.848]
+     '#rear':[['bumperR','roof','bumperF','tyreFL','tyreRR','spoiler'],[.934,.252,-1],.748]
     }[location.hash]
     if(camera){home();when(first,'Mazda BL',()=>view.modeBL(null,...camera));return}
     const target={'#crank':['mechanism','crankshaft'],'#pistons':['mechanism','all'],'#piston':['mechanism','piston1'],'#plug':['mechanism','plug1'],'#valves':['mechanism','cam'],'#timing':['mechanism','drive'],'#bay':['bay'],'#cooling':['cooling'],'#heater':['cooling','heaterCore'],'#ac':['cooling','evaporator'],'#gearbox':['cooling','gearbox'],'#coolant-throttle':['cooling','throttle'],'#coolant-radiator':['cooling','radiator'],'#coolant-turbo':['cooling','turbo'],'#throttle':['throttle'],'#turbo':['turbo']}[location.hash]
@@ -763,6 +763,22 @@ try {
   window.garage = { ...view, guide, openJob, openJobs, openWiring, openFitted, openCars, at: shown.at, find, openCircuit, openPart, closePart, home, plan, check: runCheck, finish, ready: () => $('load').hidden, loaded: () => !busy && $('load').hidden && here.size > 0 };
 } catch (e) { console.error(e); $('load').textContent = 'Unable to load 3D. Check WebGL 2.'; }
 
+// Local data comes from the three checked-in review registers. Selecting a
+// part works offline and never submits the user's notes or garage settings.
+function reviewCard(id,p){
+ const [scope,source,observation,open,url]=GARAGE_REVIEWS[id]
+ const labels={dimension:'Measured feature',partial:'Partial match',unresolved:'Unresolved',discrepancy:'Discrepancy'}
+ const label=labels[scope]||scope.charAt(0).toUpperCase()+scope.slice(1)
+ const content=[
+  el('summary',{},el('span',{textContent:'Workshop review'}),el('small',{textContent:label})),
+  source&&el('div',{className:'evidence',textContent:source}),
+  el('p',{textContent:observation}),
+  el('strong',{textContent:'Still open'}),
+  el('p',{textContent:open}),
+  url&&url!==p.manual&&reference(url,'Review source')
+ ]
+ return el('details',{className:'reviewCard'},...content.filter(Boolean))
+}
 function partRecord(id,p){
  if(p.vehicle){
   const basis=p.drawingRows?.length?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'

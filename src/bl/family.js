@@ -18,4 +18,5 @@ for(const profile of [bk,gg]){
  powertrain(g)
  platform(g)
  coolingCircuit(g)
+ g.accessories?.(g)
 }

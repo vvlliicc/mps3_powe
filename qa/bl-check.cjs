@@ -9,6 +9,21 @@ const instrument = {
   setup(build) {
     // The BK and GG profiles are not BL geometry.
     build.onLoad({filter:/\/bl\/family\.js$/},()=>({contents:''}))
+    // Split internal mounting hardware from the painted surface, even
+    // when these share a selection group in the finished scene.
+    build.onLoad({filter:/\/bl\/service-wiring\.js$/},({path:file})=>({
+      contents: "import {tagPort} from './kit.js'\n" + fs.readFileSync(file,'utf8')
+        .replace("part('tail'+side)","tagPort('carrier-tail'+side);part('tail'+side)")
+        .replace("// Both leads","tagPort(null)\n // Both leads")
+    }))
+    build.onLoad({filter:/\/bl\/wiring\.js$/},({path:file})=>{
+      const source=fs.readFileSync(file,'utf8')
+      return {contents: "import {tagPort} from './kit.js'\n" + source
+        .replace("const latch=dots.hatch","tagPort('carrier-hatch');const latch=dots.hatch")
+        .replace("part('tail'+side)","tagPort('carrier-tail'+side);part('tail'+side)")
+        .replace("  part(id)\n  box(connector,hop(p,.163","  tagPort('carrier-'+id);part(id)\n  box(connector,hop(p,.163")
+        .replace("// The service diagrams identify","tagPort(null)\n// The service diagrams identify")}
+    })
     build.onLoad({filter: /\/bl\/(kit|cooling)\.js$/}, ({path: file}) => {
       const source = fs.readFileSync(file, 'utf8')
       // Track which primitives are created by the port builder. The assembled
@@ -87,6 +102,38 @@ async function scan() {
     if(!hit.isEmpty())for(const id of [a,b])
       assert(bounds[id].clone().expandByScalar(1e-8).containsBox(hit),a+'/'+b+' outside '+id)
     return hit.isEmpty()?[]:[...hit.min,...hit.max].map(v=>+v.toFixed(3))
+  }
+  const carrierGapsMM={}
+  for(const id of ['hatch','frontDoorL','frontDoorR','rearDoorL','rearDoorR','tailL','tailR']){
+    const hardware=ports['carrier-'+id]
+    assert(hardware?.length,id+' carrier missing')
+    const surfaces=id.startsWith('tail')?[id,'quarter'+id.at(-1),'hatch','bumperR']:[id]
+    for(const a of surfaces)carrierGapsMM[id+'/'+a]=distance(hardware,originals[a])
+  }
+  if(process.argv.includes('--carriers')){console.log(carrierGapsMM);return}
+  for(const [id,mm] of Object.entries(carrierGapsMM))assert(mm>0,id+' penetrates closed exterior')
+  const hubPCD={},rotors={}
+  for(const side of ['FL','FR','RL','RR']){
+    // CAMS 3-11-002, BL MPS homologation p.6 g4/g5. Measure the
+    // braking surfaces independently of the central bell and trim rings.
+    const front=side[0]==='F'
+    const faces=originals['brake'+side].filter(g=>g.type==='CylinderGeometry'&&g.parameters.radiusTop>1.2)
+    assert.equal(faces.length,front?2:1)
+    const span=new T.Box3()
+    for(const g of faces)span.union(box(g))
+    const nominal=span.getSize(new T.Vector3()).multiplyScalar(100)
+    const row=rotors['brake'+side]={thicknessMM:+nominal.x.toFixed(3),diameterMM:+nominal.y.toFixed(3)}
+    assert.equal(row.thicknessMM,front?25:11)
+    assert.equal(row.diameterMM,front?320:280)
+    const id='hub'+side
+    const studs=originals[id].filter(g=>g.type==='CylinderGeometry'&&g.parameters.radialSegments===12)
+    assert.equal(studs.length,5,id+' stud count')
+    hubPCD[id]=studs.map(g=>{
+      const c=box(g).getCenter(new T.Vector3())
+      const pcd=200*Math.hypot(c.y-3.186,c.z+(side[0]==='R'?26.4:0))
+      assert(Math.abs(pcd-114.3)<.001,id+' PCD')
+      return +pcd.toFixed(3)
+    })
   }
   if(process.argv.includes('--routes')){
     const requested=process.argv.slice(process.argv.indexOf('--routes')+1)
@@ -177,16 +224,63 @@ async function scan() {
     out.drawingRows.push({figure:sheet.fig,position:row.n,ids:row.ids,grouped:row.group})
   }
   out.inventory=Object.fromEntries(all.map(id=>[id,{stock:stock.includes(id),layer:parts[id].file,esi:!!parts[id].esi,oem:parts[id].oem?.code,contacts:hits[id]}]))
+  // Test each end separately. EWD 0140-7 shows 2X as a common screen.
+  // It must meet the paired signal's jacket, not an extra sensor terminal.
+  const shields={cmp:'2S',ckp:'2W',knock:'2U',af:'2AD',throttle:'2AK'}
+  out.terminals={}
+  for(const [id,route] of Object.entries(bundle.exports.strands)){
+    const [from,to]=parts[id].ends
+    const target=id.endsWith('_2X')?'wire_'+to+'_'+shields[to]:to
+    out.terminals[id]=[from,target].map((host,i)=>{
+      const p=new T.Vector3(...route.at(i?-1:0))
+      const gap=100*Math.min(...groups[host].map(g=>tree(g).closestPointToPoint(p).distance))
+      const surface=hits[id].includes(host)
+      assert(surface,id+' does not meet '+host)
+      // A group hit metres away cannot validate the selected endpoint.
+      // The outermost body-route anchor may be buried 42.6 mm in a box.
+      const near = new T.Sphere(p,.6)
+      const local=groups[id].some(g=>groups[host].some(h=>{
+        if(!box(g).intersectsBox(box(h))||!near.intersectsBox(box(h)))return false
+        return tree(g).bvhcast(tree(h),transform,{intersectsTriangles:(a,b)=>{
+          const patch=new T.Box3()
+          crossing(a,b,patch)
+          return !patch.isEmpty()&&near.intersectsBox(patch)
+        }})
+      }))
+      assert(local,id+' needs local termination at '+host)
+      return {host,surface,centerToSurfaceMM:+gap.toFixed(2)}
+    })
+  }
+  out.metrics=Object.fromEntries(all.map(id=>[id,{
+    name:parts[id].name,source:parts[id].doc||parts[id].manual,
+    sizeMM:bounds[id].getSize(new T.Vector3()).multiplyScalar(100).toArray().map(n=>+n.toFixed(2)),
+    triangles:groups[id].reduce((n,g)=>n+g.index.count/3,0)
+  }]))
   out.scope='Intersection is a review signal. Zero distance does not establish a sealed connection. Contained geometry may have a positive surface distance.'
   // Regression gates. Contact is necessary here, never sufficient evidence
   // of sealing, fit, clamp pressure, vibration clearance or routing accuracy.
-  const required={battery:['batteryBracket'],reflectorL:['bumperR'],reflectorR:['bumperR'],mirrorCab:['windshield'],
+  const required={spare:['cargo'],exhaust:['muffler'],swayF:['linkFL','linkFR','subF'],rack:['subF','psPressure','psReturn','column','tieEndFL','tieEndFR'],bl8:['bl15','batteryBracket'],battery:['batteryBracket'],reflectorL:['bumperR'],reflectorR:['bumperR'],mirrorCab:['windshield'],
     oilFeed:['block','turbo'],oilReturn:['block','turbo','sump'],
     underTie:['pan'],fuelLine:['fuelpump','hpfp','fuelQuick','fuelCouple'],
     boostPipe:['turbo','tmic'],coldPipe:['tmic','throttle'],airPipe:['turbo','mafHose'],
     bpvHose:['airPipe','bpv'],breather:['cover','airPipe'],
     fresh1:['fresh2'],fresh2:['fresh3'],fresh3:['airbox'],joinFuel:['fuelTank','filler']}
-  const clearancePairs={actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL'],brakeHoseFR:['frontLinerR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
+  assert.equal(parts.lamp.name,'Front map light')
+  assert(parts.wire_sys15.name.includes('Front map light'))
+  const clearancePairs={
+    spare:['exhaust','muffler','shield1','shield2','swayR','subR','bl77'],
+    cargo:['exhaust','muffler','swayR','fuelTank','springRL','springRR','armRL','armRR','canisterBL','tankVapourSnap','evapFilter','rollValve','rearSeats'],
+    exhaust:['shield1','shield2','shield3','swayR','subR'],
+    muffler:['diffuser','shield1','shield2','subR'],
+    shield3:['fuelTank'],checkV:['inlet','purge'],evapHose2:['evapHose3'],
+    ps:['washer'],psPressure:['psReturn','acLiquid','subF'],psReturn:['acLiquid','subF'],
+    masterPrimary:['masterSecondary','clutchSupply'],masterSecondary:['clutchSupply'],
+    brakePipeRR:['fuelLine','vapourLine','brakePipeRL','firewall'],
+    brakeHoseRL:['rearLinerL','wheelRL'],brakeHoseRR:['rearLinerR','wheelRR'],
+    bl8:['neutral','reverse','springFL','gearbox','loomBracket','cableRubber'],
+    rack:['swayF','mount1','bl7','bl12','bl22','shaftFL','shaftFR','gearbox','catStay'],
+    swayF:['mount1','ps','armFR','armFL','shaftFR','shaftFL'],
+    actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL'],brakeHoseFR:['frontLinerR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
     pan:['tyreRR','tyreRL','filler','ventFuel','fuelTank'],fuelTank:['exhaust'],
     rearSeats:['tyreRL','tyreRR','filler','ventFuel','joinFuel','rollValve','evapSnap','canisterBL','evapFilter']}
   const forbidden={oilFeed:['turboStay','preCat','downpipe','manLower'],oilReturn:['rack','turboStay'],
@@ -195,7 +289,8 @@ async function scan() {
     airPipe:['turbo','mafHose','bpvHose','breather','wgReturn'],breather:['cover','airPipe'],mafHose:['maf','airPipe'],
     wgReturn:['wastegate','airPipe'],wgHose:['wastegate','actuator'],
     boostPipe:['turbo','tmic'],coldPipe:['tmic','throttle'],bpv:['tmic','bpvHose'],bpvHose:['bpv','airPipe','inlet'],
-    vacHose:['inlet','chamber','swirl'],vacSwirl:['swirl','vAct'],checkV:['inlet','purge'],
+    vacHose:['inlet','chamber','swirl'],vacSwirl:['swirl','vAct'],checkV:['evapHose2','evapHose3'],
+    evapHose2:['checkV','purge'],evapHose3:['checkV','inlet'],
     fresh1:['upperTie','fresh2'],fresh2:['fresh1','fresh3'],fresh3:['fresh2','airbox'],
     ventFuel:['fuelTank','filler'],joinFuel:['fuelTank','filler'],refuel:['fuelTank'],filler:['joinFuel','ventFuel','fillerCap','neckProtector','fillerShield'],
     tankVapourSnap:['canisterBL','vapourLine'],vapourLine:['tankVapourSnap','purge']}
@@ -221,13 +316,22 @@ async function scan() {
     serviceInterfaces[clip]=[pipe,hose]
     serviceInterfaces[hose]=[pipe,clip,'caliper'+side,'strut'+side]
   }
+  for(const side of ['RL','RR']){
+    const pipe='brakePipe'+side,hose='brakeHose'+side,clip='brakeClip'+side
+    serviceInterfaces['hub'+side]=['arm'+side,'brake'+side,'wheel'+side]
+    serviceInterfaces[pipe]=['abs',clip,hose]
+    serviceInterfaces[clip]=[pipe,hose]
+    serviceInterfaces[hose]=[pipe,clip,'caliper'+side]
+  }
+  for(const id of ['psPressure','psReturn'])serviceInterfaces[id]=['ps','rack']
+  for(const id of ['masterPrimary','masterSecondary'])serviceInterfaces[id]=['bmc','abs']
   Object.assign(required,{neckDust:['neckProtector'],pumpSeal:['fuelpump','fuelTank'],pumpRing:['fuelpump'],tankStraps:['fuelTank'],gearOil:['gearbox']})
   for(const [id,targets] of Object.entries({...solidInterfaces,...serviceInterfaces}))
     assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),targets.slice().sort(),id+' solid interfaces')
   // Witness the tube itself at each end. Contact elsewhere in a group
   // (for instance its clamp) must not mask a detached terminal.
   const tubeEnds={
-    pcv:[['pcv','inlet']],checkV:[['checkV','purge']],filler:[['joinFuel','fillerCap'],['ventFuel','filler']],
+    pcv:[['pcv','inlet']],evapHose2:[['checkV','purge']],evapHose3:[['checkV','inlet']],filler:[['joinFuel','fillerCap'],['ventFuel','filler']],
     fuelLine:[['fuelpump','hpfp']],ventFuel:[['fuelTank','filler']],joinFuel:[['fuelTank','filler']],
     vapourLine:[['tankVapourSnap','purge']],airPipe:[['turbo','mafHose']],
     mafHose:[['airPipe','maf'],['airPipe','airPipe']],breather:[['cover','airPipe']],boostPipe:[['turbo','tmic']],
@@ -237,6 +341,10 @@ async function scan() {
     oilFeed:[['turbo','block']],oilReturn:[['turbo','sump']],
     brakePipeFL:[['abs','brakeHoseFL']],brakeHoseFL:[['brakePipeFL','caliperFL']],
     brakePipeFR:[['abs','brakeHoseFR']],brakeHoseFR:[['brakePipeFR','caliperFR']],
+    brakePipeRL:[['abs','brakeHoseRL']],brakeHoseRL:[['brakePipeRL','caliperRL']],
+    brakePipeRR:[['abs','brakeHoseRR']],brakeHoseRR:[['brakePipeRR','caliperRR']],
+    psPressure:[['ps','rack']],psReturn:[['ps','rack']],
+    masterPrimary:[['bmc','abs']],masterSecondary:[['bmc','abs']],
     fresh2:[['fresh1','fresh3']],fresh3:[['fresh2','airbox']]
   }
   out.tubeEnds=[]
@@ -275,7 +383,7 @@ async function scan() {
       }
     }
   }
-  assert.equal(out.tubeEnds.length,58)
+  assert.equal(out.tubeEnds.length,76)
   const routeReview=require('./bl-route-baseline.json')
   assert.equal(new Set(routeReview).size,43)
   out.routeReview=routeReview.map(pair=>{
@@ -307,7 +415,7 @@ async function scan() {
     assert.deepEqual(hits[piston].filter(k=>separations.includes(k)),[],piston+' crosses the valve or rotating assembly')
     assert(!hits['pin'+i].includes('rod'+i),'Wrist pin crosses rod '+i)
   }
-  out.staticChecks={solidInterfaces,serviceInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
+  out.staticChecks={hubPCD,rotors,carrierGapsMM,solidInterfaces,serviceInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
     fittings:['battery','reflectorL','reflectorR','mirrorCab',...cylinders.map(i=>'rings'+i)].map(id=>[id,...required[id]])}
   for(const [k,ids] of Object.entries(required))for(const target of ids)assert(hits[k].includes(target),k+' no surface contact with '+target)
   for(const [k,ids] of Object.entries(forbidden))for(const target of ids)assert(!groups[k].some(f=>groups[target].some(g=>touches(f,g))),k+' intersects '+target)

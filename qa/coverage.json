@@ -2,7 +2,7 @@
   "bk": {
     "bySystem": {
       "air": {
-        "total": 17,
+        "total": 18,
         "withoutWorkshopLink": []
       },
       "axles": {
@@ -27,7 +27,7 @@
         ]
       },
       "cooling": {
-        "total": 13,
+        "total": 23,
         "withoutWorkshopLink": []
       },
       "drive": {
@@ -39,7 +39,7 @@
         "withoutWorkshopLink": []
       },
       "engine": {
-        "total": 9,
+        "total": 12,
         "withoutWorkshopLink": []
       },
       "exhaust": {
@@ -58,6 +58,10 @@
         "total": 4,
         "withoutWorkshopLink": []
       },
+      "hvac": {
+        "total": 9,
+        "withoutWorkshopLink": []
+      },
       "hydraulics": {
         "total": 11,
         "withoutWorkshopLink": []
@@ -71,17 +75,15 @@
         "withoutWorkshopLink": []
       },
       "skin": {
-        "total": 24,
+        "total": 28,
         "withoutWorkshopLink": [
           "bkMPS",
           "bk_aerial",
-          "bk_boot",
           "bk_glassRear",
           "bk_glassleft",
           "bk_glassright",
           "bk_headL",
           "bk_headR",
-          "bk_hood",
           "bk_mirrorleft",
           "bk_mirrorright",
           "bk_roof",
@@ -104,40 +106,28 @@
       },
       "wheel": {
         "total": 8,
-        "withoutWorkshopLink": [
-          "bk_tyreFL",
-          "bk_tyreFR",
-          "bk_tyreRL",
-          "bk_tyreRR",
-          "bk_wheelFL",
-          "bk_wheelFR",
-          "bk_wheelRL",
-          "bk_wheelRR"
-        ]
+        "withoutWorkshopLink": []
       }
     },
-    "configuredSections": 42,
+    "configuredSections": 49,
     "configuredWithoutGroups": [
       "crank",
-      "hvac",
       "intercooler",
       "mount",
-      "pistons",
-      "pump",
-      "turboMount"
+      "pistons"
     ],
     "gearboxSpecReviewQueue": [
       "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Manual%20Transmission%2FTransaxle/Technical%20Data%20A26M-R/"
     ],
-    "groups": 184,
+    "groups": 211,
     "index": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
     "indexEntries": {
       "entries": 2899,
-      "linked": 35,
-      "unlinked": 2864
+      "linked": 45,
+      "unlinked": 2854
     },
     "indexPathsSha256": "71fe6a72498c009ca0f21f2a671d0fb73ace4ae3cf03538d977206375d3ac1ae",
-    "linkedGroups": 155,
+    "linkedGroups": 192,
     "nonLinkFolders": 673,
     "perChapter": {
       "A L L  Diagnostic Trouble Codes ( DTC )": {
@@ -157,8 +147,8 @@
       },
       "Body and Frame": {
         "entries": 203,
-        "linked": 2,
-        "unlinked": 201
+        "linked": 6,
+        "unlinked": 197
       },
       "Brakes and Traction Control": {
         "entries": 96,
@@ -187,13 +177,13 @@
       },
       "Engine, Cooling and Exhaust": {
         "entries": 240,
-        "linked": 12,
-        "unlinked": 228
+        "linked": 14,
+        "unlinked": 226
       },
       "Heating and Air Conditioning": {
         "entries": 89,
-        "linked": 0,
-        "unlinked": 89
+        "linked": 1,
+        "unlinked": 88
       },
       "Instrument Panel, Gauges and Warning Indicators": {
         "entries": 99,
@@ -212,8 +202,8 @@
       },
       "Maintenance": {
         "entries": 146,
-        "linked": 0,
-        "unlinked": 146
+        "linked": 1,
+        "unlinked": 145
       },
       "Power and Ground Distribution": {
         "entries": 22,
@@ -222,8 +212,8 @@
       },
       "Powertrain Management": {
         "entries": 351,
-        "linked": 5,
-        "unlinked": 346
+        "linked": 7,
+        "unlinked": 344
       },
       "Relays and Modules": {
         "entries": 21,
@@ -336,9 +326,16 @@
       },
       "bottle": {
         "groups": [
-          "bk_expansion"
+          "bk_expansion",
+          "bk_reservoirBleed",
+          "bk_reservoirReturn",
+          "bk_ventHose"
         ],
-        "modelRowNumbers": [],
+        "modelRowNumbers": [
+          2,
+          3,
+          4
+        ],
         "relation": "descendant"
       },
       "brakes": {
@@ -394,6 +391,17 @@
         "groups": [],
         "modelRowNumbers": [],
         "relation": "direct"
+      },
+      "egr": {
+        "groups": [
+          "bk_egr",
+          "bk_turboEgr"
+        ],
+        "modelRowNumbers": [
+          1,
+          2
+        ],
+        "relation": "descendant"
       },
       "engine": {
         "groups": [
@@ -457,6 +465,14 @@
         ],
         "relation": "direct"
       },
+      "frontDoor": {
+        "groups": [
+          "bk_doorFL",
+          "bk_doorFR"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "frontShaft": {
         "groups": [
           "bk_cvFL",
@@ -497,6 +513,13 @@
         ],
         "relation": "direct"
       },
+      "hoodGap": {
+        "groups": [
+          "bk_hood"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "hpfp": {
         "groups": [
           "bk_pressureLine",
@@ -506,8 +529,24 @@
         "relation": "direct"
       },
       "hvac": {
-        "groups": [],
-        "modelRowNumbers": [],
+        "groups": [
+          "bk_acCompressor",
+          "bk_acHigh",
+          "bk_acLiquid",
+          "bk_acLow",
+          "bk_acPorts",
+          "bk_condenser",
+          "bk_heaterFeed",
+          "bk_heaterPorts",
+          "bk_heaterReturn"
+        ],
+        "modelRowNumbers": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
         "relation": "direct"
       },
       "ignition": {
@@ -535,6 +574,7 @@
           "bk_cold",
           "bk_cooler",
           "bk_icCover",
+          "bk_maf",
           "bk_manifold",
           "bk_recirc",
           "bk_snail",
@@ -546,6 +586,7 @@
           "bk_wgSolenoid"
         ],
         "modelRowNumbers": [
+          2,
           8,
           9,
           10,
@@ -561,11 +602,25 @@
         "modelRowNumbers": [],
         "relation": "descendant"
       },
-      "lower": {
+      "lidGap": {
         "groups": [
-          "bk_sump"
+          "bk_boot"
         ],
         "modelRowNumbers": [],
+        "relation": "direct"
+      },
+      "lower": {
+        "groups": [
+          "bk_oilAdapter",
+          "bk_oilCartridge",
+          "bk_oilFilter",
+          "bk_sump"
+        ],
+        "modelRowNumbers": [
+          10,
+          12,
+          13
+        ],
         "relation": "direct"
       },
       "lubrication": {
@@ -616,6 +671,18 @@
         "modelRowNumbers": [],
         "relation": "direct"
       },
+      "oilCooler": {
+        "groups": [
+          "bk_oilCooler",
+          "bk_oilCoolerPipe",
+          "bk_oilCoolerWater"
+        ],
+        "modelRowNumbers": [
+          1,
+          2
+        ],
+        "relation": "descendant"
+      },
       "pistons": {
         "groups": [],
         "modelRowNumbers": [],
@@ -626,8 +693,7 @@
           "bk_psBottle",
           "bk_psFeed",
           "bk_psPressure",
-          "bk_psPump",
-          "bk_psReturn"
+          "bk_psPump"
         ],
         "modelRowNumbers": [
           2,
@@ -639,8 +705,14 @@
         "relation": "descendant"
       },
       "pump": {
-        "groups": [],
-        "modelRowNumbers": [],
+        "groups": [
+          "bk_waterPump"
+        ],
+        "modelRowNumbers": [
+          1,
+          2,
+          3
+        ],
         "relation": "descendant"
       },
       "radiator": {
@@ -650,11 +722,12 @@
           "bk_lowerHose",
           "bk_rad",
           "bk_shroud",
-          "bk_upperHose",
-          "bk_ventHose"
+          "bk_upperHose"
         ],
         "modelRowNumbers": [
-          2
+          2,
+          3,
+          4
         ],
         "relation": "direct"
       },
@@ -690,6 +763,14 @@
         ],
         "relation": "direct"
       },
+      "rearDoor": {
+        "groups": [
+          "bk_doorRL",
+          "bk_doorRR"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "starter": {
         "groups": [
           "bk_starter"
@@ -701,6 +782,7 @@
       },
       "steering": {
         "groups": [
+          "bk_psReturn",
           "bk_rack"
         ],
         "modelRowNumbers": [],
@@ -750,7 +832,10 @@
         "relation": "direct"
       },
       "turboMount": {
-        "groups": [],
+        "groups": [
+          "bk_turboPipe",
+          "bk_turboWater"
+        ],
         "modelRowNumbers": [],
         "relation": "direct"
       },
@@ -765,6 +850,20 @@
         "groups": [
           "bk_exCam",
           "bk_inCam"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
+      "wheels": {
+        "groups": [
+          "bk_tyreFL",
+          "bk_tyreFR",
+          "bk_tyreRL",
+          "bk_tyreRR",
+          "bk_wheelFL",
+          "bk_wheelFR",
+          "bk_wheelRL",
+          "bk_wheelRR"
         ],
         "modelRowNumbers": [],
         "relation": "direct"
@@ -803,9 +902,8 @@
   "bl": {
     "bySystem": {
       "base": {
-        "total": 276,
+        "total": 280,
         "withoutWorkshopLink": [
-          "abs",
           "ac",
           "batteryLid",
           "bmc",
@@ -819,7 +917,6 @@
           "filter",
           "fusebox",
           "ground",
-          "horn",
           "ignition",
           "injectorRelay",
           "mainRelay",
@@ -828,137 +925,58 @@
           "starter",
           "swirlSwitch",
           "tank",
-          "upperTie",
           "washer"
         ]
       },
       "body": {
         "total": 81,
         "withoutWorkshopLink": [
-          "BpillarL",
-          "BpillarR",
-          "CpillarL",
-          "CpillarR",
-          "backWindow",
           "bumperF",
           "bumperR",
-          "cowl",
-          "diffuser",
           "displayPlate",
-          "doorGlassFL",
-          "doorGlassFR",
-          "doorGlassRL",
-          "doorGlassRR",
           "fenderL",
           "fenderR",
           "fogL",
           "fogR",
-          "frameRL",
-          "frameRR",
           "frontBadge",
-          "frontDoorL",
-          "frontDoorR",
           "frontLinerL",
           "frontLinerR",
-          "fuelLid",
-          "hatch",
-          "hood",
-          "lamp",
           "lightL",
           "lightR",
-          "mirrorBaseL",
-          "mirrorBaseR",
-          "mirrorL",
-          "mirrorR",
-          "quarterGlassL",
-          "quarterGlassR",
-          "quarterL",
-          "quarterR",
-          "rearDoorL",
-          "rearDoorR",
-          "rearLinerL",
-          "rearLinerR",
-          "rearWiper",
           "ref2010",
           "reflectorL",
           "reflectorR",
           "roof",
-          "scoop",
-          "skirtL",
-          "skirtR",
           "smile",
-          "spoiler",
-          "tailL",
-          "tailR",
-          "windshield",
-          "wipers"
+          "spoiler"
         ]
       },
       "cabin": {
-        "total": 20,
+        "total": 21,
         "withoutWorkshopLink": [
-          "audio",
-          "bcm",
           "blower",
-          "cluster",
           "column",
-          "console",
-          "dash",
-          "mirrorCab",
-          "rearSeats",
-          "seatL",
-          "seatR",
           "shifter",
           "wheelSteer"
         ]
       },
       "chassis": {
-        "total": 146,
+        "total": 156,
         "withoutWorkshopLink": [
           "aprons",
           "armFL",
           "armFR",
-          "armRL",
-          "armRR",
           "brakeFL",
           "brakeFR",
           "brakeRL",
           "brakeRR",
-          "bulk",
           "caliperFL",
           "caliperFR",
           "caliperRL",
           "caliperRR",
-          "cargo",
-          "firewall",
           "frontBeam",
-          "hubFL",
-          "hubFR",
-          "linkRL",
-          "linkRR",
           "pan",
-          "panRails",
-          "rack",
           "rearBody",
-          "shaftClipFL",
-          "spare",
-          "speedFL",
-          "speedFR",
-          "speedRL",
-          "speedRR",
-          "springFL",
-          "springFR",
-          "springRL",
-          "springRR",
-          "strutFL",
-          "strutFR",
-          "strutRL",
-          "strutRR",
-          "strutTower",
-          "subR",
-          "swayF",
-          "swayR",
-          "tieFront",
           "tyreFL",
           "tyreFR",
           "tyreRL",
@@ -970,7 +988,7 @@
         ]
       },
       "electro": {
-        "total": 160,
+        "total": 161,
         "withoutWorkshopLink": [
           "wire_cv_1AS",
           "wire_ect2_1AR",
@@ -1135,7 +1153,9 @@
         "wire_sysAcF4"
       ],
       "305": [
-        "wire_sysBackupSwitch"
+        "fuseCabin",
+        "wire_sysBackupSwitch",
+        "wire_sysReverseBcm"
       ],
       "307": [
         "wire_sysReGroundL",
@@ -1173,11 +1193,11 @@
       "linked": 16,
       "unlinked": 395
     },
-    "groups": 683,
+    "groups": 699,
     "htmlArticles": {
       "entries": 4888,
-      "linked": 35,
-      "unlinked": 4853
+      "linked": 85,
+      "unlinked": 4803
     },
     "htmlLinks": {
       "esicont/engine/A13/html/id015000800100.html": [
@@ -1449,6 +1469,8 @@
         "checkV",
         "egr",
         "evapFilter",
+        "evapHose2",
+        "evapHose3",
         "evapSnap",
         "fillerCap",
         "mainCat",
@@ -1506,6 +1528,46 @@
         "rail",
         "tpSensor"
       ],
+      "esicont/srvc/html/id0213008004d8.html": [
+        "swayF"
+      ],
+      "esicont/srvc/html/id021300801400.html": [
+        "springFL",
+        "springFR",
+        "strutFL",
+        "strutFR"
+      ],
+      "esicont/srvc/html/id021400800500.html": [
+        "linkRL",
+        "linkRR",
+        "swayR"
+      ],
+      "esicont/srvc/html/id021400800700.html": [
+        "springRL",
+        "springRR"
+      ],
+      "esicont/srvc/html/id021400800800.html": [
+        "armRL",
+        "armRR"
+      ],
+      "esicont/srvc/html/id021400801000.html": [
+        "subR"
+      ],
+      "esicont/srvc/html/id021400801300.html": [
+        "strutRL",
+        "strutRR"
+      ],
+      "esicont/srvc/html/id031100800400.html": [
+        "hubFL",
+        "hubFR"
+      ],
+      "esicont/srvc/html/id031200800400.html": [
+        "hubRL",
+        "hubRR"
+      ],
+      "esicont/srvc/html/id031300801900.html": [
+        "shaftClipFL"
+      ],
       "esicont/srvc/html/id0411001903p3.html": [
         "brakeClipFL",
         "brakeClipFR",
@@ -1513,6 +1575,29 @@
         "brakeHoseFR",
         "brakePipeFL",
         "brakePipeFR"
+      ],
+      "esicont/srvc/html/id0411001904h5.html": [
+        "brakeClipRL",
+        "brakeClipRR",
+        "brakeHoseRL",
+        "brakeHoseRR",
+        "brakePipeRL",
+        "brakePipeRR"
+      ],
+      "esicont/srvc/html/id0411008013p3.html": [
+        "masterPrimary",
+        "masterSecondary"
+      ],
+      "esicont/srvc/html/id041500800100.html": [
+        "speedRL",
+        "speedRR"
+      ],
+      "esicont/srvc/html/id041500800300.html": [
+        "speedFL",
+        "speedFR"
+      ],
+      "esicont/srvc/html/id041500801000.html": [
+        "abs"
       ],
       "esicont/srvc/html/id0510008003c4.html": [
         "clutchBoot",
@@ -1581,6 +1666,13 @@
         "wire_sysGearA",
         "wire_sysGearB"
       ],
+      "esicont/srvc/html/id0614008009d3.html": [
+        "rack"
+      ],
+      "esicont/srvc/html/id0614008070d3.html": [
+        "psPressure",
+        "psReturn"
+      ],
       "esicont/srvc/html/id071100800200.html": [
         "heaterA",
         "heaterB",
@@ -1607,6 +1699,105 @@
         "acLiquid",
         "acLow",
         "evaporator"
+      ],
+      "esicont/srvc/html/id091000800100.html": [
+        "fuelLid"
+      ],
+      "esicont/srvc/html/id091000800700.html": [
+        "diffuser"
+      ],
+      "esicont/srvc/html/id091000899800.html": [
+        "hood",
+        "scoop"
+      ],
+      "esicont/srvc/html/id091100520600.html": [
+        "frameRL",
+        "frameRR"
+      ],
+      "esicont/srvc/html/id091200417900.html": [
+        "windshield"
+      ],
+      "esicont/srvc/html/id091200418100.html": [
+        "backWindow"
+      ],
+      "esicont/srvc/html/id091200800400.html": [
+        "doorGlassFL",
+        "doorGlassFR"
+      ],
+      "esicont/srvc/html/id091200800500.html": [
+        "doorGlassRL",
+        "doorGlassRR"
+      ],
+      "esicont/srvc/html/id091200801800.html": [
+        "quarterGlassL",
+        "quarterGlassR"
+      ],
+      "esicont/srvc/html/id091200802500.html": [
+        "mirrorBaseL",
+        "mirrorBaseR",
+        "mirrorL",
+        "mirrorR"
+      ],
+      "esicont/srvc/html/id091200803700.html": [
+        "frontDoorL",
+        "frontDoorR",
+        "rearDoorL",
+        "rearDoorR"
+      ],
+      "esicont/srvc/html/id091200806700.html": [
+        "mirrorCab"
+      ],
+      "esicont/srvc/html/id091300800200.html": [
+        "seatL",
+        "seatR"
+      ],
+      "esicont/srvc/html/id091300912400.html": [
+        "rearSeats"
+      ],
+      "esicont/srvc/html/id091400516900.html": [
+        "hatch"
+      ],
+      "esicont/srvc/html/id091600800100.html": [
+        "rearLinerL",
+        "rearLinerR"
+      ],
+      "esicont/srvc/html/id091600801000.html": [
+        "cowl"
+      ],
+      "esicont/srvc/html/id091600804300.html": [
+        "skirtL",
+        "skirtR"
+      ],
+      "esicont/srvc/html/id091700800300.html": [
+        "dash"
+      ],
+      "esicont/srvc/html/id091700801200.html": [
+        "console"
+      ],
+      "esicont/srvc/html/id091800801000.html": [
+        "tailL",
+        "tailR"
+      ],
+      "esicont/srvc/html/id091800801200.html": [
+        "lamp"
+      ],
+      "esicont/srvc/html/id091900800700.html": [
+        "wipers"
+      ],
+      "esicont/srvc/html/id091900801200.html": [
+        "rearWiper"
+      ],
+      "esicont/srvc/html/id092000805500.html": [
+        "audio"
+      ],
+      "esicont/srvc/html/id092200010300.html": [
+        "cluster"
+      ],
+      "esicont/srvc/html/id092200012600.html": [
+        "horn"
+      ],
+      "esicont/srvc/html/id0940008004b4.html": [
+        "bcm"
       ],
       "esicont/srvc/html/id098007739700.html": [
         "bl10",
@@ -1688,11 +1879,35 @@
         "bl84",
         "bl85",
         "bl86",
-        "bl9"
+        "bl9",
+        "bulk",
+        "firewall",
+        "strutTower",
+        "tieFront",
+        "upperTie"
+      ],
+      "esicont/srvc/html/id098008742800.html": [
+        "cargo",
+        "spare"
+      ],
+      "esicont/srvc/html/id098008744000.html": [
+        "BpillarL",
+        "BpillarR"
+      ],
+      "esicont/srvc/html/id098008745000.html": [
+        "quarterL",
+        "quarterR"
+      ],
+      "esicont/srvc/html/id098008956100.html": [
+        "CpillarL",
+        "CpillarR"
+      ],
+      "esicont/srvc/html/id098010990000.html": [
+        "panRails"
       ]
     },
     "indexPathsSha256": "fdda6f8f7a17113c2eb477e0cd6a872848cca4b329a6f01384b95a006d18006d",
-    "linkedGroups": 495,
+    "linkedGroups": 592,
     "perChapter": {
       "engine/A01": {
         "entries": 39,
@@ -1736,18 +1951,18 @@
       },
       "srvc/02": {
         "entries": 55,
-        "linked": 0,
-        "unlinked": 55
+        "linked": 7,
+        "unlinked": 48
       },
       "srvc/03": {
         "entries": 35,
-        "linked": 0,
-        "unlinked": 35
+        "linked": 3,
+        "unlinked": 32
       },
       "srvc/04": {
         "entries": 140,
-        "linked": 1,
-        "unlinked": 139
+        "linked": 6,
+        "unlinked": 134
       },
       "srvc/05": {
         "entries": 638,
@@ -1756,8 +1971,8 @@
       },
       "srvc/06": {
         "entries": 43,
-        "linked": 0,
-        "unlinked": 43
+        "linked": 2,
+        "unlinked": 41
       },
       "srvc/07": {
         "entries": 163,
@@ -1771,8 +1986,8 @@
       },
       "srvc/09": {
         "entries": 1050,
-        "linked": 1,
-        "unlinked": 1049
+        "linked": 34,
+        "unlinked": 1016
       },
       "srvc/94": {
         "entries": 1,
@@ -1834,13 +2049,13 @@
       },
       "explicitTurbo": {
         "entries": 333,
-        "linked": 27,
-        "unlinked": 306
+        "linked": 29,
+        "unlinked": 304
       },
       "lineKeyword": {
         "entries": 39,
-        "linked": 2,
-        "unlinked": 37
+        "linked": 4,
+        "unlinked": 35
       },
       "technicalData": {
         "entries": 23,
@@ -1854,8 +2069,8 @@
       },
       "untaggedTitle": {
         "entries": 952,
-        "linked": 5,
-        "unlinked": 947
+        "linked": 44,
+        "unlinked": 908
       }
     }
   },
@@ -1887,7 +2102,7 @@
         ]
       },
       "cooling": {
-        "total": 16,
+        "total": 24,
         "withoutWorkshopLink": []
       },
       "drive": {
@@ -1895,11 +2110,11 @@
         "withoutWorkshopLink": []
       },
       "electrics": {
-        "total": 16,
+        "total": 17,
         "withoutWorkshopLink": []
       },
       "engine": {
-        "total": 10,
+        "total": 12,
         "withoutWorkshopLink": []
       },
       "exhaust": {
@@ -1935,17 +2150,15 @@
         "withoutWorkshopLink": []
       },
       "skin": {
-        "total": 24,
+        "total": 28,
         "withoutWorkshopLink": [
           "ggMPS",
           "gg_aerial",
-          "gg_boot",
           "gg_glassRear",
           "gg_glassleft",
           "gg_glassright",
           "gg_headL",
           "gg_headR",
-          "gg_hood",
           "gg_mirrorleft",
           "gg_mirrorright",
           "gg_roof",
@@ -1968,23 +2181,13 @@
       },
       "wheel": {
         "total": 8,
-        "withoutWorkshopLink": [
-          "gg_tyreFL",
-          "gg_tyreFR",
-          "gg_tyreRL",
-          "gg_tyreRR",
-          "gg_wheelFL",
-          "gg_wheelFR",
-          "gg_wheelRL",
-          "gg_wheelRR"
-        ]
+        "withoutWorkshopLink": []
       }
     },
-    "configuredSections": 48,
+    "configuredSections": 57,
     "configuredWithoutGroups": [
       "awdModule",
       "awdRoute",
-      "cooling",
       "crank",
       "intercooler",
       "pistons"
@@ -1994,15 +2197,15 @@
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%20A26MX-R/",
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%2C%20A26MX-R/"
     ],
-    "groups": 234,
+    "groups": 249,
     "index": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
     "indexEntries": {
       "entries": 3023,
-      "linked": 42,
-      "unlinked": 2981
+      "linked": 52,
+      "unlinked": 2971
     },
     "indexPathsSha256": "9d8342daae899d49b74d2907220a2452d34935ace21d8439a3c86a6c66a63f91",
-    "linkedGroups": 205,
+    "linkedGroups": 230,
     "nonLinkFolders": 751,
     "perChapter": {
       "A L L  Diagnostic Trouble Codes ( DTC )": {
@@ -2022,8 +2225,8 @@
       },
       "Body and Frame": {
         "entries": 259,
-        "linked": 2,
-        "unlinked": 257
+        "linked": 6,
+        "unlinked": 253
       },
       "Brakes and Traction Control": {
         "entries": 84,
@@ -2042,13 +2245,13 @@
       },
       "Diagrams": {
         "entries": 284,
-        "linked": 1,
-        "unlinked": 283
+        "linked": 2,
+        "unlinked": 282
       },
       "Engine, Cooling and Exhaust": {
         "entries": 252,
-        "linked": 13,
-        "unlinked": 239
+        "linked": 16,
+        "unlinked": 236
       },
       "Heating and Air Conditioning": {
         "entries": 97,
@@ -2082,8 +2285,8 @@
       },
       "Powertrain Management": {
         "entries": 394,
-        "linked": 5,
-        "unlinked": 389
+        "linked": 6,
+        "unlinked": 388
       },
       "Relays and Modules": {
         "entries": 37,
@@ -2117,8 +2320,8 @@
       },
       "Steering and Suspension": {
         "entries": 75,
-        "linked": 6,
-        "unlinked": 69
+        "linked": 7,
+        "unlinked": 68
       },
       "Technical Service Bulletins": {
         "entries": 1,
@@ -2269,8 +2472,14 @@
         "relation": "direct"
       },
       "cooling": {
-        "groups": [],
-        "modelRowNumbers": [],
+        "groups": [
+          "gg_waterPump"
+        ],
+        "modelRowNumbers": [
+          1,
+          2,
+          3
+        ],
         "relation": "descendant"
       },
       "crank": {
@@ -2289,6 +2498,24 @@
           3,
           4
         ],
+        "relation": "direct"
+      },
+      "egr": {
+        "groups": [
+          "gg_egr",
+          "gg_egrWater"
+        ],
+        "modelRowNumbers": [
+          1,
+          2
+        ],
+        "relation": "descendant"
+      },
+      "egrWiring": {
+        "groups": [
+          "gg_egrLead"
+        ],
+        "modelRowNumbers": [],
         "relation": "direct"
       },
       "engine": {
@@ -2386,6 +2613,14 @@
         ],
         "relation": "direct"
       },
+      "frontDoor": {
+        "groups": [
+          "gg_doorFL",
+          "gg_doorFR"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "frontShaft": {
         "groups": [
           "gg_cvFL",
@@ -2429,6 +2664,13 @@
           4,
           5
         ],
+        "relation": "direct"
+      },
+      "hoodGap": {
+        "groups": [
+          "gg_hood"
+        ],
+        "modelRowNumbers": [],
         "relation": "direct"
       },
       "hpfp": {
@@ -2511,6 +2753,13 @@
         "modelRowNumbers": [],
         "relation": "descendant"
       },
+      "lidGap": {
+        "groups": [
+          "gg_boot"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "lower": {
         "groups": [
           "gg_sump"
@@ -2566,6 +2815,27 @@
         ],
         "modelRowNumbers": [],
         "relation": "direct"
+      },
+      "oilCooler": {
+        "groups": [
+          "gg_oilCooler",
+          "gg_oilThermo",
+          "gg_oilWater"
+        ],
+        "modelRowNumbers": [
+          1,
+          2
+        ],
+        "relation": "descendant"
+      },
+      "oilFilter": {
+        "groups": [
+          "gg_oilFilter"
+        ],
+        "modelRowNumbers": [
+          2
+        ],
+        "relation": "descendant"
       },
       "pistons": {
         "groups": [],
@@ -2634,6 +2904,14 @@
         ],
         "relation": "direct"
       },
+      "rearDoor": {
+        "groups": [
+          "gg_doorRL",
+          "gg_doorRR"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "rearShaft": {
         "groups": [
           "gg_cvRL",
@@ -2700,7 +2978,10 @@
         "groups": [
           "gg_transfer",
           "gg_transferCooler",
-          "gg_transferSeal"
+          "gg_transferPipe",
+          "gg_transferSeal",
+          "gg_transferTurbo",
+          "gg_transferWater"
         ],
         "modelRowNumbers": [
           2,
@@ -2727,6 +3008,20 @@
         "groups": [
           "gg_exCam",
           "gg_inCam"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
+      "wheels": {
+        "groups": [
+          "gg_tyreFL",
+          "gg_tyreFR",
+          "gg_tyreRL",
+          "gg_tyreRR",
+          "gg_wheelFL",
+          "gg_wheelFR",
+          "gg_wheelRL",
+          "gg_wheelRR"
         ],
         "modelRowNumbers": [],
         "relation": "direct"
@@ -2779,5 +3074,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

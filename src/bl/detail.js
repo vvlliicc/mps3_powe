@@ -38,7 +38,7 @@ for(let s of S){
  cyl(paint,[x,6.748,z],1.144,1.19,'y',40,1.298)
  grid(paint,28,6,(u,v)=>[s*(4.918+1.989*v+.154*sin(u*pi)),3.193+(3.687+v*.166)*sin(pi*u),3.627*cos(pi*u)])
  box(paint,[s*6.256,5.908,-3.846],[1.917,3.617,.26],.113)
- box(paint,[s*6.096,6.135,-2.589],[.254,2.424,2.777],.122)
+ box(paint,[s*(s>0?6.315:6.096),6.135,-2.589],[.254,2.424,2.777],.122)
 }
 frame('bulk','Upper firewall panel')
 box(pressing,[0,7.337,-4.86],[13.977,2.013,.331],.147)
@@ -91,10 +91,17 @@ for(let s of S){
  box(pressing,[s*5.853,7.033,-26.758],[1.599,.313,1.844],.141)
 }
 frame('spare','Spare tire well')
-cyl(grey,[0,3.152,-30.606],3.182,.929,'y',49)
-tor(steel,[0,2.71,-30.606],2.957,.104,'y',56)
-cyl(black,[0,2.694,-30.606],2.604,.103,'y',49)
-for(let i=0;i<8;i++)cyl(steel,[1.416*cos(i*tau/8),2.619,-30.606+1.415*sin(i*tau/8)],.132,.093)
+// ESI rear floor pan, am3zzb00000055. Shallow pressing with radial
+// stiffeners and a central bracket. Depth and bead positions are estimates.
+const well=[[.002,3.746],[.292,3.742],[.637,3.671],[.781,3.67],[.946,3.712],[2.321,3.702],[2.433,3.657],[2.726,3.661],[2.873,3.716],[2.986,3.821],[3.034,4.086],[3.089,4.532],[3.132,4.672],[3.213,4.741],[3.287,4.741]]
+grid(grey,128,well.length-1,(u,v)=>{
+ const [r,h]=well[Math.round(v*(well.length-1))],a=tau*u
+ return [r*cos(a),h-.056*Math.max(0,cos(10*a))**2*Math.sin(pi*v)**4,-30.27+r*sin(a)]
+})
+tor(steel,[0,4.738,-30.27],3.208,.011,'y',80)
+box(steel,[0,3.785,-30.27],[.787,.114,.483],.045)
+cyl(zinc,[0,3.87,-30.27],.119,.119,'y',16)
+for(let i=0;i<10;i++)cyl(steel,[2.582*cos(i*tau/10),3.652,-30.27+2.582*sin(i*tau/10)],.098,.036)
 frame('panRails','Floor reinforcements')
 for(let s of S){
  box(primer,[s*5.233,1.876,-13.334],[.704,.426,16.873],.169)

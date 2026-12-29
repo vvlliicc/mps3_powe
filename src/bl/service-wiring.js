@@ -1,4 +1,4 @@
-import {parts,part,line,rod,cyl,box,mat,steel,seal,V} from './kit.js'
+import {parts,part,line,rod,cyl,box,mat,steel,seal,V,T,black,plastic,alloy} from './kit.js'
 import {strands,circuits,colors} from './wiring.js'
 import {grounds} from './grounds.js'
 import {pdf,mazda} from './bodybook.js'
@@ -27,17 +27,63 @@ const relay=circuits.sys18
 relay.name='Compressor clutch A/C · 0740-301';relay.manual=pdf(221)
 relay.does='F4, 7.5 A → relay R10 → C-02 → clutch. Relay control by PCM 1I shown separately. '+caution
 parts.wire_sys18.doc=relay.manual;parts.wire_sys18.does=relay.does
-branch(relay,'sysAcF4','fusebox','ac','R',[[5.95,6.416,1.71],[6.082,6.841,2.198],[5.65,7.07,2.26]],221,'Fuse F4 → relay R10 · illustrative color')
-let lamps=add('sysReverse','Reverse lights · 5HB','Lighting','F50 METER → 0918-601 → lamps 0918-603/604. Intermediate connectors C-02, C-04, C-20 combined in this view.',305)
-const sw=[4.144,5.482,.513]
-branch(lamps,'sysBackupSwitch','fusebox','reverse','Y',[[5.95,6.416,1.71],[5.073,6.114,2.065],[4.308,5.579,1.676],sw],305,'F50 → reverse switch')
+// EWD 0740-3, F-01 A/C MAG 7.5 A to R10. The small fuse carrier
+// and contacts are representative rather than a complete fuse schedule.
+const fuseTap=[5.95,6.416,1.71]
+part('fusebox')
+box(plastic,[5.95,6.281,1.71],[.353,.28,.298],.039)
+for(let x of [5.899,6.001])box(alloy,[x,6.42,1.71],[.033,.116,.067],.005)
+box(mat(0x824d2f),[5.95,6.502,1.71],[.142,.087,.054],.013)
+branch(relay,'sysAcF4','fusebox','ac','LG',[fuseTap,[6.082,6.841,2.198],[5.65,7.07,2.26]],221,'F4 A/C MAG 7.5 A → relay R10 · LG')
+
+// EWD 0918-6a/b, non-SKYACTIV MTX, five-door. F50 is the EWD
+// identifier. The US owner manual numbers this cabin position 11.
+const f50=[6.682,5.246,-7.071]
+part('fuseCabin','F-02 · cabin fuse block','Left side. METER 15 A is slot 11 on the US panel and F50 on the wiring diagram. Only this fuse is illustrated.','cabin',{doc:pdf(305),manual:'https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2013/mazda3/2013-mazda3-owners-manual.pdf#page=528'})
+box(black,[6.926,5.246,-7.071],[.423,1.284,1.93],.088)
+box(plastic,[6.723,5.246,-7.071],[.105,1.165,1.768],.05)
+for(const z of [-.056,.056])box(alloy,[6.678,5.246,-7.071+z],[.129,.054,.021],.007)
+box(mat(0x1664b4),[6.593,5.246,-7.071],[.076,.064,.15],.011)
+let lamps=add('sysReverse','Reverse lights · 5HB','Lighting','F-02 METER 15 A → 0918-601 → BCM 0940-01A pin 1Q and lamps 0918-603/604. C-02, C-03, C-04 and C-20 are schematic transitions. C-20 C changes W to W/R for 5HB.',305)
+const sw=[4.144,5.482,.513],tee=[5.99,5.756,-6.782]
+branch(lamps,'sysBackupSwitch','fuseCabin','reverse','Y',[f50,[6.414,5.452,-6.397],[5.239,5.589,-5.713],[5.113,5.677,-4.75],[4.166,5.749,-3.008],[4.191,5.926,-1.728],[4.316,5.872,.063],sw],305,'F-02 METER → reverse switch · Y')
+const feed=[sw,[4.344,5.742,.214],[4.321,5.92,-1.211],[4.337,5.781,-3.408],[5.177,5.616,-4.767],[5.303,5.639,-5.698],tee]
+branch(lamps,'sysReverseBcm','reverse','bcm','W',[...feed,[5.819,6.015,-6.924],[5.619,6.47,-7.019]],305,'Reverse switch → BCM 0940-01A · 1Q · W')
+const toGate=[[6.478,3.102,-8.732],[6.59,2.623,-18.245],[6.366,3.849,-21.472],[6.438,5.588,-25.066],[6.378,7.508,-28.88],[6.113,10.016,-30.829],[5.668,12.186,-30.981],[5.387,12.428,-31.136]]
 for(let s of [-1,1]){
- let side=s>0?'L':'R',end=[5.352*s,8.334,-33.497]
- branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',[sw,[3.898,5.653,-1.211],[4.462,5.948,-4.767],[5.99,5.756,-6.782],[6.478,3.102,-8.732],[6.59,2.623,-18.245],[6.366,3.849,-21.472],[6.438,5.588,-25.066],[6.414,5.302,-30.565],[6.221*s,5.953,-32.244],[5.48*s,7.141,-33.109],end],307,'Reverse light wire · '+side)
- branch(lamps,'sysReGround'+side,'tail'+side,'gndG16','B',[end,[5.638*s,7.056,-33.078],[6.347*s,5.564,-32.077],[6.369,5.043,-31.465],pin('gndG16')],307,'Tail lamp '+side+' · G16')
+ const side=s>0?'L':'R',lamp=s>0?'603':'604',end=[5.43*s,8.786,-33.216]
+ part('tail'+side)
+ cyl(black,[5.43*s,8.786,-33.391],.139,.276,'z',18)
+ cyl(steel,[5.43*s,8.786,-33.464],.16,.071,'z',18)
+ box(plastic,[5.43*s,8.786,-33.281],[.228,.188,.135],.023)
+ // Both leads run through the liftgate gaiter. Keep the right branch
+ // along the header rather than cutting diagonally across the glass.
+ const sideLeg=s<0?[[2.61,12.567,-31.164],[-2.61,12.567,-31.164],[-5.387,12.428,-31.136]]:[]
+ const gate=[...sideLeg,[5.869*s,11.81,-31.756],[6.149*s,10.118,-32.754],[6.032*s,9.433,-33.202],end]
+ const route=[...feed,...toGate,...gate]
+ branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',route,307,'0918-'+lamp+' · reverse light '+side+' · W → W/R')
+ // Red tracer on the hatch loom after C-20.
+ const spline=new T.CatmullRomCurve3(route.map(V),false,'catmullrom',.43)
+ const tracer=[]
+ for(let j=(route.length-gate.length-1)*6;j<=(route.length-1)*6;j++){
+  const q=spline.getPoint(j/((route.length-1)*6));q.z+=.029;tracer.push(q.toArray())
+ }
+ line(mat(colors.emR[1]),tracer,.007,tracer.length-1,false,5)
+ parts['wire_sysReverse'+side].colors.push('emR')
+ const ground=[end,...gate.slice(0,-1).reverse(),...toGate.slice(-4).reverse()].map(([x,y,z],j)=>[x,y,z+(j?.09:0)])
+ branch(lamps,'sysReGround'+side,'tail'+side,'gndG16','B',[...ground,[6.363,6.289,-29.729],pin('gndG16')],307,'0918-'+lamp+' · lamp '+side+' → G16 · B')
 }
 let g=add('sysGear','Ground straps on A26M-R','Ground','In figure Mazda shows two attachment points. The far ends are illustrative, links to G-codes are unconfirmed.',66)
 g.manual=mazda+'esicont/srvc/html/id0515l18006l4.html'
 branch(g,'sysGearA','gearBond1','ground','B',[[3.9,5.457,.917],[4.484,5.309,.937],[4.816,4.923,-.512],[5.235,4.086,-2.028]],66,'No. 6 · transmission ground strap')
 branch(g,'sysGearB','gearBond2','gndG06','B',[[2.469,5.457,.917],[2.195,5.726,.539],[1.758,5.914,-.399],pin('gndG06')],66,'No. 8 · transmission ground strap')
 for(const id of ['wire_sysGearA','wire_sysGearB'])Object.assign(parts[id],{does:g.does,doc:g.manual})
+
+// The AU publication used by the static review marks these rows unused.
+// Retain the US emissions branches and expose the variant discrepancy.
+for(const [id,pins] of [['tank',['1N','1AG']],['cv',['1AS']],['ect2',['2AP']]]){
+ const note=' Market check. '+pins.join(', ')+' shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.'
+ circuits[id].does+=note
+ parts[id].does+=note
+ for(const pin of pins)parts['wire_'+id+'_'+pin].does+=note
+}

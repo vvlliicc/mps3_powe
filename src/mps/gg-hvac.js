@@ -2,6 +2,7 @@
 // The evaporator and heater are represented by their firewall interfaces.
 // Bends, clip locations and the internal engine passages remain unmeasured.
 import {T,V,S,box,cyl,line,rod,tor,mat,alloy,steel,black,seal} from '../bl/kit.js'
+import {ggCoolant} from './gg-coolant.js'
 const pipe=mat(0xb4b6b6,.67,.34),cap=mat(0x8cb3b4,.06,.44)
 export function ggHVAC({piece}){
  const node=(k,label,n,note)=>piece(k,label,'hvac','hvac',note,{drawingRows:[n]})
@@ -20,6 +21,7 @@ export function ggHVAC({piece}){
   }
   return c
  }
+ ggCoolant({piece})
  node('acCompressor','A/C compressor and clutch',5,'Clutch aligned to the front accessory pulley.')
  cyl(alloy,[-3.374,4.331,2.922],.389,.602,'x',32)
  for(let j=0;j<4;j++)cyl(steel,[-3.586+j*.133,4.331,2.922],.406,.034,'x',32)
@@ -32,7 +34,14 @@ export function ggHVAC({piece}){
   for(const y of [3.264,5.582])box(steel,[s*4.325,y,7.956],[.283,.227,.155],.058)
  }
  cyl(steel,[-3.822,4.627,8.256],.132,2.637)
- for(const y of [3.661,5.613])cyl(alloy,[-3.822,y,8.256],.15,.108)
+ for(const y of [3.661,5.613]){
+  cyl(alloy,[-3.822,y,8.256],.15,.108)
+  box(steel,[-3.822,y,8.107],[.186,.104,.209],.027)
+ }
+ for(const y of [3.419,5.801]){
+  line(pipe,[[-3.822,y,8.23],[-3.982,y,8.23],[-4.133,y,8.157],[-4.155,y,8.011]],.039,22)
+  cyl(alloy,[-4.155,y,8.053],.063,.076,'z',6)
+ }
  node('acPorts','Evaporator line connections',3,'Connection block at the bulkhead. The cabin unit is outside this section.')
  box(alloy,[-3.613,6.469,-3.576],[.701,.432,.289],.053)
  for(const s of S)cyl(steel,[-3.613+s*.169,6.477,-3.392],.133,.192,'z',20)
@@ -63,7 +72,12 @@ export function ggHVAC({piece}){
  run('acHigh','A/C discharge line to condenser','acCompressor','condenser',[
   [-3.273,4.295,3.351],[-3.273,4.295,3.746],[-3.656,4.296,4.471],[-4.089,4.443,5.694],[-4.842,4.395,6.217],[-5.479,4.119,6.298],[-5.863,4.106,6.802],[-5.889,4.091,7.731],[-5.631,4.098,8.325],[-4.466,4.097,8.374],[-4.137,4.161,8.021]
  ],.061,true)
- run('acLiquid','A/C liquid line to evaporator','condenser','acPorts',[
+ const liquid=run('acLiquid','A/C liquid line to evaporator','condenser','acPorts',[
   [-4.155,5.077,8.022],[-4.345,5.126,8.381],[-5.558,5.125,8.313],[-5.86,5.17,7.733],[-5.883,5.153,6.704],[-5.399,5.148,6.119],[-4.734,5.17,5.487],[-4.433,5.317,4.148],[-4.401,6.222,3.754],[-4.413,7.364,3.143],[-4.067,7.752,2.739],[-4.093,7.726,1.911],[-3.882,7.62,.521],[-3.718,7.584,-.638],[-3.516,7.366,-1.506],[-3.444,6.477,-2.832],[-3.444,6.477,-3.35]
  ],.045,true)
+ const valve=liquid.getPointAt(.283).toArray()
+ const up=d=>[valve[0],valve[1]+d,valve[2]]
+ rod(pipe,valve,up(.186),.044)
+ rod(steel,up(.095),up(.136),.066,6)
+ rod(cap,up(.135),up(.226),.068,10)
 }

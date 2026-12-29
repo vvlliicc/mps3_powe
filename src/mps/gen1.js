@@ -81,7 +81,7 @@ export function firstHead(g,duct,x,z){
   cyl(steel,[u,y+.345,wells],.028,.052)
   cyl(ceramic,[u,y-.115,wells],.03,.036)
   cyl(steel,[u,y-.14,wells],.009,.025)
-  line(steel,[[u+.056,y-.091,wells],[u+.055,y-.158,wells],[u+.036,y-.168,wells],[u,y-.168,wells]],.009)
+  line(steel,[[u+.056,y-.091,wells],[u+.055,y-.158,wells],[u+.036,y-.169,wells],[u+.017,y-.169,wells],[u,y-.169,wells]],.009)
   piece('coil'+n,'Ignition coil '+n,'ignition','ignition','',{drawingRows:[1]})
   cyl(seal,[u,6.831,wells],.122,.259)
   tor(black,[u,6.819,wells],.167,.038,'y',30)

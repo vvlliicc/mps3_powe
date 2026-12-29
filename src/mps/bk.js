@@ -1,8 +1,9 @@
+import {bkAccessories} from './bk-accessories.js'
 import {curve,clamp,sin,pi,smooth} from '../bl/kit.js'
 // Five-door BK. Stations run from the liftgate to the nose in 100 mm units.
 // The short rear platform ends below the steep rear screen.
 export const bk={
- code:'bk',color:0xc51521,metal:.24,F:9.37,R:-34.98,A:26.4,W:8.825,H:14.65,
+ code:'bk',accessories:bkAccessories,color:0xc51521,metal:.24,F:9.37,R:-34.98,A:26.4,W:8.825,H:14.65,
  sill:1.62,arch:3.54,frontDepth:4.23,rearDepth:3.12,
  // Windshield/rain gutter, roof and hatch longitudinal sections.
  cowl:-3.6,tail:-33.72,header:-12.74,hinge:-29.29,

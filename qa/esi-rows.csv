@@ -71,11 +71,11 @@ id0116f3096400,am3zzw00012221,4,turbo,Evaporation,Mount,open,,439c18e6bbc4697c
 id0116f3801000,am3zzw00012143,1,turbo,EGR,Coolant branch,group,waterBack,ca73b3e5cc679aad
 id0116f3801000,am3zzw00012143,2,turbo,EGR,Recirculation valve,direct,egr,72ad3856a6e716d6
 id0116f3804300,am3zzw00012147,1,turbo,Purge,Valve plug,group,wire_purge_2AB,53e6a721f2dca263
-id0116f3804300,am3zzw00012147,2,turbo,Purge,Vapour line 1,open,,63b6ccaa3a8ed632
-id0116f3804300,am3zzw00012147,3,turbo,Purge,Vapour line 2,open,,fbf4d9222bcc9763
+id0116f3804300,am3zzw00012147,2,turbo,Purge,Vapour line 1,group,vapourLine,63b6ccaa3a8ed632
+id0116f3804300,am3zzw00012147,3,turbo,Purge,Vapour line 2,direct,evapHose2,fbf4d9222bcc9763
 id0116f3804300,am3zzw00012147,4,turbo,Purge,Purge valve,direct,purge,9136ef8480dacbdd
 id0116f3804300,am3zzw00012147,5,turbo,Purge,Solenoid bracket,open,,fa2d2970b6d6268a
-id0116f3804300,am3zzw00012147,6,turbo,Purge,Vapour line 3,open,,7b958226087a64ed
+id0116f3804300,am3zzw00012147,6,turbo,Purge,Vapour line 3,direct,evapHose3,7b958226087a64ed
 id0116f3804300,am3zzw00012147,7,turbo,Purge,One-way valve,direct,checkV,15c9557f2905e096
 id0116f3819800,am3zzw00012149,1,turbo,Ventilation,Vent hose,group,pcv,99f7846e7c4a1aa7
 id0116f3819800,am3zzw00012149,2,turbo,Ventilation,Separator,open,,e6ce9ce7a7933b19
@@ -103,14 +103,14 @@ id011709800500,am3zzw00012318,1,turbo,Power supply,Battery lid,direct,batteryLid
 id011709800500,am3zzw00012318,2,turbo,Power supply,Negative lead,group,wire_sys1,8826a6f5c512063a
 id011709800500,am3zzw00012318,3,turbo,Power supply,Positive lead,group,wire_sys0,7e192756cdde26a5
 id011709800500,am3zzw00012318,4,turbo,Power supply,Enclosure,group,battery,7a6c5604c076822c
-id011709800500,am3zzw00012318,5,turbo,Power supply,Hold-down,open,,422a6111b8c1750f
+id011709800500,am3zzw00012318,5,turbo,Power supply,Hold-down,group,battery,422a6111b8c1750f
 id011709800500,am3zzw00012318,6,turbo,Power supply,Battery,direct,battery,f3d1701e1d575e12
 id011709800500,am3zzw00012318,7,turbo,Power supply,Tie bolt,open,,bc8f04864b2b725b
 id011709800500,am3zzw00012318,8,turbo,Power supply,PCM guard 1,open,,f8fc656f82b7dba0
 id011709800500,am3zzw00012318,9,turbo,Power supply,PCM plugs,group,pcm,c59914baf7b53678
 id011709800500,am3zzw00012318,10,turbo,Power supply,Loom support,open,,6b61c645cf1addb7
 id011709800500,am3zzw00012318,11,turbo,Power supply,Tray and PCM,group,battery+pcm,eb6c66d96a31d37b
-id011806800200,am3uuw00006104,1,turbo,Ignition,Coil plugs,group,coil1+coil2+coil3+coil4,c08c6acfff81cafe
+id011806800200,am3uuw00006104,1,turbo,Ignition,Coil plugs,group,wire_coil1_2BA+wire_coil2_2AW+wire_coil3_2AX+wire_coil4_2AT,c08c6acfff81cafe
 id011806800200,am3uuw00006104,2,turbo,Ignition,Four coils,direct,coil1+coil2+coil3+coil4,0ce664fd2ecb423c
 id011910104500,am3zzw00015598,1,turbo,Starter breakdown,Solenoid,group,starterMotor,536bc6fd82c399bb
 id011910104500,am3zzw00015598,2,turbo,Starter breakdown,Shim,open,,d31ef52801d7fc0f
@@ -133,15 +133,15 @@ id0140e5802400,am3zzw00011789,1,non-UK,PCM,PCM guard 2,open,,deb32a8ff331bc8c
 id0140e5802400,am3zzw00011789,2,non-UK,PCM,Controller,direct,pcm,0747302d3e634b7e
 id0140e5802400,am3zzw00011789,3,non-UK,PCM,Controller mount,open,,5968d03326378465
 id0213008004d8,am3uuw00005740,1,turbo,Roll control,Links,direct,linkFL+linkFR,f7a60385c6913189
-id0213008004d8,am3uuw00005740,2,turbo,Roll control,Brackets,open,,c7d2a794e1b47f1c
-id0213008004d8,am3uuw00005740,3,turbo,Roll control,Bushes,open,,4d928c236a854288
+id0213008004d8,am3uuw00005740,2,turbo,Roll control,Brackets,group,swayF,c7d2a794e1b47f1c
+id0213008004d8,am3uuw00005740,3,turbo,Roll control,Bushes,group,swayF,4d928c236a854288
 id0213008004d8,am3uuw00005740,4,turbo,Roll control,Front bar,direct,swayF,1eb3d3f99ea40e06
 id0213008010e1,am3zzw00010887,1,turbo,Engine cradle,Front speed plugs,group,wire_sys25+wire_sys33,f8ba6435c68c8adf
 id0213008010e1,am3zzw00010887,2,turbo,Engine cradle,Hose clip,direct,brakeClipFL+brakeClipFR,40fd50d3327c3a4d
 id0213008010e1,am3zzw00010887,3,turbo,Engine cradle,Steering joint,direct,tieEndFL+tieEndFR,ad0f18cd3da4f667
 id0213008010e1,am3zzw00010887,4,turbo,Engine cradle,Link nut,group,linkFL+linkFR,c6d79facbb4fa3fa
 id0213008010e1,am3zzw00010887,5,turbo,Engine cradle,Arm joint,direct,ballJointFL+ballJointFR,eaf7cac3912d9128
-id0213008010e1,am3zzw00010887,6,turbo,Engine cradle,Fluid lines,group,ps,791cac0c003f4987
+id0213008010e1,am3zzw00010887,6,turbo,Engine cradle,Fluid lines,group,psPressure+psReturn,791cac0c003f4987
 id0213008010e1,am3zzw00010887,7,turbo,Engine cradle,Cradle supports,direct,subBracket,f2c59a4cdaf89158
 id0213008010e1,am3zzw00010887,8,turbo,Engine cradle,Cradle assembly,group,subF,befb81863c0f7b8a
 id0213008010e1,am3zzw00010887,9,turbo,Engine cradle,Mount 1,direct,mount1,62f464af3715ee0b
@@ -178,7 +178,7 @@ id031300801900,am3uuw00008416,5,shared,Half-shafts,Damper,open,,eaffd70c70d6758e
 id031300801900,am3uuw00008416,6,shared,Half-shafts,Brake hose clip,direct,brakeClipFL+brakeClipFR,40fd50d3327c3a4d
 id031300801900,am3uuw00008416,7,shared,Half-shafts,Arm joint,direct,ballJointFL+ballJointFR,eaf7cac3912d9128
 id031300801900,am3uuw00008416,8,shared,Half-shafts,Half-shafts,direct,shaftFL+shaftFR,f89917092b1339f7
-id031300801900,am3uuw00008416,9,shared,Half-shafts,Shaft clip,open,,8345f5ca566fa738
+id031300801900,am3uuw00008416,9,shared,Half-shafts,Shaft clip,direct,shaftClipFL,8345f5ca566fa738
 id031300801900,am3uuw00008416,10,shared,Half-shafts,Intermediate clip,open,,1841e6a7da229ff2
 id0411001903p3,am3uuw00005749,1,turbo,Front brake hose,Fixed brake line,direct,brakePipeFL+brakePipeFR,a5ab172028523296
 id0411001903p3,am3uuw00005749,2,turbo,Front brake hose,Retainer,direct,brakeClipFL+brakeClipFR,67905ad3cc2dd52b
@@ -199,13 +199,13 @@ id0411008007p3,am3uuw00005750,2,turbo,Front pad service,Spring clip,open,,b465c9
 id0411008007p3,am3uuw00005750,3,turbo,Front pad service,Cap,open,,45e84635bc4803c5
 id0411008007p3,am3uuw00005750,4,turbo,Front pad service,Bolt,open,,d0b3cba71f725563
 id0411008007p3,am3uuw00005750,5,turbo,Front pad service,Calipers,direct,caliperFL+caliperFR,58783b218b78dfcf
-id0411008007p3,am3uuw00005750,6,turbo,Front pad service,Pads,open,,4bfc56a82de203b9
+id0411008007p3,am3uuw00005750,6,turbo,Front pad service,Pads,group,caliperFL+caliperFR,4bfc56a82de203b9
 id0411008009p3,am3uuw00005751,1,turbo,Front calipers,Flex hose,direct,brakeHoseFL+brakeHoseFR,376b523ce90434ca
 id0411008009p3,am3uuw00005751,2,turbo,Front calipers,Spring clip,open,,b465c91cd1f297f0
 id0411008009p3,am3uuw00005751,3,turbo,Front calipers,Cap,open,,45e84635bc4803c5
 id0411008009p3,am3uuw00005751,4,turbo,Front calipers,Slider bolt,open,,d0b3cba71f725563
 id0411008009p3,am3uuw00005751,5,turbo,Front calipers,Calipers,direct,caliperFL+caliperFR,58783b218b78dfcf
-id0411008009p3,am3uuw00005751,6,turbo,Front calipers,Pads,open,,4bfc56a82de203b9
+id0411008009p3,am3uuw00005751,6,turbo,Front calipers,Pads,group,caliperFL+caliperFR,4bfc56a82de203b9
 id0411008009p3,am3uuw00005751,7,turbo,Front calipers,Boot,open,,4509beb0ab401d71
 id0411008009p3,am3uuw00005751,8,turbo,Front calipers,Carrier bolt,open,,d0b3cba71f725563
 id0411008009p3,am3uuw00005751,9,turbo,Front calipers,Carrier,open,,3d35f1cdd23d32a5
@@ -220,7 +220,7 @@ id0411008013p3,am3uuw00005754,1,LHD-turbo,Master cylinder,Outer nut,open,,7dfd89
 id0411008013p3,am3uuw00005754,2,LHD-turbo,Master cylinder,Insulator,open,,a4b521220c71386f
 id0411008013p3,am3uuw00005754,3,LHD-turbo,Master cylinder,Fluid switch plug,open,,63f910291f8abc80
 id0411008013p3,am3uuw00005754,4,LHD-turbo,Master cylinder,Reservoir hose,group,clutchSupply,74e28afb6437e286
-id0411008013p3,am3uuw00005754,5,LHD-turbo,Master cylinder,Brake lines,group,bmc,a5ab172028523296
+id0411008013p3,am3uuw00005754,5,LHD-turbo,Master cylinder,Brake lines,group,masterPrimary+masterSecondary,a5ab172028523296
 id0411008013p3,am3uuw00005754,6,LHD-turbo,Master cylinder,Flange nut,open,,7dfd8928a4a3162b
 id0411008013p3,am3uuw00005754,7,LHD-turbo,Master cylinder,Insulator mount,open,,7ea3ba8daa191bcc
 id0411008013p3,am3uuw00005754,8,LHD-turbo,Master cylinder,Master assembly,group,bmc,fcac904a8ba4d95a
@@ -239,7 +239,7 @@ id0412008017f4,am3zzw00005759,4,turbo,Parking brake,Handbrake lever,open,,933d4d
 id0412008017f4,am3zzw00005759,5,turbo,Parking brake,Nut,open,,7dfd8928a4a3162b
 id0412008017f4,am3zzw00005759,6,turbo,Parking brake,Control cable,open,,b795765903fc2e6a
 id041500801000,am3zzw00007239,1,shared,DSC unit,DSC plug,group,wire_sys8,c08c6acfff81cafe
-id041500801000,am3zzw00007239,2,shared,DSC unit,Hard lines,group,abs,a5ab172028523296
+id041500801000,am3zzw00007239,2,shared,DSC unit,Hard lines,group,masterPrimary+masterSecondary+brakePipeFL+brakePipeFR+brakePipeRL+brakePipeRR,a5ab172028523296
 id041500801000,am3zzw00007239,3,shared,DSC unit,Bolt,open,,d0b3cba71f725563
 id041500801000,am3zzw00007239,4,shared,DSC unit,Unit and mount,group,abs,49655179bf55fc5d
 id041500801000,am3zzw00007239,5,shared,DSC unit,Bracket,open,,11c1eee0e02516b1
@@ -289,12 +289,12 @@ id051600800200,am3zzw00005940,5,A26,Shift controls,Lever,direct,shifter,a0e2cfad
 id0614008009d3,am3uuw00002291,1,LHD,Steering,Rack insulator,open,,a4b521220c71386f
 id0614008009d3,am3uuw00002291,2,LHD,Steering,Steering rack,direct,rack,57c560f4de84616e
 id061400805000,am3uuw00006911,1,shared,EHPAS,Pump plug,group,wire_sys5,c08c6acfff81cafe
-id061400805000,am3uuw00006911,2,shared,EHPAS,Pressure lines,group,ps,791cac0c003f4987
+id061400805000,am3uuw00006911,2,shared,EHPAS,Pressure lines,group,psPressure+psReturn,791cac0c003f4987
 id061400805000,am3uuw00006911,3,shared,EHPAS,Reservoir,group,ps,d97c93c77071b280
 id061400805000,am3uuw00006911,4,shared,EHPAS,Pump and lines,group,ps,93b882fd07a4c94f
 id061400805000,am3uuw00006911,5,shared,EHPAS,Mounts,open,,2200a08abc6c0b1e
-id061400805000,am3uuw00006911,6,shared,EHPAS,Suction hose,open,,070ce4a22da083f5
-id061400805000,am3uuw00006911,7,shared,EHPAS,Return hose,open,,602e7ab5108ead57
+id061400805000,am3uuw00006911,6,shared,EHPAS,Suction hose,group,ps,070ce4a22da083f5
+id061400805000,am3uuw00006911,7,shared,EHPAS,Return hose,group,psReturn,602e7ab5108ead57
 id061400805000,am3uuw00006911,8,shared,EHPAS,Pump,group,ps,8cd8600cdee02a2e
 id071100360100,am3zzw00010956,1,LHD,Cabin filtration,Screw,open,,df2b7e245fea79d4
 id071100360100,am3zzw00010956,2,LHD,Cabin filtration,Access cover,open,,5766abfe1552dda9
@@ -338,9 +338,9 @@ id091100520000,am3zzw00010331,10,5HB,Side doors and hatch,Gas stays,open,,47f932
 id091100520000,am3zzw00010331,11,5HB,Side doors and hatch,Hatch hinges,open,,0bc0979556e49b75
 id091100520000,am3zzw00010331,12,5HB,Side doors and hatch,Liftgate,direct,hatch,74141cf1d6893f5e
 id091800800100,am3zzw00011637,1,5HB,Exterior lights,Automatic light sensor,open,,e82d9239ad0fee7d
-id091800800100,am3zzw00011637,2,5HB,Exterior lights,Repeater,open,,dc3c8b25e681b274
+id091800800100,am3zzw00011637,2,5HB,Exterior lights,Repeater,group,mirrorL+mirrorR,dc3c8b25e681b274
 id091800800100,am3zzw00011637,3,5HB,Exterior lights,Reverse switch,direct,reverse,6feae0e2e315c178
-id091800800100,am3zzw00011637,4,5HB,Exterior lights,Halogen front lamp,open,,68533252a2e3f024
+id091800800100,am3zzw00011637,4,5HB,Exterior lights,Front combination lamp (halogen or discharge),group,lightL+lightR,68533252a2e3f024
 id091800800100,am3zzw00011637,5,5HB,Exterior lights,Fog lamps,direct,fogL+fogR,a8b0e38f8336a84d
 id091800800100,am3zzw00011637,6,5HB,Exterior lights,HID controller,open,,393a81a2f8fcc05f
 id091800800100,am3zzw00011637,7,5HB,Exterior lights,Upper brake lamp,group,spoiler,6e524ee72a92eec8
@@ -353,7 +353,7 @@ id091800800100,am3zzw00010320,2,5HB,Interior lights,AFS button,open,,fb7b201ba9b
 id091800800100,am3zzw00010320,3,5HB,Interior lights,Dome,open,,a6350c8db4557046
 id091800800100,am3zzw00010320,4,5HB,Interior lights,Ambient,open,,e34f4eb2b20c7671
 id091800800100,am3zzw00010320,5,5HB,Interior lights,Mirror lamp,open,,50306cc8c0554482
-id091800800100,am3zzw00010320,6,5HB,Interior lights,Reading lamp,open,,ec36c96a9aa90225
+id091800800100,am3zzw00010320,6,5HB,Interior lights,Reading lamp,group,lamp,ec36c96a9aa90225
 id091800800100,am3zzw00010320,7,5HB,Interior lights,Hazard switch,open,,a1b3b76fa6410ba9
 id091800800100,am3zzw00010320,8,5HB,Interior lights,Lock lighting,open,,f1aae095a4d9c3c1
 id091800800100,am3zzw00010320,9,5HB,Interior lights,AFS controller,open,,edb897b1dbe4cd98

@@ -4,7 +4,7 @@
 
 [![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-**Preview v0.3.2** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+**Preview v0.3.3** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
 
 ## Pick a chassis
 
@@ -12,17 +12,19 @@ Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a compone
 
 | [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#bl) | [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) |
 | --- | --- | --- |
-| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL with the hood removed](docs/images/bay.jpg)](https://api.mps.powe.pro/garage/#bay) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
+| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL hatch, revised light clusters and exhaust finishers](docs/images/rear.jpg)](https://api.mps.powe.pro/garage/#rear) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
 | 2007 · Hatchback · FWD | 2013 · Hatchback · FWD | 2006 · Sedan · AWD |
 | [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
 
 The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
 
+Open **Workshop review** in a selected part’s panel. Each of the 1,159 group records shows what was compared and where the available evidence stops. See the registers for [BK](qa/bk-review.csv), [BL](qa/bl-review.csv) and [GG](qa/gg-review.csv). One group may represent several components.
+
 ### Gen 1 · two engine bays
 
 | [BK · open the bonnet](https://api.mps.powe.pro/garage/#bk-bay) | [GG · open the bonnet](https://api.mps.powe.pro/garage/#gg-bay) |
 | --- | --- |
-| [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay, offline render from the 0.3.2 geometry](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
+| [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay with its intake duct and strut towers](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
 | [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#bk-core) · [Hydraulics](https://api.mps.powe.pro/garage/#bk-hydraulics) | [Engine](https://api.mps.powe.pro/garage/#gg-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#gg-core) · [Hydraulics](https://api.mps.powe.pro/garage/#gg-hydraulics) |
 | [![BK crankshaft, rods, pistons and camshafts](docs/images/bk-internals.jpg)](https://api.mps.powe.pro/garage/#bk-internals) | [![GG intake, intercooler and steering pump tank](docs/images/gg-engine.jpg)](https://api.mps.powe.pro/garage/#gg-engine) |
 | [Rotate the BK crankshaft](https://api.mps.powe.pro/garage/#bk-internals) | [Rotate the GG crankshaft](https://api.mps.powe.pro/garage/#gg-internals) |
@@ -40,6 +42,8 @@ Compare Mazda’s press photography of the [BK Mazdaspeed Axela](https://newsroo
 
 ### Inside the BL
 
+[![Mazda 3 MPS BL · stock engine bay](docs/images/bay.jpg)](https://api.mps.powe.pro/garage/#bay)
+
 | [Crankshaft and pistons](https://api.mps.powe.pro/garage/#pistons) | [Cooling and heater lines](https://api.mps.powe.pro/garage/#cooling) | [Wiring](https://api.mps.powe.pro/garage/#wiring) |
 | --- | --- | --- |
 | [![Pistons, rods, crankshaft and camshafts](docs/images/pistons.jpg)](https://api.mps.powe.pro/garage/#pistons) | [![Hose routes with their mating assemblies](docs/images/cooling.jpg)](https://api.mps.powe.pro/garage/#cooling) | [![Electrical paths in the BL body](docs/images/wiring.jpg)](https://api.mps.powe.pro/garage/#wiring) |
@@ -56,7 +60,13 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 | [![BK engine and intake](docs/images/bk-engine.jpg)](https://api.mps.powe.pro/garage/#bk-engine) | [![GG all-wheel drive layout](docs/images/gg-drive.jpg)](https://api.mps.powe.pro/garage/#gg-drive) |
 | [BK engine](https://api.mps.powe.pro/garage/#bk-engine) | [GG driveline](https://api.mps.powe.pro/garage/#gg-drive) |
 
-[All 23 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
+| [BK · outer door skins](https://api.mps.powe.pro/garage/#bk-side) | [GG · outer door skins](https://api.mps.powe.pro/garage/#gg-side) |
+| --- | --- |
+| [![BK profile](docs/images/bk-side.jpg)](https://api.mps.powe.pro/garage/#bk-side) | [![GG profile](docs/images/gg-side.jpg)](https://api.mps.powe.pro/garage/#gg-side) |
+| [![BK climate connections](docs/images/bk-hvac.jpg)](https://api.mps.powe.pro/garage/#bk-hvac) | [![GG climate connections](docs/images/gg-hvac.jpg)](https://api.mps.powe.pro/garage/#gg-hvac) |
+| [![GG wiring](docs/images/gg-wiring.jpg)](https://api.mps.powe.pro/garage/#gg-wiring) | [![GG cooling circuit](docs/images/gg-cooling.jpg)](https://api.mps.powe.pro/garage/#gg-cooling) |
+
+[All 30 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
 
 </details>
 
@@ -66,10 +76,11 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 
 | Scope | Evidence for this preview |
 | --- | --- |
-| BK and GG | [Static fit](qa/FIT.md) covers 164 modeled route ends and 382 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 189 are now separated and 145 remain open. |
+| BK and GG | [Static fit](qa/FIT.md) covers 202 modeled route ends and 452 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 193 are separated and 141 remain open. |
+| BK and GG geometry | [228 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
-| BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 155 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
-| BL installation | [Static fit](qa/BL.md) covers 98 ends of 49 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
+| BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 141 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
+| BL installation | [Static fit](qa/BL.md) covers 116 ends of 58 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
 | BL electrical | The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
 | Exports | Seven GLB files. The exporter validates each file with Khronos glTF Validator. A scene unit represents 100 mm. |
 
@@ -79,7 +90,7 @@ The BL scene assumes a US left-hand-drive five-door car. The workshop material s
 
 Open [index.html](index.html) locally in a WebGL 2 browser or serve the checked-in build. The model renders offline. External documentation and live update checks require a connection.
 
-Use Node.js 24 or newer and npm for development.
+Use Node.js 24 or newer, npm and Python 3.10 or newer for development. The build reads the inspection registers with the Python standard library. Append `?motion=off` before a view hash to disable camera transitions.
 
 ```sh
 npm ci
@@ -107,9 +118,9 @@ python3 verify-esi.py /path/to/mazdabl-esi.zip --check
 
 Use one semantic version for the package, in-app history, Git tag and website. Each tagged build has a matching [version.json](version.json) containing the version, release date, tag and SHA-256 of index.html. The live page checks this small file every three minutes while visible and on returning to the tab. Users decide when to reload. The **Check for updates** button checks immediately.
 
-1. Run `npm run release:prepare -- 0.3.2 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
+1. Run `npm run release:prepare -- 0.3.3 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.2 -m "Garage v0.3.2"`. Push the branch and that tag together with `git push --atomic origin main v0.3.2`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.3 -m "Garage v0.3.3"`. Push the branch and that tag together with `git push --atomic origin main v0.3.3`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

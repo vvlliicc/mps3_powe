@@ -139,7 +139,16 @@ for(const circuit of Object.values(circuits))for(const leg of circuit.legs)for(c
  assert(parts[id],id);stops++
 }
 for(const [id,pts] of Object.entries(strands))assert(pts.length>=2&&pts.every(p=>p.length===3&&p.every(Number.isFinite)),id)
-assert.equal(stops,324)
+assert.equal(stops,327)
+// Mazda 5866-1A-11H, 0918-6a/b and 0740-3. US five-door, manual transaxle.
+assert.deepEqual(parts.wire_sysBackupSwitch.ends,['fuseCabin','reverse'])
+assert.deepEqual(parts.wire_sysReverseBcm.ends,['reverse','bcm'])
+assert.deepEqual(parts.wire_sysAcF4.colors,['emLG'])
+for(const side of ['L','R']){
+ assert.deepEqual(parts['wire_sysReverse'+side].ends,['reverse','tail'+side])
+ assert.deepEqual(parts['wire_sysReverse'+side].colors,['emW','emR'])
+ assert.deepEqual(parts['wire_sysReGround'+side].ends,['tail'+side,'gndG16'])
+}
 for(let i=0;i<4;i++){
  const y=[]
  for(let deg=0;deg<=360;deg++){

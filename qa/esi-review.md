@@ -10,11 +10,13 @@
 
 | Position status | Service figures | 5HB European materials | Total |
 | --- | ---: | ---: | ---: |
-| Direct model identity | 135 | 86 | 221 |
-| Related assembly only | 69 | 0 | 69 |
-| No defensible match yet | 155 | 0 | 155 |
+| Direct model identity | 138 | 86 | 224 |
+| Related assembly only | 80 | 0 | 80 |
+| No defensible match yet | 141 | 0 | 141 |
 | Variant excluded | 5 | 0 | 5 |
 | Total | 364 | 86 | 450 |
+
+The [BL review](bl-review.md) adds three direct identities and eleven grouped positions to the original row mapping. The LH shaft retaining clip is position 9 of am3uuw00008416. The intermediate clip at 10 remains open. Battery clamp 5 in am3zzw00012318 shares its model with the battery. The alternative PCM set bolts at 7 remain open. Purge hoses No. 2 and No. 3 are individual model groups at positions 3 and 6 of am3zzw00012147. The canister line, mirror repeaters, combination lights and front map light have only assembly-level matches. The stabilizer bushings and brackets share the anti-roll bar assembly. Each front pad view points to the caliper assembly. The suction and return hoses use the pump and return-line groups. The master-cylinder tube pair, steering line pair and ignition coil connectors now point to the corresponding line or lead groups. Individual geometry and mounting details remain open.
 
 A direct match identifies a named model object with indexed triangles. It leaves location, routing, contact, material and function open unless separately measured. A group identifies a likely host. An open row can represent a missing part or a detail that cannot be distinguished inside an assembly. The body table independently matches the steel flags and nominal thickness fields of all 93 layers in [the sheet schedule](../src/bl/sheetmetal.json). Physical thickness was not measured. Figure positions are local to each illustration. They cannot be used as orderable part numbers.
 

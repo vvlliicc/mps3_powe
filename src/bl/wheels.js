@@ -1,6 +1,6 @@
 import {wingMark,relief} from './relief.js'
 import {T,S,pi,tau,sin,cos,mix,clamp,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge,put} from './kit.js'
-const wheelMetal=mat(0x565962,.74,.268),rimFace=mat(0x898b93,.747,.237),rub=mat(0x191a1d,.025,.72),rotor=mat(0x999896,.85,.32),caliper=mat(0x9e1319,.45,.33),y=3.186
+const wheelMetal=mat(0x676973,.67,.273),rimFace=mat(0x959aa5,.7,.211),rub=mat(0x191a1d,.025,.72),rotor=mat(0x999896,.85,.32),caliper=mat(0x9e1319,.45,.33),y=3.186
 const tireSection=[[-.93,2.26],[-1.027,2.39],[-1.105,2.57],[-1.125,2.76],[-1.08,2.94],[-1.015,3.055],[-.906,3.13],[-.714,3.172],[-.23,3.186],[.23,3.186],[.714,3.172],[.906,3.13],[1.015,3.055],[1.08,2.94],[1.125,2.76],[1.105,2.57],[1.027,2.39],[.93,2.26]]
 for(let s of S)for(let z of [0,-26.4]){
  let x=s*(z?7.625:7.675),code=(z?'R':'F')+(s>0?'L':'R'),name=(z?'rear':'front')+' '+(s>0?'left':'right'),r=z?1.4:1.6
@@ -16,11 +16,37 @@ for(let s of S)for(let z of [0,-26.4]){
   grid(seam,7,1,(u,v)=>P(mix(-.145,.145,u),3.189,a+.011*v+.017*Math.abs(u-.5)))
  }
  relief(rubber,'225/40 R18',P(1.133,2.716,0),.169,1.742,s>0?'x':'-x',.039,.065,2.716)
- part('brake'+code,'Brake rotor · '+name,'The Mazdaspeed3 specification lists a diameter of '+(r*200)+' mm.','chassis')
- cyl(rotor,[x+s*.47,y,z],r,.225,'x',64);cyl(steel,[x+s*.61,y,z],.82,.26,'x',42)
- for(let i of [.84,.88,r-.03,r-.084])tor(steel,[x+s*.584,y,z],i,.01,'x',64,4)
- part('caliper'+code,'Brake caliper · '+code,'Illustrative caliper housing.','chassis')
- for(let i of [0,.15])box(i?caliper:steel,[x+s*(.38+i),y+.24,z-(r-.18)],[.61-i,1.58-1.6*i,.64],.185,[.18,0,0])
+ // BL MPS homologation, page 6, g4/g5, and ESI 04-11.
+ // Plate spacing is nominal. Vane count and caliper profile are estimates.
+ const half=z?.055:.125
+ part('brake'+code,'Brake rotor · '+name,(z?'280 × 11 mm solid':'320 × 25 mm ventilated')+' disc. Nominal new dimensions.','chassis')
+ if(z)cyl(rotor,P(.47,0,0),r,2*half,'x',76)
+ else{
+  for(const k of S)cyl(rotor,P(.47+k*.089,0,0),r,.072,'x',76)
+  cyl(steel,P(.47,0,0),.865,.106,'x',54)
+  for(let j=0;j<40;j++){
+   const a=j*tau/40
+   box(steel,P(.47,1.23,a),[.106,.705,.043],0,[a,0,0])
+  }
+ }
+ cyl(steel,[x+s*.61,y,z],.82,.26,'x',56)
+ for(let i of [.84,.88,r-.03,r-.084])tor(steel,P(.47+half,0,0),i,.009,'x',76,4)
+ part('caliper'+code,'Brake caliper · '+name,'Pad faces straddle the rotor. Caliper section and port position are approximate.','chassis')
+ const anchor=z?-27.62:-1.434,angle=.166
+ const mount=(d,h,lift=0)=>[x+s*d,3.431+h*cos(angle)-lift*sin(angle),anchor+h*sin(angle)+lift*cos(angle)]
+ for(const k of S){
+  const d=.47+k*(half+.15)
+  box(seal,mount(.47+k*(half+.05),0,.032),[.083,1.113,.322],.025,[angle,0,0])
+  box(k>0?caliper:steel,mount(d,0),[.153,1.277,.565],.071,[angle,0,0])
+  for(const h of [-.406,.406]){
+   cyl(k>0?caliper:steel,mount(d,h),.263,.153,'x',24)
+   cyl(k>0?wheelMetal:steel,mount(d+k*.076,h),.067,.039,'x',6)
+  }
+ }
+ for(const h of [-.37,.37])box(caliper,mount(.47,h,-.282),[2*half+.414,.271,.137],.038,[angle,0,0])
+ const d=z?.225:.163
+ cyl(steel,mount(d+.009,0),.119,.137,'x',16)
+ cyl(wheelMetal,mount(d-.036,0),.089,.079,'x',6)
  part('wheel'+code,'Wheel · '+name,'Alloy wheel 18 × 7,5 inches. Spoke profile estimated from photographs.','chassis',{number:'18 × 7.5J'})
  // The inner lip is annular. A solid end plate would close the
  // caliper cavity and block the hose from the strut.
@@ -50,7 +76,7 @@ for(let s of S)for(let z of [0,-26.4]){
     grid(m,17,1,(u,v)=>spoke(u,shape[j+v]))
    }
   }
-  const bolt=(l,r)=>P(l,.496,a+pi/5)
+  const bolt=(l,r)=>P(l,.5715,a+pi/5)
   cyl(seam,bolt(.97),.145,.084,'x',15);cyl(chrome,bolt(1.021),.093,.076,'x',6)
  }
  rod(black,P(.938,2.248,pi/5),P(1.133,2.065,pi/5),.041,12)

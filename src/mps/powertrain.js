@@ -1,6 +1,7 @@
 import {S,parts,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow} from '../bl/kit.js'
 import {ggInduction,ggTrim,ggMount} from './gg-bay.js'
 import {gen1Bay} from './gen1-bay.js'
+import {ggDrive} from './gg-drive.js'
 import {firstHead,chargeCooler,recirculation} from './gen1.js'
 import {gen1Section} from './gen1-section.js'
 
@@ -46,22 +47,7 @@ function motor(g){
  firstHead(g,duct,x,z)
  gen1Section(g)
  gen1Bay(g,duct)
- piece('belt','Accessory drive','engine','engine','',{drawingRows:[1]})
- const pulleys=[[4.269,.894,.776],[4.331,2.872,.568],[6.007,2.482,.572],[6.243,.421,.643],[4.816,-.137,.533]]
- const path=[]
- for(const [y,d,r] of pulleys){
-  cyl(cast,[-3.743,y,d],r*.871,.489,'x')
-  if(d===.894)cyl(steel,[-3.428,y,d],.211,.394,'x')
-  cyl(black,[-4.006,y,d],r,.219,'x')
-  tor(steel,[-4.123,y,d],r*.817,.046,'x')
-  stud([-4.133,y,d],'x',.152)
-  const a=Math.atan2(d-1.334,y-5.152)
-  for(let j=0;j<5;j++){
-   const b=a+.228*(j-2)
-   path.push([-4.022,y+r*cos(b),d+r*sin(b)])
-  }
- }
- for(const shift of [-.061,0,.061])line(black,path.map(([x,y,z])=>[x+shift,y,z]),.047,88,true)
+ if(!bk)ggDrive(g)
  piece('manifold','Intake manifold and runners','air','intake','',{drawingRows:[bk?16:8]})
  for(let j=0;j<4;j++){
   const u=x+(j-1.5)*1.043
@@ -139,7 +125,6 @@ function motor(g){
   box(black,[u,5.967,w+2.147],[1.709,.56,.092],.035)
   duct(piece,'suction','Air cleaner to compressor','turbo',[[u,6.302,w-.986],[u,6.303,w-1.689],[u-.298,6.53,.729],[3.227,6.604,-.419],[2.167,6.192,-1.443],[1.494,5.066,-1.625],[.833,5.052,-1.623]],.369,'airbox','snail')
   for(let j=0;j<10;j++)tor(black,[u,6.294,w-1.32-j*.074],.363,.041)
-  box(black,[u,6.735,w-1.579],[.463,.232,.367],.049)
  }
  recirculation(g,duct,cx,cz)
  return p

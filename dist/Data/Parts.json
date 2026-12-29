@@ -1,5 +1,5 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -7,21 +7,24 @@
       "name": "Rear quarter · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008745000.html",
+      "status": "Section reference"
     },
     {
       "id": "rearDoorR",
       "name": "Rear door · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200803700.html",
+      "status": "Section reference"
     },
     {
       "id": "frontDoorR",
       "name": "Front door · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200803700.html",
+      "status": "Section reference"
     },
     {
       "id": "fenderR",
@@ -49,35 +52,40 @@
       "name": "Rear fender liner · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091600800100.html",
+      "status": "Section reference"
     },
     {
       "id": "skirtR",
       "name": "Side skirt · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091600804300.html",
+      "status": "Section reference"
     },
     {
       "id": "quarterL",
       "name": "Rear quarter · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008745000.html",
+      "status": "Section reference"
     },
     {
       "id": "rearDoorL",
       "name": "Rear door · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200803700.html",
+      "status": "Section reference"
     },
     {
       "id": "frontDoorL",
       "name": "Front door · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200803700.html",
+      "status": "Section reference"
     },
     {
       "id": "fenderL",
@@ -98,35 +106,40 @@
       "name": "Rear fender liner · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091600800100.html",
+      "status": "Section reference"
     },
     {
       "id": "skirtL",
       "name": "Side skirt · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091600804300.html",
+      "status": "Section reference"
     },
     {
       "id": "fuelLid",
       "name": "Fuel door",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091000800100.html",
+      "status": "Section reference"
     },
     {
       "id": "hood",
       "name": "Hood MPS",
       "description": "Key O opens the hood with the scoop.",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091000899800.html",
+      "status": "Section reference"
     },
     {
       "id": "scoop",
       "name": "Hood scoop",
       "description": "Directs air to the top mount.",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091000899800.html",
+      "status": "Section reference"
     },
     {
       "id": "smile",
@@ -189,147 +202,168 @@
       "name": "Windshield",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200417900.html",
+      "status": "Section reference"
     },
     {
       "id": "backWindow",
       "name": "Heated rear window",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200418100.html",
+      "status": "Section reference"
     },
     {
       "id": "CpillarR",
       "name": "Rear pillar · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008956100.html",
+      "status": "Section reference"
     },
     {
       "id": "quarterGlassR",
       "name": "Quarter glass · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200801800.html",
+      "status": "Section reference"
     },
     {
       "id": "frameRR",
       "name": "Rear door frame · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091100520600.html",
+      "status": "Section reference"
     },
     {
       "id": "doorGlassRR",
       "name": "Rear window · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200800500.html",
+      "status": "Section reference"
     },
     {
       "id": "BpillarR",
       "name": "Center pillar · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008744000.html",
+      "status": "Section reference"
     },
     {
       "id": "doorGlassFR",
       "name": "Front window · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200800400.html",
+      "status": "Section reference"
     },
     {
       "id": "mirrorBaseR",
       "name": "Mirror mount · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200802500.html",
+      "status": "Section reference"
     },
     {
       "id": "mirrorR",
       "name": "Side mirror · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200802500.html",
+      "status": "Section reference"
     },
     {
       "id": "CpillarL",
       "name": "Rear pillar · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008956100.html",
+      "status": "Section reference"
     },
     {
       "id": "quarterGlassL",
       "name": "Quarter glass · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200801800.html",
+      "status": "Section reference"
     },
     {
       "id": "frameRL",
       "name": "Rear door frame · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091100520600.html",
+      "status": "Section reference"
     },
     {
       "id": "doorGlassRL",
       "name": "Rear window · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200800500.html",
+      "status": "Section reference"
     },
     {
       "id": "BpillarL",
       "name": "Center pillar · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008744000.html",
+      "status": "Section reference"
     },
     {
       "id": "doorGlassFL",
       "name": "Front window · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200800400.html",
+      "status": "Section reference"
     },
     {
       "id": "mirrorBaseL",
       "name": "Mirror mount · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200802500.html",
+      "status": "Section reference"
     },
     {
       "id": "mirrorL",
       "name": "Side mirror · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200802500.html",
+      "status": "Section reference"
     },
     {
       "id": "wipers",
       "name": "Front wipers",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900800700.html",
+      "status": "Section reference"
     },
     {
       "id": "rearWiper",
       "name": "Rear wiper",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801200.html",
+      "status": "Section reference"
     },
     {
       "id": "cowl",
       "name": "Cowl panel",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091600801000.html",
+      "status": "Section reference"
     },
     {
       "id": "bumperR",
@@ -343,14 +377,16 @@
       "name": "Liftgate",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091400516900.html",
+      "status": "Section reference"
     },
     {
       "id": "diffuser",
       "name": "Lower rear bumper insert",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091000800700.html",
+      "status": "Section reference"
     },
     {
       "id": "reflectorR",
@@ -364,7 +400,8 @@
       "name": "Tail lamp · right",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
+      "status": "Section reference"
     },
     {
       "id": "reflectorL",
@@ -378,7 +415,8 @@
       "name": "Tail lamp · left",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
+      "status": "Section reference"
     },
     {
       "id": "spoiler",
@@ -535,14 +573,16 @@
       "name": "Cargo floor",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008742800.html",
+      "status": "Section reference"
     },
     {
       "id": "firewall",
       "name": "Firewall",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098007739700.html",
+      "status": "Section reference"
     },
     {
       "id": "subF",
@@ -565,21 +605,24 @@
       "name": "Front anti-roll bar",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0213008004d8.html",
+      "status": "Section reference"
     },
     {
       "id": "strutFR",
       "name": "Strut McPherson · FR",
       "description": "Front axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021300801400.html",
+      "status": "Section reference"
     },
     {
       "id": "springFR",
       "name": "Spring · FR",
       "description": "Front axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021300801400.html",
+      "status": "Section reference"
     },
     {
       "id": "armFR",
@@ -625,7 +668,8 @@
       "name": "Front wheel hub · FR",
       "description": "Bearing seat, splines and offsets estimated.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id031100800400.html",
+      "status": "Section reference"
     },
     {
       "id": "linkFR",
@@ -648,14 +692,16 @@
       "name": "Strut McPherson · FL",
       "description": "Front axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021300801400.html",
+      "status": "Section reference"
     },
     {
       "id": "springFL",
       "name": "Spring · FL",
       "description": "Front axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021300801400.html",
+      "status": "Section reference"
     },
     {
       "id": "armFL",
@@ -701,14 +747,16 @@
       "name": "Front drive shaft retaining clip · LH",
       "description": "33.2 mm outside diameter. Opening up. Groove section estimated.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id031300801900.html",
+      "status": "Section reference"
     },
     {
       "id": "hubFL",
       "name": "Front wheel hub · FL",
       "description": "Bearing seat, splines and offsets estimated.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id031100800400.html",
+      "status": "Section reference"
     },
     {
       "id": "linkFL",
@@ -731,77 +779,104 @@
       "name": "Rear subframe",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400801000.html",
+      "status": "Section reference"
     },
     {
       "id": "swayR",
       "name": "Rear anti-roll bar",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800500.html",
+      "status": "Section reference"
     },
     {
       "id": "strutRR",
       "name": "Shock absorber · RR",
       "description": "Rear axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400801300.html",
+      "status": "Section reference"
     },
     {
       "id": "springRR",
       "name": "Spring · RR",
       "description": "Rear axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800700.html",
+      "status": "Section reference"
     },
     {
       "id": "armRR",
       "name": "Rear suspension arms · RR",
       "description": "Rear axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800800.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "hubRR",
+      "name": "Rear wheel hub · RR",
+      "description": "Five studs on 114.3 mm PCD. Bearing and carrier profile estimated.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id031200800400.html",
+      "status": "Section reference"
     },
     {
       "id": "linkRR",
       "name": "Anti-roll bar link · RR",
       "description": "Rear axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800500.html",
+      "status": "Section reference"
     },
     {
       "id": "strutRL",
       "name": "Shock absorber · RL",
       "description": "Rear axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400801300.html",
+      "status": "Section reference"
     },
     {
       "id": "springRL",
       "name": "Spring · RL",
       "description": "Rear axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800700.html",
+      "status": "Section reference"
     },
     {
       "id": "armRL",
       "name": "Rear suspension arms · RL",
       "description": "Rear axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800800.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "hubRL",
+      "name": "Rear wheel hub · RL",
+      "description": "Five studs on 114.3 mm PCD. Bearing and carrier profile estimated.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id031200800400.html",
+      "status": "Section reference"
     },
     {
       "id": "linkRL",
       "name": "Anti-roll bar link · RL",
       "description": "Rear axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id021400800500.html",
+      "status": "Section reference"
     },
     {
       "id": "rack",
       "name": "Steering rack",
       "description": "",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008009d3.html",
+      "status": "Section reference"
     },
     {
       "id": "tieEndFR",
@@ -855,21 +930,24 @@
       "name": "Dashboard",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091700800300.html",
+      "status": "Section reference"
     },
     {
       "id": "cluster",
       "name": "Instrument cluster",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id092200010300.html",
+      "status": "Section reference"
     },
     {
       "id": "console",
       "name": "Center console and armrest",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091700801200.html",
+      "status": "Section reference"
     },
     {
       "id": "shifter",
@@ -883,28 +961,32 @@
       "name": "Front passenger seat",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091300800200.html",
+      "status": "Section reference"
     },
     {
       "id": "rearSeats",
       "name": "Rear seats",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091300912400.html",
+      "status": "Section reference"
     },
     {
       "id": "seatL",
       "name": "Driver’s seat",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091300800200.html",
+      "status": "Section reference"
     },
     {
       "id": "mirrorCab",
       "name": "Rearview mirror",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091200806700.html",
+      "status": "Section reference"
     },
     {
       "id": "block",
@@ -2003,7 +2085,8 @@
       "name": "Hydraulic unit ABS / DSC",
       "description": "",
       "group": "base",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id041500801000.html",
+      "status": "Section reference"
     },
     {
       "id": "radiator",
@@ -2033,7 +2116,8 @@
       "name": "Upper crossmember",
       "description": "",
       "group": "base",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098007739700.html",
+      "status": "Section reference"
     },
     {
       "id": "hoses",
@@ -2216,7 +2300,8 @@
       "name": "Radiator panel",
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098007739700.html",
+      "status": "Section reference"
     },
     {
       "id": "aprons",
@@ -2230,14 +2315,16 @@
       "name": "Front strut towers",
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098007739700.html",
+      "status": "Section reference"
     },
     {
       "id": "bulk",
       "name": "Upper firewall panel",
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098007739700.html",
+      "status": "Section reference"
     },
     {
       "id": "frontBeam",
@@ -2342,14 +2429,16 @@
       "name": "Spare tire well",
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098008742800.html",
+      "status": "Section reference"
     },
     {
       "id": "panRails",
       "name": "Floor reinforcements",
       "description": "Shape, holes and mounts are approximate. Use the shop manual for repairs BL.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id098010990000.html",
+      "status": "Section reference"
     },
     {
       "id": "tpSensor",
@@ -3199,7 +3288,7 @@
     },
     {
       "id": "checkV",
-      "name": "Check valve",
+      "name": "Purge check valve",
       "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html",
@@ -3213,6 +3302,22 @@
         }
       ],
       "status": "Drawing reference"
+    },
+    {
+      "id": "evapHose2",
+      "name": "EVAP hose No. 2 · purge solenoid to check valve",
+      "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "evapHose3",
+      "name": "EVAP hose No. 3 · check valve to intake",
+      "description": "Position is approximate. See the workshop manual for the installation drawing Mazda.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html",
+      "status": "Section reference"
     },
     {
       "id": "vacSwirl",
@@ -4030,7 +4135,7 @@
     {
       "id": "tank",
       "name": "Fuel tank pressure sensor",
-      "description": "",
+      "description": " Market check. 1N, 1AG shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "group": "base",
       "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_performance/engine_control_systems/engine_control_system_mzr_2_3_disi_turbo/pcm_inspection/without_using_the_m_mds/pcm_terminal_voltage_table_reference/",
       "status": "Wiring reference"
@@ -4038,7 +4143,7 @@
     {
       "id": "wire_tank_1N",
       "name": "PCM 1N · Fuel tank pressure sensor",
-      "description": "Reference voltage Vref. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service.",
+      "description": "Reference voltage Vref. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service. Market check. 1N, 1AG shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "ends": [
         "pcm",
         "tank"
@@ -4050,7 +4155,7 @@
     {
       "id": "wire_tank_1AG",
       "name": "PCM 1AG · Fuel tank pressure sensor",
-      "description": "Tank pressure. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service.",
+      "description": "Tank pressure. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service. Market check. 1N, 1AG shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "ends": [
         "pcm",
         "tank"
@@ -4319,7 +4424,7 @@
     {
       "id": "cv",
       "name": "Vent valve EVAP",
-      "description": "",
+      "description": " Market check. 1AS shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "group": "base",
       "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_performance/engine_control_systems/engine_control_system_mzr_2_3_disi_turbo/pcm_inspection/without_using_the_m_mds/pcm_terminal_voltage_table_reference/",
       "status": "Wiring reference"
@@ -4327,7 +4432,7 @@
     {
       "id": "wire_cv_1AS",
       "name": "PCM 1AS · Vent valve EVAP",
-      "description": "Valve control CV. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service.",
+      "description": "Valve control CV. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service. Market check. 1AS shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "ends": [
         "pcm",
         "cv"
@@ -5270,7 +5375,7 @@
     {
       "id": "ect2",
       "name": "Coolant temperature · ECT 2",
-      "description": "",
+      "description": " Market check. 2AP shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "group": "base",
       "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_performance/engine_control_systems/engine_control_system_mzr_2_3_disi_turbo/pcm_inspection/without_using_the_m_mds/pcm_terminal_voltage_table_reference/",
       "status": "Wiring reference"
@@ -5290,7 +5395,7 @@
     {
       "id": "wire_ect2_2AP",
       "name": "PCM 2AP · Coolant temperature · ECT 2",
-      "description": "Coolant temperature No. 2. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service.",
+      "description": "Coolant temperature No. 2. Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service. Market check. 2AP shown for the US layout. AU ESI id0140e5802500 leaves these positions unused. Verify against the vehicle wiring manual.",
       "ends": [
         "pcm",
         "ect2"
@@ -5536,7 +5641,8 @@
       "name": "Body control module · BCM",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0940008004b4.html",
+      "status": "Section reference"
     },
     {
       "id": "blower",
@@ -5550,49 +5656,56 @@
       "name": "Horn",
       "description": "",
       "group": "base",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id092200012600.html",
+      "status": "Section reference"
     },
     {
       "id": "audio",
       "name": "Head unit",
       "description": "",
       "group": "cabin",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id092000805500.html",
+      "status": "Section reference"
     },
     {
       "id": "lamp",
-      "name": "Front dome light",
+      "name": "Front map light",
       "description": "",
       "group": "body",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801200.html",
+      "status": "Section reference"
     },
     {
       "id": "speedFR",
       "name": "Sensor ABS · FR",
       "description": "Front axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id041500800300.html",
+      "status": "Section reference"
     },
     {
       "id": "speedRR",
       "name": "Sensor ABS · RR",
       "description": "Rear axle, right side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id041500800100.html",
+      "status": "Section reference"
     },
     {
       "id": "speedFL",
       "name": "Sensor ABS · FL",
       "description": "Front axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id041500800300.html",
+      "status": "Section reference"
     },
     {
       "id": "speedRL",
       "name": "Sensor ABS · RL",
       "description": "Rear axle, left side.",
       "group": "chassis",
-      "status": "Pending review"
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id041500800100.html",
+      "status": "Section reference"
     },
     {
       "id": "wire_sys0",
@@ -5776,7 +5889,7 @@
     },
     {
       "id": "wire_sys15",
-      "name": "Harness · Dome light",
+      "name": "Harness · Front map light",
       "description": "System overview. Route is schematic, intermediate connectors and pins omitted. Check vehicle options.",
       "ends": [
         "bcm",
@@ -7645,8 +7758,8 @@
     },
     {
       "id": "wire_sysAcF4",
-      "name": "Fuse F4 → relay R10 · illustrative color",
-      "description": "Fuse F4 → relay R10 · illustrative color. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "F4 A/C MAG 7.5 A → relay R10 · LG",
+      "description": "F4 A/C MAG 7.5 A → relay R10 · LG. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "fusebox",
         "ac"
@@ -7656,11 +7769,19 @@
       "status": "Section reference"
     },
     {
+      "id": "fuseCabin",
+      "name": "F-02 · cabin fuse block",
+      "description": "Left side. METER 15 A is slot 11 on the US panel and F50 on the wiring diagram. Only this fuse is illustrated.",
+      "group": "cabin",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=305",
+      "status": "Section reference"
+    },
+    {
       "id": "wire_sysBackupSwitch",
-      "name": "F50 → reverse switch",
-      "description": "F50 → reverse switch. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "F-02 METER → reverse switch · Y",
+      "description": "F-02 METER → reverse switch · Y. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
-        "fusebox",
+        "fuseCabin",
         "reverse"
       ],
       "group": "electro",
@@ -7668,9 +7789,21 @@
       "status": "Section reference"
     },
     {
+      "id": "wire_sysReverseBcm",
+      "name": "Reverse switch → BCM 0940-01A · 1Q · W",
+      "description": "Reverse switch → BCM 0940-01A · 1Q · W. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "ends": [
+        "reverse",
+        "bcm"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=305",
+      "status": "Section reference"
+    },
+    {
       "id": "wire_sysReverseR",
-      "name": "Reverse light wire · R",
-      "description": "Reverse light wire · R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-604 · reverse light R · W → W/R",
+      "description": "0918-604 · reverse light R · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "reverse",
         "tailR"
@@ -7681,8 +7814,8 @@
     },
     {
       "id": "wire_sysReGroundR",
-      "name": "Tail lamp R · G16",
-      "description": "Tail lamp R · G16. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-604 · lamp R → G16 · B",
+      "description": "0918-604 · lamp R → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "tailR",
         "gndG16"
@@ -7693,8 +7826,8 @@
     },
     {
       "id": "wire_sysReverseL",
-      "name": "Reverse light wire · L",
-      "description": "Reverse light wire · L. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-603 · reverse light L · W → W/R",
+      "description": "0918-603 · reverse light L · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "reverse",
         "tailL"
@@ -7705,8 +7838,8 @@
     },
     {
       "id": "wire_sysReGroundL",
-      "name": "Tail lamp L · G16",
-      "description": "Tail lamp L · G16. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-603 · lamp L → G16 · B",
+      "description": "0918-603 · lamp L → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "tailL",
         "gndG16"
@@ -8137,6 +8270,86 @@
         }
       ],
       "status": "Drawing reference"
+    },
+    {
+      "id": "masterSecondary",
+      "name": "Brake pipe · master secondary",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411008013p3.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "masterPrimary",
+      "name": "Brake pipe · master primary",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411008013p3.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakePipeRR",
+      "name": "Rigid brake pipe · RR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakeClipRR",
+      "name": "Rear brake hose clip · RR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakeHoseRR",
+      "name": "Flexible brake hose · RR",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakePipeRL",
+      "name": "Rigid brake pipe · RL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakeClipRL",
+      "name": "Rear brake hose clip · RL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "brakeHoseRL",
+      "name": "Flexible brake hose · RL",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0411001904h5.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "psReturn",
+      "name": "EHPAS return line",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008070d3.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "psPressure",
+      "name": "EHPAS pressure line",
+      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "group": "chassis",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008070d3.html",
+      "status": "Section reference"
     },
     {
       "id": "fillerCap",
@@ -8660,26 +8873,70 @@
       "status": "Specification reference"
     },
     {
-      "id": "bk_hood",
-      "name": "Bonnet · BK",
-      "description": "Smooth upper skin between the flared fender shoulders. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "id": "bk_doorRR",
+      "name": "Rear door skin · right · BK",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Rear door adjustment. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "rearDoor",
       "system": "skin",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_doorFR",
+      "name": "Front door skin · right · BK",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Front door adjustment. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "frontDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_doorRL",
+      "name": "Rear door skin · left · BK",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Rear door adjustment. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "rearDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_doorFL",
+      "name": "Front door skin · left · BK",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Front door adjustment. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "frontDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "bk_hood",
+      "name": "Bonnet · BK",
+      "description": "Smooth upper skin between the flared fender shoulders. Bonnet to fender adjustment. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hoodGap",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Adjustments/Gap%20Adjustment/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_boot",
       "name": "Liftgate · BK",
-      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "Rear closure adjustment. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "lidGap",
       "system": "skin",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Trunk%20%2F%20Liftgate/Adjustments/Liftgate%20Adjustment/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_roof",
@@ -8937,18 +9194,18 @@
     {
       "id": "bk_tyreFR",
       "name": "Tyre · front right · BK",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_discFR",
       "name": "Brake disc · front right · BK",
-      "description": "320 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "320 mm nominal outside diameter. Ventilated front disc. Vane count and thickness are illustrative. Brakes. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "brakes",
       "system": "brakes",
@@ -8970,29 +9227,29 @@
     {
       "id": "bk_wheelFR",
       "name": "Alloy wheel · front right · BK",
-      "description": "18-inch rim. 10 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 10 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_tyreRR",
       "name": "Tyre · rear right · BK",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_discRR",
       "name": "Brake disc · rear right · BK",
-      "description": "280 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "280 mm nominal outside diameter. Solid rear disc. Brakes. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "brakes",
       "system": "brakes",
@@ -9014,29 +9271,29 @@
     {
       "id": "bk_wheelRR",
       "name": "Alloy wheel · rear right · BK",
-      "description": "18-inch rim. 10 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 10 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_tyreFL",
       "name": "Tyre · front left · BK",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_discFL",
       "name": "Brake disc · front left · BK",
-      "description": "320 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "320 mm nominal outside diameter. Ventilated front disc. Vane count and thickness are illustrative. Brakes. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "brakes",
       "system": "brakes",
@@ -9058,29 +9315,29 @@
     {
       "id": "bk_wheelFL",
       "name": "Alloy wheel · front left · BK",
-      "description": "18-inch rim. 10 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 10 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_tyreRL",
       "name": "Tyre · rear left · BK",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_discRL",
       "name": "Brake disc · rear left · BK",
-      "description": "280 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "280 mm nominal outside diameter. Solid rear disc. Brakes. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "brakes",
       "system": "brakes",
@@ -9102,13 +9359,13 @@
     {
       "id": "bk_wheelRL",
       "name": "Alloy wheel · rear left · BK",
-      "description": "18-inch rim. 10 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 10 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
+      "status": "Workshop section reference"
     },
     {
       "id": "bk_memberF",
@@ -9941,7 +10198,7 @@
     {
       "id": "bk_crank",
       "name": "Crankshaft · 94 mm stroke · BK",
-      "description": "Five main journals. Nominal stroke from Mazda specifications. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "description": "Five main journals and four crankpins, Ø51.99 mm. Standard size in Crankshaft Inspection, step 3. Bearing fits are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "mechanism",
       "system": "internal",
@@ -10497,10 +10754,10 @@
     },
     {
       "id": "bk_psReturn",
-      "name": "Steering rack return · routing study · BK",
-      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "name": "Power steering return and front cooler · BK",
+      "description": "L3 with TC return loop. Hose joins, clamp stations and cooler bends are approximate. Steering gear. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "powerSteering",
+      "section": "steering",
       "system": "hydraulics",
       "connects": [
         "rack",
@@ -10519,22 +10776,8 @@
         ]
       ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Locations/",
       "status": "Workshop section reference"
-    },
-    {
-      "id": "bk_belt",
-      "name": "Accessory drive · BK",
-      "description": "Engine. Shape and location are estimates.",
-      "vehicle": "bk",
-      "section": "engine",
-      "system": "engine",
-      "drawingRows": [
-        1
-      ],
-      "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
-      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_manifold",
@@ -11048,7 +11291,7 @@
         [
           5.017,
           2.321,
-          -34.24394588865795
+          -34.25563792275636
         ]
       ],
       "group": "body",
@@ -11232,8 +11475,8 @@
     },
     {
       "id": "bk_neck",
-      "name": "Cylinder head water outlet · BK",
-      "description": "Approximate outlet position. Cylinder head I · valves. Shape and location are estimates.",
+      "name": "Cylinder head water outlet case and gasket · BK",
+      "description": "Case, gasket and hose fittings. Port orientation, fastener positions and internal passages are provisional. Cylinder head I · valves. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "head",
       "system": "cooling",
@@ -11340,12 +11583,231 @@
       "status": "Workshop section reference"
     },
     {
+      "id": "bk_oilAdapter",
+      "name": "Oil filter adapter · BK",
+      "description": "Adapter between the front block face, cartridge cup and cooler. Cylinder block II · covers and sump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "lower",
+      "system": "engine",
+      "drawingRows": [
+        10
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_oilFilter",
+      "name": "Cartridge filter cup and drain plug · BK",
+      "description": "Removable cup below the adapter. The paper element is a separate group. Cylinder block II · covers and sump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "lower",
+      "system": "engine",
+      "drawingRows": [
+        13
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_oilCartridge",
+      "name": "Oil filter element · BK",
+      "description": "Separate paper cartridge and end seals. Cylinder block II · covers and sump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "lower",
+      "system": "engine",
+      "drawingRows": [
+        12
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Cylinder%20Block%20%28II%29%20Assembly/Cylinder%20Block%20%28II%29%20Assembly/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_oilCooler",
+      "name": "Engine oil heat exchanger · BK",
+      "description": "Water-cooled exchanger on top of the filter adapter. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_oilCoolerWater",
+      "name": "Oil cooler hose to thermostat · BK",
+      "description": "One of two water hoses at the cooler. The distant connection is based on the parts catalog. Exact bends are unmeasured. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "oilCooler",
+        "thermostat"
+      ],
+      "ends": [
+        [
+          -1.829,
+          3.375,
+          3.337
+        ],
+        [
+          -2.744,
+          3.465,
+          2.758
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_oilCoolerPipe",
+      "name": "Oil cooler hose to water pipe · BK",
+      "description": "One of two water hoses at the cooler. The distant connection is based on the parts catalog. Exact bends are unmeasured. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "oilCooler",
+        "tbBypass"
+      ],
+      "ends": [
+        [
+          -0.9429999999999998,
+          3.375,
+          3.337
+        ],
+        [
+          -0.517,
+          3.211,
+          4.042
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_egr",
+      "name": "Water-cooled EGR valve · BK",
+      "description": "External valve on the exhaust side of the cylinder head. Gas passages and control circuit are omitted. Exhaust gas recirculation valve. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "egr",
+      "system": "cooling",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_turboEgr",
+      "name": "Turbocharger to EGR water hose · BK",
+      "description": "Water connection inferred from the removal drawing and parts catalog. Housing passages, banjo angles and tube dimensions remain open. Exhaust gas recirculation valve. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "egr",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "snail",
+        "egr"
+      ],
+      "ends": [
+        [
+          -0.361,
+          4.864,
+          -1.368
+        ],
+        [
+          1.289,
+          5.293,
+          -0.948
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_turboWater",
+      "name": "Turbocharger to water pipe hose · BK",
+      "description": "Water connection inferred from the removal drawing and parts catalog. Housing passages, banjo angles and tube dimensions remain open. Intake and turbo removal. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "turboMount",
+      "system": "cooling",
+      "drawingRows": [],
+      "connects": [
+        "snail",
+        "turboPipe"
+      ],
+      "ends": [
+        [
+          -0.362,
+          4.729,
+          -1.683
+        ],
+        [
+          -0.813,
+          4.105,
+          -0.631
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_turboPipe",
+      "name": "Turbocharger water pipe · BK",
+      "description": "Hard line between the turbo water hose and an estimated block return. Port assignment is provisional. Intake and turbo removal. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "turboMount",
+      "system": "cooling",
+      "drawingRows": [],
+      "connects": [
+        "turboWater",
+        "block"
+      ],
+      "ends": [
+        [
+          -0.813,
+          4.105,
+          -0.631
+        ],
+        [
+          -2.36,
+          4.352,
+          -0.08
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
       "id": "bk_upperHose",
       "name": "Upper radiator hose · BK",
-      "description": "Approximate path between the two assemblies. Radiator. Shape and location are estimates.",
+      "description": "End-tank spigot and hose clamps shown. Centreline and clip positions are estimates. Radiator. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "radiator",
       "system": "cooling",
+      "drawingRows": [
+        4
+      ],
       "connects": [
         "neck",
         "rad"
@@ -11357,22 +11819,25 @@
           3.1239999999999997
         ],
         [
-          0.009,
-          6.108,
-          6.8709999999999996
+          5.443,
+          5.34,
+          6.534999999999999
         ]
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_lowerHose",
       "name": "Lower radiator hose · BK",
-      "description": "Approximate path between the two assemblies. Radiator. Shape and location are estimates.",
+      "description": "End-tank spigot and hose clamps shown. Centreline and clip positions are estimates. Radiator. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "radiator",
       "system": "cooling",
+      "drawingRows": [
+        3
+      ],
       "connects": [
         "thermostat",
         "rad"
@@ -11384,52 +11849,368 @@
           3.028
         ],
         [
-          -3.815,
-          2.75,
-          6.922
+          -5.443,
+          2.864,
+          6.534999999999999
         ]
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_expansion",
-      "name": "Coolant reservoir · BK",
-      "description": "Bottle contour and mount are estimates. Coolant reservoir. Shape and location are estimates.",
+      "name": "Coolant reservoir and pressure cap · BK",
+      "description": "Twin thin connections at the shoulder and a larger lower connection. Bottle moulding and mounts are provisional. Coolant reservoir. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "bottle",
       "system": "cooling",
+      "drawingRows": [
+        3
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_ventHose",
-      "name": "Radiator to reservoir hose · BK",
-      "description": "Approximate path between the two assemblies. Radiator. Shape and location are estimates.",
+      "name": "Reservoir vent to radiator · BK",
+      "description": "Radiator removal step 6 identifies the reservoir hose. Estimated run along the upper support. Coolant reservoir. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "radiator",
+      "section": "bottle",
       "system": "cooling",
+      "drawingRows": [
+        2
+      ],
       "connects": [
         "expansion",
         "rad"
       ],
       "ends": [
         [
-          -5.177,
-          6.641,
-          4.927
+          -5.318,
+          6.606,
+          5.061
         ],
         [
-          -4.532,
-          6.192,
-          6.911999999999999
+          5.443,
+          6.174,
+          6.534999999999999
         ]
       ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_reservoirBleed",
+      "name": "Reservoir vent to water outlet · BK",
+      "description": "Second small connection in the tank drawing. Outlet junction and actual routing require confirmation. Coolant reservoir. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "bottle",
+      "system": "cooling",
+      "drawingRows": [
+        2
+      ],
+      "connects": [
+        "expansion",
+        "neck"
+      ],
+      "ends": [
+        [
+          -5.036,
+          6.606,
+          5.061
+        ],
+        [
+          1.284,
+          6.117,
+          3.008
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_reservoirReturn",
+      "name": "Reservoir lower hose to return tee · BK",
+      "description": "Large bottom branch to the lower hose. Junction placement is estimated from the parts illustration. Coolant reservoir. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "bottle",
+      "system": "cooling",
+      "drawingRows": [
+        4
+      ],
+      "connects": [
+        "expansion",
+        "lowerHose"
+      ],
+      "ends": [
+        [
+          -5.239,
+          5.577,
+          4.247
+        ],
+        [
+          -4.214,
+          3.31,
+          5.426
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_heaterPorts",
+      "name": "Heater core hose connections · BK",
+      "description": "Estimated mounting points. The cabin heater and evaporator cores are outside this model. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_acPorts",
+      "name": "Evaporator expansion valve connections · BK",
+      "description": "Estimated mounting points. The cabin heater and evaporator cores are outside this model. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_acCompressor",
+      "name": "A/C compressor and magnetic clutch · BK",
+      "description": "Belt-side clutch and line fittings. Compressor support, supply wire and clutch clearance remain open. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        4
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_condenser",
+      "name": "Condenser and receiver-drier · BK",
+      "description": "In front of the engine radiator. The two refrigerant fittings are separate from the coolant end tanks. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        5
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_heaterFeed",
+      "name": "Heater hose at cylinder head · BK",
+      "description": "Heater core tube pair per HVAC index. Engine takeoffs and bends remain provisional. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        6
+      ],
+      "connects": [
+        "heaterPorts",
+        "head"
+      ],
+      "ends": [
+        [
+          -2.323,
+          6.076,
+          -3.251
+        ],
+        [
+          -3.287,
+          6.125,
+          -0.262
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_heaterReturn",
+      "name": "Heater hose at block return · BK",
+      "description": "Heater core tube pair per HVAC index. Engine takeoffs and bends remain provisional. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        6
+      ],
+      "connects": [
+        "heaterPorts",
+        "block"
+      ],
+      "ends": [
+        [
+          -1.961,
+          6.076,
+          -3.251
+        ],
+        [
+          -2.783,
+          5.083,
+          -0.067
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_acLow",
+      "name": "A/C low-pressure hose · BK",
+      "description": "Refrigerant lines removal, item 2. Route and unions are approximate. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        7
+      ],
+      "connects": [
+        "acPorts",
+        "acCompressor"
+      ],
+      "ends": [
+        [
+          -3.514,
+          6.132,
+          -3.236
+        ],
+        [
+          -3.758,
+          4.441,
+          3.378
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_acHigh",
+      "name": "A/C high-pressure hose · BK",
+      "description": "Refrigerant lines removal, item 1. Route and unions are approximate. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        7
+      ],
+      "connects": [
+        "acCompressor",
+        "condenser"
+      ],
+      "ends": [
+        [
+          -3.479,
+          4.441,
+          3.378
+        ],
+        [
+          -4.389,
+          5.712,
+          7.885
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_acLiquid",
+      "name": "A/C liquid pipe · BK",
+      "description": "Refrigerant lines removal, item 3. Route and unions are approximate. Heating and A/C. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "hvac",
+      "system": "hvac",
+      "drawingRows": [
+        7
+      ],
+      "connects": [
+        "condenser",
+        "acPorts"
+      ],
+      "ends": [
+        [
+          -4.389,
+          4.263,
+          7.885
+        ],
+        [
+          -3.19,
+          6.132,
+          -3.236
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_belt",
+      "name": "Accessory drive and automatic tensioner · BK",
+      "description": "Seven pulley positions. Routing study based on the drive belt diagram. Accessory centres and belt tension are approximate. Engine. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "engine",
+      "system": "engine",
+      "drawingRows": [
+        1
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_waterPump",
+      "name": "Water pump, pulley and O-ring · BK",
+      "description": "Pulley, pump and block-side seal. Housing, fasteners and belt contact are illustrative. Water pump. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "pump",
+      "system": "cooling",
+      "drawingRows": [
+        1,
+        2,
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "bk_maf",
+      "name": "Mass airflow and intake air temperature sensor · BK",
+      "description": "Combined MAF/IAT sensor and seal on the air cleaner lid. Connector routing remains open. Intake manifold. Shape and location are estimates.",
+      "vehicle": "bk",
+      "section": "intake",
+      "system": "air",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "ggMPS",
@@ -11443,26 +12224,70 @@
       "status": "Specification reference"
     },
     {
-      "id": "gg_hood",
-      "name": "Bonnet · GG",
-      "description": "Raised central panel over the top-mounted intercooler. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "id": "gg_doorRR",
+      "name": "Rear door skin · right · GG",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Rear door adjustment. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "rearDoor",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_doorFR",
+      "name": "Front door skin · right · GG",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Front door adjustment. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "frontDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_doorRL",
+      "name": "Rear door skin · left · GG",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Rear door adjustment. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "rearDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_doorFL",
+      "name": "Front door skin · left · GG",
+      "description": "Outer panel and handle. The glass, pillar and inner frame are separate from this skin. Front door adjustment. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "frontDoor",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_hood",
+      "name": "Bonnet · GG",
+      "description": "Raised central panel over the top-mounted intercooler. Bonnet to fender adjustment. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "hoodGap",
+      "system": "skin",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Adjustments/Hood%20Adjustment%20%28L3%20WITH%20TC%29/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_boot",
       "name": "Boot lid · GG",
-      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "Rear closure adjustment. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "lidGap",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Trunk%20%2F%20Liftgate/Adjustments/Trunk%20Lid%20Adjustment/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_roof",
@@ -11731,18 +12556,18 @@
     {
       "id": "gg_tyreFR",
       "name": "Tyre · front right · GG",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_discFR",
       "name": "Brake disc · front right · GG",
-      "description": "320 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "320 mm nominal outside diameter. Ventilated front disc. Vane count and thickness are illustrative. Brakes. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "brakes",
       "system": "brakes",
@@ -11764,29 +12589,29 @@
     {
       "id": "gg_wheelFR",
       "name": "Alloy wheel · front right · GG",
-      "description": "18-inch rim. 15 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 15 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_tyreRR",
       "name": "Tyre · rear right · GG",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_discRR",
       "name": "Brake disc · rear right · GG",
-      "description": "314 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "314 mm nominal outside diameter. Solid rear disc. Brakes. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "brakes",
       "system": "brakes",
@@ -11808,29 +12633,29 @@
     {
       "id": "gg_wheelRR",
       "name": "Alloy wheel · rear right · GG",
-      "description": "18-inch rim. 15 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 15 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_tyreFL",
       "name": "Tyre · front left · GG",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_discFL",
       "name": "Brake disc · front left · GG",
-      "description": "320 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "320 mm nominal outside diameter. Ventilated front disc. Vane count and thickness are illustrative. Brakes. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "brakes",
       "system": "brakes",
@@ -11852,29 +12677,29 @@
     {
       "id": "gg_wheelFL",
       "name": "Alloy wheel · front left · GG",
-      "description": "18-inch rim. 15 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 15 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_tyreRL",
       "name": "Tyre · rear left · GG",
-      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "215/45 R18. Nominal unloaded radius 325.35 mm. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_discRL",
       "name": "Brake disc · rear left · GG",
-      "description": "314 mm nominal outside diameter. Brakes. Shape and location are estimates.",
+      "description": "314 mm nominal outside diameter. Solid rear disc. Brakes. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "brakes",
       "system": "brakes",
@@ -11896,13 +12721,13 @@
     {
       "id": "gg_wheelRL",
       "name": "Alloy wheel · rear left · GG",
-      "description": "18-inch rim. 15 spokes. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "18 × 7J · 5 × 114.3 mm · 15 spokes. Offset and spoke shape estimated. Wheels and tyres. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "wheels",
       "system": "wheel",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Specifications/",
+      "status": "Workshop section reference"
     },
     {
       "id": "gg_memberF",
@@ -13066,7 +13891,7 @@
     {
       "id": "gg_crank",
       "name": "Crankshaft · 94 mm stroke · GG",
-      "description": "Five main journals. Nominal stroke from Mazda specifications. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
+      "description": "Five main journals and four crankpins, Ø51.99 mm. Standard size in Crankshaft Inspection, step 3. Bearing fits are illustrative. Cylinder block I · crankshaft, pistons and rods. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "mechanism",
       "system": "internal",
@@ -13333,7 +14158,7 @@
     {
       "id": "gg_batteryLead",
       "name": "Positive terminal to fuse box · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Battery and alternator. Shape and location are estimates.",
+      "description": "Estimated outer loom. Conductor colours, splices and pins are outside this view. Battery and alternator. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "charge",
       "system": "electrics",
@@ -13360,7 +14185,7 @@
     {
       "id": "gg_batteryEarth",
       "name": "Battery earth to inner wing · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "description": "Estimated outer loom. Conductor colours, splices and pins are outside this view. 00G-a to 00G-c · routing views. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "wiring",
       "system": "electrics",
@@ -13387,7 +14212,7 @@
     {
       "id": "gg_engineFeed",
       "name": "Engine loom at the firewall · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "description": "0140-3b shows four separate coil plugs, 0140-303 through 0140-306. Estimated outer loom. Conductor colours, splices and pins are outside this view. 00G-a to 00G-c · routing views. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "wiring",
       "system": "electrics",
@@ -13412,9 +14237,36 @@
       "status": "Workshop section reference"
     },
     {
+      "id": "gg_egrLead",
+      "name": "EGR valve connector and loom · GG",
+      "description": "EGR valve connector 0140-316 in control system diagram 0140-3g. The six tails follow the colours shown on the US connector view. Two white supplies and four PCM controls. Connector orientation is illustrative. Splices, continuity and harness length remain unverified. Engine controls · EGR connector 0140-316. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "egrWiring",
+      "system": "electrics",
+      "connects": [
+        "engineFeed",
+        "egr"
+      ],
+      "ends": [
+        [
+          2.194,
+          7.284,
+          -1.136
+        ],
+        [
+          2.245,
+          6.558,
+          -0.476
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3g%20%28Control%20System%29/",
+      "status": "Workshop section reference"
+    },
+    {
       "id": "gg_injectorSpine",
       "name": "Injector harness across the fuel rail · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "description": "Fuel pressure sensor 0140-330 on sheet 0140-3k. The sensor and injector circuits run separately within the loom. Estimated outer loom. Conductor colours, splices and pins are outside this view. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
@@ -13441,7 +14293,7 @@
     {
       "id": "gg_injectorTail1",
       "name": "Injector connector 1 · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "description": "Injector 1 has a two-way plug, 0140-311, on sheet 0140-3d. Estimated outer loom. Conductor colours, splices and pins are outside this view. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
@@ -13468,7 +14320,7 @@
     {
       "id": "gg_injectorTail2",
       "name": "Injector connector 2 · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "description": "Injector 2 has a two-way plug, 0140-312, on sheet 0140-3d. Estimated outer loom. Conductor colours, splices and pins are outside this view. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
@@ -13495,7 +14347,7 @@
     {
       "id": "gg_injectorTail3",
       "name": "Injector connector 3 · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "description": "Injector 3 has a two-way plug, 0140-313, on sheet 0140-3d. Estimated outer loom. Conductor colours, splices and pins are outside this view. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
@@ -13522,7 +14374,7 @@
     {
       "id": "gg_injectorTail4",
       "name": "Injector connector 4 · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Fuel system. Shape and location are estimates.",
+      "description": "Injector 4 has a two-way plug, 0140-314, on sheet 0140-3d. Estimated outer loom. Conductor colours, splices and pins are outside this view. Fuel system. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fuel",
       "system": "electrics",
@@ -13549,7 +14401,7 @@
     {
       "id": "gg_mafLead",
       "name": "MAF sensor connector and loom · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Intake air system and turbocharger. Shape and location are estimates.",
+      "description": "MAF and intake air temperature sensor 0140-318, sheet 0140-3g. The fuse-box end marks a routing area only. PCM connections are omitted. Estimated outer loom. Conductor colours, splices and pins are outside this view. Intake air system and turbocharger. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "turbo",
       "system": "electrics",
@@ -13576,7 +14428,7 @@
     {
       "id": "gg_throttleLead",
       "name": "Electronic throttle branch · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Intake manifold. Shape and location are estimates.",
+      "description": "Throttle body 0140-327, sheet 0140-3j, has two actuator and four sensor conductors. The branch shares an outer harness only. Estimated outer loom. Conductor colours, splices and pins are outside this view. Intake manifold. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "intake",
       "system": "electrics",
@@ -13603,7 +14455,7 @@
     {
       "id": "gg_dscLoom",
       "name": "DSC plug and right apron loom · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "DSC HU/CM connector, removal drawing item 1. Electrical diagrams 0415-a and 0415-b. Estimated outer loom. Conductor colours, splices and pins are outside this view. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "electrics",
@@ -13628,9 +14480,23 @@
       "status": "Workshop section reference"
     },
     {
+      "id": "gg_fanMotor0",
+      "name": "Fan motor 1 and control module · GG",
+      "description": "Control module integrated with the first motor assembly. Cooling diagram 0112-3. Dual cooling fans. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "fan",
+      "system": "cooling",
+      "drawingRows": [
+        9
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
       "id": "gg_fanHarness",
       "name": "Radiator fan harness · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Dual cooling fans. Shape and location are estimates.",
+      "description": "Fan controller supply branch in the apron loom. The DSC is not the electrical source. See 0112-3. Estimated outer loom. Conductor colours, splices and pins are outside this view. Dual cooling fans. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fan",
       "system": "electrics",
@@ -13647,7 +14513,7 @@
         [
           -2.333,
           4.607,
-          6.728
+          6.593
         ]
       ],
       "group": "body",
@@ -13657,7 +14523,7 @@
     {
       "id": "gg_fanBridge",
       "name": "Second fan motor branch · GG",
-      "description": "Outer loom with estimated routing. No conductor colours, splices or pin assignments. Dual cooling fans. Shape and location are estimates.",
+      "description": "Controller output to motor No. 2, sheet 0112-3. Motor No. 1 has its own output. Estimated outer loom. Conductor colours, splices and pins are outside this view. Dual cooling fans. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "fan",
       "system": "electrics",
@@ -13669,7 +14535,7 @@
         [
           -2.163,
           4.286,
-          6.714
+          6.612
         ],
         [
           2.178,
@@ -13680,6 +14546,219 @@
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
       "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_transferTurbo",
+      "name": "Transfer cooler hose · turbo side · GG",
+      "description": "One of two hoses in the transfer cooler removal drawing, item 1. Bend radii and end orientation are estimated. Transfer unit · oil seal, cooler and case. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "transfer",
+      "system": "cooling",
+      "connects": [
+        "snail",
+        "transferCooler"
+      ],
+      "ends": [
+        [
+          -0.375,
+          4.721,
+          -1.623
+        ],
+        [
+          0.653,
+          4.125,
+          -1.108
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Transfer%20Case/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_transferWater",
+      "name": "Transfer cooler hose · water pipe side · GG",
+      "description": "One of two hoses in the transfer cooler removal drawing, item 1. Bend radii and end orientation are estimated. Transfer unit · oil seal, cooler and case. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "transfer",
+      "system": "cooling",
+      "connects": [
+        "transferCooler",
+        "transferPipe"
+      ],
+      "ends": [
+        [
+          0.843,
+          4.166,
+          -0.743
+        ],
+        [
+          -0.812,
+          4.463,
+          -0.596
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Transfer%20Case/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_transferPipe",
+      "name": "Transfer cooler water pipe · GG",
+      "description": "Water pipe and provisional engine-side union. The precise junction is unresolved. Transfer unit · oil seal, cooler and case. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "transfer",
+      "system": "cooling",
+      "connects": [
+        "transferWater",
+        "block"
+      ],
+      "ends": [
+        [
+          -0.812,
+          4.463,
+          -0.596
+        ],
+        [
+          -2.502,
+          4.586,
+          -0.261
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Transfer%20Case/Locations/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_oilFilter",
+      "name": "Oil filter, adapter and drain plug · GG",
+      "description": "Cartridge, ribbed cover and two O-rings. The replacement procedure calls for a 14-sided 74 mm cup tool. Dimensions of the fitted cover are approximate. Filter cartridge and cover. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "oilFilter",
+      "system": "engine",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_oilCooler",
+      "name": "Engine oil cooler · GG",
+      "description": "Water-cooled stack on the oil filter adapter. Separate from the AWD transfer cooler. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_oilThermo",
+      "name": "Engine oil cooler hose · thermostat · GG",
+      "description": "Hose 1 at the engine oil cooler. The housing connection follows the parts catalogue. Clamp location is illustrative. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "oilCooler",
+        "thermostat"
+      ],
+      "ends": [
+        [
+          -2.113,
+          3.457,
+          3.087
+        ],
+        [
+          -2.795,
+          3.524,
+          2.688
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_oilWater",
+      "name": "Engine oil cooler hose · pipe · GG",
+      "description": "Second water hose at the engine oil cooler. The common water pipe junction requires confirmation. Oil cooler and cartridge. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "oilCooler",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "oilCooler",
+        "tbBypass"
+      ],
+      "ends": [
+        [
+          -1.555,
+          3.329,
+          3.166
+        ],
+        [
+          -0.987,
+          3.211,
+          3.879
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_egr",
+      "name": "Exhaust gas recirculation valve · GG",
+      "description": "Valve, mounting plate, gasket and electrical actuator. Gas passages and inlet union are provisional. Exhaust gas recirculation valve. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "egr",
+      "system": "engine",
+      "drawingRows": [
+        2
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_egrWater",
+      "name": "Turbocharger to EGR coolant hose · GG",
+      "description": "Coolant hose 1 in the valve removal figure. The turbocharger end follows the parts catalogue. Confirm heat shielding and clip positions. Exhaust gas recirculation valve. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "egr",
+      "system": "cooling",
+      "drawingRows": [
+        1
+      ],
+      "connects": [
+        "snail",
+        "egr"
+      ],
+      "ends": [
+        [
+          -0.364,
+          5.014,
+          -1.291
+        ],
+        [
+          1.931,
+          6.228,
+          -0.609
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Exhaust%20Gas%20Recirculation/EGR%20Valve/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_acCompressor",
@@ -14009,8 +15088,8 @@
           -2.805
         ],
         [
-          -5.146,
-          6.711,
+          -4.8839999999999995,
+          6.316999999999999,
           3.7359999999999998
         ]
       ],
@@ -14039,9 +15118,9 @@
           -2.5250000000000004
         ],
         [
-          -5.491,
-          6.711,
-          3.7359999999999998
+          -4.8839999999999995,
+          6.316999999999999,
+          4.037999999999999
         ]
       ],
       "group": "body",
@@ -14162,8 +15241,8 @@
     },
     {
       "id": "gg_belt",
-      "name": "Accessory drive · GG",
-      "description": "Engine. Shape and location are estimates.",
+      "name": "Accessory belt, pulleys and tensioner · GG",
+      "description": "Seven pulley positions. The GG drive belt illustration guides the path. Pulley spacing and belt tension remain estimates. Engine. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "engine",
       "system": "engine",
@@ -14172,6 +15251,22 @@
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/",
+      "status": "Grouped drawing reference"
+    },
+    {
+      "id": "gg_waterPump",
+      "name": "Water pump, pulley and O-ring · GG",
+      "description": "The timing-side pump seals against the block. Internal water passages and bolt locations require confirmation. Water pump · L3 with TC. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "cooling",
+      "system": "cooling",
+      "drawingRows": [
+        1,
+        2,
+        3
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
       "status": "Grouped drawing reference"
     },
     {
@@ -14733,7 +15828,7 @@
         [
           -5.191,
           2.17,
-          -36.8927631594306
+          -36.855185616950706
         ]
       ],
       "group": "body",
@@ -14801,7 +15896,7 @@
         [
           5.191,
           2.17,
-          -36.8927631594306
+          -36.855185616950706
         ]
       ],
       "group": "body",
@@ -14964,20 +16059,6 @@
       "system": "cooling",
       "drawingRows": [
         7
-      ],
-      "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
-      "status": "Grouped drawing reference"
-    },
-    {
-      "id": "gg_fanMotor0",
-      "name": "Fan motor 1 · GG",
-      "description": "Dual cooling fans. Shape and location are estimates.",
-      "vehicle": "gg",
-      "section": "fan",
-      "system": "cooling",
-      "drawingRows": [
-        9
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",

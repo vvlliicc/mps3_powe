@@ -41,32 +41,32 @@ PLATES = """
 0114d9801600 12203 turbo Fuel tank|tankFeedSnap tankVapourSnap evapSnap tankStraps joinFuel ventFuel fuelLine pumpRing fuelpump pumpSeal fuelTank fillerCap neckProtector neckDust fillerShield filler|Supply fitting;Vapour fitting;Canister fitting;Tank bands;Neck coupling;Breather;Short fuel hose;Retainer;Pump module;Pump seal;Tank;Filler cap;Neck guard;Dust boot;Optional pipe shield;Filler pipe
 0116f3096400 12221 turbo Evaporation|~rollValve evapSnap canisterBL -|Vapour hose;Coupling;Carbon canister;Mount
 0116f3801000 12143 turbo EGR|~waterBack egr|Coolant branch;Recirculation valve
-0116f3804300 12147 turbo Purge|~wire_purge_2AB - - purge - - checkV|Valve plug;Vapour line 1;Vapour line 2;Purge valve;Solenoid bracket;Vapour line 3;One-way valve
+0116f3804300 12147 turbo Purge|~wire_purge_2AB ~vapourLine evapHose2 purge - evapHose3 checkV|Valve plug;Vapour line 1;Vapour line 2;Purge valve;Solenoid bracket;Vapour line 3;One-way valve
 0116f3819800 12149 turbo Ventilation|~pcv - - pcv|Vent hose;Separator;Keeper;PCV valve
 0116f3832300 08601 turbo Vent filter|~evapFilter evapFilter|Filter hose;Canister filter
 011709800200 06092 turbo Charging|- - - ~wire_alternator_1AW+wire_alternator_1AX alternator|Cooling duct;Harness mount;B lead;Control plug;Alternator
 011709800400 06094 turbo Generator internals|- - ~belt - - - - - - - -|Rotor group;Stator group;Drive pulley;Rotor;Front bearing;Front housing;Insulation;Stator;Rectifier;Regulator;Rear housing
-011709800500 12318 turbo Power supply|batteryLid ~wire_sys1 ~wire_sys0 ~battery - battery - - ~pcm - ~battery+pcm|Battery lid;Negative lead;Positive lead;Enclosure;Hold-down;Battery;Tie bolt;PCM guard 1;PCM plugs;Loom support;Tray and PCM
-011806800200 06104 turbo Ignition|~coil1+coil2+coil3+coil4 coil1+coil2+coil3+coil4|Coil plugs;Four coils
+011709800500 12318 turbo Power supply|batteryLid ~wire_sys1 ~wire_sys0 ~battery ~battery battery - - ~pcm - ~battery+pcm|Battery lid;Negative lead;Positive lead;Enclosure;Hold-down;Battery;Tie bolt;PCM guard 1;PCM plugs;Loom support;Tray and PCM
+011806800200 06104 turbo Ignition|~wire_coil1_2BA+wire_coil2_2AW+wire_coil3_2AX+wire_coil4_2AT coil1+coil2+coil3+coil4|Coil plugs;Four coils
 011910104500 15598 turbo Starter breakdown|~starterMotor - - - - - - - - - - -|Solenoid;Shim;Rear housing;Brush assembly;Armature;Yoke;Planet set;Nose housing;Lever;Pinion;Ring gear;Shaft
 011910800200 06108 turbo Starting|- ~waterRail - ~wire_sys2 starterMotor|Loom and support;Heater pipe;B lead;S plug;Starter motor
 0140e5802400 11789 non-UK PCM|- pcm -|PCM guard 2;Controller;Controller mount
-0213008004d8 05740 turbo Roll control|linkFL+linkFR - - swayF|Links;Brackets;Bushes;Front bar
-0213008010e1 10887 turbo Engine cradle|~wire_sys25+wire_sys33 brakeClipFL+brakeClipFR tieEndFL+tieEndFR ~linkFL+linkFR ballJointFL+ballJointFR ~ps subBracket ~subF mount1 swayF rack armFL+armFR - subF|Front speed plugs;Hose clip;Steering joint;Link nut;Arm joint;Fluid lines;Cradle supports;Cradle assembly;Mount 1;Roll bar;Rack;Lower arms;Optional bracket;Crossmember
+0213008004d8 05740 turbo Roll control|linkFL+linkFR ~swayF ~swayF swayF|Links;Brackets;Bushes;Front bar
+0213008010e1 10887 turbo Engine cradle|~wire_sys25+wire_sys33 brakeClipFL+brakeClipFR tieEndFL+tieEndFR ~linkFL+linkFR ballJointFL+ballJointFR ~psPressure+psReturn subBracket ~subF mount1 swayF rack armFL+armFR - subF|Front speed plugs;Hose clip;Steering joint;Link nut;Arm joint;Fluid lines;Cradle supports;Cradle assembly;Mount 1;Roll bar;Rack;Lower arms;Optional bracket;Crossmember
 031300800100 11419 shared Shafts|jointShaft shaftFL+shaftFR|Intermediate shaft;Half-shafts
 0313008009l1 11421 turbo Intermediate shaft removal|~wire_sys25 tieEndFR ~linkFR - ballJointFR jointShaft -|Speed plug;Rod end;Link nut;Damper;Arm joint;Intermediate shaft;Clip
 0313008010k7 08299 turbo Intermediate shaft breakdown|~jointShaft - - jointShaft - -|Shaft group;Bearing;Left seal;Shaft;Right seal;Support
 0313008011k7 05947 turbo Intermediate shaft assembly|- - - - jointShaft|Support;Right seal;Bearing;Left seal;Shaft
-031300801900 08416 shared Half-shafts|speedFL+speedFR - tieEndFL+tieEndFR ~linkFL+linkFR - brakeClipFL+brakeClipFR ballJointFL+ballJointFR shaftFL+shaftFR - -|Wheel sensors;Hub nut;Rod end;Link nut;Damper;Brake hose clip;Arm joint;Half-shafts;Shaft clip;Intermediate clip
+031300801900 08416 shared Half-shafts|speedFL+speedFR - tieEndFL+tieEndFR ~linkFL+linkFR - brakeClipFL+brakeClipFR ballJointFL+ballJointFR shaftFL+shaftFR shaftClipFL -|Wheel sensors;Hub nut;Rod end;Link nut;Damper;Brake hose clip;Arm joint;Half-shafts;Shaft clip;Intermediate clip
 0411001903p3 05749 turbo Front brake hose|brakePipeFL+brakePipeFR brakeClipFL+brakeClipFR brakeHoseFL+brakeHoseFR|Fixed brake line;Retainer;Flexible hose
 041100800100 10298 LHD Hydraulic brakes|- - ~bmc ~bmc ~brake brake ~brakeRL+brakeRR+caliperRL+caliperRR ~brakeFL+brakeFR+caliperFL+caliperFR ! ! !|Vacuum line;Brake fluid;Master cylinder;Servo;Brake pedal;Stop switch;Rear brakes;Turbo front brakes;Other front brakes;Diesel pump;Stop-start sensor
-0411008007p3 05750 turbo Front pad service|brakeClipFL+brakeClipFR - - - caliperFL+caliperFR -|Hose clip;Spring clip;Cap;Bolt;Calipers;Pads
-0411008009p3 05751 turbo Front calipers|brakeHoseFL+brakeHoseFR - - - caliperFL+caliperFR - - - - brakeFL+brakeFR|Flex hose;Spring clip;Cap;Slider bolt;Calipers;Pads;Boot;Carrier bolt;Carrier;Front rotors
+0411008007p3 05750 turbo Front pad service|brakeClipFL+brakeClipFR - - - caliperFL+caliperFR ~caliperFL+caliperFR|Hose clip;Spring clip;Cap;Bolt;Calipers;Pads
+0411008009p3 05751 turbo Front calipers|brakeHoseFL+brakeHoseFR - - - caliperFL+caliperFR ~caliperFL+caliperFR - - - brakeFL+brakeFR|Flex hose;Spring clip;Cap;Slider bolt;Calipers;Pads;Boot;Carrier bolt;Carrier;Front rotors
 0411008010p3 05672 turbo Caliper internals|- - - - - ~caliperFL+caliperFR|Bleeder cap;Bleeder;Piston;Dust boot;Hydraulic seal;Body
-0411008013p3 05754 LHD-turbo Master cylinder|- - - ~clutchSupply ~bmc - - ~bmc ~bmc ~bmc ~bmc|Outer nut;Insulator;Fluid switch plug;Reservoir hose;Brake lines;Flange nut;Insulator mount;Master assembly;Cap;Reservoir;Hydraulic cylinder
+0411008013p3 05754 LHD-turbo Master cylinder|- - - ~clutchSupply ~masterPrimary+masterSecondary - - ~bmc ~bmc ~bmc ~bmc|Outer nut;Insulator;Fluid switch plug;Reservoir hose;Brake lines;Flange nut;Insulator mount;Master assembly;Cap;Reservoir;Hydraulic cylinder
 0411008037p3 08587 LHD-turbo Brake booster|- - - ~bmc -|Vacuum hose;Pushrod pin;Nut;Servo;Gasket
 0412008017f4 05759 turbo Parking brake|- - - - - -|Switch plug;Adjuster;Bolt;Handbrake lever;Nut;Control cable
-041500801000 07239 shared DSC unit|~wire_sys8 ~abs - ~abs - abs|DSC plug;Hard lines;Bolt;Unit and mount;Bracket;Hydraulic controller
+041500801000 07239 shared DSC unit|~wire_sys8 ~masterPrimary+masterSecondary+brakePipeFL+brakePipeFR+brakePipeRL+brakePipeRR - ~abs - abs|DSC plug;Hard lines;Bolt;Unit and mount;Bracket;Hydraulic controller
 041500802100 10295 LHD Stability control|- speedRL+speedRR speedFL+speedFR abs -|DSC button;Rear sensors;Front sensors;Controller;Internal pressure sensor
 0510008003c4 08404 A26-turbo Clutch|clutchBoot releaseBearing clutchFork pressurePlate clutchDisc pilotBearing flywheel|Fork boot;Release bearing;Fork;Pressure cover;Disc;Pilot bearing;Flywheel
 051000800400 07962[07331] LHD Pedal index|~bmc clutchMaster ! clutchPedal|Brake reservoir;Clutch master;Stop-start stroke sensor;Clutch pedal
@@ -76,14 +76,14 @@ PLATES = """
 051600800100 05937[09831] A26 Gear control|~shiftCable+selectCable+shifter|Remote shift group
 051600800200 05940 A26 Shift controls|- - shiftCable selectCable shifter|Retainer;Bulkhead grommet;Shift cable;Selector cable;Lever
 0614008009d3 02291 LHD Steering|- rack|Rack insulator;Steering rack
-061400805000 06911 shared EHPAS|~wire_sys5 ~ps ~ps ~ps - - - ~ps|Pump plug;Pressure lines;Reservoir;Pump and lines;Mounts;Suction hose;Return hose;Pump
+061400805000 06911 shared EHPAS|~wire_sys5 ~psPressure+psReturn ~ps ~ps - ~ps ~psReturn ~ps|Pump plug;Pressure lines;Reservoir;Pump and lines;Mounts;Suction hose;Return hose;Pump
 071100360100 10956[10957] LHD Cabin filtration|- - ~filterCabin ~filterCabin|Screw;Access cover;Filter 2;Filter 1
 071100800900 04009 shared Rear heating|- ~rearHeat ~rearHeat ~rearHeat|Fastener;Duct 1;Duct 2;Duct 3
 091000800400 08337 MPS Front fascia|- - - - - - - - ~smile - ~bumperF - ~smile ~fogL+fogR frontBadge bumperF|Screw A;Guard;Fastener B;Screw C;Inlet guide;Screw D;Seal panel;Screw E;Rear mesh;Screw F;Lower lip;Fastener G;Front mesh;Fog surrounds;Emblem;Fascia
 091000800800 05464 shared Rear fascia|- - - reflectorL+reflectorR bumperR|Fastener A;Side mount;Screw B;Reflectors;Fascia
 091100520000 10331 5HB Side doors and hatch|frontDoorL+frontDoorR - - - - - - - rearDoorL+rearDoorR - - hatch|Front doors;Front carrier;Rear check;Rear hinge;Front pad;Front check;Front hinge;Rear carrier;Rear doors;Gas stays;Hatch hinges;Liftgate
-091800800100 11637 5HB Exterior lights|- - reverse - fogL+fogR - ~spoiler - ~tailL+tailR ~tailL+tailR -|Automatic light sensor;Repeater;Reverse switch;Halogen front lamp;Fog lamps;HID controller;Upper brake lamp;Plate lamp;Hatch lamps;Outer rear lights;Level sensor
-091800800100 10320 5HB Interior lights|- - - - - - - - - - - - - ! -|Level switch;AFS button;Dome;Ambient;Mirror lamp;Reading lamp;Hazard switch;Lock lighting;AFS controller;Glovebox lamp;Light stalk;Angle sensor;Column switch;Sedan boot lamp;Hatch cargo lamp
+091800800100 11637 5HB Exterior lights|- ~mirrorL+mirrorR reverse ~lightL+lightR fogL+fogR - ~spoiler - ~tailL+tailR ~tailL+tailR -|Automatic light sensor;Repeater;Reverse switch;Front combination lamp (halogen or discharge);Fog lamps;HID controller;Upper brake lamp;Plate lamp;Hatch lamps;Outer rear lights;Level sensor
+091800800100 10320 5HB Interior lights|- - - - - ~lamp - - - - - - - ! -|Level switch;AFS button;Dome;Ambient;Mirror lamp;Reading lamp;Hazard switch;Lock lighting;AFS controller;Glovebox lamp;Light stalk;Angle sensor;Column switch;Sedan boot lamp;Hatch cargo lamp
 """
 
 def digest(name):
