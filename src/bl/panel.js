@@ -1,3 +1,4 @@
+import {familyControls} from '../mps/controls.js'
 import {linkModel} from './model-picker.js'
 import {motionUI} from './motion.js'
 import {coolingUI} from './cool-view.js'
@@ -24,6 +25,7 @@ const anchors={
 const $=id=>document.getElementById(id)
 export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  let photo=true,factory=true,mode='car',distance=0,numbered=false,pinEls=[],lastMode='',active=[]
+ const family=familyControls({parts,set,get,openPart})
  const motion=motionUI({get,set,closePart})
  $('refit').onclick=()=>{closePart(true);get().unhide('tmic');mark();draw()}
  const coolant=coolingUI({get,set,openPart,closePart})
@@ -46,9 +48,9 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    const other=mode==='bk'||mode==='gg'
    $('brand').textContent=other?parts[mode+'MPS'].name:'2013 Mazda 3 MPS BL'
    $('modelHome').textContent=other?'Back to BL':'Whole car'
-   $('familyName').textContent=other?(mode==='bk'?'BK · Hatchback':'GG · Sedan')+'  /  Exterior study':''
+   $('join').textContent=other?'Parts & manual':'Manual'
    const previous=document.body.dataset.preset
-   if(!other&&(previous==='bk'||previous==='gg')&&location.hash==='#'+previous)linkModel('bl')
+   if(!other&&(previous==='bk'||previous==='gg')&&location.hash.split('-')[0]==='#'+previous)linkModel('bl')
    document.body.dataset.preset=mode;slot.scrollLeft=0
  }
  function addPins(){
@@ -122,8 +124,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    else if(mode==='mechanism')motion.start(sub)
    else if(mode==='bay'){factory=true;photo=true;showBay()}
    else if(mode==='bk'||mode==='gg'){
-    const other=mode+'MPS'
-    v.modeBL([other],[other],[.9,.381,1],.763,null,true)
+    family.show(mode,sub)
    }
    else if(mode==='record'){v.modeBL([sub],[sub],[.57,.39,1],.646,null,true)}
    else if(mode==='study'){
@@ -140,7 +141,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  $('casing').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('shroud')){if(v.isHidden('tmic'))v.unhide('tmic');v.unhide('shroud')}else v.hide('shroud');mark();draw()}
  $('intercooler').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('tmic'))v.unhide('tmic');else v.hide('tmic');mark();draw()}
  mark()
- return {draw,set,mark,clear(){if(mode!=='car'){if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
+ return {draw,set,mark,manual:family.manual,clear(){if(mode!=='car'){if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
 }
 export const sources=cat
 export function paintPicker(store,refresh){

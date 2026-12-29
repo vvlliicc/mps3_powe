@@ -4,7 +4,7 @@ export const service=[
  ['coolant','Coolant reservoir',171,207,[-5.656,7.685,1.084]],
  ['oilCap','Oil filler',330,204,[-3.645,7.77,-.32]],
  ['bmc','Brake and clutch reservoir',813,133,[1.982,8.061,-2.134]],
- ['battery','Battery',971,173,[3.879,7.485,-1.186]],
+ ['battery','Battery',971,173,[4.16,7.485,-1.186]],
  ['fusebox','Fuse box',1185,298,[6.138,7.555,2.514]],
  ['washer','Windshield washer',75,358,[-5.862,7.51,3.891]],
  ['ps','Power steering reservoir',145,318,[-5.235,7.231,4.112]],
@@ -17,4 +17,3 @@ export const engineParts=[...new Set([...coolingParts,...('timingChain crankGear
 export const bayLayout=[...engineParts,...serviceParts,...('preCat catStay catShield gasketA fenderL fenderR frontLinerL frontLinerR lightL lightR smile bumperF fogL fogR frontBadge cowl windshield wipers dash strutTower bulk aprons firewall condenser acLines upperTie radiator hoses fan washer bmc ps abs battery batteryLid fusebox pcm coolant coolCap heatshield starter ac mainRelay pumpSpeed pumpRelay injectorRelay swirlSwitch egr af purge ckp ect1 ect2 cmp map neutral knock ocv ground rack subF strutFL strutFR springFL springFR armFL armFR shaftFL shaftFR linkFL linkFR swayF bl8 bl12 bl13 bl14 bl15 bl16 bl20 bl23 bl24 bl25').split(' ')]
 export const bayFit=['bulk','strutTower','upperTie','aprons']
 export const bayLook=[0,1,.948]
-

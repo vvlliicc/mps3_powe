@@ -28,3 +28,6 @@ for(let {id,points} of coolingLinks){
 }
 require('node:assert/strict').equal(contact,1)
 console.log('Bay clearance checks passed')
+
+require('./check-family.cjs')
+require('./qa/engine-check.cjs')

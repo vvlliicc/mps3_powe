@@ -348,7 +348,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     under.intensity = Math.max(2.6 * low, 2.4 * flat); if (low || flat) { under.position.copy(camera.position); under.position.y -= 3 * low; under.target.position.copy(controls.target); }
     glass.uniforms.mid.value = sel && !lone() ? Math.max(camera.position.distanceTo(sel.pivot), pre ? camera.position.distanceTo(pre.at) : 0) : 0;
     wide.value = trace && !iso ? (web?.72:1.24) * 2 * Math.tan(camera.fov * Math.PI / 360) / canvas.clientHeight : 0;
-    ground((!onlyBL || onlyBL.has("ref2010")) && !web && !trace && !iso && !step && !focus && nodes.tyreFL?.visible && nodes.tyreRR?.visible && !sel && !stripped(),camera.position.y);
+    const tyres = onlyBL?.has('bkMPS') ? 'bk_' : onlyBL?.has('ggMPS') ? 'gg_' : ''
+    ground((tyres || !onlyBL || onlyBL.has("ref2010")) && !web && !trace && !iso && !step && !focus && nodes[tyres+'tyreFL']?.visible && nodes[tyres+'tyreRR']?.visible && !sel && !stripped(),camera.position.y);
     tiny(renderer.shadowMap.needsUpdate); joined.update(renderer.shadowMap.needsUpdate, alone); finishFrame(controls.target.distanceTo(camera.position),web || trace && trace.some(n=>wiry(n)) || dim.visible);
     const id = sel?.id || step?.part || focus?.id; let out = null;
     if (pre) { const a = o1.copy(pre.at).project(camera); out = { x: (a.x + 1) / 2, y: (1 - a.y) / 2, seen: a.z < 1 }; }
@@ -510,7 +511,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     fetch, add, enter, follow, stand, hasNode: n => !!nodes[n], has: id => of(id).length > 0,
     show(s, off, fallback, keep, rest) { reset(off, keep, rest); step = s.part ? s : null; ghosts = s.part && s.seeThrough || []; mark(); go(s.view ? { ...s.view, flip: over(s.part) } : { ...fallback, flip: over() }); },
     // the whole car from the side `v` looks from, as large as fits, and again once more of it has loaded
-    overview(v) { reset(); mark(); go({ margin:.879, look: V(v.from).sub(V(v.at)).toArray(), get fit() { return Object.keys(nodes).filter(n => nodes[n].visible); } }); },
+    overview(v) { reset(); mark(); go({ margin:.765, look: V(v.from).sub(V(v.at)).toArray(), get fit() { return Object.keys(nodes).filter(n => nodes[n].visible); } }); },
     refit(now) { if (!moved && !sel && last?.fit) go(last, now); },
     // all the wiring of the car, seen through the rest of it. The view stays where it is
     wiring(on) { if (web === on) return; web = on; trace = null; if (on) weave(); mark(); look = true; },

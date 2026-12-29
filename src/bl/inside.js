@@ -1,26 +1,33 @@
+import {RoundedBoxGeometry} from '../lib/RoundedBoxGeometry.js'
+import {boreAngles} from './bore.js'
 import {put,T,S,pi,tau,sin,cos,abs,sq,mix,clamp,smooth,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge} from './kit.js'
 const right=pi/2, dark=mat(0x38393c,.57,.46),iron=mat(0x707175,.67,.41), alu=mat(0xbab9b7,.64,.36),leather=mat(0x2c2e32,.06,.54),cloth=mat(0x3e4144,.06,.86),trim=mat(0x0f1014,.17,.41),heat=mat(0x8a7765,.79,.41),stitch=mat(0x9b1821,.15,.41),bottle=mat(0xd1d2bc,.12,.43),brass=mat(0xb48e4d,.7,.31)
 const frame=(id,n,d='')=>part(id,n,d,'chassis'),interior=(id,n,d='')=>part(id,n,d,'cabin')
 const bolts=(list,m=alloy,r=.076,axis='y')=>list.forEach(p=>cyl(m,p,r,.092,axis,6))
 frame('pan','Floor and tunnel')
 for(let s of S){
- box(dark,[4.26*s,2.02,-14.83],[6.35,.24,19.6],.11)
+ // The footwell rises at the rear seat crossmember, leaving a pocket over the tank.
+ box(dark,[4.26*s,2.02,-11.86],[6.35,.24,13.66],.11)
+ box(dark,[s*4.26,3.326,-18.823],[6.35,2.838,.188],.081,[-.088,0,0])
+ box(dark,[s*3.117,4.895,-20.98],[6.228,.164,4.624],.079)
  box(steel,[s*7.31,2.22,-13.86],[.69,.88,18.24],.2)
- box(plastic,[4.1*s,2.23,-14.32],[6.27,.17,18.51],.065)
- for(let k=1;k<=4;k++)box(steel,[s*(1.4+1.21*k),1.884,-14],[.32,.13,16.47],.063)
+ box(plastic,[4.1*s,2.23,-11.875],[6.27,.17,13.62],.065)
+ for(let k=1;k<=4;k++)box(steel,[s*(1.4+1.21*k),1.884,-12.14],[.32,.13,12.826],.063)
 }
-box(plastic,[0,2.97,-14.42],[2.34,.37,17.41],.16)
-for(let s of S)box(steel,[1.14*s,2.47,-14.22],[.17,1.16,17.38],.06)
+box(plastic,[0,2.97,-12.231],[2.34,.37,13.032],.16)
+for(let s of S)box(steel,[1.14*s,2.47,-12.138],[.17,1.16,13.216],.06)
 frame('cargo','Cargo floor and spare tire well')
 box(dark,[0,3.77,-28.35],[11.61,.48,10.44],.227)
 cyl(steel,[0,3.453,-30.15],3.28,.9)
 box(plastic,[0,4.13,-28.55],[11.38,.46,10.36],.18)
+// Reuse the same estimated apertures in the body-in-white dash panel.
+export const firewallOpenings=[[.749,5.655,.516],[-1.747,5.706,.471],[4.832,5.46,.759],[2.102,3.986,.552]]
 frame('firewall','Firewall')
 // Grommet openings through both layers. Positions derived from the routed assemblies.
 for(const [m,y,z,w,h,t] of [[dark,5.14,-5.407,14.47,6.34,.32],[plastic,5.71,-5.08,11.55,4.71,.26]]){
  const shape=new T.Shape()
  shape.moveTo(-w/2,-h/2);shape.lineTo(-w/2,h/2);shape.lineTo(w/2,h/2);shape.lineTo(w/2,-h/2);shape.closePath()
- for(const [x,cy,r] of [[.749,5.655,.516],[-1.747,5.706,.471],[4.832,5.46,.759],[2.102,3.986,.552]]){
+ for(const [x,cy,r] of firewallOpenings){
   const q=new T.Path()
   q.absarc(x,(cy-y)/cos(.15),r,0,tau,false);shape.holes.push(q)
   if(m===plastic)tor(seal,[x,cy,z-(cy-y)*Math.tan(.15)+.123],r,.043,'z',36)
@@ -96,7 +103,10 @@ for(let x of [2.904,4.62]){
  rod(red,[x,8.09,-8.49],[x+.422,7.732,-8.483],.032)
 }
 interior('console','Console and armrest')
-box(plastic,[0,3.93,-11.72],[2.56,1.64,7.82],.22)
+// The shift cables depart through the hollow front of the console.
+box(plastic,[0,3.93,-13.241],[2.56,1.64,4.778],.22)
+box(plastic,[0,4.686,-9.413],[2.559,.128,3.206],.085)
+for(const s of S)box(plastic,[1.176*s,3.915,-9.413],[.208,1.61,3.206],.099)
 box(leather,[0,5.08,-14.32],[2.16,.791,3.11],.28)
 for(let z of [-11.75,-12.66])cyl(seam,[0,4.741,z],.39,.074)
 interior('shifter','Gear selector 6MT','Cable-operated shifter.')
@@ -120,29 +130,69 @@ for(let s of S){
  for(let a of S)rod(chrome,[x+a*.589,9.417,-15.11],[x+a*.589,10.754,-15.32],.074)
  box(leather,[x,10.996,-15.253],[2.483,1.879,1.662],.612,[-.062,0,0])
  interior('rearSeats','Rear seats')
- box(leather,[3.44*s,4.266,-21.2],[6.91,1.92,4.921],.634)
- box(leather,[3.44*s,7.026,-23.655],[6.91,5.481,1.775],.539,[-.194,0,0])
+ box(leather,[3.113*s,5.49,-21.2],[6.224,1.018,4.921],.421)
+ // The rear squab narrows above the wheel wells. Keep the filler and the
+ // vapour connections in the cavity below and outboard of the cushion.
+ const backrest=new RoundedBoxGeometry(6.224,5.12,1.775,3,.511)
+ const vertices=backrest.attributes.position
+ for(let i=0;i<vertices.count;i++){
+  const x=vertices.getX(i),h=vertices.getY(i)
+  vertices.setX(i,x-s*1.422*smooth((s*x-1.062)/2.05)*smooth((1.064-h)/1.378))
+ }
+ backrest.computeVertexNormals()
+ put(leather,backrest,[3.113*s,7.379,-23.655],[-.194,0,0])
  box(cloth,[4.29*s,7.224,-22.97],[3.907,4.404,.687],.257,[-.198,0,0])
  box(leather,[4.56*s,10.323,-24.13],[2.724,1.941,1.531],.538)
 }
 box(leather,[0,9.881,-24.24],[2.4,1.403,1.44],.428)
 interior('mirrorCab','Rearview mirror')
 box(black,[0,11.85,-10.522],[2.554,.831,.421],.194)
-rod(black,[0,11.942,-10.46],[0,12.404,-9.461],.07)
+// The rear-view mirror shoe follows the centre of the windscreen.
+rod(black,[0,11.942,-10.46],[0,12.942,-8.659],.076)
+box(black,[0,12.942,-8.659],[.492,.126,.572],.048,[-.481,0,0])
+box(chrome,[0,11.856,-10.733],[2.361,.655,.05],.024)
 
-part('block','Cylinder block L3 Turbo','Inline four-cylinder MZR 2.3 DISI Turbo. Cylinder bore 87.5 mm, stroke 94 mm. ')
-box(iron,[-.925,4.21,.85],[4.84,3.11,3.12],.257)
+part('block','Cylinder block L3 Turbo','Four nominal 87.50 mm bores. The castings, port locations and deck height are estimates.')
+const boreFinish=mat(0x9b9b97,.781,.29)
+const deck=5.721,bottom=4.237,blockZ=.83
+// Draw the casting around the moving assembly. There is no solid box or
+// capped cylinder in the swept volume. All four axes match the crank throw.
+for(const s of S){
+ box(iron,[-.925,4.21,.85+s*1.382],[4.84,3.11,.356],.153)
+ box(iron,[-.925+s*2.32,4.95,.85],[.198,1.542,2.78],.091)
+ for(const j of S)box(iron,[-.925+s*2.32,3.42,.85+j*1.062],[.198,1.48,.867],.093)
+}
 for(let i=0;i<4;i++){
- let x=-2.57+i*1.025
- cyl(steel,[x,4.53,.86],.492,2.37)
+ const x=-2.54+i*1.041
+ // Machined bore, outer wall, then the annular bottom of the casting.
+ const P=(u,y,r)=>[x+r*cos(tau*u),y,blockZ+r*sin(tau*u)]
+ const walls=boreAngles.length-1
+ const station=u=>boreAngles[Math.round(u*walls)]/tau
+ grid(boreFinish,walls,1,(u,v)=>P(station(u),mix(bottom,deck,v),.4375))
+ grid(steel,96,1,(u,v)=>P(u,mix(bottom,deck,v),.496))
+ grid(iron,walls,1,(u,v)=>P(station(u),bottom,mix(.4375,.496,v)))
+ const face=(u,v,y)=>{
+  const a=tau*u,edge=Math.min(.5205/Math.max(1e-6,abs(cos(a))),1.395/Math.max(1e-6,abs(sin(a))))
+  return P(u,y,mix(.4375,edge,v))
+ }
+ grid(alu,walls,1,(u,v)=>face(station(u),v,deck))
  for(let s of S)box(iron,[x,4.16,.86+1.512*s],[.71,2.563,.366],.177)
 }
 part('sump','Oil pan')
-box(dark,[-.92,2.31,.79],[4.51,1.19,2.9],.294)
-box(iron,[-.92,2.861,.79],[4.85,.187,3.15],.079)
+box(dark,[-.92,1.878,.79],[4.51,.326,2.9],.154)
+for(const s of S){
+ box(dark,[-.92,2.363,.79+s*1.334],[4.51,1.017,.232],.101)
+ box(dark,[-.92+s*2.156,2.363,.79],[.198,1.017,2.826],.091)
+ box(iron,[-.92,2.861,.79+s*1.389],[4.85,.187,.372],.072)
+ box(iron,[-.92+s*2.231,2.861,.79],[.388,.187,2.668],.071)
+}
 cyl(alloy,[-2.49,1.73,.476],.126,.083,'y',6)
 part('head','Cylinder head · DOHC','Twin camshafts, four valves per cylinder.')
-box(alu,[-.946,5.78,.95],[5.07,1.465,3.54],.182)
+for(const s of S){
+ box(alu,[-.946,5.78,.95+s*1.416],[5.07,1.465,.708],.175)
+ box(alu,[-.946+s*2.336,5.78,.95],[.398,1.465,2.371],.173)
+}
+for(let i=0;i<5;i++)box(alu,[-3.0605+1.041*i,6.01,.83],[.145,.521,2.394],.061)
 for(let s of S){box(alloy,[-.954,6.07,.963+s*1.71],[5.04,.664,.401],.176);bolts(sample(6,t=>[-3.21+t*4.62,6.435,.969+s*1.77]))}
 part('cover','Valve cover','Coils and plug wells sit under the intercooler.')
 box(iron,[-.907,6.734,.895],[5.26,.684,3.476],.248)
@@ -188,7 +238,7 @@ box(black,[1.789,5.943,2.927],[.481,.392,.4],.079)
 part('hpfp','HPFP · HPFP','Mechanically driven high-pressure pump. ')
 cyl(alu,[1.928,6.534,.267],.406,1.319);cyl(iron,[1.954,6.624,.267],.522,.271)
 cyl(black,[1.936,7.162,.267],.309,.404);box(black,[2.229,7.23,.267],[.485,.29,.273],.057)
-line(alu,[[1.93,6.437,.534],[2.469,6.239,.869],[2.464,6.347,2.159],[2.308,6.293,2.979],[2.163,5.821,3.295],[1.185,5.733,3.076],[.974,5.927,2.917]],.061,26)
+line(alu,[[1.93,6.437,.534],[2.259,6.239,.869],[2.369,6.347,2.159],[2.308,6.293,2.979],[2.163,5.821,3.295],[1.185,5.733,3.076],[.974,5.927,2.917]],.061,26)
 part('inlet','Intake manifold')
 for(let i=0;i<4;i++){let x=-2.561+i*1.046;line(iron,[[x,5.396,2.374],[x,5.633,3.029],[x,5.261,3.649],[x+.138,4.556,3.773],[x+.13,4.307,3.41]],.344,23,false,14)}
 cyl(alu,[-.926,4.253,3.558],.597,4.32,'x',26)
@@ -209,7 +259,8 @@ part('boostPipe','Charge hoses')
 part('coldPipe','Intercooler to throttle hose')
 part('airPipe','Turbo inlet')
 part('airPipe','Intake tract')
-line(black,[[.628,4.81,-2.46],[1.49,5.4,-2.574],[2.876,5.632,-1.671],[2.938,6.379,.407],[3.073,6.354,2.432],[3.796,6.182,3.061]],.373,45,false,16)
+// Route behind the pump, then into the inlet elbow ahead of the battery.
+line(black,[[.628,4.81,-2.46],[1.219,5.126,-2.426],[1.784,5.469,-2.292],[2.146,5.786,-2.026],[2.368,6.092,-1.529],[2.594,6.392,-1.037],[2.748,6.483,-.451],[2.848,6.437,.261],[2.94,6.41,.932],[3.069,6.371,1.59],[3.101,6.326,2.259]],.328,69,false,22)
 for(let i=0;i<9;i++)tor(steel,[3.014,6.368,.991+i*.145],.376,.035,'z',21)
 part('maf','MAF / IAT · Mass airflow sensor','Integrated airflow and temperature sensor.')
 cyl(piano,[3.656,6.24,3.071],.423,.819,'x')
@@ -234,9 +285,9 @@ part('boxLid','Airbox lid','','base',{spare:'intake/stock'})
 part('battery','Battery · Battery','')
 part('fusebox','Engine bay fuse box','The lid covers the relay bank. Layout is approximate.')
 part('pcm','PCM · Powertrain control module','Terminals from the reference table PCM for MZR 2.3 DISI Turbo. Connector geometry is approximate.')
-box(alloy,[2.883,6.376,-.659],[.453,1.963,2.537],.122)
-for(let i=0;i<9;i++)box(iron,[2.636,6.474,-1.716+i*.258],[.136,1.563,.071])
-for(let i of S)box(black,[2.869,7.367,-.59+i*.642],[.52,.477,.965],.09)
+box(alloy,[3.269,6.417,-1.053],[.143,1.803,1.957],.122)
+for(let i=0;i<9;i++)box(iron,[3.178,6.474,-1.865+i*.201],[.06,1.563,.071])
+for(let i of S)box(black,[3.224,7.367,-.842+i*.618],[.2,.477,.965],.09)
 part('coolant','Coolant reservoir','Cooling system tank.')
 part('coolCap','Coolant pressure cap')
 part('coolant','Coolant reservoir')
@@ -270,12 +321,12 @@ line(iron,[[4.793,3.004,-22.13],[5.27,3.207,-23.31],[5.821,5.224,-23.884],[6.197
 frame('fuelpump','In-tank pump')
 cyl(bottle,[-3.449,3.625,-21.049],.83,1.866);cyl(iron,[-3.449,4.573,-21.049],.915,.163)
 frame('fuelLine','Fuel feed to HPFP')
-line(iron,[[-3.49,4.521,-21.039],[-4.133,4.037,-19.156],[-5.384,1.784,-18.331],[-5.464,1.792,-7.893],[-5.081,1.983,-4.991],[-4.663,5.93,-4.417],[1.623,6.014,-3.896],[2.26,6.314,-1.746],[1.911,6.459,.204]],.068,58)
+line(iron,[[-3.493,4.627,-21.027],[-3.912,4.633,-21.027],[-4.558,4.41,-21.025],[-5.541,4.302,-21.148],[-6.256,3.988,-21.108],[-6.329,3.267,-21.027],[-6.332,2.205,-20.934],[-6.332,1.692,-20.608],[-6.332,1.653,-19.49],[-6.332,1.654,-16.427],[-6.332,1.652,-12.218],[-6.332,1.652,-8.604],[-6.319,1.655,-6.112],[-5.984,1.666,-5.131],[-5.398,1.719,-4.621],[-5.131,1.981,-4.331],[-4.891,3.118,-4.221],[-4.663,5.832,-4.161],[-3.224,6.943,-4.361],[-1.67,6.854,-4.235],[.731,6.613,-4.114],[1.657,6.45,-3.827],[1.785,6.699,-2.682],[1.961,6.784,-1.961],[1.961,6.784,-1.746],[1.961,6.784,-1.48],[1.941,6.751,-1.011],[1.879,6.583,-.552],[1.911,6.459,.204]],.068,162,false,12)
 part('downpipe','Downpipe',' Pipe and catalyst details are unknown.')
 line(heat,[[-1.777,4.864,-2.533],[-1.779,4.323,-3.306],[-1.111,3.074,-3.991],[0,2.148,-4.931],[0,2.039,-7.833]],.363,35,false,17)
 tor(iron,[0,2.036,-7.831],.408,.091)
 frame('exhaust','Center exhaust section','Pipe routing and resonator shape are approximate.')
-line(heat,[[0,2.039,-7.831],[0,2.011,-15.571],[.136,2.003,-20.893],[.331,2.014,-23.253],[1.561,3.421,-25.762],[1.235,2.367,-30.287]],.331,47,false,16)
+line(heat,[[0,2.039,-7.831],[0,2.011,-15.571],[0,2.003,-19.394],[-.008,2.002,-21.288],[.012,1.997,-22.758],[.138,2.028,-23.66],[.683,2.442,-24.5],[1.561,3.421,-25.762],[1.235,2.367,-30.287]],.331,47,false,16)
 cyl(iron,[0,2.143,-13.421],.533,4.882,'z')
 frame('muffler','Rear muffler and tips')
 box(iron,[0,2.406,-30.881],[9.89,1.421,2.771],.689)
@@ -283,4 +334,3 @@ for(let s of S){
  line(heat,[[s*4.052,2.317,-30.825],[s*5.316,2.4,-31.004],[s*6.001,2.404,-32.467],[s*5.977,2.148,-34.782]],.321,24)
  cyl(chrome,[s*5.977,2.148,-34.756],.474,1.024,'z',32);cyl(seam,[s*5.977,2.148,-35.263],.422,.051,'z',32);tor(chrome,[s*5.977,2.148,-35.289],.448,.031)
 }
-

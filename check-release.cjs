@@ -15,6 +15,8 @@ for(const val of [version,'0.0.0',null,'v1.4','0.04.5','malformed','9.1.1-alpha'
 assert.equal(notes[0].version,version)
 assert.equal(manifest.date,notes[0].date)
 assert.equal(manifest.version,version)
+assert.equal(manifest.manualSignOff,notes[0].manualSignOff||'open')
+assert.equal(manifest.manualSignOff,require('./qa/coverage.json').manualSignOff,'Release review state must agree with the coverage report')
 assert.equal(manifest.tag,'v'+version)
 if(process.env.GITHUB_REF_TYPE==='tag')assert.equal(manifest.tag,process.env.GITHUB_REF_NAME)
 for(const [i,entry] of notes.entries()){

@@ -8,7 +8,7 @@ for(let [k,[n,h]] of Object.entries(paintCodes))colors['em'+k]=[k+' · '+n,h]
 const wireM=Object.fromEntries(Object.entries(colors).map(([c,[n,h]])=>[c,mat(h,.16,.34,{emissive:h,emissiveIntensity:.38})]))
 const connector=mat(0x24272a,.15,.53),lock=mat(0xb2aaa0,.4,.42)
 const at={starter:[5.65,7.07,1.58],pumpRelay:[6.16,7.07,1.58],pumpSpeed:[6.64,7.07,1.58],ac:[5.65,7.07,2.26],mainRelay:[6.16,7.07,2.26],injectorRelay:[6.64,7.07,2.26],
-clutch:[4.854,4.85,-6.314],app:[2.956,4.09,-6.35],brake:[3.917,5.013,-6.297],cruise:[4.885,7.942,-9.533],can:[4.828,5.726,-7.701],ignition:[3.149,7.482,-8.651],maf:[3.614,6.852,3.132],tank:[-2.018,4.043,-21.185],cv:[-3.018,3.418,-24.252],neutral:[3.858,5.436,-.18],fan:[2.656,6.038,5.318],alternator:[-3.143,4.568,3.159],ground:[5.235,4.086,-2.028],battery:[3.48,7.512,.011],throttle:[1.471,3.777,4.366],af:[-1.911,4.381,-3.274],o2:[.053,2.315,-7.263],hpfp:[2.319,7.384,.222],rail:[1.947,5.981,2.934],map:[.177,4.841,3.941],ocv:[-3.577,6.74,1.082],cmp:[1.52,7.134,-.378],knock:[-.776,4.555,2.659],ckp:[-3.461,3.335,.231],wastegate:[.424,5.709,-2.995],purge:[1.711,6.87,2.232],swirlSwitch:[-2.676,4.575,3.898],ect1:[1.46,6.483,1.632],egr:[1.736,5.816,-1.497],ect2:[-4.191,2.724,5.479],ectGround:[1.443,5.643,.91],swirl:[-1.753,5.472,3.632]}
+clutch:[4.854,4.85,-6.314],app:[2.956,4.09,-6.35],brake:[3.917,5.013,-6.297],cruise:[4.885,7.942,-9.533],can:[4.828,5.726,-7.701],ignition:[3.149,7.482,-8.651],maf:[3.614,6.852,3.132],tank:[-2.018,4.043,-21.185],cv:[-3.018,3.418,-24.252],neutral:[3.858,5.436,-.18],fan:[2.656,6.038,5.318],alternator:[-3.143,4.568,3.159],ground:[5.235,4.086,-2.028],battery:[3.79,7.512,.011],throttle:[1.471,3.777,4.366],af:[-1.911,4.381,-3.274],o2:[.053,2.315,-7.263],hpfp:[2.319,7.384,.222],rail:[1.947,5.981,2.934],map:[.177,4.841,3.941],ocv:[-3.577,6.74,1.082],cmp:[1.52,7.134,-.378],knock:[-.776,4.555,2.659],ckp:[-3.461,3.335,.231],wastegate:[.424,5.709,-2.995],purge:[1.711,6.87,2.232],swirlSwitch:[-2.676,4.575,3.898],ect1:[1.46,6.483,1.632],egr:[1.736,5.816,-1.497],ect2:[-4.191,2.724,5.479],ectGround:[1.443,5.643,.91],swirl:[-1.753,5.472,3.632]}
 for(let i=1;i<5;i++){at['coil'+i]=[-2.54+(i-1)*1.041,7.284,1.488];at['inj'+i]=[-2.54+(i-1)*1.041,6.275,2.881]}
 const hop=(p,x,y,z)=>[p[0]+x,p[1]+y,p[2]+z]
 const warn='Harness color and routing in 3D are approximate. Numbers refer to PCM. Check the connector against the factory diagram.'
@@ -73,13 +73,15 @@ for(const [index,n] of pcm.nodes.entries()){
  const routes=n.pins.map((pin,j)=>{
    let v=(index%8)*.045+.054*j,k=(Math.floor(index/8)-3)*.059
    const pos=mapIndex[pin]
-   let start=pos?[2.744+pos[1]*.082,7.604,(pos[0]===0?-1.624:-.336)+.055*pos[2]]:[2.886+k,7.429,(pin.startsWith('1')?-.99:.093)+v],mid=[2.483+k,6.979,seg+.348+v]
+   let start=pos?[3.153+pos[1]*.068,7.604,(pos[0]===0?-1.829:-.541)+.055*pos[2]]:[3.253+k,7.429,(pin.startsWith('1')?-1.195:-.112)+v],mid=[2.869+k,7.092,seg+.183+v]
    let path=isRear?[[3.014+k,6.936,-2.874],[4.648+k,6.157,-4.617],[6.25+k,3.189,-7.954],[6.55+k,2.718,-14.924],[6.469+k,2.806,-18.974],[4.23+k,3.989,-20.052],[-1.204+k,4.286,-20.605]]:
     cab?[[2.755+k,6.689,-2.992],[3.356+k,6.457,-4.517],[3.765+k,6.312,-5.669],hop(p,.288,.348,.458)]:
     p[0]>3.26?[[3.277,7.043+.22*v,1.017+k],[4.149,6.983,1.085+k],hop(p,-.294,.106,.231)]:
     p[2]<-.4?[[2.051+k,6.729,-1.48],[1.244+k,6.477,-2.38-v],hop(p,.296,.638,-.317)]:
-    p[2]>2.01||low?[[2.451+k,6.709,1.956+v],[1.994+k,6.356,3.293+v],[mix(p[0],1.86,.34),6.396+k,3.513+v],hop(p,.237,.424,.26)]:
+    p[2]>2.01||low?[[2.451+k,7.036,1.956+v],[2.146+k,6.972,3.293+v],[mix(p[0],1.86,.34),6.766+k,(id==='ect2'?4.471:3.918)+v],...(id==='ect2'?[[-3.932,6.419,5.017],[-4.01,5.142,5.147]]:[]),hop(p,.237,.424,.26)]:
     [[2.098+k,7.007,1.512+v],[mix(p[0],1.984,.47),7.163+k,1.894+v],hop(p,.127,.166,.278)]
+   // O2 runs down the firewall, clear of the shifter cables.
+   if(id==='o2')return [start,mid,[2.349+k,6.729,-2.632],[.514+k,4.883,-4.054],[.401+k,3.926,-5.878],hop(p,.166,.424,.26),hop(p,.046*j,0,0)]
    if(id==='ground')return [start,mid,[2.266+k,7.042,-1.772],[1.338+k,6.825,-2.289],[.295+k,6.705,-1.645],p]
    if(pin==='2X')return id==='throttle'?[start,mid,[2.95+k,6.452,1.737+v],[2.97+k,5.844,3.978+v],[3.08+k,4.567,4.457+v]]:[start,mid,...path.slice(0,-1)]
    if(id==='throttle'){
@@ -98,7 +100,7 @@ for(const [index,n] of pcm.nodes.entries()){
  circuits[id]={name:n.title,system:n.category,does:'PCM '+label+'. '+warn,look:isRear?[.65,1,.5]:[.4,1,.63],legs:[{path:[{node:'pcm',note:label},...links.map((node,j)=>({node,name:n.pins[j]+' · '+terminals[n.pins[j]]})),{node:id,note:n.search}]}],pins:n.pins,links,manual:table,sheet:sheet===null?null:catalog.sheets[sheet],search:sub.search}
 }
 const bodyWarn='Components of the same system. Simplified route, intermediate connectors and grounds omitted. Varies by equipment.'
-const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.766,7.85,-7.416],abs:[5.974,6.58,-3.104],ps:[-5.123,4.331,3.645],pcm:[2.821,7.309,-.517],starterMotor:[2.184,5.478,2.581],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.747,10.014,-32.282],hatch:[0,5.879,-34.181],washer:[-5.84,3.936,4.971],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
+const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.766,7.85,-7.416],abs:[5.974,6.58,-3.104],ps:[-5.123,4.331,3.645],pcm:[3.23,7.309,-.722],starterMotor:[2.184,5.478,2.581],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.747,10.014,-32.282],hatch:[0,5.879,-34.181],washer:[-5.84,3.936,4.971],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
 for(let [id,n] of Object.entries({bcm:'Body control module · BCM',blower:'Blower motor',horn:'Horn',audio:'Head unit',lamp:'Front dome light'})){
  let p=dots[id];part(id,n,bodyWarn,id==='lamp'?'body':id==='horn'?'base':'cabin')
  if(id==='horn'||id==='blower')cyl(black,p,id==='horn'?.511:1.013,.62,'z');else box(id==='lamp'?ivory:plastic,p,id==='lamp'?[1.272,.132,.48]:[1.78,1.003,.852],.064)
@@ -143,7 +145,8 @@ function bodyRoute(i,a,b,p,q){
  else if(b==='fuelpump')u=[[5.627,6.724,.067],[5.201,6.489,-3.376],[5.403,6.581,-5.445],...scuff.slice(4),[side,h,-18.478],[-4.913,3.749,-20.01],[-3.654,4.479,-20.369]]
  else if(b.startsWith('rearDoor'))u=[...scuff.slice(0,-1),[side,3.217,-14.11],[sign*7.141,5.691,-14.387],[sign*7.531,6.025,-14.532],[sign*7.94,5.934,-15.112],[sign*7.879,5.608,-18.515]]
  else if(/^(mirror|frontDoor)/.test(b))u=[...cross,[side,6.415,-6.739],[sign*7.122,6.272,-6.817],[sign*7.624,6.185,-7.332],...(b.startsWith('mirror')?[[sign*7.772,8.48,-7.538]]:[[sign*7.981,5.702,-8.293],[sign*7.885,5.612,-9.789]])]
- else if(b==='bcm'||b==='pcm'||b==='abs'||b==='wipers')u=b==='bcm'?[[5.687,6.274,-.687],[5.245,6.262,-3.714],[5.414,6.335,-5.674]]:[...dash,...(b==='pcm'?[[4.693,6.313,-4.417],[3.734,6.567,-3.418],[2.806,6.794,-1.858]]:b==='wipers'?[[5.324,7.845,-4.902],[4.062,8.393,-4.882]]:[[5.377,6.297,-4.58]])]
+ else if(b==='bcm'||b==='pcm'||b==='abs'||b==='wipers')u=b==='bcm'?[[5.687,6.274,-.687],[5.245,6.262,-3.714],[5.414,6.335,-5.674]]:[...dash,...(b==='pcm'?[[4.693,6.723,-4.417],[3.734,6.567,-3.418],[2.806,6.794,-1.858]]:b==='wipers'?[[5.324,7.845,-4.902],[4.062,8.393,-4.882]]:[[5.377,6.297,-4.58]])]
+ else if(b==='starterMotor'||b==='acComp')u=[[5.753,6.472,2.335],[4.525,6.371,2.686],[3.339,6.328,2.694],[2.465,6.082,2.941],hop(q,-.222*sign,-.37,.28)]
  else u=[hop(p,-.391,-.316,.147),[mix(p[0],q[0],.5),Math.min(6.249,(p[1]+q[1])/2),mix(p[2],q[2],.57)],hop(q,-.222*sign,-.37,.28)]
  return [p,...u,q]
 }
@@ -155,4 +158,3 @@ for(let [i,[a,b,name,idx]] of systems.entries()){
  circuits[id]={name,system:idx===1||idx===6?'Chassis and ABS':idx===21||idx===8||idx===11?'Lighting':idx===17||idx===14||idx===27?'Doors and mirrors':'Electrical system',does:bodyWarn,manual:doc.url,legs:[{path:[a,w,b]}],look:[.85,.92,.5]}
  parts[w].manual=doc.url
 }
-

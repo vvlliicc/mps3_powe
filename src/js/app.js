@@ -348,7 +348,7 @@ function openManual(){
 }
 function openCars(){
  leave();screen=openCars
- openList('cars','Garage',block('Vehicle',rows([row(car.name,'Open',()=>chooseModel('bl')),row('Mazda 3 MPS · BK','Exterior study',()=>chooseModel('bk')),row('Mazda 6 MPS · GG','Exterior study',()=>chooseModel('gg')),row("What's new",$('release').textContent,openUpdates),row('Manual checks','BL · Mazda ESI',openAudit),row('Body dimensions','6 measurements',()=>openJob('dimensions')),row('Manual BL',sources.items.length+' links',openManual)])),block('Body color',paints),block('About this model',el('p',{textContent:'Mazdaspeed3 2013, left-hand drive, 5 doors. Dimensions from Mazda USA and Mazda Canada. Panel shapes, component positions, wiring routes and mounts are approximate. Model numbers aid navigation.'}),el('p',{textContent:'Table PCM covers 92 terminals. Other circuits show functional links without full pinouts. Colors in 3D are approximate.'}),reference('https://github.com/iprotsiuk/garage','Garage · iprotsiuk and contributors · MIT')))
+ openList('cars','Garage',block('Vehicle',rows([row(car.name,'Open',()=>chooseModel('bl')),row('Mazda 3 MPS · BK','FWD · A26M-R',()=>chooseModel('bk')),row('Mazda 6 MPS · GG','AWD · A26MX-R',()=>chooseModel('gg')),row("What's new",$('release').textContent,openUpdates),row('Manual checks','BL · Mazda ESI',openAudit),row('Body dimensions','6 measurements',()=>openJob('dimensions')),row('Manual BL',sources.items.length+' links',openManual)])),block('Body color',paints),block('About this model',el('p',{textContent:'Mazdaspeed3 2013, left-hand drive, 5 doors. Dimensions from Mazda USA and Mazda Canada. Panel shapes, component positions, wiring routes and mounts are approximate. Model numbers aid navigation.'}),el('p',{textContent:'Table PCM covers 92 terminals. Other circuits show functional links without full pinouts. Colors in 3D are approximate.'}),reference('https://github.com/iprotsiuk/garage','Garage · iprotsiuk and contributors · MIT')))
 }
 // clears every job, after asking once
 function resetAll() {
@@ -681,11 +681,11 @@ const showKeys = on => { $('keyList').hidden = !on; $('keys').setAttribute('aria
 $('keys').onclick = () => showKeys($('keyList').hidden);
 $('search').oninput = e => find(e.target.value); $('search').onkeydown = e => { if (e.key === 'Enter') $('sheet').querySelector('.row')?.click(); };
 $('brand').textContent = car.name; $('sections').querySelector('[data-section=wiring]').hidden = !Object.keys(circuits).length; $('brand').onclick = home;
-function chooseModel(code) {
+function chooseModel(code,angle) {
   const preset=modelPreset(code)
   home()
   linkModel(code)
-  when(first,car.name,()=>extrasBL.set(preset))
+  when(first,car.name,()=>extrasBL.set(preset,angle))
 }
 const toggleModels = initModelPicker({
   trigger: $('chooseModel'), panel: $('modelPicker'), select: chooseModel,
@@ -694,6 +694,11 @@ const toggleModels = initModelPicker({
 const sections = { jobs: openJobs, car: toggleModels, wiring: openWiring, cars: openCars }; if (shown !== cars[0]) document.title = shown.name; for (const b of $('sections').children) b.onclick = sections[b.dataset.section];
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = e.target.matches?.('input:not([type=checkbox]):not([type=radio]),textarea');
+  if (['bk','gg'].includes(document.body.dataset.preset) && !typing) {
+    if(e.key==='/'){e.preventDefault(); extrasBL.manual();return}
+    if(!open && !['Escape','Enter','Tab'].includes(e.key))return
+    if(!open && e.key==='Escape')return
+  }
   if (e.key === 'Escape') { if (!$('keyList').hidden) showKeys(false); else if (typing) { e.target.value = ''; find(''); e.target.blur(); } else if (shownTool) hideNeeds(); else if(open)closePart();else home();return; }
   if (typing || e.target.tagName==='SELECT') return;if(bookBL&&e.key!=='/')return;
   if (e.key === 'ArrowRight') return live.next?.(); if (e.key === 'ArrowLeft') return live.back?.(); if (e.repeat) return;
@@ -730,12 +735,13 @@ try {
   const paths={},inside=null;
   extrasBL=initBL({get:()=>view,openPart,home,closePart,bodyButtons,diagrams})
   paints=paintPicker(store,()=>view?.refresh())
-  $('join').onclick=openManual
+  $('join').onclick=()=>['bk','gg'].includes(document.body.dataset.preset)?extrasBL.manual():openManual()
   view = await createViewer($('gl'), { paths, parts, areas, files, inside, absent, resting: atRest, onPeel: peel, onFrame: p => { callout(p);drawLoom();extrasBL?.draw();bookBL?.draw(); speed?.(); }, onMoved: () => { $('reset').hidden = false; }, onHover: hover, onPick: (id, point) => bookBL ? bookBL.pick(id) : id ? openPart(id, point, true) : closePart() });
   $('view').classList.add('ready'); redraw();
   const linkToBay=()=>{
-    const model=modelChoices.find(c=>'#'+c.code===location.hash)
-    if(model){chooseModel(model.code);return}
+    const [hash,angle]=location.hash.split('-')
+    const model=modelChoices.find(c=>'#'+c.code===hash)
+    if(model){chooseModel(model.code,angle);return}
     if(location.hash==='#audit'){when(first,'BL',openAudit);return}
     const g=grounds.find(g=>g.code.toLowerCase()===location.hash.slice(1).toLowerCase())
     if(g||['#grounds','#wiring'].includes(location.hash)){when(first,'Wiring',()=>openWiring(g?.id||(location.hash==='#grounds'?'grounds':'all')));return}
@@ -758,6 +764,11 @@ try {
 } catch (e) { console.error(e); $('load').textContent = 'Unable to load 3D. Check WebGL 2.'; }
 
 function partRecord(id,p){
+ if(p.vehicle){
+  const basis=p.drawingRows?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'
+  return el('div',{className:'partRef'},el('strong',{textContent:basis}),
+   el('small',{textContent:'Technical review open. Exact geometry, routing and OEM fitment are unconfirmed.'}))
+ }
  if(p.study||id==='ref2010')return null
  const words=(p.esi||[]).map(r=>reference(r.url,r.title+' · '+r.fig+' / '+r.n+(r.group?' · grouped':'')))
  const sku=p.oem
@@ -777,6 +788,7 @@ function openAudit(){
    rows(page.items.flatMap(r=>r.ids.map(id=>row(r.n+' · '+parts[id].name,r.group?'Grouped':parts[id].oem?.code||'3D',()=>select(id)))))))
  openList('cars','Manual checks',
   block('2013 Mazdaspeed3 · BL',
+    paragraph('Technical review is open. A drawing reference does not confirm the part geometry, clearances or connections.'),
     paragraph(entries.length+' positions across '+checked.length+' workshop drawings. '+grouped+' positions are grouped under a larger assembly. Select an item to view the geometry and its source.'),
     paragraph('The drawings identify components. The model estimates their shape, fasteners and routing. Wiring colors refer to the cited diagram edition. Confirm market, steering side and installed options on the vehicle.')),
   block('Catalog references',paragraph(catalog.length+' US factory numbers have matching drawing positions and two catalog links each. Verify fit by VIN. Modified parts may differ.'),

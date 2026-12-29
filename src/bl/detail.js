@@ -72,14 +72,14 @@ box(warm,[-1.055,6.79,.937],[5.413,.756,3.509],.21)
 part('coldPipe')
 part('airPipe')
 part('mafHose','Housing hose MAF')
-line(zinc,[[3.08,6.374,2.43],[3.236,6.279,2.887],[3.809,6.199,3.086]],.392,17,false,16)
-line(cool,[[2.935,6.366,.578],[2.971,6.386,.963],[3.004,6.39,1.303]],.414,15,false,16)
-for(let z of [.701,1.21])tor(alloy,[2.973,6.387,z],.418,.046)
+line(zinc,[[3.102,6.333,2.183],[3.173,6.265,2.571],[3.296,6.236,2.892],[3.489,6.236,3.045]],.338,23,false,22)
+line(cool,[[2.941,6.402,.922],[3.014,6.395,1.158],[3.05,6.376,1.421]],.348,15,false,22)
+for(let z of [1.033,1.318])tor(alloy,[2.969+.188*(z-1),6.389,z],.351,.028,[0,.174,0])
 part('bpv','Bypass valve · BPV','Valve and return line locations are approximate.')
 cyl(iron(),[2.491,6.841,3.539],.387,.594,'z')
 cyl(zinc,[2.49,6.852,3.824],.428,.143,'z');cyl(black,[2.49,6.852,3.907],.328,.051,'z');tor(chrome,[2.491,6.852,3.941],.349,.048)
 part('bpvHose','Bypass return hose')
-line(rub,[[2.549,6.791,3.457],[3.176,6.918,2.847],[3.175,6.768,1.714],[3.032,6.392,1.399]],.187,23)
+// The main bypass return and its clamps are drawn in bay.js.
 line(cool,[[2.434,7.097,3.497],[2.062,7.129,3.683],[1.443,6.453,3.911],[.83,5.773,4.046],[.703,5.137,3.714]],.055,32)
 function iron(){return grey}
 frame('rearBody','Rear arches and mounts')
@@ -103,4 +103,3 @@ for(let s of S){
 }
 part('exhaust')
 for(let z of [-8.24,-11.045,-15.845,-18.32,-20.68])tor(zinc,[0,2.048,z],.369,.05)
-

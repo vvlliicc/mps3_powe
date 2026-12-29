@@ -521,6 +521,12 @@ for(let s of S){
  let label=s>0?'L':'R'
  shell('reflector'+label,'Rear reflector · '+label)
  const ref=(u,v,d)=>R(s*(3.919+2.991*u+.173*(1-v)*(1-u)-.366*v*u),3.553+.061*sin(pi*u)+.109*u+v*(.391-.119*u),d)
+ // Seat the reflector seal and its two studs against the valance.
+ for(const t of [0,1]){
+  grid(seal,32,3,(u,d)=>ref(u,t,mix(.125,.279,d)))
+  grid(seal,8,3,(v,d)=>ref(t,v,mix(.125,.279,d)))
+ }
+ for(const t of [.16,.815])rod(black,ref(t,.5,.27),ref(t,.5,-.034),.063)
  grid(seal,34,6,(u,v)=>ref(u,v,.276))
  grid(red,34,7,(u,v)=>ref(.033+.932*u,.141+.736*v,.317+.046*sin(pi*v)))
  const rearPrism=mat(0xba1420,.32,.256)
@@ -631,4 +637,3 @@ for(let i of [0,1]){
  })
 }
 outline(red,u=>up(winglow(u,.779),0,-.051,-.012),-.481,.481,.068,39)
-

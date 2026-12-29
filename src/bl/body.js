@@ -1,6 +1,7 @@
 // Profiles of the BIW, based on the 5HB EU component index. 1 unit = 100 mm.
 // Datum bosses are registered to the dimension drawing. Section shapes are illustrative.
-import {T,S,pi,tau,sin,cos,mix,sample,V,mat,paint,black,steel,alloy,seal,plastic,part,parts,box,ball,cyl,rod,tor,line,grid} from './kit.js'
+import {firewallOpenings} from './inside.js'
+import {T,put,S,pi,tau,sin,cos,mix,sample,V,mat,paint,black,steel,alloy,seal,plastic,part,parts,box,ball,cyl,rod,tor,line,grid} from './kit.js'
 import {eu,doc,datum,markPt,wpA,wpB,backPts} from './bodybook.js'
 const zinc=mat(0xa2aab4,.59,.39),gray=mat(0x7a8390,.61,.38),deep=mat(0x555b68,.49,.44),rim=mat(0xb2bcc8,.71,.39),shadow=mat(0x272831,.24,.56)
 const top=[30,31,33,36,37,38,39,40,42,45,46,49,50,51,52,53,54,65,66,67,68,69,70,86]
@@ -110,6 +111,26 @@ for(let s of S){
 }
 for(let [i,y,z,w,h] of [[58,8.28,-4.861,1,.138],[59,7.89,-5.229,.438,.39],[61,8.219,-4.89,.766,.215],[62,7.831,-5.061,.303,1.227],[63,4.725,-5.369,.138,5.019],[64,2.545,-5.527,.44,.661],[65,13.53,-12.22,.917,.227],[66,13.781,-15.162,.493,.163],[67,13.871,-17.965,.949,.22],[68,13.802,-21.752,.54,.169],[69,13.568,-25.722,.498,.162],[70,13.074,-29.768,.847,.288],[86,5.081,-33.609,.267,2.577]]){
  let roof=i>=65&&i<=70,l=i===61?.842:roof?5.984:6.965
+ if(i===63){
+  // Approximate dash pressing. A continuous wall through the HVAC lines,
+  // clutch supply and control cables would close the firewall openings.
+  panel(i)
+  const shape=new T.Shape()
+  shape.moveTo(-l,-h/2);shape.lineTo(-l,h/2);shape.lineTo(l,h/2);shape.lineTo(l,-h/2);shape.closePath()
+  for(const [x,cy,r] of firewallOpenings){
+   const hole=new T.Path()
+   hole.absarc(x,cy-y,r,0,tau,false)
+   shape.holes.push(hole)
+  }
+  const web=new T.ExtrudeGeometry(shape,{depth:w,bevelEnabled:false,curveSegments:14}).translate(0,0,-w/2)
+  const depth=x=>z+.359*cos(pi*x/(2*l))
+  const p=web.attributes.position
+  for(let j=0;j<p.count;j++)p.setZ(j,p.getZ(j)+depth(p.getX(j)))
+  web.computeVertexNormals()
+  put(m,web,[0,y,0])
+  for(const side of S)line(rim,sample(24,t=>{const x=l*(2*t-1);return [x,y+side*(h/2-.027),depth(x)]}),.043,48)
+  continue
+ }
  panel(i);channel(sample(9,t=>[(2*t-1)*l,y+(roof?.372:.068)*sin(t*pi),z+(i===86?-.38:.359)*sin(pi*t)]),w,h,'z',i===61?2:13)
 }
 for(let i of [76,77]){
@@ -119,4 +140,3 @@ for(let i of [76,77]){
    plate(gray,[x,y,z],[.563,.118,i===76?12.461:5.8],.055)}
  }
 }
-

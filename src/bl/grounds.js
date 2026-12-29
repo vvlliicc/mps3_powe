@@ -35,7 +35,7 @@ export const grounds=rows.map(([num,location,seat,page])=>{
  part(id,title,note,'electro',{colors:['emB'],groundPoint:true,doc:pdf(page),manual:distribution,search:code+' G-'+num+' G'+Number(num)+' ground '+Number(num)+' ground earth negative '+location+' '+zone})
  const mount=V(seat),bolt=mount.clone().add(new T.Vector3(0,.095,0))
  // Join to a point on the visible bundle, not an arbitrary end in space.
- const bend=code==='G12'?V([.129,4.14,-7.523]):code==='G14'?V([5.841,2.818,-12.031]):code==='G15'?V([-6.346,6.407,-27.78]):null
+ const bend=code==='G06'?V([1.929,6.291,-.683]):code==='G12'?V([-.347,3.797,-7.523]):code==='G14'?V([5.841,2.818,-12.031]):code==='G15'?V([-6.346,6.407,-27.78]):null
  let best=Infinity,near,loom
  for(const [key,pts] of curves)for(let i=0;i<pts.length;i++){
   const p=pts[i],d=p.distanceTo(bend||mount)
@@ -46,7 +46,7 @@ export const grounds=rows.map(([num,location,seat,page])=>{
  aim.normalize()
  const at=d=>bolt.clone().addScaledVector(aim,d).toArray()
  const tip=at(.474),mid=V(tip).lerp(bend||near,.47);mid.y+=.084
- const pts=[near.toArray(),...(bend?[bend.toArray()]:[]),mid.toArray(),tip,at(.331)]
+ const pts=[near.toArray(),...(bend?[bend.toArray()]:[]),...(code==='G12'?[[-.456,3.406,-8.539]]:[]),mid.toArray(),tip,at(.331)]
  line(jacket,pts,.052,36,false,12)
  const lead=near.clone().lerp(V(pts[1]),.2)
  rod(sheath,near.toArray(),near.clone().addScaledVector(lead.sub(near).normalize(),.118).toArray(),.079,16)

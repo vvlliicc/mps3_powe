@@ -1,36 +1,59 @@
 # MPS UA Garage
 
-[Open the garage](https://api.mps.powe.pro/garage/) · [What's new](https://api.mps.powe.pro/garage/#updates) · [Manual checks](https://api.mps.powe.pro/garage/#audit) · [Version manifest](https://api.mps.powe.pro/garage/version.json)
+[**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-Explore a 2013 Mazdaspeed3 / Mazda 3 MPS BL with the 2.3 DISI Turbo and six-speed manual transaxle. Rotate the model, hide parts, follow a circuit or search by part name, OEM number and PCM pin. Use **Model** in the top bar to switch between Mazda 3 BL, Mazda 3 BK and Mazda 6 GG. The check mark shows the active vehicle. **Model → BL settings** opens the paint and intake options. Model selection updates the URL so the same vehicle opens on refresh. Open the version badge to see the date, changes and corresponding GitHub tag.
+[![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-## Views
+**Preview v0.3.0** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
 
-| Vehicle | Start here | Scope |
+## Pick a chassis
+
+Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a component to inspect it. Copy the address to share a view. The version badge links to the build history and the corresponding Git tag.
+
+| [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#bl) | [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) |
 | --- | --- | --- |
-| Mazda 3 MPS BL | [BL](https://api.mps.powe.pro/garage/#bl) · [Front](https://api.mps.powe.pro/garage/#front) · [Fender](https://api.mps.powe.pro/garage/#wing) · [Rear](https://api.mps.powe.pro/garage/#back) | Body, cabin, running gear and service views |
-| Mazda 3 MPS BK | [Hatchback](https://api.mps.powe.pro/garage/#bk) | Exterior study |
-| Mazda 6 MPS GG | [Sedan](https://api.mps.powe.pro/garage/#gg) | Exterior study |
+| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL with the hood removed](docs/images/bay.jpg)](https://api.mps.powe.pro/garage/#bay) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
+| 2007 · Hatchback · FWD | 2013 · Hatchback · FWD | 2006 · Sedan · AWD |
+| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
 
-- Explore the [engine bay](https://api.mps.powe.pro/garage/#bay), [turbocharger](https://api.mps.powe.pro/garage/#turbo), [throttle body](https://api.mps.powe.pro/garage/#throttle) and [spark plug](https://api.mps.powe.pro/garage/#plug).
-- Move the [crankshaft and pistons](https://api.mps.powe.pro/garage/#pistons) through a revolution. The valve train and timing chains are static.
-- Trace the [cooling lines](https://api.mps.powe.pro/garage/#cooling), [heater](https://api.mps.powe.pro/garage/#heater), [A/C](https://api.mps.powe.pro/garage/#ac) and [gearbox connections](https://api.mps.powe.pro/garage/#gearbox).
-- Open the [wiring harness](https://api.mps.powe.pro/garage/#wiring) or select a [ground point](https://api.mps.powe.pro/garage/#grounds).
+The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
 
-## Evidence and limitations
+### Inside the BL
 
-The BL scene assumes a left-hand-drive five-door US car. Parts, routing and installation points are approximations. Verify year, market, equipment and VIN in a current parts catalog and the applicable workshop manual before ordering parts or servicing a car. An OEM reference identifies a part family. The VIN identifies a vehicle.
+| [Crankshaft and pistons](https://api.mps.powe.pro/garage/#pistons) | [Cooling and heater lines](https://api.mps.powe.pro/garage/#cooling) | [Wiring](https://api.mps.powe.pro/garage/#wiring) |
+| --- | --- | --- |
+| [![Pistons, rods, crankshaft and camshafts](docs/images/pistons.jpg)](https://api.mps.powe.pro/garage/#pistons) | [![Hose routes with their mating assemblies](docs/images/cooling.jpg)](https://api.mps.powe.pro/garage/#cooling) | [![Electrical paths in the BL body](docs/images/wiring.jpg)](https://api.mps.powe.pro/garage/#wiring) |
+| Turn the crank through one revolution. Inspect a [spark plug](https://api.mps.powe.pro/garage/#plug). | Trace the [heater](https://api.mps.powe.pro/garage/#heater) and [A/C](https://api.mps.powe.pro/garage/#ac) separately. | Search a PCM terminal or inspect a [ground point](https://api.mps.powe.pro/garage/#grounds). |
 
-| Check | Coverage in the first release |
+Choose **Model → BL settings** for paint and intake options. The BL service views include a stock airbox and an optional cone filter. Notes and preferences stay in the browser. The camshafts and timing chains remain static.
+
+<details>
+<summary>Compare chassis details and open the full screenshot gallery</summary>
+
+| [BK front and rear suspension](https://api.mps.powe.pro/garage/#bk-suspension) | [GG front and rear suspension](https://api.mps.powe.pro/garage/#gg-suspension) |
 | --- | --- |
-| Mazda ESI | 214 numbered entries across 25 selected drawings. 18 entries map to a larger assembly. Row fingerprints detect changes to the source text. |
-| Catalog | 10 US stock numbers for 16 model parts. Each match links a drawing to two catalog listings. Other parts remain unconfirmed. |
-| Body | 86 body entries, 12 datum stations and 51 measured lengths tested against the stored values. |
-| Service lines | 20 modeled paths and 40 socket contacts. The test checks contact geometry and selected engine bay clearances. |
-| Electrical | 83 circuit views, 92 PCM terminals and 16 ground locations. The test checks 324 scene references. Some branches represent a system as a group. |
-| Exports | Seven GLB files, validated with Khronos glTF Validator. Mesh coordinates use 100 mm per scene unit and the exported groups apply a scale of 0.1 for meters. |
+| [![BK suspension](docs/images/bk-suspension.jpg)](https://api.mps.powe.pro/garage/#bk-suspension) | [![GG suspension](docs/images/gg-suspension.jpg)](https://api.mps.powe.pro/garage/#gg-suspension) |
+| [![BK engine and intake](docs/images/bk-engine.jpg)](https://api.mps.powe.pro/garage/#bk-engine) | [![GG all-wheel drive layout](docs/images/gg-drive.jpg)](https://api.mps.powe.pro/garage/#gg-drive) |
+| [BK engine](https://api.mps.powe.pro/garage/#bk-engine) | [GG driveline](https://api.mps.powe.pro/garage/#gg-drive) |
 
-The electrical reference 5866-1A-11H includes right-hand-drive diagrams. The viewer uses these for labeled circuits and selected PCM colors. Harness lengths, terminal locations and routing on a specific LHD car need separate verification. The engine model illustrates motion. It cannot establish machining dimensions or timing alignment.
+[All 16 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
+
+</details>
+
+## What has been checked
+
+[Read the technical review](qa/README.md) for the sources, measured geometry and unresolved cases. A visible connection or a passing software test cannot establish the correct port, hose length, sealing depth, wiring pinout or working clearance.
+
+| Scope | Evidence for this preview |
+| --- | --- |
+| BK and GG | [Static fit](qa/FIT.md) covers 64 modeled route ends and 201 intended contacts. [The ledger](qa/fit-review.json) tracks 206 additional contacts. The rescan found separation in 41 pairs and leaves 165 open. |
+| BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
+| BL drawings | [Workshop coverage](qa/esi.md) includes 214 numbered entries across 25 drawings. 18 entries map to larger assemblies. Ten US catalog numbers link to 16 groups. |
+| BL installation | [Static fit](qa/BL.md) covers 20 service paths and their 40 ends. The body checks include 12 datum stations and 51 stored lengths. |
+| BL electrical | The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
+| Exports | Seven GLB files. The exporter validates each file with Khronos glTF Validator. A scene unit represents 100 mm. |
+
+The BL scene assumes a US left-hand-drive five-door car. The workshop material spans multiple markets, and wiring book 5866-1A-11H includes right-hand-drive diagrams. BK and GG combine European specifications with separately indexed US service illustrations. Confirm year, market, equipment and VIN for the actual vehicle. A VIN identifies the car. Only parts with catalog evidence display a confirmed stock reference.
 
 ## Run and test
 
@@ -47,6 +70,7 @@ npm run preview
 
 The preview runs at [127.0.0.1:8180/garage/](http://127.0.0.1:8180/garage/). It serves only the page and release metadata. The site stores notes and preferences in browser storage.
 
+- [src/mps](src/mps) contains the BK and GG profiles, body surfaces, running gear, powertrains, lighting and service references.
 - [src/bl](src/bl) contains procedural geometry, wiring, references, drawing data and release notes.
 - [src/js](src/js) contains the viewer, search and interaction code.
 - [dist/Models](dist/Models) contains the seven 3D exports. [dist/Data](dist/Data) contains the parts, measurements, links, routes and coverage data.
@@ -63,9 +87,9 @@ python3 verify-esi.py /path/to/mazdabl-esi.zip --check
 
 Use one semantic version for the package, in-app history, Git tag and website. Each tagged build has a matching [version.json](version.json) containing the version, release date, tag and SHA-256 of index.html. The live page checks this small file every three minutes while visible and on returning to the tab. Users decide when to reload. The **Check for updates** button checks immediately.
 
-1. Run `npm run release:prepare -- 0.1.1 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
+1. Run `npm run release:prepare -- 0.3.1 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.1.1 -m "Garage v0.1.1"`. Push the branch and that tag together with `git push --atomic origin main v0.1.1`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.1 -m "Garage v0.3.1"`. Push the branch and that tag together with `git push --atomic origin main v0.3.1`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 
@@ -75,4 +99,6 @@ GitHub Actions runs checks on pushes and pull requests. Production deployment us
 
 The interface adapts [Garage by iprotsiuk and contributors](https://github.com/iprotsiuk/garage). See [credits and license notices](src/THIRD-PARTY.md) for assets and dependencies.
 
-The BL references include the [2013 Mazda owner's manual](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf), [Mazda Canada specifications](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf) and a [Mazda ESI mirror](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). BK and GG use the [Mazda 3 MPS UK brochure](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda 6 MPS specifications](https://cdn2.vol.at/2006/08/Mazda6MPS.pdf#page=2).
+Mazda published vehicle references for the [2006 Axela / Mazda3](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 Mazdaspeed3](https://news.mazdausa.com/vehicles-2013-mazdapeed3) and [Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html). The gallery shows captures of the WebGL viewer.
+
+The BL references include the [2013 Mazda owner's manual](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf), [Mazda Canada specifications](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf) and a [Mazda ESI mirror](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). BK and GG use the [Mazda 3 MPS UK brochure](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda 6 MPS specifications](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17).

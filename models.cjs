@@ -4,7 +4,7 @@ const dir='dist/Models'
 fs.mkdirSync(dir,{recursive:true})
 const align=n=>(n+3)&~3
 async function exportModel(filename,accept){
- const root={asset:{version:'2.0',generator:'Mazda 3 MPS BL · Garage 5HB'},scene:0,scenes:[{name:filename,nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[{byteLength:0}]}
+ const root={asset:{version:'2.0',generator:filename.endsWith('_BK')||filename.endsWith('_GG')?'MPS UA Garage':'Mazda 3 MPS BL · Garage 5HB'},scene:0,scenes:[{name:filename,nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[{byteLength:0}]}
  const chunks=[],cache=new Map(),groups={}
  let n=0
  function data(a,target,type,min,max){
@@ -41,7 +41,7 @@ async function exportModel(filename,accept){
  }
  for(let [id,p] of Object.entries(parts)){
   if(!accept(id,p))continue
-  let k=bareIds.includes(id)?'BIW':p.file
+  let k=p.system&&p.vehicle?p.system:bareIds.includes(id)?'BIW':p.file
   if(!groups[k]){
    groups[k]={name:k,children:[],scale:[.1,.1,.1]}
    root.scenes[0].nodes.push(root.nodes.push(groups[k])-1)
@@ -49,7 +49,7 @@ async function exportModel(filename,accept){
   const name=id+' · '+p.name,primitives=models[p.file].getObjectByName(id).children.map(primitive)
   const mesh=root.meshes.push({name,primitives})-1
   const meta=eu.find(r=>r.ids.includes(id))
-  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc}})-1)
+  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||(p.vehicle?p.manual:undefined)}})-1)
  }
  root.buffers[0].byteLength=n
  let json=Buffer.from(JSON.stringify(root)),jsonLength=align(json.length)
@@ -63,8 +63,8 @@ async function exportModel(filename,accept){
  fs.writeFileSync(path.join(dir,filename+'.glb'),all)
 }
 ;(async()=>{
- await exportModel('Mazda3_MPS_BK_Exterior',id=>id==='bkMPS')
- await exportModel('Mazda6_MPS_GG_Exterior',id=>id==='ggMPS')
+ await exportModel('Mazda3_MPS_BK',(id,p)=>p.vehicle==='bk')
+ await exportModel('Mazda6_MPS_GG',(id,p)=>p.vehicle==='gg')
  const bay=plates.engine.find(page=>page.fig==='8-20')
  const front=bay.ids.filter(id=>!['windshield','dash','wipers'].includes(id))
  await exportModel('Mazda3_MPS_BL_Engine_Bay',id=>front.includes(id))
@@ -82,8 +82,8 @@ const data=(file,value)=>{
 const {version}=require('./package.json')
 data('Connections',{version,description:'Scene units are 100 mm. Routes and seat positions are illustrative.',service:coolingLinks,grounds,strands,circuits,terminals,mapColor})
 data('Parts',{version,description:'Stock catalog matches require a VIN and market check. 3D placement is approximate.',parts:Object.entries(parts).map(([id,p])=>({
- id,name:p.name,description:p.does,group:p.file,manual:p.doc||p.manual,drawings:p.esi,sku:p.oem,
- status:p.study?'Exterior study':p.oem?'Drawing and US catalog match':p.esi?.some(r=>!r.group)?'Drawing reference':p.esi?'Grouped position':p.groundPoint||p.pins?'Wiring reference':p.doc||p.manual?'Section reference':'Pending review'
+ id,name:p.name,description:p.does,vehicle:p.vehicle,section:p.section,system:p.system,drawingRows:p.drawingRows,connects:p.connects,ends:p.ends,group:p.file,manual:p.doc||p.manual,drawings:p.esi,sku:p.oem,
+ status:p.vehicle?(p.drawingRows?'Grouped drawing reference':p.section==='spec'?'Specification reference':'Workshop section reference'):p.study?'Exterior study':p.oem?'Drawing and US catalog match':p.esi?.some(r=>!r.group)?'Drawing reference':p.esi?'Grouped position':p.groundPoint||p.pins?'Wiring reference':p.doc||p.manual?'Section reference':'Pending review'
 }))})
 data('Dimensions_BL',plates.body)
 data('Body_BL',eu)

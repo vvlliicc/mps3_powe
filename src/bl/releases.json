@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.3.0",
+    "date": "2026-12-29",
+    "title": "BK and GG chassis preview",
+    "manualSignOff": "open",
+    "changes": [
+      "All three cars are under technical review. Use these views to explore the assemblies. Fitment and service clearances remain unconfirmed.",
+      "Inspect the BL piston rings, split bearings and machined bores. See the revised coolant, A/C, heater and transmission routes.",
+      "Follow the revised BL fuel supply, valve cover breather and turbo inlet. Inspect the clearance around the BK and GG brake discs, fan carriers and rear outlets.",
+      "Compare the five-door BK with the GG sedan. Switch between front, rear, side and three-quarter views.",
+      "Follow the BK front shafts or trace the GG transfer unit, propeller shaft, coupling and rear differential. Inspect each engine, suspension and exhaust separately.",
+      "Open Manual for the selected car to search its assemblies and workshop references. BK and GG use separate US manuals and European dimensions. Their geometry is illustrative."
+    ]
+  },
+  {
     "version": "0.2.0",
     "date": "2026-12-29",
     "title": "Choose a Mazda from the top bar",

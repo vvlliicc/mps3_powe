@@ -1,0 +1,302 @@
+// Run from the repository root after building the scene. No network required.
+// Independent mesh test. Model units are 100 mm. This threshold resolves
+// numerical noise and is not a Mazda assembly tolerance.
+'use strict'
+const {parts,models,T}=require('../check.cjs')
+const assert=require('node:assert/strict')
+const eps=0.01
+const v=()=>new T.Vector3()
+const p=v(),q=v(),r=v(),u=v(),w=v(),b=v(),d=v(),ray=new T.Ray()
+const A=new T.Triangle(),B=new T.Triangle()
+let witness=null
+function cut(a,z,t){
+ d.subVectors(z,a)
+ const n=d.length()
+ if(n===0)return false
+ ray.set(a,d.multiplyScalar(1/n))
+ const hit=ray.intersectTriangle(t.a,t.b,t.c,false,p)!==null && a.distanceToSquared(p)<=n*n+1e-12
+ if(hit)witness=p.toArray().map(value=>Math.round(value*1000)/10)
+ return hit
+}
+function edge(a,a2,f,f2){
+ // Minimum over finite segments. Endpoints are tested against the faces
+ // separately, so only the interior/interior candidate can improve it.
+ u.subVectors(a2,a);w.subVectors(f2,f);b.subVectors(a,f)
+ const aa=u.dot(u),cc=w.dot(w),ac=u.dot(w),ab=u.dot(b),cb=w.dot(b)
+ const det=aa*cc-ac*ac
+ if(det<=Number.EPSILON*aa*cc)return Infinity
+ const s=(ac*cb-cc*ab)/det,t=(aa*cb-ac*ab)/det
+ if(s<0||s>1||t<0||t>1)return Infinity
+ return q.copy(a).addScaledVector(u,s).distanceToSquared(r.copy(f).addScaledVector(w,t))
+}
+function face(a,b){
+ let best=Infinity
+ for(const [x,y] of [[a,b],[b,a]]){
+  const m=[x.a,x.b,x.c]
+  for(let i=0;i<3;i++){
+   if(cut(m[i],m[(i+1)%3],y))return 0
+   y.closestPointToPoint(m[i],p)
+   const n=p.distanceToSquared(m[i])
+   if(n<best)best=n
+  }
+ }
+ const x=[a.a,a.b,a.c],y=[b.a,b.b,b.c]
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+  best=Math.min(best,edge(x[i],x[(i+1)%3],y[j],y[(j+1)%3]))
+ return best
+}
+// Guard against an implementation that only sees vertices or bounding boxes.
+{
+ const f=(...pts)=>new T.Triangle(...pts.map(x=>new T.Vector3(...x)))
+ const a=f([0,0,0],[2,0,0],[0,2,0])
+ for(const [test,dist] of [
+  [f([1,0,-1],[1,0,1],[1,2,1]),0],
+  [f([1,0,1],[2,-1,1],[0,-1,1]),1],
+  [f([.2,.2,2],[1,.4,2],[0,1,2]),4],
+  [f([1.25,1.25,0],[2,1.25,0],[1.25,2,0]),.125],
+  [f([.2,-1,.2],[.2,1,.2],[.2,0,1]),.04]
+ ])assert(Math.abs(face(a,test)-dist)<1e-8)
+}
+function read(node,i,t){
+ const {pos,index}=node
+ t.a.fromBufferAttribute(pos,index[3*i]);t.b.fromBufferAttribute(pos,index[3*i+1]);t.c.fromBufferAttribute(pos,index[3*i+2])
+}
+function cluster(pos,index,ids){
+ const box=new T.Box3()
+ const leaf={box,pos,index,ids,children:null}
+ for(const i of ids){
+  read(leaf,i,A)
+  box.expandByPoint(A.a).expandByPoint(A.b).expandByPoint(A.c)
+ }
+ return leaf
+}
+function children(o){
+ if(!o.children && o.ids.length>12){
+  const ext=o.box.getSize(v())
+  const axis=ext.x>=Math.max(ext.y,ext.z)?0:ext.y>=ext.z?1:2
+  const idx=o.index,data=o.pos.array
+  const mid=i=>data[3*idx[3*i]+axis]+data[3*idx[3*i+1]+axis]+data[3*idx[3*i+2]+axis]
+  o.ids.sort((a,b)=>mid(a)-mid(b))
+  const h=o.ids.length>>1
+  o.children=[cluster(o.pos,o.index,o.ids.slice(0,h)),cluster(o.pos,o.index,o.ids.slice(h))]
+  o.ids=null
+ }
+ return o.children
+}
+function gap(a,b){
+ let n=0
+ for(const k of ['x','y','z'])n+=Math.max(0,a.min[k]-b.max[k],b.min[k]-a.max[k])**2
+ return n
+}
+function measure(a,b,maxMm=Infinity,port=null){
+ witness=null
+ let best=(maxMm/100)**2
+ const walk=(x,y)=>{
+  if(best===0||gap(x.box,y.box)>=best)return
+  if(port&&(x.box.distanceToPoint(port)>1.2||y.box.distanceToPoint(port)>1.2))return
+  const L=children(x),R=children(y)
+  if(L||R){
+   let pairs
+   if(!R||L&&x.box.getSize(p).lengthSq()>y.box.getSize(q).lengthSq())pairs=L.map(t=>[t,y])
+   else pairs=R.map(t=>[x,t])
+   pairs.sort(([a,b],[c,d])=>gap(a.box,b.box)-gap(c.box,d.box))
+   for(const [m,n] of pairs)walk(m,n)
+  }else{
+   for(const i of x.ids){
+    read(x,i,A)
+    if(port&&A.closestPointToPoint(port,p).distanceTo(port)>1.2)continue
+    for(const j of y.ids){
+     read(y,j,B)
+     if(port&&B.closestPointToPoint(port,p).distanceTo(port)>1.2)continue
+     best=Math.min(best,face(A,B))
+     if(best===0)return
+    }
+   }
+  }
+ }
+ walk(a,b)
+ return Math.sqrt(best)*100
+}
+function build(c,key){
+ const id=c+(key==='MPS'?'':'_')+key
+ const node=models.body.getObjectByName(id)
+ if(!node)throw Error('No mesh '+id)
+ node.updateWorldMatrix(true,true)
+ const box=new T.Box3()
+ const children=node.children.map(m=>{
+  const pos=m.geometry.attributes.position.clone().applyMatrix4(m.matrixWorld)
+  const index=m.geometry.index.array
+  const group=cluster(pos,index,Array.from({length:index.length/3},(_,i)=>i))
+  box.union(group.box)
+  return group
+ })
+ return {box,children}
+}
+
+
+// These are drawing row-to-group checks, independent of the dynamic row count.
+const rows={
+ bk:{front:['strutF*','strutF*','lowerF*','stabilizerF','endLinkF*','memberF'],
+     rear:['shockR*','springR*','lowerR*','upperR*','lateralR*','stabilizerR','endLinkR*','trailingR*','memberR']},
+ gg:{front:['shockF*','shockF*','upperF*','lowerFF*','lowerRF*','stabilizerF','endLinkF*','memberF','brace'],
+     rear:['shockR*','springR*','upperR*','lowerR*','lateralR*','trailingR*','stabilizerR','memberR']}
+}
+function investigate(k){
+ const keys=k.split('/')
+ const has=pattern=>keys.some(x=>pattern.test(x))
+ // Scope for manual inspection. Some unions (e.g. a mount or a shield)
+ // may be intentional. Keep them visible in --all and never call a
+ // zero-distance sample a confirmed manufacturing defect.
+ return (has(/^(tyre|wheel|cv)[FR][LR]$/)&&has(/^(interior|trailing|strut|shock|spring|belt|rails|rack|sump|block|floor|tank|straps)/))
+  ||(has(/^prop$/)&&has(/^(rack|stabilizer|floor|interior|tank|rails|straps)/))
+  ||has(/^(lowerHose|upperHose|ventHose|boost|cold|suction)$/)
+  ||(has(/^tb$/)&&has(/^(trans|airbox|belt|rack|rails|sump)/))
+  ||(has(/^(rack|belt)$/)&&has(/^(rails|stabilizer|transfer|thermostat)/))
+  ||(has(/^(spring|shock|lower)[RF][LR]$/)&&has(/^stabilizerR$/))
+}
+const all=process.argv.includes('--all')
+const review=require('./fit-review.json')
+const {figures}=require('../src/mps/workshop.json')
+const report=process.argv.includes('--review')
+// The ledger records an audited snapshot. Never automatically accept a
+// newly overlapping pair or convert a formerly open pair to "verified".
+function rescan(c,current,groups){
+ const baseline=review.contacts.filter(([code])=>code===c)
+ for(const [section,figure] of Object.entries(review.references[c]))assert(figures[c][section].includes(figure),c+' '+section+' figure changed')
+ const records=new Map(baseline.map(([,pair,criterion,,status])=>[pair,{criterion,status}]))
+ assert.equal(records.size,baseline.length)
+ assert.equal(records.size,c==='bk'?92:114)
+ const flags=[],unknown=current.filter(key=>!records.has(key))
+ const counts={priority:0,overlay:0,joint:0,uncertain:0,separated:0}
+ for(const [key,{criterion,status}] of records){
+  const [a,b]=key.split('/')
+  assert(groups.includes(a)&&groups.includes(b),'Missing reviewed part '+c+' '+key)
+  const kind=review.criteria[criterion].category
+  assert(Object.hasOwn(review.classes,kind))
+  const hit=current.includes(key)
+  if(hit&&(kind==='priority'||status==='separated'))flags.push(key)
+  counts[hit?kind:'separated']++
+  if(report)console.log(c,key,criterion,hit?kind:'separated')
+ }
+ console.log(c,'fit ledger',counts)
+ if(unknown.length)console.log('Unreviewed contacts:',unknown.join(' '))
+ return [...flags,...unknown]
+}
+let failures=0
+for(const c of ['bk','gg']){
+ const cache=new Map()
+ const car=Object.values(parts).filter(p=>p.vehicle===c)
+ const mesh=k=>{if(!cache.has(k))cache.set(k,build(c,k));return cache.get(k)}
+ for(const [section,entries] of Object.entries(rows[c])){
+  entries.forEach((pattern,index)=>{
+   for(const side of pattern.endsWith('*')?['L','R']:['']){
+    const key=pattern.replace('*',side),part=car.find(p=>p.key===key)
+    assert(part?.section===section&&part.drawingRows.includes(index+1),c+' '+section+' row '+(index+1)+' '+key)
+   }
+  })
+ }
+ const validate=(k,section,row)=>{
+  const p=parts[c+'_'+k]
+  assert(p?.section===section&&p.drawingRows?.includes(row),c+' '+k+' '+section+' row '+row)
+ }
+ validate('trans','trans',1)
+ validate('gearSeals','trans',3)
+ validate('neutral','trans',4)
+ if(c==='bk')validate('shift','trans',5)
+ else{
+  for(const [n,k] of ['oilTemp','solenoid','awdControl','coupling'].entries())validate(k,'awd',n+1)
+  for(const [n,k] of ['rearSeals','pinionSeal','rearDiff'].entries())validate(k,'diff',n+2)
+  for(const [n,k] of ['transferSeal','transferCooler','transfer'].entries())validate(k,'transfer',n+2)
+  for(const [k,target] of [['clutchBranch','solenoid'],['tempBranch','oilTemp']]){
+   assert.deepEqual(parts['gg_'+k].connects,['awdControl',target])
+   assert.equal(parts['gg_'+k].section,'awdCircuit')
+  }
+ }
+ const pairs=new Set(),contacts=[],gaps=[]
+ function link(k,m){
+  const key=[k,m].sort().join('/')
+  if(pairs.has(key))return
+  pairs.add(key)
+  const mm=measure(mesh(k),mesh(m))
+  if(mm>eps)gaps.push(key+' '+mm.toFixed(3))
+  else contacts.push(key)
+ }
+ const mandatory={
+  lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion','rad'],
+  boost:['snail','cooler'],cold:['cooler','tb'],suction:['airbox','snail']
+ }
+ for(const [key,ends] of Object.entries(mandatory))assert.deepEqual(parts[c+'_'+key]?.connects,ends,c+' '+key+' topology')
+ const ports=[]
+ for(const x of car)if(x.connects||x.ends){
+  assert.equal(x.connects.length,x.ends.length)
+  for(const [i,m] of x.connects.entries()){
+   link(x.key,m)
+   const port=new T.Vector3(...x.ends[i])
+   const mm=measure(mesh(x.key),mesh(m),Infinity,port)
+   ports.push({from:x.key,to:m,port:i+1,gapMm:Number.isFinite(mm)?Number(mm.toFixed(4)):'no local face',open:mm>eps})
+  }
+ }
+ const open=ports.filter(p=>p.open)
+ console.log(c,car.length,'mesh groups,',ports.length,'endpoint checks,',open.length,'open')
+ if(all||open.length)console.table(all?ports:open)
+ failures+=open.length
+ for(const [a,b] of [['block','trans'],['block','sump'],['block','head'],['block','belt'],['head','manifold'],['tb','manifold'],['head','hotManifold'],['hotManifold','snail'],['trans','frontDiff'],['dump','precatalyst'],['dump','catalyst']])link(a,b)
+ if(c==='gg')for(const [a,b] of [['transfer','frontDiff'],['transfer','transferCooler'],['coupling','rearDiff']])link(a,b)
+ for(const [k,m] of [['gearSeals','frontDiff'],['neutral','trans'],['straps','tank'],['rad','carrier'],['memberR','stabilizerR'],['shroud','rad']])link(k,m)
+ if(c==='gg'){
+  for(const [k,m] of [['oilTemp','rearDiff'],['solenoid','coupling'],['pinionSeal','rearDiff'],['transferSeal','transfer'],['rearSeals','rearDiff'],['awdControl','interior']])link(k,m)
+ }else link('shift','trans')
+ for(const suffix of ['FL','FR','RL','RR']){
+  const front=suffix.startsWith('F'),p=front?'F':'R'
+  const joins=(a,...others)=>others.forEach(b=>link(a+suffix,b+suffix))
+  joins('hub','disc')
+  joins('wheel','tyre','disc')
+  link('endLink'+suffix,'stabilizer'+p)
+  if(front){
+   if(c==='gg'){
+    joins('hub','upper','lowerF','lowerR')
+    joins('shock','lowerF','endLink')
+    link('memberF','lowerF'+suffix)
+    link('memberF','lowerR'+suffix)
+   }else{
+    joins('hub','strut','lower')
+    joins('strut','endLink')
+    link('memberF','lower'+suffix)
+   }
+   link('hub'+suffix,'rack')
+  }else{
+   joins('hub','trailing','upper','lateral','lower','shock')
+   joins('lower','spring','endLink')
+   for(const k of ['upper','lateral','lower'])link('memberR',k+suffix)
+  }
+ }
+ console.log(c,'intended adjacencies',pairs.size,'separated surfaces in mm',gaps)
+ failures+=gaps.length
+ const extra=[],near=[]
+ const keys=car.map(x=>x.key)
+ let broad=0,examined=0
+ for(const [i,a] of keys.entries())for(const b of keys.slice(i+1)){
+  const key=[a,b].sort().join('/')
+  if(pairs.has(key))continue
+  examined++
+  if(gap(mesh(a).box,mesh(b).box)>.03**2)continue
+  broad++
+  const mm=measure(mesh(a),mesh(b),3)
+  if(mm<=eps){
+   extra.push(key)
+   if(process.argv.includes('--trace'))console.log('Point-mm',c,key,witness?witness.join(','):'near')
+  }
+  else if(mm<2.999999)near.push(key+' '+mm.toFixed(2))
+ }
+ const candidates=[...new Set([...extra.filter(investigate),...rescan(c,extra,keys)])]
+ console.log(c,'pairs',examined+pairs.size,'additional close candidates',broad,'additional contacts',extra.length,'priority review',candidates.length)
+ console.log('Review:',candidates.join(' '))
+ failures+=candidates.length
+ if(all){
+  console.log('Touching adjacency pairs:',contacts.join(' '))
+  console.log('Additional contacts:',extra.join(' '))
+  console.log('Additional pairs within 3 mm:',near.join(' '))
+ }
+}
+console.log('Static scene screening only. Manual fitment, service limits and motion clearances remain open.')
+if(failures&&process.argv.includes('--strict'))process.exitCode=1

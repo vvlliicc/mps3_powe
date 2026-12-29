@@ -12,7 +12,7 @@ const target=process.env.GARAGE_HTML||'index.html'
 html=html.replace('</head>','<meta name="garage-version" content="'+version+'"></head>')
 html=html.replace(/<script type="module">([\s\S]*?)<\/script>/,(_,js)=>'<script type="module">'+es.transformSync(js,{minify:true,format:'esm',charset:'utf8',target:'es2022',logLevel:'silent'}).code.replace(/<\/script/gi,'<\\/script')+'</script>')
 fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html)
-fs.writeFileSync(path.join(path.dirname(target),'version.json'),JSON.stringify({version,date:notes[0].date,tag:'v'+version,sha256:require('node:crypto').createHash('sha256').update(html).digest('hex')},null,2)+'\n')
+fs.writeFileSync(path.join(path.dirname(target),'version.json'),JSON.stringify({version,date:notes[0].date,manualSignOff:notes[0].manualSignOff||'open',tag:'v'+version,sha256:require('node:crypto').createHash('sha256').update(html).digest('hex')},null,2)+'\n')
 let check=es.buildSync({...options,entryPoints:['src/js/car.js'],platform:'node',format:'cjs'}).outputFiles[0].text
 let output={}; Function('module',check)(output);const {models,parts,circuits,jobs}=output.exports;let faces=0,calls=0
 for(let g of Object.values(models))g.traverse(o=>{if(o.geometry){faces+=o.geometry.index.count/3;calls++;if(!Number.isFinite(o.geometry.boundingSphere.radius))throw Error(o.parent.name)}})

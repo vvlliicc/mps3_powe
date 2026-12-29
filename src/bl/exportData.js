@@ -7,6 +7,7 @@ export {terminals} from './contacts.js'
 export {service,bayLayout,bayLook,bayFit} from './underhood.js'
 export {pose,groups,stroke,crankParts,valvetrain,sparkParts,internals} from './mechanism.js'
 export {checked,catalog} from './verification.js'
+export {vehicles} from '../mps/vehicles.js'
 export {T} from './kit.js'
 export {drawings} from './manual.js'
 

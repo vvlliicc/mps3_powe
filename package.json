@@ -1,10 +1,11 @@
 {
   "name": "mps3-powe",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node check-clearance.cjs",
+    "test": "node check-clearance.cjs && node qa/bl-check.cjs && node qa/fit-check.cjs --strict",
+    "check:workshop": "node verify-workshop.cjs",
     "models": "node models.cjs",
     "verify": "npm test && npm run build && node check-release.cjs",
     "check:live": "node check-release.cjs --live",

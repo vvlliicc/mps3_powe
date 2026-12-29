@@ -1,0 +1,330 @@
+{
+ "base": {
+  "gg": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
+  "bk": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/"
+ },
+ "pages": {
+  "gg": {
+   "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+   "cooling": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+   "exhaust": "Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Service%20and%20Repair/",
+   "intercooler": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Testing%20and%20Inspection/",
+   "fuel": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+   "diff": "Transmission%20and%20Drivetrain/Differential%20Assembly/Locations/",
+   "rearShaft": "Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Rear%20Drive%20Shaft%20Removal%2FInstallation/",
+   "propshaft": "Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Locations/",
+   "trans": "Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Locations/Manual%20Transaxle%20Location%20Index/",
+   "transfer": "Transmission%20and%20Drivetrain/Transfer%20Case/Locations/",
+   "awd": "Transmission%20and%20Drivetrain/Locations/AWD%20Control%20System%20Location%20Index/",
+   "brakes": "Brakes%20and%20Traction%20Control/Locations/",
+   "steering": "Steering%20and%20Suspension/Steering/Locations/",
+   "axle": "Steering%20and%20Suspension/Suspension/Locations/Front%20Axle/",
+   "backAxle": "Steering%20and%20Suspension/Suspension/Locations/Rear%20Axle/",
+   "front": "Steering%20and%20Suspension/Suspension/Locations/Front%20Suspension/",
+   "rear": "Steering%20and%20Suspension/Suspension/Locations/Rear%20Suspension/",
+   "hvac": "Heating%20and%20Air%20Conditioning/Locations/",
+   "bumper": "Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Overhaul/Front%20Bumper%20Disassembly%2FAssembly%20%28L3%20WITH%20TC%29/",
+   "backBumper": "Body%20and%20Frame/Bumper/Rear%20Bumper/Service%20and%20Repair/Overhaul/",
+   "turbo": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Intake%20Air%20System/",
+   "wiring": "Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+   "radiator": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
+   "engine": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/",
+   "tank": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/",
+   "frontShaft": "Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Front%20Drive%20Shaft%20Removal%2FInstallation%20%5BL3%2C%20L3%20With%20TC%5D/",
+   "fan": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+   "thermo": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Service%20and%20Repair/",
+   "awdRoute": "Transmission%20and%20Drivetrain/Locations/AWD%20Control%20Module/",
+   "awdCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200318%20%28Electronic%20AWD%20Control%20System%29/",
+   "awdModule": "Transmission%20and%20Drivetrain/Service%20and%20Repair/AWD%20Control%20Module%20Removal%2FInstallation/"
+  },
+  "bk": {
+   "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+   "cooling": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Locations/",
+   "exhaust": "Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Service%20and%20Repair/",
+   "intercooler": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Locations/",
+   "fuel": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Locations/Fuel%20System%20Location%20Index/",
+   "trans": "Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Locations/Manual%20Transaxle%20Location%20Index/",
+   "brakes": "Brakes%20and%20Traction%20Control/Locations/",
+   "steering": "Steering%20and%20Suspension/Locations/",
+   "axle": "Steering%20and%20Suspension/Suspension/Locations/Front%20Axle%20Location%20Index/",
+   "backAxle": "Steering%20and%20Suspension/Suspension/Locations/Rear%20Axle%20Location%20Index/",
+   "rear": "Steering%20and%20Suspension/Suspension/Locations/Rear%20Suspension%20Location%20Index/",
+   "front": "Steering%20and%20Suspension/Suspension/Locations/Front%20Suspension%20Location%20Index/",
+   "hvac": "Heating%20and%20Air%20Conditioning/Locations/",
+   "bumper": "Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Overhaul/",
+   "backBumper": "Body%20and%20Frame/Bumper/Rear%20Bumper/Service%20and%20Repair/Overhaul/",
+   "wiring": "Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+   "turbo": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
+   "engine": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Locations/Component%20Locations/",
+   "radiator": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
+   "tank": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/",
+   "frontShaft": "Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Removal%20and%20Replacement/Drive%20Shaft%20Removal%2FInstallation/",
+   "bottle": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
+   "pump": "Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/"
+  }
+ },
+ "figures": {
+  "gg": {
+   "intake": [
+    "334911165",
+    "334935595",
+    "334937933",
+    "334944936",
+    "334949831",
+    "334956425",
+    "334959436",
+    "334962471",
+    "334966325",
+    "334971277",
+    "334980135",
+    "334985048",
+    "334992270",
+    "334994586"
+   ],
+   "cooling": [
+    "342469503"
+   ],
+   "exhaust": [
+    "395423954",
+    "395442314",
+    "395446881",
+    "366348059",
+    "395450342"
+   ],
+   "intercooler": [
+    "452114316"
+   ],
+   "fuel": [
+    "205183674"
+   ],
+   "diff": [
+    "528531902"
+   ],
+   "rearShaft": [
+    "532391713",
+    "532401300",
+    "532402224"
+   ],
+   "propshaft": [
+    "533707444"
+   ],
+   "trans": [
+    "235336886",
+    "223858990",
+    "235344775"
+   ],
+   "transfer": [
+    "543701616"
+   ],
+   "awd": [
+    "209687907"
+   ],
+   "brakes": [
+    "558960200"
+   ],
+   "steering": [
+    "578738395"
+   ],
+   "axle": [
+    "589030877",
+    "589034952"
+   ],
+   "backAxle": [
+    "589074320",
+    "589077732"
+   ],
+   "front": [
+    "589192908"
+   ],
+   "rear": [
+    "589346928",
+    "589369528",
+    "589386892"
+   ],
+   "hvac": [
+    "593118482",
+    "191005982",
+    "191037309",
+    "191044269",
+    "191068708"
+   ],
+   "bumper": [
+    "668326842"
+   ],
+   "backBumper": [
+    "668817572",
+    "668822324",
+    "668824105"
+   ],
+   "turbo": [
+    "452131340"
+   ],
+   "wiring": [
+    "569232010",
+    "569249752",
+    "569269963",
+    "569288672",
+    "569330937",
+    "569341898"
+   ],
+   "radiator": [
+    "386847586"
+   ],
+   "engine": [
+    "353058768"
+   ],
+   "tank": [
+    "450904059"
+   ],
+   "frontShaft": [
+    "531867413",
+    "531883975",
+    "531886328",
+    "531889140",
+    "531891993",
+    "531897017",
+    "531898955"
+   ],
+   "fan": [
+    "385630767"
+   ],
+   "thermo": [
+    "387185692",
+    "387191796"
+   ],
+   "awdRoute": [
+    "241521672"
+   ],
+   "awdCircuit": [
+    "518506614"
+   ],
+   "awdModule": [
+    "545262440"
+   ]
+  },
+  "bk": {
+   "intake": [
+    "374734827",
+    "374762280",
+    "374767950",
+    "374773685",
+    "374776348",
+    "374779139",
+    "374782532",
+    "374789309",
+    "374794232",
+    "374800530",
+    "374803170",
+    "374806160",
+    "374809806",
+    "374814843",
+    "374823471",
+    "374825691"
+   ],
+   "cooling": [
+    "412746963"
+   ],
+   "exhaust": [
+    "417124601",
+    "417144415",
+    "417148945",
+    "417151397",
+    "417152818",
+    "365780604"
+   ],
+   "intercooler": [
+    "464779418"
+   ],
+   "fuel": [
+    "189758091"
+   ],
+   "trans": [
+    "275443908"
+   ],
+   "brakes": [
+    "214916776",
+    "214930061"
+   ],
+   "steering": [
+    "270918167",
+    "270934493"
+   ],
+   "axle": [
+    "696731944"
+   ],
+   "backAxle": [
+    "696766808"
+   ],
+   "rear": [
+    "696804284"
+   ],
+   "front": [
+    "696845020"
+   ],
+   "hvac": [
+    "716355930"
+   ],
+   "bumper": [
+    "891962680",
+    "891977493",
+    "891989087",
+    "892004558"
+   ],
+   "backBumper": [
+    "892378716",
+    "892385657",
+    "892397244",
+    "892409157"
+   ],
+   "wiring": [
+    "668715450",
+    "668942661",
+    "669044448",
+    "669433068",
+    "669641085",
+    "669725428"
+   ],
+   "turbo": [
+    "464779418"
+   ],
+   "engine": [
+    "345362680"
+   ],
+   "radiator": [
+    "411227512",
+    "411233168",
+    "411235441",
+    "411239070",
+    "411241079",
+    "411243809",
+    "411246511",
+    "411250297",
+    "411251636"
+   ],
+   "tank": [
+    "468402247",
+    "468405602",
+    "468408939",
+    "468410652",
+    "468425099"
+   ],
+   "frontShaft": [
+    "619751413",
+    "619763542",
+    "619766658",
+    "619771081",
+    "619775640",
+    "619779080",
+    "619781412"
+   ],
+   "bottle": [
+    "406110902",
+    "406116525"
+   ],
+   "pump": [
+    "380597959",
+    "380602134"
+   ]
+  }
+ }
+}

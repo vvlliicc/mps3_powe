@@ -1,12 +1,12 @@
-// BL is the service model. The other two presets are independent body studies.
+// BL is the service model. BK and GG have their own chassis and reference sections.
 export const modelChoices = [
   { code: 'bl', name: 'Mazda 3 MPS · BL', detail: 'Hatchback · Service views', color: '#cc4145',
     body: 'M3 26 Q3 19 11 17 L25 13 Q40 3 50 3 L75 4 85 6 82 8 89 16 93 19 92 28 86 30 6 30 Z',
     glass: 'M28 14 Q42 5 50 5 L54 5 52 13 Z M56 5 L69 6 72 12 54 13 Z M71 6 L78 8 81 11 74 12 Z', accent:'M14 16 19 13 25 13' },
-  { code: 'bk', name: 'Mazda 3 MPS · BK', detail: 'Hatchback · Exterior only', color: '#d96148',
+  { code: 'bk', name: 'Mazda 3 MPS · BK', detail: '2007 · FWD · A26M-R', color: '#d96148',
     body: 'M3 27 4 20 10 16 26 14 42 5 Q46 3 54 3 L77 3 86 5 82 7 90 16 92 18 92 28 86 30 6 30 Z',
     glass: 'M29 14 43 6 48 5 54 5 52 14 Z M56 5 70 5 72 13 54 14 Z M72 5 77 6 83 12 74 13 Z', accent:'M32 23 60 22' },
-  { code: 'gg', name: 'Mazda 6 MPS · GG', detail: 'Sedan · Exterior only', color: '#b4c2d0',
+  { code: 'gg', name: 'Mazda 6 MPS · GG', detail: '2006 · AWD · A26MX-R', color: '#b4c2d0',
     body: 'M2 27 3 21 8 18 26 15 42 6 Q49 3 61 6 L78 14 92 15 94 17 93 28 86 30 6 30 Z',
     glass:'M30 15 43 8 48 7 52 7 51 15 Z M54 7 61 8 74 14 53 15 Z', accent:'M80 14 90 13 92 14' }
 ]

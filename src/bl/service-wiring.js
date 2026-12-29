@@ -22,7 +22,7 @@ function branch(c,k,a,b,col,path,n,desc){
 circuits.ground.legs[0].path.at(-1).node='gndG07'
 circuits.ground.name='Grounds PCM · G07'
 parts.ground.name='Battery ground attachment'
-branch(circuits.neutral,'neutralGround','neutral','gndG06','B',[[3.858,5.436,-.18],[3.493,5.342,-.424],[2.605,5.402,-1.386],[1.909,5.662,-1.548],pin('gndG06')],155,'Neutral switch 0140-728 · G06')
+branch(circuits.neutral,'neutralGround','neutral','gndG06','B',[[3.858,5.436,-.18],[3.493,5.342,-.424],[2.715,5.614,-.695],[1.909,5.832,-.883],pin('gndG06')],155,'Neutral switch 0140-728 · G06')
 const relay=circuits.sys18
 relay.name='Compressor clutch A/C · 0740-301';relay.manual=pdf(221)
 relay.does='F4, 7.5 A → relay R10 → C-02 → clutch. Relay control by PCM 1I shown separately. '+caution
@@ -33,7 +33,7 @@ const sw=[4.144,5.482,.513]
 branch(lamps,'sysBackupSwitch','fusebox','reverse','Y',[[5.95,6.416,1.71],[5.073,6.114,2.065],[4.308,5.579,1.676],sw],305,'F50 → reverse switch')
 for(let s of [-1,1]){
  let side=s>0?'L':'R',end=[5.352*s,8.334,-33.497]
- branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',[sw,[3.251,5.167,-1.367],[4.462,5.948,-4.767],[5.99,5.756,-6.782],[6.478,3.102,-8.732],[6.59,2.623,-18.245],[6.366,3.849,-21.472],[6.438,5.588,-25.066],[6.414,5.302,-30.565],[6.221*s,5.953,-32.244],[5.48*s,7.141,-33.109],end],307,'Reverse light wire · '+side)
+ branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',[sw,[3.898,5.653,-1.211],[4.462,5.948,-4.767],[5.99,5.756,-6.782],[6.478,3.102,-8.732],[6.59,2.623,-18.245],[6.366,3.849,-21.472],[6.438,5.588,-25.066],[6.414,5.302,-30.565],[6.221*s,5.953,-32.244],[5.48*s,7.141,-33.109],end],307,'Reverse light wire · '+side)
  branch(lamps,'sysReGround'+side,'tail'+side,'gndG16','B',[end,[5.638*s,7.056,-33.078],[6.347*s,5.564,-32.077],[6.369,5.043,-31.465],pin('gndG16')],307,'Tail lamp '+side+' · G16')
 }
 let g=add('sysGear','Ground straps on A26M-R','Ground','In figure Mazda shows two attachment points. The far ends are illustrative, links to G-codes are unconfirmed.',66)

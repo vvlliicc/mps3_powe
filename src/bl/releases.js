@@ -24,10 +24,19 @@ export function initReleases(){
   item.append(heading,elt('h3',title),list,tag);by('releaseLog').append(item)
  }
  const label='v'+current
+ const preview=releases[0].manualSignOff!=='accepted'
+ if(preview){
+  const review=elt('a','Technical review · open ↗')
+  review.href=repository+'/tree/v'+current+'/qa'
+  review.rel='noopener noreferrer'
+  review.target='_blank'
+  review.id='reviewLink'
+  by('releaseLog').before(review)
+ }
  const seenKey='mps3-powe:seen-release'
  const showVersion=()=>{
   const caption=elt('span',"What's new")
-  badge.replaceChildren(caption,document.createTextNode(label))
+  badge.replaceChildren(caption,document.createTextNode((preview?'Preview ':'')+label))
   badge.title="What's new · "+label+' · '+releases[0].date
  }
  showVersion()

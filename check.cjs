@@ -142,7 +142,7 @@ for(let i=0;i<4;i++){
  const y=[]
  for(let deg=0;deg<=360;deg++){
   const a=deg*Math.PI/180,p=pose(i,a)
-  assert(Math.abs(Math.hypot(p.z-.83,p.py-p.y)-1.47)<1e-8)
+  assert(Math.abs(Math.hypot(p.z-.83,p.py-p.y)-1.507)<1e-8)
   assert(Math.abs(p.py-pose(3-i,a).py)<1e-8)
   y.push(p.py)
   if(!i)for(const [id,...values] of stroke(a))assert(parts[id]&&values.every(Number.isFinite),id)

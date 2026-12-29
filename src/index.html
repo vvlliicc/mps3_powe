@@ -51,7 +51,12 @@
 <div id="studyCredit"><b>BL 2010 · BaysonR</b><span>Comparison body · <a href="https://www.thingiverse.com/thing:4806492" target="_blank" rel="noopener">fedotbegimot</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div>
 <div id="enginePins"><button id="throttlePin">Throttle</button><button id="turboPin">Turbo</button></div>
 <div id="markers"  hidden></div>
-<div id="familyName"></div><div id="presets"><button id="modelHome" data-preset="car" hidden>Whole car</button><button data-preset="bay">Engine bay</button><button data-preset="mechanism" id="mechGo">Engine internals</button><button id="bayAngle" hidden>Top view</button><button data-preset="cooling" id="seeWater">Hoses & cables</button><button id="casing" hidden>Remove cover</button><button id="intercooler" hidden>Remove TMIC</button><button data-preset="chassis">Frame</button><button data-preset="motor">Engine only</button><button data-preset="under">Underbody</button><button id="numbers">Labels</button><button data-preset="study">BL 2010</button></div>
+<button type="button" id="familyName" aria-haspopup="dialog" title="Specifications and workshop references"></button>
+<nav id="familyViews" aria-label="Vehicle views"></nav>
+<dialog id="familyManual" aria-labelledby="familyHeading"><article>
+<header><h2 id="familyHeading"></h2><button id="familyClose" aria-label="Close workshop manual">×</button></header>
+<input id="familySearch" type="search" placeholder="Find a part or section" aria-label="Find a part or section">
+<div id="familyContent"></div></article></dialog><div id="presets"><button id="modelHome" data-preset="car" hidden>Whole car</button><button data-preset="bay">Engine bay</button><button data-preset="mechanism" id="mechGo">Engine internals</button><button id="bayAngle" hidden>Top view</button><button data-preset="cooling" id="seeWater">Hoses & cables</button><button id="casing" hidden>Remove cover</button><button id="intercooler" hidden>Remove TMIC</button><button data-preset="chassis">Frame</button><button data-preset="motor">Engine only</button><button data-preset="under">Underbody</button><button id="numbers">Labels</button><button data-preset="study">BL 2010</button></div>
 <div id="tools"><button id="body" title="B" hidden>Hide body</button><button id="hood" title="O" hidden>Open hood</button><button id="reset" title="R" hidden>View</button><span id="peel" hidden><button id="undo" title="U">Back</button><button id="showAll" title="A">All</button></span></div>
 <button id="keys" aria-expanded="false" aria-controls="keyList">Keys</button>
 <dl id="keyList" hidden></dl>

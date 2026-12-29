@@ -22,12 +22,12 @@ export function motionUI({get,set,closePart}){
   const no=' No. '+(n+1)
   const tabs=[
    ['all','Assembly','MZR 2.3 DISI Turbo','Block and head hidden. Only the crank and piston assemblies move. Piston profiles and valve positions are illustrative.',internals,[.48,.22,1],true],
-   ['motor','Pistons','Pistons and rods','Ø bore 87.5 mm · stroke 94 mm. Drag the slider or press «Run».',crankParts,[.37,.24,1],true],
+   ['motor','Pistons','Pistons and rods','A13 · 87.5 mm bore · 94 mm stroke · 150.70 mm rod. Drag the slider or press «Run».',crankParts,[.37,.24,1],true],
    ['piston','One piston','Piston and rod'+no,'Rings, wrist pin, rod, cap and bolts. The piston profile is illustrative.',one,[1,.28,.56]],
    ['shaft','Crankshaft','Crankshaft','Crank radius 47 mm. Counterweight positions are approximate.',['crankshaft'],[.57,.43,1],true],
    ['drive','Timing','Timing drive · 01-10','Two chains, guides, tensioners and sprockets. Static view. Timing marks are omitted.',timingView,[-1,.121,.245]],
    ['cam','Valves','DOHC · 16 valves','Two camshafts and four valves per cylinder. Illustrative, valve timing is not simulated.',valvetrain,[.48,.3,1]],
-   ['spark','Spark plug','NGK SILTR6A7G'+no,'Mazda 01-18 · 0.60–0.70 mm for a new plug. Model gap 0.70 mm. Electrode shapes are approximate.',[p],[.43,-.24,1]],
+   ['spark','Spark plug','NGK SILTR6A7G'+no,'Mazda 01-18 · 0.60–0.70 mm for a new plug. Model gap 0.65 mm. Electrode shapes are approximate.',[p],[.43,-.24,1]],
    ['coil','With coil','Ignition coil and plug'+no,'The coil sits over the plug beneath the top-mount intercooler.',[p,'coil'+(n+1)],[.44,-.16,1]]
   ]
   const [,,title,detail,ids,look,move]=tabs.find(t=>t[0]===k)
@@ -42,4 +42,3 @@ export function motionUI({get,set,closePart}){
    show(id==='drive'||timing.includes(id)&&id!=='headGasket'&&id!=='rearSeal'?'drive':id==='crankshaft'?'shaft':id==='cam'||valvetrain.includes(id)?'cam':sparkParts.includes(id)?'spark':parts[id]?.mechanism?'piston':'all')
   },off(){stop();get().moveCrank([]);$('mechanics').hidden=true}}
 }
-

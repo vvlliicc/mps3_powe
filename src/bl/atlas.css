@@ -209,3 +209,40 @@ body:is([data-preset=bk],[data-preset=gg],[data-preset=record]) #quick{display:n
 #configureBL span{font-size:14px;color:#bfcacc;font-weight:500}
 #configureBL span::after{content:"›";display:inline-block;margin-left:9px;color:#fff;font-size:19px;line-height:12px}
 @media(max-width:365px){#modelPicker button{gap:9px;padding-inline:7px}#modelPicker .modelOptions button>svg:first-child{width:58px}#modelPicker small{font-size:13px}#modelPicker strong{font-size:16px}#chooseModel::after{margin-left:6px}}
+
+/* Model-specific controls are kept out of BL jobs, wiring and search. */
+#familyViews{display:none}
+body:is([data-preset=bk],[data-preset=gg]) :is(#bar #find,#presets,#sections [data-section=jobs],#sections [data-section=wiring]){display:none!important}
+body:is([data-preset=bk],[data-preset=gg]) #familyName{z-index:4;cursor:pointer;font-size:14px}
+body:is([data-preset=bk],[data-preset=gg]) #familyName:hover{color:#ffcf39}
+body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyViews{display:flex;position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 232px);overflow:auto;padding:4px;border:1px solid #d7e1e029;border-radius:9px;background:#151c1df5;gap:2px}
+#familyViews button{font:inherit;color:#e9eeed;background:none;border:none;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap;border-radius:5px}
+#familyViews button:hover{background:#ffffff14}
+#familyViews button[aria-pressed=true]{background:#ffcf39;color:#171c20}
+#familyManual{width:min(594px,96vw);border-radius:12px;border:1px solid #526063;background:#1c2225;color:white;max-height:88dvh;padding:0;overscroll-behavior:contain}
+#familyManual::backdrop{background:#090d10aa}
+#familyManual article{padding:0 22px 18px}
+#familyManual header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1c2225;z-index:1;padding:16px 0 12px}
+#familyManual h2{margin:0;font-size:22px}
+#familyManual #familyClose{border:0;color:white;background:transparent;font-size:26px;padding:3px 9px}
+#familySearch{width:100%;border:1px solid #4b5557;color:white;background:#13181a;border-radius:6px;padding:11px;font:inherit}
+#familyContent dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px}
+#familyContent dt,#familyContent small,#familyContent p{color:#bac4c5}
+#familyContent dd{margin:0}
+#familyContent a{display:inline-block;color:#ffdb77;margin:6px 12px 6px 0;font-size:15px}
+#familyContent p{font-weight:450;font-size:15px;line-height:1.38;margin-bottom:9px}
+#familyContent h3{font-size:17px;margin:22px 0 8px}
+#familyContent div,#familyContent button{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;background:none;color:white;text-align:left;border:none;border-top:1px solid #ffffff21;font-size:15px;padding:7px 0}
+#familyContent small{text-align:right}
+#familyContent button:hover{color:#ffcf39}
+body[data-part] #familyName{display:none!important}
+@media(max-width:960px){
+ body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyViews{bottom:58px;max-width:96%}
+ #familyViews button{padding:9px}
+ body:is([data-preset=bk],[data-preset=gg]) #bar #join{display:inline-block;white-space:nowrap}
+ body:is([data-preset=bk],[data-preset=gg]) #bar{height:auto;min-height:53px;flex-wrap:wrap;gap:7px}
+ body:is([data-preset=bk],[data-preset=gg]) #bar #sections{width:auto}
+}
+
+
+#reviewLink{display:inline-block;color:#ffcf39;font-weight:600;margin:12px 0 0}
