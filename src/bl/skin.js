@@ -1,0 +1,634 @@
+import {wingMark,relief} from './relief.js'
+import {T,S,pi,tau,sin,cos,abs,sq,mix,clamp,smooth,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge} from './kit.js'
+const lerp=(a,b,k)=>a.map((q,i)=>mix(q,b[i],k)),up=(p,x=0,y=0,z=0)=>[p[0]+x,p[1]+y,p[2]+z]
+const rise=(a,b,t)=>smooth((t-a)/(b-a)),bell=(x,w)=>Math.exp(-sq(x/w)),sm=(x,b=.06)=>(Math.hypot(x,b)+x)/2
+const lo=1.52, rear=-31.35, fore=3.76, A=-5.16, D=rear
+// BL 5HB. Front and rear axle centres are the longitudinal datums. One unit = 100 mm.
+// Control stations follow the profile of the MPS, not the non-turbo 4 door.
+const width=curve([rear,8.39],[-29.8,8.65],[-26.4,8.765],[-23,8.56],[-17,8.45],[-9,8.439],[-5,8.55],[-1.2,8.76],[.45,8.775],[fore,8.5])
+const sill=curve([rear,10.16],[-29,10.48],[-25.2,10.625],[-20,10.31],[-14,9.865],[-9,9.49],[A,9.17],[-3.59,8.993],[0,8.817],[fore,8.37])
+const shoulder=curve([rear,7.492],[-28,7.884],[-25,7.984],[-19,7.996],[-12.4,7.945],[A,7.882],[-3.5,8.024],[0,8.193],[fore,8.091])
+const edge=(s,z)=>[s*shoulder(z),sill(z),z]
+const archR=3.467,radius=z=>Math.min(abs(z),abs(z+26.4))
+const crease=curve([rear,9.66],[-26.5,9.897],[-22,9.3],[-16,8.763],[-10,8.23],[-4.5,7.67],[-1.5,7.55],[1.2,7.75],[fore,7.39])
+const sweep=z=>2.95+.024*(-z-5)+1.76*rise(-11,-23,z)
+function sideX(z,y){
+ const w=width(z),height=sill(z),seamY=crease(z),d=Math.hypot(radius(z),Math.max(0,y-3.18))-archR
+ const roll=rise(1.46,4.65,y),s=rise(1.84,3.82,y),door=rise(-23,-19,z)*rise(-3,-5,z),tail=rise(-28.3,rear,z)
+ const above=sm(y-seamY,.052)/sm(height-seamY,.052)
+ let x=w-.344*(1-roll)-.032*bell(y-2.71,.32)+.078*bell(y-6.8,1.86)
+ x+=door*(.101*bell(y-sweep(z)-.16,.74)-.132*bell(y-sweep(z)+.31,.57))*(.88-.65*rise(-18,-23,z))
+ x+=.057*bell(y-seamY+.052,.22)-.035*bell(y-seamY-.36,.4)
+ const f=rise(1.3,.012,d)
+ x=mix(x,w+.069-.064*rise(.025,.126,d)-.064*rise(.07,1.5,d),f)
+ x=mix(x,shoulder(z),Math.min(1,above)*(.63+.37*Math.min(1,above)))
+ const corner=mix(6.48,6.89,tail)
+ const k=clamp((y-corner)/(height-corner))
+ const side0=mix(x,w+(shoulder(z)-w)*k*k*(1.08-.08*k)-.134*(1-s),tail)
+ if(z<A)return side0
+ // One continuous crown and wheel-arch return on both sides of the panel gap.
+ const dy=Math.max(0,y-3.18),r=Math.hypot(z,dy)-archR
+ const lineY=6.41+.176*bell(z+.35,3.24)-.064*z
+ const t=clamp((y-lineY)/(height-lineY))
+ const lip=.073*bell(r-.06,.189)-.043*bell(r-.294,.163)
+ const front=w-.191*(1-roll)+.034*bell(y-5.47,1.67)+lip*rise(fore,2.88,z)
+ const casting=mix(front,shoulder(z),t*t*(1.99-.99*t))
+ return mix(side0,casting,rise(A,-2.22,z))
+}
+// Both the rear light wrap and the C-pillar follow the same swept seam.
+const rearCut=(z,y)=>z-.953*rise(-28.72,D,z)*rise(8.17,10.16,y)
+const side=(s,z,y,off=0)=>[s*(sideX(z,y)+off),y,rearCut(z,y)]
+const outline=(m,f,a,b,r=.024,n=46)=>line(m,sample(n,u=>f(mix(a,b,u))),r,n+4,false,6)
+const groove=(s,pts,r=.023)=>{let points=new T.CatmullRomCurve3(pts.map(([z,y])=>V([z,y,0]))).getPoints(58);line(seam,points.map(p=>side(s,p.x,p.y,.008)),r,79)}
+const cutZ=2.244,cutY=3.18+Math.sqrt(archR**2-cutZ**2)
+const wingGap=z=>cutY+.212*(z-cutZ)+.021*(z-cutZ)**2
+for(let s of S){
+ const suffix=s>0?'L':'R',label=s>0?'left':'right'
+ let bounds=[rear,-26.4-archR,-26.4,-26.4+archR,-22.12,-15.48,-4.62,-archR,0,cutZ,archR,fore]
+ for(let k=0;k<bounds.length-1;k++){
+  let a=bounds[k],b=bounds[k+1],isArched=radius((a+b)/2)<archR
+  let id=k<4?'quarter':k===4?'rearDoor':k===5?'frontDoor':'fender'
+  shell(id+suffix,({quarter:'Rear quarter, ',rearDoor:'Rear door, ',frontDoor:'Front door, ',fender:'Front arch, '})[id]+label)
+  const Z=u=>mix(a,b,isArched?(radius(a)>radius(b)?1-cos(u*pi/2):sin(u*pi/2)):u)
+  const Y=z=>isArched?3.18+Math.sqrt(Math.max(0,sq(archR)-sq(radius(z)))):lo
+  if(a>=cutZ){
+    const zAt=u=>a===cutZ?mix(a,b,1-(1-u)**2):mix(a,b,u)
+    for(const top of [true,false]){
+     shell(top?'fender'+suffix:'bumperF',top?undefined:'Front bumper MPS')
+     grid(paint,38,36,(u,v)=>{
+      const z=zAt(u),m=wingGap(z)
+      return side(s,z,top?mix(m,sill(z),v):mix(Y(z),m,v))
+     })
+    }
+  }else{
+   const pos=u=>isArched && a===0 ? cutZ*u:Z(u)
+   grid(paint,isArched?68:Math.max(12,Math.ceil((b-a)*6)),69,(u,v)=>{
+    const z=pos(u);return side(s,z,mix(Y(z),sill(z),v))
+   })
+  }
+ }
+ for(let z0 of [0,-26.4]){
+  shell((z0?'quarter':'fender')+suffix)
+  const path=(u,t=0)=>{let a=(u-.107)/.786*pi,z=z0+(archR+t)*cos(pi*clamp(a/pi)),y=a<0?mix(lo,3.18,u/.107):a>pi?mix(3.18,lo,(u-.893)/.107):3.18+(archR+t)*sin(a);return side(s,z,y,.005)}
+  belt(paint,u=>path(u),u=>up(path(u),-s*.26),100,2)
+  outline(paint,t=>path(t,.015),0,1,.027,152)
+  if(!z0){
+   outline(seal,u=>up(path(u),-s*.096),0,1,.029,114)
+   belt(paint,u=>path(u,.009),u=>path(u,.11),130,5)
+  }
+  shell((z0?'rearLiner':'frontLiner')+suffix,'Wheel arch liner '+(z0?'rear':'front')+' · '+suffix)
+  belt(seam,u=>up(path(u),-s*.2),u=>up(path(u),-s*2.84),92,3)
+  grid(black,42,4,(u,v)=>[s*5.93,mix(1.62,3.2+3.56*sin(pi*u),v),z0+3.56*cos(pi*u)])
+ }
+ shell('skirt'+suffix,'Side skirt · '+suffix)
+ const skirt=(z,v)=>{let k=rise(-20.1,-22.93,z),h=2.32+.31*k,x=sideX(z,h);return [s*mix(8.57+.12*k,x+.014,v**2.5)+s*.074*sin(pi*v),mix(1.46,h,v),z]}
+ grid(paint,72,14,(u,v)=>skirt(mix(-22.918,-3.488,u),v))
+ belt(paint,u=>skirt(mix(-22.918,-3.488,u),0),u=>[s*7.44,1.54,mix(-22.918,-3.488,u)],43)
+ for(let z of [-22.918,-3.488])belt(paint,u=>skirt(z,u),u=>up(skirt(z,u),-s*.60),10)
+ outline(seal,z=>skirt(z,1),-22.82,-3.6,.02)
+ outline(piano,z=>skirt(z,.025),-22.911,-3.49,.043)
+ for(let [front,z] of [[true,-13.563],[false,-22.9]]){
+  shell((front?'frontDoor':'rearDoor')+suffix)
+  let y=crease(z)+.008,x=sideX(z,y)
+  ball(seal,[s*(x-.065),y,z],[.128,.388,.806],[.074,0,0])
+  ball(paint,[s*(x-.02),y-.024,z],[.127,.332,.74],[.073,0,0])
+  line(paint,[[-.81,.003],[-.57,.037],[-.31,.136],[.28,.132],[.58,.075],[.79,-.02]].map(([a,b])=>[s*(x+b+.079),y+.046-.08*a,z+a]),.103,18,false,12)
+  for(let a of S)ball(paint,[s*(x+.079),y+.053-a*.054,z+a*.635],[.14,.147,.221])
+  if(s>0&&front)cyl(chrome,[x+.215,y+.113,z-.609],.055,.044,'x',16)
+ }
+ shell('frontDoor'+suffix)
+ groove(s,[[-4.93,sill(-4.93)],[-4.622,7.693],[-4.49,5.78],[-4.693,3.544],[-4.93,2.73],[-5.37,2.51],[-9,2.47],[-15.032,2.47]])
+ groove(s,[[-15.547,sill(-15.547)],[-15.261,8.21],[-15.142,6.731],[-15.088,4.52],[-15.032,2.47]])
+ shell('rearDoor'+suffix)
+ groove(s,[[-24.52,sill(-24.52)],[-24.831,9.753],[-24.44,8.728],[-23.57,7.079],[-22.32,4.759],[-21.51,3.34],[-20.832,2.68],[-19.68,2.505],[-15.032,2.47]])
+ if(s>0){shell('fuelLid','Fuel door');outline(seam,t=>side(s,-26.55+.835*cos(t*tau),8.375+.835*sin(t*tau),.018),0,1,.022,55)}
+}
+// A single wrapped bumper surface. The light housings replace the area between the two
+// lens splines. The hood starts on the upper edge and follows the cowl into the A pillars.
+const U=11.48, ll=4.524, hl=5.423, tip=10.31
+const edgeX=curve([0,0],[3,3],[4.6,4.6],[5.6,5.585],[6.84,6.701],[7.9,7.535],[8.73,8.03],[9.7,8.342],[10.7,8.473],[U,8.5])
+const edgeZ=curve([0,9.688],[1.5,9.632],[3.6,9.35],[4.9,9.063],[6.7,8.402],[7.96,7.716],[8.91,6.927],[10.1,5.513],[11,4.419],[U,fore])
+const setback=curve([1.5,-.505],[1.778,-.129],[2.095,-.063],[2.443,-.199],[3.127,-.051],[4.148,0],[5.347,-.07],[5.69,-.134],[6.16,-.378],[6.85,-.773],[7.5,-1.378],[8.38,-2.82])
+const lowEdge=curve([ll,6.031],[5.33,6.093],[6.38,6.164],[7.47,6.254],[8.18,6.402],[8.86,6.711],[9.44,7.155],[9.92,7.707],[tip,8.349],[U,sill(fore)])
+const highEdge=curve([ll,6.031],[4.926,6.846],[hl,7.435],[6.36,7.932],[7.64,8.24],[9.21,8.364],[tip,8.349],[U,sill(fore)])
+const hoodY=u=>7.572-.137*sq(u/hl)
+const lipLine=curve([0,6.822],[3.7,6.424],[4.58,6.258],[5.42,6.12],[6.55,5.9],[7.9,5.535],[8.98,5.072],[10.31,4.385],[U,fore])
+const F=(a,y,off=0)=>{
+ let s=Math.sign(a)||1,u=abs(a),t=rise(6.48,U,u),corner=rise(7.47,U,u),high=rise(5.94,8.56,y)
+ const slope=rise(5.88,8.34,y)*rise(5.06,9.4,u)
+ let x=edgeX(u)*mix(1,sideX(fore,y)/8.5,corner)-.064*slope*(1-corner)
+ let z=edgeZ(u)+(1-corner)*setback(y)*(1-.48*rise(5.24,9.96,u)*high)
+ z=mix(z,lipLine(u),rise(6.29,8.42,y)*rise(5.32,8.138,u))
+ let lip=rise(4.76,8.91,u)*(1-corner)*(.183*bell(y-2.359+.069*(u-5),.25)+.132*bell(y-3.62-(u-6)*.506,.21))
+ const cup=.282*rise(1.31,.74,Math.hypot((u-7.494)*.978,(y-3.104)*1.06))
+ return [s*(x+(off+lip)*t-.526*cup),y,z+(off+lip)*(1-t*.965)-.848*cup]
+}
+const noseEdge=u=>u<=ll?lowEdge(ll):lowEdge(u)
+shell('bumperF','Front bumper MPS')
+const lensMeet=8.93
+const parting=a=>mix(lowEdge(lensMeet),wingGap(fore),(a-lensMeet)/(U-lensMeet))
+grid(paint,208,62,(u,v)=>{let a=(u*2-1)*lensMeet;return F(a,mix(lo,noseEdge(abs(a)),v))})
+for(let s of S){
+ shell('bumperF')
+ grid(paint,47,48,(u,v)=>{const a=mix(lensMeet,U,u);return F(s*a,mix(lo,parting(a),v))})
+ shell(s>0?'fenderL':'fenderR')
+ grid(paint,47,32,(u,v)=>{const a=mix(lensMeet,U,u);return F(s*a,mix(parting(a),lowEdge(a),v))})
+}
+shell('bumperF')
+grid(paint,80,15,(u,v)=>{let a=(u*2-1)*ll;return F(a,mix(noseEdge(ll),hoodY(a),v))})
+for(let s of S){
+ grid(paint,22,18,(u,v)=>{let a=mix(ll,hl,u);return F(s*a,mix(highEdge(a),hoodY(a),v))})
+ const lips=(x,v)=>{
+  const a=mix(4.736,U,x),y=1.524+.223*v+.112*rise(.22,.66,x),k=rise(0,.17,x)*rise(1,.827,x)
+  return F(s*a,y,k*(.124*sin(pi*v)+.021))
+ }
+ grid(paint,83,12,lips)
+ const cut=[...sample(52,t=>{const a=mix(lensMeet,U,t);return F(s*a,parting(a),.006)}),...sample(29,t=>{const z=mix(fore,cutZ,t);return side(s,z,wingGap(z),.007)}).slice(1)]
+ line(seam,cut,.019,96,false,9)
+ for(let n of S)line(paint,cut.map(pt=>up(pt,-.004*s,n*.03)),.011,82,false,7)
+}
+belt(paint,u=>F((2*u-1)*U,lo),u=>up(F((2*u-1)*U,lo),-(2*u-1)*.181,-.045,-.53),90)
+const hoodSide=curve([0,hl],[.23,6.04],[.64,6.778],[.84,6.998],[1,7.18])
+const hoodAt=(u,t)=>{
+ let a=abs(u),p=F(u*hl,hoodY(u*hl)),x=u*mix(abs(F(hl,hoodY(hl))[0]),7.18,t)+u*(hoodSide(t)-mix(hl,7.18,t))
+ let z=mix(p[2],-3.402-1.758*sq(u),t)
+ let y=mix(p[1],9.872-.702*a*a,1-(1-t)**2.13)
+ y+=.256*bell(a-.831,.121)*sin(pi*t)+.081*bell(a-.566,.138)*sin(pi*t)
+ y+=.23*(1-rise(.414,.645,a))*sin(pi*t)
+ return [x,y,z]
+}
+for(let s of S){
+ const suf=s>0?'L':'R'
+ shell('fender'+suf)
+ // transition across the lamp, over the wheel and into the base of the windshield
+ const outer=t=>t<.316?F(s*mix(hl,U,t/.316),highEdge(mix(hl,U,t/.316))):edge(s,mix(fore,A,(t-.316)/.684))
+ const top=(u,t)=>{
+   const a=hoodAt(s,t),b=outer(t),p=lerp(a,b,u),k=sin(pi*u)
+   p[1]+=k*((.153+.169*sin(pi*t))*(1-t**2.9))*(.12+.88*rise(0,.328,t))
+   p[0]+=s*.077*u**3*(1-u**8)*rise(.188,.322,t)*rise(1,.744,t)
+   p[2]+=.068*k*sin(t*pi)
+   return p
+ }
+ grid(paint,38,125,(u,t)=>top(u,t))
+ outline(seam,t=>up(hoodAt(s,t),0,.008),0,1,.024,66)
+ 
+}
+shell('hood','Hood MPS')
+grid(paint,100,69,(u,v)=>hoodAt(u*2-1,v))
+grid(black,26,21,(u,v)=>up(hoodAt(u*1.89-.945,.04+.92*v),0,-.114))
+for(let s of S){
+ belt(paint,t=>hoodAt(s,t),t=>up(hoodAt(s,t),0,-.11),55)
+ outline(plastic,t=>up(hoodAt(s*.88,t),0,-.134),0,1,.088,32)
+}
+belt(paint,u=>hoodAt(u*2-1,0),u=>up(hoodAt(u*2-1,0),0,-.105),60)
+outline(seam,u=>up(hoodAt(u,0),0,.01,.015),-1,1,.027,72)
+// Underside moulding, central charge-cooler duct and catch.
+const innerLid=(x,t,h=.22)=>up(hoodAt(x,t),0,-h)
+const insulator=mat(0x333437,.02,.86)
+for(let s of S){
+ grid(insulator,17,35,(u,t)=>innerLid(s*(.411+u*(.401-.075*cos(t*tau))),.14+.714*t,.176+.111*sin(pi*u)*sin(pi*t)))
+ for(let t of [.212,.464,.686,.826])cyl(black,innerLid(s*.739,t,.251),.086,.068)
+ line(seal,sample(28,t=>innerLid(s*(.432-.062*t),.21+.598*t,.367)),.084,37)
+ belt(plastic,u=>innerLid(s*(.432-.062*u),.21+.598*u,.128),u=>innerLid(s*(.432-.062*u),.21+.598*u,.375),34)
+ line(steel,[innerLid(s*.818,.949,.115),innerLid(s*.812,.887,.274),innerLid(s*.731,.736,.271)],.066,13)
+}
+for(let t of [.21,.808]){
+ const at=t>.5?.37:.432
+ line(seal,sample(24,u=>innerLid((u*2-1)*at,t,.377)),.079,29)
+ belt(plastic,u=>innerLid((u*2-1)*at,t,.139),u=>innerLid((u*2-1)*at,t,.379))
+}
+grid(rubber,30,22,(u,v)=>innerLid((u*2-1)*.375,.256+.512*v,.148))
+line(steel,[innerLid(-.033,.092,.119),innerLid(-.032,.092,.398),innerLid(.032,.092,.398),innerLid(.033,.092,.123)],.041,15)
+shell('scoop','Hood scoop')
+const scoop=(a,b)=>{
+ let t=.211+.648*b+.038*a*a,x=a*(3.934+.16*b),p=hoodAt(x/(abs(hoodAt(1,t)[0])),t)
+ let lip=(.498-.044*sq(a))*(1-rise(.632,1,abs(a)))*(1-smooth(b))
+ return up(p,0,lip+.008+.094*bell(b-.093,.19)*(1-rise(.78,1,abs(a))))
+}
+grid(paint,78,26,(u,v)=>scoop(2*u-1,v))
+grid(seam,62,12,(u,v)=>{
+ let a=(u*2-1)*(.752-.131*v);let p=scoop(a,0)
+ return up(p,0,-v*(.57+.08*a*a),-.287*v)
+})
+for(let s of S)grid(paint,18,9,(u,v)=>{
+ const a=s*mix(.628,.752,u),p=scoop(a,0)
+ return up(p,0,-v*(.52*u+.009),-.253*v)
+})
+outline(paint,u=>scoop(u,0),-.91,.91,.031,66)
+for(let j=1;j<=3;j++)outline(plastic,a=>up(scoop(a,0),0,-j*.148,-j*.06),-.619,.619,.016,44)
+for(let j=-10;j<=10;j++){let q=scoop(j/16.69,0);rod(seal,up(q,0,-.06,-.036),up(q,0,-.51,-.24),.012,5)}
+// Piano-black smile, integrated air inlet, two curved rails and the lower splitter.
+const bright=mat(0xc6c8ce,.81,.19),garnish=mat(0x4c5058,.595,.304),divider=mat(0x202125,.08,.417)
+const smile=(t,v,o=0)=>{
+ let w=abs(t),a=t*(3.568+3.41*(1-(1-v)**1.31))
+ let y=mix(2.091+.341*sq(w),5.608+.25*w*w,v)+.175*w**8*(1-v)
+ return F(a,y,.048+o)
+}
+shell('smile','Front grille')
+grid(seam,117,36,(u,v)=>smile(2*u-1,v))
+for(let s of S){
+ outline(piano,v=>smile(s,v,.037),0,1,.074,45)
+ for(let a of [.763,.903])grid(divider,5,23,(u,v)=>smile(s*(a+.045*u),.02+.88*v,.033))
+}
+for(let t of [0,1])outline(piano,u=>smile(u,t,.04),-1,1,.052,88)
+for(let k=1;k<26;k++)outline(black,t=>smile(k/13-1,t,.019),.029,.857,.019,19)
+for(let k=1;k<8;k++)outline(black,u=>smile(u,k/10,.019),-.979,.979,.019,38)
+const crash=(t,v,d=0)=>smile(t*(.775+.216*v),mix(.456+.192*t**4,.969,v),.117+d+.104*sin(v*pi))
+grid(garnish,82,21,(u,v)=>crash(2*u-1,v))
+outline(piano,t=>crash(t,.006,.006),-1,1,.042,60)
+grid(seam,59,10,(u,v)=>{let t=2*u-1;return crash(t*(.737+.031*v),.712+.258*v+.153*t**8*(1-v),.031)})
+outline(piano,t=>crash(t*.733,.716+.158*t**8,.047),-1,1,.028,55)
+for(let i=-5;i<=5;i++){
+ let u=i*.117
+ grid(black,3,9,(t,v)=>crash(u+.0073*t,.729+.225*v+.172*u**6,.051))
+}
+outline(divider,t=>crash(t*.714,.847+.028*t**8,.047),-1,1,.018,53)
+for(let h of [0,1]){
+ const ridge=(u,v)=>smile(u*(.975-.009*h),.102+.161*h+(.566+.092*h)*u**6+.044*v,.189+.066*sin(pi*v))
+ grid(garnish,94,6,(u,v)=>ridge(2*u-1,v))
+ outline(piano,t=>ridge(t,.011),-1,1,.034,91)
+}
+shell('displayPlate','Display plate MPS','No registration data. Can be hidden separately.')
+box(black,[0,4.329,9.948],[5.238,1.183,.154],.075)
+box(steel,[0,4.331,10.023],[5.074,1.089,.034],.017)
+box(piano,[0,4.331,10.045],[4.98,.997,.038],.016)
+relief(ivory,'MPS',[0,4.335,10.083],.598,2.934,'z',.024,.21)
+for(let s of S)cyl(steel,[s*2.248,4.358,10.078],.053,.034,'z',13)
+shell('smile')
+grid(piano,94,10,(t,v)=>{
+ let u=2*t-1,y=mix(1.426+.05*u*u,1.556+.294*(1-rise(.44,.711,abs(u))),v)
+ return F(8.25*u,y,.074)
+})
+outline(seal,t=>F(t,1.494,.092),-8.45,8.45,.062,80)
+shell('frontBadge','Badge Mazda')
+const noseZ=F(0,6.531)[2]
+ball(piano,[0,6.531,noseZ+.072],[.727,.658,.107],[-.58,0,0],42)
+wingMark(chrome,[0,6.531,noseZ+.163],1.394,'z',.659)
+const lens=mat(0x657484,.29,.086,{transparent:true,opacity:.102,depthWrite:false}),projector=mat(0x24344a,.404,.132),beam=mat(0xe4e5e6,.634,.178),glint=mat(0xb9c8da,.55,.108)
+const reflector=mat(0xcdced0,.935,.155),polished=mat(0x90969b,.896,.206),ringDark=mat(0x27292e,.543,.182), optic=mat(0x495974,.22,.062,{transparent:true,opacity:.352,depthWrite:false})
+for(const s of S){
+ let suffix=s===1?'L':'R'
+ shell('fog'+suffix,'Fog light · '+suffix)
+ const P=(u,v,o=.085)=>{
+   let a=mix(5.974+.901*v+.597*v*v,8.892+.783*v+.136*sin(v*pi),u)
+   let y=mix(2.494+.333*u**4,3.855+.933*u-.435*(1-u)**3,v)
+   return F(s*a,y,o+.02*sin(v*pi))
+ }
+ grid(piano,43,27,(u,v)=>P(u,v))
+ grid(divider,28,16,(u,v)=>P(.052+.91*u,.081+.825*v,.122))
+ for(let k of [0,1]){outline(piano,t=>P(t,k,.096),0,1,.057,36);outline(piano,t=>P(k,t,.096),0,1,.055,27)}
+ const fog=P(.376,.377,.113),yaw=s*.578
+ const place=(r,a,d=0)=>up(fog,s*(cos(yaw)*r*cos(a)+sin(abs(yaw))*d),r*sin(a),d*cos(yaw)-sin(abs(yaw))*r*cos(a))
+ ball(black,place(0,0,.048),[.714,.716,.253],[0,yaw,0])
+ for(let [r,d,m,g] of [[.633,.161,divider,.081],[.494,.207,chrome,.077],[.392,.217,polished,.026]]){
+  tor(m,place(0,0,d),r,g,[0,yaw,0])
+ }
+ grid(beam,58,10,(u,v)=>place(.411*v,tau*u,.219+.059*v*v))
+ for(let i=0;i<26;i++)grid(i%3?reflector:polished,1,5,(u,v)=>place(.148+.221*v,tau*(i+u)/26,.244+.047*v*v))
+ ball(bright,place(0,0,.293),[.103,.121,.069],[0,yaw,0])
+ ball(lens,place(0,0,.251),[.417,.411,.131],[0,yaw,0])
+ shell('light'+suffix,'Headlamp assembly · '+suffix)
+ const L=(a,y,d=.06)=>F(s*a,y,d), lensAt=(a,v,d=.061)=>L(a,mix(lowEdge(a),highEdge(a),v),d)
+ // A deep reflector tub sits behind a clear swept cover. The projector
+ // faces the road, independent of the rake of the external lens.
+ const cup=(u,v)=>lensAt(mix(ll,tip,u),v,.012-1.328*(sin(pi*v)*sin(pi*u))**.427)
+ grid(ringDark,80,32,cup)
+ for(let edge of [0,1]){
+  outline(seam,a=>lensAt(a,edge,.021),ll,tip,.037,91)
+  outline(polished,a=>lensAt(a,.051+edge*.892,.025),ll+.156,tip-.143,.022,79)
+  grid(bright,76,8,(u,v)=>{
+    const a=mix(ll+.171,tip-.171,u),f=edge?1-v:v
+    return lensAt(a,edge?.863+.096*v:.085+.143*v,.014-.39*sin(pi*u)*f)
+  })
+ }
+ grid(piano,76,4,(u,v)=>lensAt(mix(ll+.057,tip-.141,u),.016+.073*v,.02))
+ // The inner high-beam reflector has separate faceted surfaces.
+ const hi=(a,r,d)=>L(5.735+.777*cos(a)*r+.213*sin(a)*r,6.821+.573*sin(a)*r,d)
+ for(let j=0;j<26;j++){
+  grid(j%4===1?polished:reflector,1,8,(u,v)=>hi((j+u)*tau/26,v,-.644+.703*v*v))
+ }
+ outline(beam,t=>hi(t*tau,1,.065),0,1,.029,51)
+ ball(steel,hi(0,0,-.267),[.159,.135,.116])
+ line(chrome,[hi(0,0,-.262),hi(-pi/2,.791,-.306)],.033,8)
+ const origin=[s*6.915,7.078,6.336]
+ const O=(t,r,d)=>up(origin,s*(cos(t*tau)*r*.959+d*.283),sin(t*tau)*r+.091*d,d*.953-.274*cos(t*tau)*r-.094*sin(t*tau)*r)
+ const surround=(m,r,R,d,D,n=5)=>grid(m,65,n,(t,v)=>O(t,mix(r,R,v),mix(d,D,v)))
+ const bead=(r,d,m,w)=>outline(m,t=>O(t,r,d),0,1,w,68)
+ // Fluted chrome funnel, turned bezel and convex projection lens.
+ surround(black,.709,.694,-.691,-.022)
+ grid(polished,66,6,(t,v)=>{
+   const outer=L(7.092+.998*cos(t*tau)+.23*sin(t*tau),7.147+.834*sin(t*tau),.038)
+   return lerp(O(t,.686,.01),outer,v)
+ })
+ for(let j=0;j<45;j++){
+   grid(j%3===0?bright:reflector,1,4,(u,v)=>O((u+j)/45,.508+.165*v,.056-.038*v))
+ }
+ bead(.677,.03,chrome,.039)
+ surround(polished,.507,.527,-.271,.041)
+ surround(ringDark,.411,.507,-.081,.036)
+ bead(.499,.054,bright,.024);bead(.406,-.052,chrome,.025)
+ surround(projector,0,.412,-.128,-.062)
+ ball(piano,O(0,0,-.15),[.335,.343,.151],[0,.32*s,0],38)
+ grid(optic,58,16,(u,v)=>O(u,.397*v,.191-.22*v*v))
+ grid(glint,23,2,(u,v)=>O(.095+.337*u,.289+.021*v,.089-.027*v))
+ grid(beam,15,2,(u,v)=>O(.56+.131*u,.287+.021*v,.09-.018*v))
+ // Split indicator compartment and outer prismatic reflector.
+ grid(beam,29,12,(u,v)=>lensAt(mix(8.03+.36*(1-v),tip-.162,u),.128+.71*v,-.058))
+ grid(amber,19,7,(u,v)=>lensAt(mix(8.645+.289*(1-v),9.479,u),.238+.362*v,-.017))
+ for(let j=0;j<22;j++){
+   let a=8.081+.078*j
+   grid(j%5===0?bright:reflector,2,10,(u,v)=>lensAt(a+.038*u+.282*(1-v),.192+.631*v,.028+.024*sin(u*pi)))
+ }
+ grid(lens,83,29,(u,v)=>lensAt(mix(ll,tip,u),v,.052+.242*sin(pi*u)**.56*sin(pi*v)))
+
+}
+// Continuous roof, windscreen and hatch glass. The upper side rail is the common boundary.
+const hatchTop=-28.96,frontTop=-12.75
+const crown=curve([D,10.172],[-30.42,11.659],[-29.57,12.937],[hatchTop,13.871],[-26.38,14.177],[-22,14.479],[-18,14.591],[-15.92,14.548],[-14.36,14.42],[frontTop,14.024],[-10.3,13.019],[-7.2,11.622],[A,9.872])
+const centerZ=curve([D,-33.78],[-30.42,-32.827],[-29.57,-31.617],[hatchTop,-30.175],[-26,-26.31],[-18,-17.73],[frontTop,-11.591],[-10,-8.459],[-6,-4.749],[A,-3.402])
+const upperEdge=z=>crown(z)-(.493+.079*sin((z+30)*.196))*rise(A,A-4,z)*rise(D,hatchTop,z)-.702*rise(A-4,A,z)
+const glassWidth=curve([D,7.492],[-30.42,7.118],[-29.57,6.538],[hatchTop,6.231],[-26,6.414],[-21,6.483],[-16,6.409],[frontTop,6.411],[-9,6.884],[-6.8,7.324],[A,7.882])
+const backSeam=z=>rearCut(z,10.16)
+function windowAt(s,z,y,off=0){
+ const h=clamp((y-sill(z))/Math.max(.001,upperEdge(z)-sill(z)))
+ let x=mix(shoulder(z),glassWidth(z),h)+.101*sin(h*pi)*rise(A,A-3,z)*rise(D,D+2,z)
+ return [s*(x+off),y,rearCut(z,y)]
+}
+function cap(u,z){
+ let h=crown(z),y=upperEdge(z),a=abs(u),w=glassWidth(z)
+ return [u*w,h+.676*a**2.3*rise(hatchTop,D,z)-(h-y)*(.661*a*a+.339*a**7),mix(centerZ(z),backSeam(z),sq(u))]
+}
+for(let [id,m,z0,z1] of [['roof',paint,hatchTop,frontTop],['windshield',glass,frontTop,A],['backWindow',smoke,D,hatchTop]]){
+ shell(id,id)
+ grid(m,68,45,(u,t)=>cap(2*u-1,mix(z0,z1,t)))
+ for(let s of S){
+  if(id==='roof'){
+   outline(seal,z=>up(cap(s*.91,z),0,.004),z0,z1,.052)
+   outline(paint,z=>up(cap(s*.975,z),0,.004),z0,z1,.069)
+  }else{
+   grid(piano,6,43,(u,v)=>up(cap(s*mix(id==='windshield'?.936:.9,1,u),mix(z0,z1,v)),0,-.029))
+   outline(seal,z=>cap(s*.988,z),z0,z1,.093)
+  }
+ }
+ if(id!=='roof')for(let z of [z0,z1])outline(seal,u=>cap(u,z),id==='backWindow'?-.851:-1,id==='backWindow'?.851:1,id==='backWindow'?.041:.087,68)
+}
+shell('roof')
+ball(piano,[0,14.151,-26.71],[.292,.144,.581])
+rod(seal,[0,14.164,-26.775],[0,15.747,-28.322],.058,11,.026)
+const post=curve([D,10.16],[-30.85,10.571],[-29,12.153],[-27.55,12.657],[-26.51,12.976],[-24.6,13.255],[-20,13.637],[-16.7,13.697],[-14.672,13.521],[-12.8,13.115],[-11,12.487],[-9.34,11.611],[-7.48,10.564],[-6.161,9.66],[-5.54,9.23],[A,9.17])
+for(let s of S){
+ const suffix=s>0?'L':'R',W=(z,t,o=0)=>windowAt(s,z,mix(sill(z),post(z),t),o)
+ // Rear quarter fixed light has its thinnest section at the belt.
+ const cut=[t=>D,t=>-24.681-2.129*t-.15*sin(pi*t)+.265*t**9,t=>-24.219+1.281*t,t=>-23.72+1.296*t,t=>-16.342-.898*t,t=>-14.74-.944*t,t=>-5.551-.691*t,t=>A]
+ let names=['Cpillar','quarterGlass','frameR','doorGlassR','Bpillar','doorGlassF','mirrorBase']
+ for(let [j,id] of names.entries()){
+  const m=[paint,smoke,piano,smoke,piano,glass,piano][j]
+  shell(id+suffix,id+' · '+suffix)
+  grid(m,43,20,(u,v)=>W(mix(cut[j](v),cut[j+1](v),u),v))
+  if(j>0)outline(seal,t=>W(cut[j](t),t,.015),0,1,.056,34)
+ }
+ shell('roof')
+ grid(paint,164,17,(u,v)=>{
+  let z=mix(D,A,u),q=windowAt(s,z,mix(post(z),upperEdge(z),v),.008+.091*sin(pi*v))
+  return q
+ })
+ outline(paint,z=>cap(s,z),D,A,.102,119)
+ outline(paint,z=>cap(s,z),frontTop,A,.146,65)
+ outline(black,z=>W(z,1,.028),cut[1](1),-5.548,.078,98)
+ outline(seal,z=>W(z,0,.021),cut[1](0),-5.524,.082,96)
+ outline(seam,v=>W(-15.547-.922*v,v,.046),0,1,.029)
+ outline(seam,v=>windowAt(s,-16.469,mix(post(-16.469),upperEdge(-16.469),v),.051),0,1,.024)
+ outline(seam,v=>W(-24.49+1.282*v,v,.067),0,1,.021)
+ outline(seam,v=>windowAt(s,-23.208+.21*v,mix(post(-23.208),upperEdge(-23.208),v),.055),0,1,.023)
+ shell('mirror'+suffix)
+ line(piano,[[s*7.89,9.45,-7.05],[s*8.151,9.553,-7.133],[s*8.795,9.89,-7.389]],.182,17)
+ const Y=10.122,Z=-7.429
+ // Mirror cap, rubber seal and recessed glass share a swept profile.
+ const rounded=x=>Math.sign(x)*abs(x)**.741
+ const mir=(t,r,d)=>{
+   const a=rounded(cos(t*tau))*r,b=rounded(sin(t*tau))*r
+   return [s*(9.092+1.014*a+.139*b+.065*d),Y+.539*b+.065*a-.057*a*a,Z+d-.229*a-.087*a*a]
+ }
+ const rings=[[.001,.602],[.26,.579],[.52,.488],[.757,.334],[.91,.141],[.988,-.116],[1,-.295],[.984,-.383],[.886,-.41],[.871,-.343],[.61,-.371],[.001,-.397]]
+ const capArc=new T.CatmullRomCurve3(rings.slice(0,7).map(([r,d])=>V([r,d,0])))
+ grid(piano,56,32,(u,v)=>{let {x,y}=capArc.getPoint(v);return mir(u,x,y)})
+ for(let k=6;k<rings.length-1;k++){
+   const a=rings[k],b=rings[k+1]
+   grid(k<9?seal:alloy,56,2,(u,v)=>mir(u,mix(a[0],b[0],v),mix(a[1],b[1],v)))
+ }
+ outline(black,t=>mir(t,1.002,-.278),0,1,.017,55)
+ const strip=t=>mir(-.027+.037*t,.284+.711*t,.61-.104*t-.628*t*t)
+ outline(black,strip,0,1,.06,33)
+ outline(glint,t=>up(strip(t),.016*s,.002,.029),0,1,.038,29)
+ for(let j=0;j<10;j++)ball(beam,up(strip(.06+j*.091),.027*s,.005,.051),[.022,.021,.026],null,10)
+}
+shell('wipers','Front wipers')
+// Both blades park along the base of the screen on this LHD layout.
+for(let s of S){
+ const blade=t=>up(cap(s*.43+(t-.5)*.763,A-.301-.163*t),0,.074,.039)
+ line(black,sample(20,blade),.049,28)
+ line(seal,sample(19,t=>up(blade(t),0,.041,.018)),.022,24)
+ line(plastic,[up(cap(s*.427+.343,A),0,.073),up(cap(s*.427+.285,A-.068),0,.091),up(blade(.517),0,.084)],.042,16)
+ box(black,up(blade(.519),0,.076),[.395,.094,.112],.04)
+}
+shell('backWindow')
+for(let i=1;i<12;i++)outline(ringDark,t=>up(cap(t,mix(D,hatchTop,i/13)),0,.01,-.009),-.836,.836,.005,42)
+shell('rearWiper','Rear wiper')
+const bladeR=(t,d=0)=>up(cap(t,D+.225+.721*t),0,.059,-d)
+rod(plastic,bladeR(0,-.048),bladeR(0,.214),.136,30)
+ball(seal,bladeR(0,.188),[.223,.12,.085],undefined,24)
+const backArm=t=>bladeR(.395*t,.195+.099*sin(t*pi))
+line(black,sample(16,backArm),.092,24)
+line(rubber,sample(17,t=>up(backArm(t),0,.06,0)),.038,21)
+box(black,bladeR(.36,.142),[.394,.154,.201],.061,[0,.18,.154])
+line(seal,sample(32,t=>bladeR(.153+t*.505,.019)),.044,44)
+line(plastic,sample(34,t=>bladeR(.153+t*.503,.065+.092*sin(pi*t))),.049,42)
+shell('cowl','Cowl')
+belt(seal,t=>cap(t*2-1,A),t=>hoodAt(t*2-1,1),66)
+for(let s of S)belt(paint,t=>edge(s,A),t=>lerp(hoodAt(s,1),cap(s,A),t),12)
+// Five-door tail with a separate upper wing, twin tailpipes and split clear lenses.
+const U2=10.28
+const rx=curve([0,0],[5,5],[6.3,6.244],[7.6,7.381],[8.68,8.037],[9.66,8.316],[U2,8.39])
+const rz=curve([0,-35.4],[2.5,-35.346],[4.8,-35.14],[6.2,-34.903],[7.33,-34.559],[8.759,-33.684],[9.67,-32.46],[U2,rear])
+const rzSet=curve([lo,.39],[2.49,.239],[3.741,.05],[4.78,0],[5.105,.127],[5.48,.491],[6.09,.672],[7.44,.834],[8.92,1.043],[10.16,1.62])
+const R=(a,y,d=0)=>{
+ let u=abs(a),s=Math.sign(a)||1,c=rise(5.3,U2,u),b=rise(5.154,10.161,y),m=rise(8.17,10.16,y)
+ let x=rx(u)+(sideX(D,y)-8.39)*c-.197*b*bell(u-6.61,1.561)
+ x=mix(x,shoulder(D)*mix(u/U2,Math.sin(u*pi/(2*U2)),.379),m)
+ let z=rz(u)+rzSet(y)*(1-c)+.21*b*bell(u-7.392,1.52)
+ z=mix(z,cap(mix(u/U2,Math.sin(u*pi/(2*U2)),.379),D)[2],m)
+ const wrap=rise(7.349,U2,u)
+ x+=wrap*(sideX(D,y)-mix(sideX(D,y)-.197*b*bell(U2-6.61,1.561),shoulder(D),m))
+ z-=wrap*.21*b*bell(U2-7.392,1.52)*(1-m)
+ // Recess the hatch between the lamps and the bumper shelf.
+ z+=.182*rise(5.37,5.84,y)*rise(8.186,6.844,y)*rise(6.85,5.26,u)
+ z-=.119*bell(y-(8.187+.46*(u/6.4)**2),.241)*rise(7.3,5,u)
+ let h=rise(6.45,U2,u)
+ return [s*(x+h*d),y,z-(1-h)*d]
+}
+const tailLo=u=>2.038+.918*Math.sqrt(Math.max(0,1-sq((u-6.026)/.666)))-.475*rise(8.3,U2,u)
+shell('bumperR','Rear bumper')
+grid(paint,130,39,(u,v)=>{let a=(2*u-1)*U2;return R(a,mix(tailLo(abs(a)),5.416,v))})
+shell('hatch','Liftgate')
+grid(paint,143,50,(u,v)=>R(U2*(u*2-1),mix(5.416,10.16,v)))
+belt(paint,u=>R(U2*(u*2-1),10.16),u=>cap(mix(2*u-1,sin((2*u-1)*pi/2),.379),D),92)
+outline(seam,t=>R(t,5.546+.136*(t/5.1)**4,.032),-5.1,5.1,.025,90)
+badge(0,8.026,R(0,8.026)[2]-.076,1.282,-1,.118)
+ball(piano,[0,6.502,R(0,6.502)[2]-.019],[.088,.094,.051])
+box(piano,[0,5.465,R(0,5.465)[2]-.021],[1.422,.128,.194],.063)
+shell('diffuser','Lower bumper insert')
+const skirtR=(u,v,d=0)=>{
+ let a=abs(u),x=u*(7.88+.42*(1-v)),base=tailLo(abs(x)),hi=4.289-.059*a**4-.978*rise(.833,1.035,a)
+ return R(x,mix(base,hi,v),.08+.14*bell(v-.918,.128)+d)
+}
+grid(paint,166,29,(u,v)=>skirtR(2*u-1,v))
+outline(seal,u=>skirtR(u,1,.032),-1,1,.026,94)
+grid(divider,60,8,(u,v)=>R((u*2-1)*(4.157+.63*v),1.806+.557*v,.096+.103*sin(pi*v)))
+for(const s of S){
+ const arc=(t,r,d)=>R(s*(6.026+r*cos(t)),2.062+r*sin(t),d)
+ grid(seal,36,5,(u,v)=>arc(pi*u,.766*v,.162))
+ grid(paint,44,6,(u,v)=>arc(pi*u,.721+.223*v,.144+.105*sin(pi*v)))
+ outline(piano,a=>arc(a,.727,.169),0,pi,.026,35)
+ const e=t=>R(s*(3.06+.517*t),2.449+1.713*t,.321)
+ grid(paint,7,14,(u,t)=>up(e(t),s*u*.256,0,.273*u))
+}
+grid(piano,62,9,(u,v)=>R((u*2-1)*(3.069+.524*v),2.419+v*1.731,.259+.088*v))
+box(black,[0,3.284,-35.636],[5.312,1.379,.196],.067)
+box(plateRear(),[0,3.284,-35.746],[5.161,1.205,.05],.021)
+function plateRear(){return mat(0xe9ecec,.19,.429)}
+box(blue,[2.389,3.283,-35.78],[.336,1.176,.027],.014)
+for(const x of [-1.964,1.962])cyl(steel,[x,3.313,-35.787],.046,.029,'z',13)
+// Embossed MPS lettering. The rear plate is a display plate with no registration data.
+const mps=(x,y,z,w,dir,m)=>{
+ let paths=[[[0,0],[0,1],[.265,1],[.551,.343],[.83,1],[1.086,1],[1.086,0]],[[1.384,0],[1.384,1],[2.069,1],[2.232,.854],[2.232,.594],[2.106,.469],[1.391,.469]],[[3.343,1],[2.694,1],[2.501,.833],[2.501,.615],[2.633,.503],[3.188,.503],[3.316,.39],[3.316,.14],[3.116,0],[2.464,0]]]
+ for(let pts of paths){
+   const p=pts.map(([a,b])=>[x+dir*w*(a-1.65+.182*b),y+w*(b-.5),z])
+   for(let j=0;j<p.length-1;j++)rod(m,p[j],p[j+1],.082*w,9)
+   for(let q of p)ball(m,q,[.081*w,.081*w,.081*w],undefined,9)
+ }
+}
+mps(-.11,3.281,-35.797,.693,-1,black)
+shell('hatch')
+mps(-4.704,6.591,R(-4.704,6.591)[2]-.168,.407,-1,chrome)
+const script=[[[0,0],[0,.84],[.85,.84],[.85,0]],[[.421,0],[.421,.82]],[[1.08,.84],[1.79,.84],[1.79,0],[1.08,0],[1.08,.45],[1.79,.45]],[[2,.84],[2.761,.84],[2,0],[2.783,0]],[[3,.84],[3.754,.84],[3.754,0],[3,0],[3,.84]],[[3.754,.84],[3.754,1.21]],[[4,.84],[4.75,.84],[4.75,0],[4,0],[4,.45],[4.75,.45]],[[5.12,1.176],[6,1.176],[6,.61],[5.287,.61],[6,.61],[6,0],[5.12,0]]]
+for(const stroke of script){
+ const ps=stroke.map(([x,y])=>R(5.694-.322*(x+.23*y),6.423+.322*y,.072))
+ for(let i=1;i<ps.length;i++)rod(chrome,ps[i-1],ps[i],.024,8)
+}
+shell('smile')
+mps(5.165,5.332,F(5.165,5.332)[2]+.337,.195,1,bright)
+for(let s of S){
+ let label=s>0?'L':'R'
+ shell('reflector'+label,'Rear reflector · '+label)
+ const ref=(u,v,d)=>R(s*(3.919+2.991*u+.173*(1-v)*(1-u)-.366*v*u),3.553+.061*sin(pi*u)+.109*u+v*(.391-.119*u),d)
+ grid(seal,34,6,(u,v)=>ref(u,v,.276))
+ grid(red,34,7,(u,v)=>ref(.033+.932*u,.141+.736*v,.317+.046*sin(pi*v)))
+ const rearPrism=mat(0xba1420,.32,.256)
+ for(let i=0;i<44;i++)grid(i%2?red:rearPrism,2,4,(u,v)=>ref(.054+.899*(i+u)/44,.193+.613*v,.354+.031*sin(pi*v)+.009*sin(pi*u)))
+ outline(chrome,u=>ref(u,.107,.326),.049,.961,.014,30)
+
+ shell('tail'+label,'Tail lamp · '+label)
+ // Clear, split BL tail lights. The inboard reverse lamp sits in the hatch
+ // and the brake / indicator optics wrap around the quarter panel.
+ const low=curve([0,7.552],[.077,7.6],[.29,7.93],[.457,8.082],[.687,8.441],[.848,8.849],[1,9.533])
+ const high=curve([0,7.692],[.062,8.616],[.146,9.08],[.294,9.577],[.491,9.858],[.737,9.94],[.887,9.839],[1,9.641])
+ const border=.28
+ function ta(u,v,d=.149){
+  const y=mix(low(u),high(u),v)
+  const a=3.963+8.645*u+.524*v*bell(u-border,.238)+.158*v*(1-u)**4
+  const q=a>U2?side(s,D+a-U2,y):R(s*a,y)
+  const theta=pi*.5*rise(6.048,10.046,a)
+  return up(q,s*d*sin(theta),0,-d*cos(theta))
+ }
+ const frame=(a,b,j,k,m,d)=>{
+  grid(m,65,18,(u,v)=>ta(mix(a,b,u),mix(j,k,v),d+.039*sin(pi*u)*sin(pi*v)))
+ }
+ const brightWhite=mat(0xc8d1da,.51,.245),chromeGrey=mat(0x666e79,.701,.24),ruby=mat(0xb20815,.332,.186,{emissive:0x3f0002,emissiveIntensity:.35}),spark=mat(0xff5150,.27,.158),deep=mat(0x51060b,.33,.2),ice=mat(0x9ab2c9,.177,.073,{transparent:true,opacity:.176,depthWrite:false})
+ for(let [out,a,b] of [[0,0,border-.0045],[1,border+.0045,1]]){
+  frame(a,b,0,1,seal,.052)
+  frame(a+.004,b-.004,.042,.958,chromeGrey,.089)
+  frame(a+.011,b-.012,.081,.919,brightWhite,.103)
+  for(let v of [0,1]){
+    outline(seam,u=>ta(u,v,.066),a,b,.032,61)
+    outline(polished,u=>ta(u,mix(.081,.919,v),.128),a+.006,b-.009,.018,55)
+    belt(seal,u=>ta(mix(a,b,u),v,-.009),u=>ta(mix(a,b,u),v,.056),52)
+  }
+  for(let t of [a,b]){
+    outline(seam,v=>ta(t,v,.077),0,1,.023,19)
+    belt(ringDark,v=>ta(t,v,.071),v=>ta(t,v,.162),16)
+  }
+  // pressed prismatic cells beneath the cover
+  const count=out?52:26
+  for(let n=0;n<count;n++){
+    const start=mix(a+.014,b-.013,n/count),end=mix(a+.014,b-.013,(n+1)/count)
+    grid(n%4===0?chromeGrey:reflector,2,8,(u,v)=>ta(mix(start,end,u),.114+.773*v,.144+.011*sin(u*pi)+.016*sin(v*pi)))
+  }
+  grid(ice,64,22,(u,v)=>ta(mix(a,b,u),v,.142+.166*(sin(pi*u)*sin(pi*v))**.657))
+ }
+ // Red side-return reflector and a thin border to the clear lens
+ grid(ruby,34,16,(u,v)=>ta(mix(.716-.071*v,.992,u),.051+.888*v,.167))
+ for(let i=0;i<23;i++)grid(i%2?red:deep,2,6,(u,v)=>ta(.746-.071*v+.229*(i+u)/23,.13+.752*v,.17+.022*sin(u*pi)))
+ for(let v of [.104,.89])outline(ruby,u=>ta(u,v,.178),.514,.983,.027,53)
+ grid(ruby,28,8,(u,v)=>ta(.026+.122*u+.028*v,.193+.433*v,.185))
+ for(let j=0;j<6;j++)outline(brightWhite,u=>ta(u,.183+.092*j,.206),.048,.174,.009,18)
+ for(let i=0;i<4;i++)outline(steel,u=>ta(u,.406+.106*i,.174),.068,.154,.018,20)
+ const dish=(t,v,radius,isRed,led=false)=>{
+  // Fit circular reflectors in a rear elevation while following the lens depth.
+  const [xc,yc]=ta(t,v,.211)
+  const ring=(a,r,d)=>{
+   const x=s*xc+radius*r*cos(a),y=yc+radius*r*sin(a)
+   let left=isRed?border+.014:.028,right=isRed?.607:border-.014,p
+   for(let i=0;i<13;i++){
+    const q=(left+right)/2,w=clamp((y-low(q))/(high(q)-low(q)))
+    p=ta(q,w,d)
+    if(s*p[0]<x)left=q;else right=q
+   }
+   return p
+  }
+  grid(ringDark,52,4,(u,w)=>ring(tau*u,w,.18))
+  for(let j=0;j<36;j++)grid(isRed?j%2?deep:ruby:j%3?reflector:brightWhite,2,4,(u,w)=>ring(tau*(j+u)/36,.035+.879*w,.183+.049*w*w+.012*sin(u*pi)))
+  for(let [r,d,m,w] of [[.979,.203,steel,.028],[.89,.231,brightWhite,.022],[.763,.237,isRed?ruby:polished,.038],[.435,.231,chrome,.021]])outline(m,a=>ring(a,r,d),0,tau,w,46)
+  grid(isRed?ruby:beam,40,6,(u,w)=>ring(tau*u,.412*w,.235+.041*(1-w*w)))
+  for(let j=0;j<(led?16:8);j++){
+   let a=tau*j/(led?16:8)
+   ball(brightWhite,ring(a,.59,.24),led?[.043,.041,.041]:[.028,.028,.026],undefined,8)
+  }
+ }
+ dish(.215,.504,.294,false)
+ dish(.409,.488,.559,true,true)
+  
+ outline(seam,v=>ta(border,v,.19),0,1,.039,29)
+ shell('hatch')
+ const under=ta(border,0,.046),over=ta(border,1,.054)
+ const hatchLine=curve([5.643,4.785],[5.693,5.116],[5.835,5.561],[6.115,5.933],[6.665,6.141],[7.171,6.306],[low(border),6.443])
+ outline(seam,y=>R(s*hatchLine(y),y,.033),5.678,low(border),.026,52)
+ line(seam,[over,R(s*7.02,9.931,.042),up(cap(s*.844,D),0,.047,-.046)],.027,25)
+ groove(s,[[D,7.93],[-30.93,7.412],[-30.279,6.64],[-29.43,5.993],[-28.714,5.866]],.021)
+
+}
+shell('hatch')
+for(let s of S){
+ grid(paint,26,18,(u,v)=>{
+  const a=mix(.844,1,v),z=mix(D,hatchTop,u)
+  return up(cap(a*s,z),0,.024,-.035)
+ })
+ outline(seam,z=>up(cap(s*.844,z),0,.049,-.041),D,hatchTop,.052,49)
+}
+shell('spoiler','Roof spoiler')
+const wing=(u,v)=>{
+ let a=abs(u),p=cap(u,hatchTop)
+ return [u*(6.244+.223*sin(pi*v)-.08*v),p[1]+.216*sin(pi*v)+.263*v-.124*a**4*v,p[2]-v*(3.254+.422*a*a)]
+}
+grid(piano,72,22,(t,v)=>wing(2*t-1,v))
+const winglow=(u,v)=>up(wing(u,v),0,-.188-.258*sin(pi*v)-.047*(1-v),0)
+grid(piano,64,12,(t,v)=>winglow(2*t-1,v))
+for(let i of [0,1]){
+ belt(piano,u=>wing(2*u-1,i),u=>winglow(2*u-1,i),62)
+ const s=i*2-1
+ grid(piano,33,12,(u,v)=>{
+   const p=wing(s,u),q=up(cap(s,hatchTop-1.47*u),0,-.072,.146*u)
+   return up(lerp(p,q,v),s*.14*sin(pi*v),.06*sin(pi*v),.751*u*sin(pi*v/2)*v)
+ })
+}
+outline(red,u=>up(winglow(u,.779),0,-.051,-.012),-.481,.481,.068,39)
+

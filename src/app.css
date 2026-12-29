@@ -1,0 +1,178 @@
+/* Factory manual page beside a live 3D plate, for a computer screen. The rules for a phone are at the end. Yellow is the paint mark: it only ever means "this one, now". */
+:root{color-scheme:light dark;--sheet:light-dark(#f4f5f4,#202325);--over:light-dark(#e4e7e7,#2d3235);--ink:light-dark(#111315,#f3f4f2);--soft:light-dark(#50565a,#b3b9bb);--line:light-dark(#111315,#5c6366);--hair:light-dark(#c3c8c9,#43494c);--stage1:light-dark(#f3f5f6,#62696e);--stage2:light-dark(#aab1b4,#292e32);--mark:#ffc800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}a{color:inherit;text-underline-offset:3px}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);background:var(--sheet);color:var(--ink);font:500 17px/1.4 Barlow,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,input{font:600 17px/1.25 Barlow,"Helvetica Neue",Arial,sans-serif;border-radius:3px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+button{cursor:pointer}:focus-visible{outline:3px solid #1d6fe0;outline-offset:1px}
+kbd{font:600 12px/1 Barlow,"Helvetica Neue",Arial,sans-serif;border:1px solid currentColor;border-radius:3px;padding:2px 5px 3px;opacity:.65}
+h1,h2,p{margin:0}h2{font-size:15px;line-height:1.2;font-weight:600;color:var(--soft);margin:0 0 6px}
+ul,ol{list-style:none;margin:0;padding:0}
+
+/* top: the sections of the app and the search */
+#bar{grid-area:1/1/2/3;display:flex;align-items:center;gap:34px;padding:0 22px;border-bottom:2px solid var(--line)}
+#bar button{border:0;border-radius:0;padding:0}#brand{font-size:19px;font-weight:700;white-space:nowrap}
+#sections{flex:1;display:flex;gap:4px}#bar #sections button{padding:17px 14px 15px;border-bottom:4px solid transparent}#bar #sections button:hover{background:var(--over)}#bar #sections [aria-current]{border-bottom-color:var(--ink)}
+#join{font-weight:600;white-space:nowrap}#join:hover{text-decoration-thickness:2px}#sections button{white-space:nowrap}
+@media(max-width:1200px){#bar{gap:18px}#join span{display:none}}
+@media(max-width:1000px){#bar{flex-wrap:wrap;gap:0 18px}#bar #brand{flex:1 0 calc(100% - 120px);padding-block:12px 4px;white-space:normal;text-align:left}#sections{order:1;flex:1 0 auto;margin-left:-14px}#find{order:2;flex:1 1 200px;margin-block:6px}}
+#find{position:relative;width:clamp(200px,24vw,340px)}#find input{width:100%;height:38px;padding:0 12px;font-weight:500;border-color:var(--hair)}#find input::placeholder{color:var(--soft);opacity:1}#find kbd{position:absolute;right:11px;top:10px;pointer-events:none}#find input:focus+kbd{display:none}
+
+/* left: a list, a job, or its steps */
+#side{grid-area:2/1;width:clamp(360px,29vw,460px);display:flex;flex-direction:column;border-right:2px solid var(--line)}
+header{flex:none;position:relative;padding:18px 24px 14px;border-bottom:1px solid var(--hair)}#far{position:absolute;left:0;bottom:-2px;height:3px;background:var(--ink)}
+h1{font-size:25px;line-height:1.15;font-weight:700}
+#sub{display:flex;gap:12px;margin-top:4px;color:var(--soft)}#sub span:empty{display:none}
+#up{display:inline-flex;align-items:center;gap:3px;margin:-6px 0 6px -8px;padding:4px 9px 5px 3px;border:0;font-size:16px;font-weight:500}
+#up:hover,.row:hover,summary:hover,.quiet:hover,#outline button:hover,#shut:hover{background:var(--over)}
+#sheet{flex:1;overflow-y:auto;padding:20px 24px 24px;overscroll-behavior:contain}
+.block{margin-bottom:26px}
+.rows>li+li,.lines li+li,.ticks li+li,.notes li+li{border-top:1px solid var(--hair)}
+.row{display:flex;align-items:baseline;gap:14px;width:calc(100% + 16px);margin:0 -8px;padding:11px 8px 12px;border:0;border-radius:0;text-align:left;font-weight:500}
+.row span{flex:1}.row .by{display:block;font-size:15px;font-weight:500;color:var(--soft)}.row small{flex:0 1 auto;max-width:55%;font-size:15px;font-weight:500;color:var(--soft);text-align:right}
+.notes small{display:block;max-width:none;margin-top:2px;text-align:left}
+.folds{margin-bottom:26px;border-block:1px solid var(--hair)}#sheet>.folds:first-child{border-top:0;margin-top:-16px}.folds:empty{display:none}.fold+.fold{border-top:1px solid var(--hair)}
+summary{display:flex;align-items:center;gap:12px;margin:0 -8px;padding:14px 8px 15px;font-size:19px;line-height:1.2;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary span{flex:1}summary small{font-size:15px;font-weight:500;color:var(--soft)}
+summary::after{content:"";width:9px;height:9px;margin:-5px 4px 0 2px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+.fold>:not(summary){margin:0 0 16px 14px}
+.quiet{border-color:transparent;margin:2px 0 0 -8px;padding:8px;font-size:16px;font-weight:500;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.lines li{display:flex;justify-content:space-between;gap:14px;padding:9px 0}.lines small{display:block;font-size:15px;color:var(--soft)}.lines .quiet{flex:none;align-self:center;margin:0 -8px 0 0}.lines b{white-space:nowrap;flex:none;font-weight:600}
+.bullets li{position:relative;padding:0 0 9px 18px}.bullets li::before{content:"";position:absolute;left:1px;top:.55em;width:6px;height:6px;background:var(--ink)}
+.tick{display:flex;gap:12px;padding:11px 0;cursor:pointer}.tick input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--mark)}.tick b,.tick small{display:block}.tick b{line-height:1.25;font-weight:600}.tick small{margin-top:3px;font-size:15px;color:var(--soft)}
+.option{display:flex;align-items:center;gap:10px}.option .tick{flex:1}.option .quiet{flex:none;margin:0 -8px 0 0}.option~p{margin:-4px 0 11px 31px;font-size:15px;color:var(--soft)}
+.clash{margin:0 0 20px}.clash,.option~.clash{padding-left:10px;border-left:3px solid var(--ink);color:var(--ink)}
+#does{margin:0 0 20px;text-wrap:pretty}
+/* the steps that need a tool, beside its row */
+.row[aria-expanded=true]{background:var(--over)}.tool{display:block}.tool+.tool{margin-top:3px}
+.needs{position:fixed;z-index:3;width:340px;max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain;padding:5px 0;background:#111315;color:#fff;font-size:16px;line-height:1.3}
+.needs li:not(:has(button)){padding:6px 14px}.needs button{display:flex;gap:10px;width:100%;padding:6px 14px 7px 8px;border:0;border-radius:0;color:#fff;font-size:16px;font-weight:500;line-height:1.3;text-align:left}.needs button:hover{background:#3a4043}.needs button b{flex:0 0 24px;text-align:right;font-variant-numeric:tabular-nums}.needs button:focus-visible{outline-offset:-3px}
+#areas{display:flex;border:1.5px solid var(--line);border-radius:3px;margin-bottom:20px}#areas button{flex:1;min-height:40px;border:0;border-radius:0}#areas button+button{border-left:1px solid var(--line)}#areas button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.saved{display:flex;align-items:center;gap:8px;margin:0 0 14px}.saved span{flex:1}.saved button:not(.quiet){padding:7px 13px}.saved button:hover{background:var(--over)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;overflow-wrap:break-word;hyphens:auto;margin:0 0 20px;padding:14px 0;border-block:1px solid var(--hair)}
+dt{font-size:15px;color:var(--soft)}dd{margin:0;line-height:1.3;font-weight:600}
+.check{color:var(--soft);font-weight:500}
+:is(dl,ul,ol):has(.check)::after{content:"* To confirm on the car";display:block;grid-column:1/-1;font-size:13px;color:var(--soft)}
+
+/* a step: the text on top, all steps folded under it, the buttons at the bottom */
+[data-mode=guide] #sheet{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#now{flex:1 1 auto;overflow-y:auto;margin:0 -24px;padding:0 24px}
+#do{margin:0 0 20px;font-size:27px;line-height:1.24;font-weight:600;text-wrap:pretty}
+#noteOpen{margin:-8px -8px -8px auto}#note{margin:0 0 20px}#note p{padding-left:10px;border-left:3px solid var(--mark);white-space:pre-wrap;overflow-wrap:anywhere}#note div button{padding:7px 13px}#note div button:hover{background:var(--over)}#note textarea{display:block;width:100%;padding:8px 10px;font:500 17px/1.4 Barlow,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:3px;resize:vertical}#note div{display:flex;gap:8px;margin-top:8px}
+.lines span{min-width:0;overflow-wrap:anywhere}
+#help{margin:0 0 20px;padding:0 0 0 18px;list-style:disc}#help li+li{margin-top:6px}
+#ask{margin:0 0 12px;font-size:20px;color:var(--ink)}#answers{margin:0 0 20px;display:grid;gap:9px}#answers button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:9px 14px;text-align:left}#answers kbd{flex:none}#answers button:hover,nav button:hover{background:var(--over)}
+[data-mode=guide] .fold{flex:none;margin:0 -24px;padding:0 24px;border-top:1px solid var(--hair)}[data-mode=guide] summary{margin:0 -24px;padding:12px 24px 13px;font-size:17px}[data-mode=guide] .fold>#outline{margin:0;padding-bottom:10px}
+[data-mode=guide] .fold[open]{flex:1 1 0;min-height:170px;overflow-y:auto;position:relative}[data-mode=guide] #now:has(+.fold[open]){flex:0 1 auto}[data-mode=guide] [open]>summary{position:sticky;top:0;z-index:1;background:var(--sheet);border-bottom:1px solid var(--hair)}
+#outline button{display:flex;gap:10px;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px;border:0;border-radius:0;text-align:left;font-size:16px;font-weight:500;color:var(--soft)}#outline button span{flex:1}#outline button b{flex:0 0 28px;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+#outline .stage{padding-block:9px;font-weight:600;color:var(--ink);border-top:1px solid var(--hair)}#outline .stage small{font-size:15px;font-weight:500;color:var(--soft)}
+#outline ol{padding-bottom:8px}#outline ol button{color:var(--ink)}#outline ol .past{color:var(--soft)}
+#outline [aria-current]{background:var(--mark);color:#111315;font-weight:600}
+#outline .said{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:16px}.said+.said{border-top:1px solid var(--hair)}.said b{text-align:right;font-weight:600}
+nav{flex:none;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.7fr);gap:10px}nav.pair{grid-template-columns:52px 1fr}nav.one{grid-template-columns:1fr}nav.two{grid-template-columns:1fr 1.7fr}
+nav button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px}
+:is([data-mode=job],[data-mode=guide]) nav{padding:14px 24px 18px;margin:0 -24px;background:var(--sheet);border-top:1px solid var(--hair)}[data-mode=job] #sheet{display:flex;flex-direction:column;scroll-padding-bottom:90px}[data-mode=job] #sheet>*{flex:none}[data-mode=job] #sheet nav{position:sticky;bottom:-24px;margin-top:auto;margin-bottom:-24px}
+.go,nav .go:hover{background:var(--mark);border-color:#111315;color:#111315}.go:hover{box-shadow:inset 0 0 0 1.5px #111315}#stuck[aria-expanded=true]{background:var(--ink);color:var(--sheet)}
+
+/* wiring */
+.circuit{margin:0 0 26px}.circuit .row{align-items:stretch;min-height:48px;padding-block:0}.circuit .row>span:nth-child(2){align-self:center;padding:5px 0}.circuit small{display:block;max-width:none;text-align:left}div.row:hover{background:none}
+.row .line{flex:0 0 26px;position:relative;display:flex;justify-content:center;gap:2px}.line i{width:4px;box-shadow:0 0 0 1px var(--sheet),0 0 0 1.5px var(--soft)}
+.line:not(.wire)::before{content:"";position:absolute;inset:0 auto;left:50%;border-left:2px solid var(--hair)}.circuit li:first-child .line::before{top:50%}.circuit li:last-child .line::before{bottom:50%}
+.line:not(.wire)::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;background:var(--ink)}
+
+/* middle: the car */
+#view{grid-area:2/2;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,var(--stage1),var(--stage2))}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab}#gl:active{cursor:grabbing}#gl.over{cursor:pointer}.ready #gl{opacity:1}
+#leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#l1{stroke:#111315;stroke-width:4.5}#l2{stroke:#fff;stroke-width:2}#dot{fill:#fff;stroke:#111315;stroke-width:2}
+#tag{position:absolute;left:0;top:0;padding:5px 10px 6px;background:#fff;color:#111315;border:2px solid #111315;font-size:17px;line-height:1.2;pointer-events:none}
+#tip{position:absolute;left:0;top:0;padding:3px 8px 4px;background:#111315;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none}
+#view:not(.ready) :is(#tag,#leader,#keys){visibility:hidden}
+#load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 11px 6px;background:var(--sheet);border:1.5px solid var(--line);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}#view:not(.ready) #load{bottom:48%}#load button{padding:7px 12px}
+#tools,#peel{display:flex}#tools{position:absolute;left:18px;bottom:18px}#tools button{border-radius:0;margin-right:-1.5px}
+#resume{position:absolute;left:18px;top:18px;width:330px;padding:14px 18px 4px;background:var(--sheet);border:1.5px solid var(--line);border-radius:3px}[data-part] #resume{display:none}
+#tools button,#keys{min-height:40px;padding:0 15px;background:#fff;color:#111315;border:1.5px solid #111315;font-size:16px}#tools button:hover,#keys:hover{background:#e4e7e7}
+#keys[aria-expanded=true]{background:#111315;color:#fff}
+#speed{position:absolute;left:0;top:42%;white-space:pre;text-align:left;background:#111315;color:#fff;border:0;padding:6px 10px;font-size:13px}
+#keys{position:absolute;right:18px;bottom:18px}
+#keyList{position:absolute;right:18px;bottom:68px;width:340px;grid-template-columns:1fr;gap:0;margin:0;padding:12px 18px;background:var(--sheet);border:1.5px solid var(--line)}#keyList div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0}#keyList dt{color:var(--ink);font-size:16px}#keyList dd{font-size:16px;font-weight:500;color:var(--soft);text-align:right}
+
+/* right: one part. It lies over the 3D view, so the car stays where it is when a part is clicked */
+#detail{grid-area:2/2;justify-self:end;width:clamp(330px,25vw,400px);z-index:2;overflow-y:auto;padding:20px 24px 24px;background:var(--sheet);border-left:2px solid var(--line);overscroll-behavior:contain}
+#does+.block{margin:-4px 0 18px}#does+.block .quiet{margin-top:0;padding-block:6px}#part{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}#part h2{flex:1;font-size:25px;font-weight:700;color:var(--ink);margin:0}
+#shut{flex:none;display:flex;align-items:center;gap:7px;margin:-3px -7px 0 0;padding:5px 7px;border:0}
+#peelPart{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0 0 26px}#peelPart button{min-height:40px;border-radius:0;margin-right:-1.5px;font-size:16px}#peelPart button:hover{background:var(--over)}#peelPart button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}#peelPart button:disabled{border-color:var(--hair);color:var(--soft);cursor:default;background:none}
+
+/* a low window: steps and checks closer together, so that they fit without scrolling */
+@media(max-height:780px){[data-mode=guide] #sheet{padding-top:14px}#do{margin-bottom:14px;font-size:23px}[data-mode=guide] dl{gap:8px 22px;margin-bottom:14px;padding:10px 0}#ask{margin-bottom:9px}#answers{margin-bottom:4px;gap:6px}#answers button{min-height:40px;padding:6px 14px}[data-mode=guide] summary{padding-block:9px 10px}[data-mode=guide] nav{padding-block:10px}}
+/* a phone, and a tablet held upright. Upright: the car on top, the text under it. On its side: the text on the left, as on a computer. The details of a part lie over the text, so the car stays in sight */
+@media(max-width:700px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px),(max-height:500px){
+html,body{height:100dvh}#join,[data-mode=guide] #bar{display:none}
+#bar{flex-wrap:nowrap;gap:12px;padding:0 14px}#bar #brand{flex:0 1 auto;padding-block:6px;font-size:16px;line-height:1.15;white-space:normal;text-align:left}#sections{margin:0}#bar #sections button{padding:11px 10px 9px}#find{flex:1 1 150px;width:auto;margin-block:6px}#find input{height:40px}
+header{padding:10px 16px 9px}h1{font-size:20px}#up{margin:-8px 0 -4px -8px}
+#sheet{padding:14px 16px 16px}#now,[data-mode=guide] .fold,[data-mode=guide] summary{margin-inline:-16px;padding-inline:16px}:is([data-mode=job],[data-mode=guide]) nav{margin-inline:-16px;padding:10px 16px}[data-mode=job] #sheet nav{bottom:-16px;margin-bottom:-16px}
+[data-mode=guide] header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}[data-mode=guide] #up{grid-area:1/1;justify-self:start;margin-block:-8px}[data-mode=guide] #sub{display:contents}[data-mode=guide] #title{grid-area:2/1;font-size:16px;color:var(--soft)}#count{grid-area:1/2;text-align:right}#noteOpen{grid-area:2/2;margin-block:-8px}
+#do{font-size:20px;margin-bottom:10px}[data-mode=guide] #sheet{padding-top:10px}[data-mode=guide] dl{margin-bottom:8px;padding:7px 0;gap:6px 18px}[data-mode=guide] nav button{min-height:46px}
+/* a line at the bottom of the step while more of it is out of sight */
+#now{background:linear-gradient(var(--sheet) 0 0) bottom/100% 12px no-repeat local,linear-gradient(transparent,var(--stage2)) bottom/100% 12px no-repeat scroll}
+[data-mode=guide] .fold[open]{min-height:120px}
+.needs{position:static;width:auto;max-height:none;margin-bottom:8px}.needs button{min-height:44px;align-items:center}
+#detail{width:auto;justify-self:stretch;padding:14px 16px 18px;border-left:0}#part h2{font-size:21px}#shut{padding:10px}#peelPart button{min-height:44px}
+#tools{left:12px;bottom:12px;flex-wrap:wrap-reverse;max-width:calc(100% - 112px)}#tools button,#keys{padding:0 10px;font-size:15px}#keys{bottom:12px}#keyList{bottom:60px;max-width:calc(100% - 36px);max-height:calc(100% - 72px);overflow-y:auto}
+#resume{left:12px;top:12px;max-width:calc(100% - 24px)}#tag{font-size:15px}
+}
+@media(max-width:700px),(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:1100px){
+body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}#bar{grid-area:1/1;flex-wrap:wrap;gap:0 12px}#bar #brand{max-width:46%}#find{order:1}#sections{order:2;flex:1 0 100%;justify-content:space-between;margin:0 -10px}
+#view{grid-area:2/1}#side,#detail{grid-area:3/1;width:auto;height:50dvh}[data-mode=guide] :is(#side,#detail){height:58dvh}[data-mode=guide]:has(#answers) :is(#side,#detail){height:66dvh}#side{border-right:0}#side,#detail{border-top:2px solid var(--line)}
+}
+@media(min-width:701px) and (max-height:500px){#side,#detail{grid-area:2/1;width:clamp(320px,44vw,400px)}#detail{border-right:2px solid var(--line)}#sections{order:0}#find{order:0}}
+/* a part that was tapped: its name and the way to its details, in place of the buttons under the car */
+#named{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:8px;min-height:56px;padding:5px 6px 5px 16px;background:var(--sheet);border-top:1.5px solid var(--line)}#named b{flex:1;line-height:1.2}#named button{min-height:44px;padding:0 16px}#unname{min-width:44px;display:grid;place-items:center;border:0}#named #unname{padding:0}
+/* what brings hidden parts back stays, above the bar */
+#named:not([hidden])~:is(#keys,#keyList),#named:not([hidden])~#tools>button{display:none}#named:not([hidden])~#tools{bottom:68px}#named button:disabled{border-color:var(--hair);color:var(--soft)}
+/* fingers need more room than a mouse */
+@media(hover:none) and (pointer:coarse){kbd{display:none}#tools button,#keys,#up,.quiet,summary,#outline button,#answers button,#peelPart button,#areas button,#find input,#note button,.saved button{min-height:44px}#outline button{align-items:center}#shut{min-width:44px;min-height:44px;justify-content:center;margin:-8px -10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--stage1:#565d60;--stage2:#2e3336}
+body,button,input{font-family:Barlow,"Helvetica Neue",Arial,sans-serif}
+#bar #join{font-size:16px;font-weight:500;cursor:pointer;color:var(--soft)}
+#bar #join:hover{color:white}#bar #sections button{white-space:nowrap}
+#presets{position:absolute;display:flex;align-items:center;left:18px;bottom:67px;gap:5px;flex-wrap:wrap;right:18px}
+#presets button{min-height:36px;line-height:1.12;font-size:14px;padding:7px 11px;background:rgba(28,31,33,.96);border:1px solid #61696e;color:#f6f7fa}
+#presets button:hover{background:#43494f}
+#presets button[aria-pressed=true]{background:#f5f6f7;border-color:#fff;color:#141618}
+[data-preset=bay] #tools :is(#body,#hood),[data-preset=motor] #tools :is(#body,#hood),[data-preset=chassis] #tools :is(#body,#hood),[data-preset=under] #tools :is(#body,#hood){display:none}
+body:not([data-mode=home]) #presets,body[data-part] :is(#presets,#markers),body:not([data-mode=home]) #markers{display:none}
+#markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pin{position:absolute;top:0;left:0;pointer-events:auto;z-index:1;width:25px;height:25px;padding:0;border-radius:50%;border:1.5px solid #111416;background:#fff;color:#121416;font-weight:700;font-size:13px;box-shadow:0 1px 5px #15181966}
+.pin:hover,.pin:focus-visible{background:#ffce27;z-index:2}
+.colours{display:flex;flex-wrap:wrap;gap:12px;padding:6px 0 0 3px}.colours button{border:2px solid transparent;width:34px;height:34px;border-radius:50%}.colours [aria-pressed=true]{border-color:#202325;outline:2px solid white}
+.doclink{font-size:15px;margin:7px 0 14px}.doclink a{font-weight:600;text-decoration-color:#788388}.doclink a:hover{color:#ffdc6a}
+a.row{text-decoration:none;line-height:1.34;overflow-wrap:anywhere}
+#tools button,#keys{padding-inline:12px;font-size:15px}
+#peelPart button{font-size:14px;padding-inline:4px}
+#detail #does,.advice{font-size:16px;line-height:1.45;color:var(--soft)}
+body[data-mode=circuit] #tools,body[data-mode=guide] #tools{display:none}
+#tools{flex-wrap:wrap-reverse;max-width:calc(100% - 135px)}
+@media(min-width:1001px) and (max-width:1200px){#bar #sections button{padding-inline:9px}#find{width:212px}#bar{gap:12px}}
+@media(min-width:1051px){#presets{left:334px;bottom:18px;right:121px;justify-content:center}
+#presets button{min-height:40px}body:not([data-preset=car]) #presets{left:144px}body:has(#reset:not([hidden])) #presets,body:has(#peel:not([hidden])) #presets{bottom:66px;left:18px;justify-content:start}}
+@media(max-width:1050px){#presets{left:12px;bottom:60px;right:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}#presets button{white-space:nowrap;font-size:13px;padding:7px 10px;flex-shrink:0}
+#tools{left:12px;max-width:calc(100% - 103px)}#tools button,#keys{padding:0 9px;font-size:14px}#keys{right:12px}}
+@media(max-width:720px){#bar #sections button{font-size:15px;padding-inline:8px}#brand{font-weight:700}#find input{font-size:15px}#presets{gap:4px}
+#tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#tools>*,#tools button{flex-shrink:0;white-space:nowrap}#tools button{margin-right:0}
+#view{container-type:size}
+#peelPart button{font-size:15px}}
+@media(max-width:470px){#bar #sections button{font-size:14px}#bar{padding-inline:10px}#bar #brand{max-width:39%;font-size:15px}#presets{flex-wrap:wrap}#presets button{font-size:12.5px;min-height:32px;padding:6px 8px}#tools button,#keys{font-size:13px;padding-inline:7px}#tools{max-width:calc(100% - 90px)}#find input{padding-inline:8px;font-size:14px}#bar #sections{margin:0 -6px}}
+@media(max-height:620px) and (orientation:landscape){#presets{left:9px;right:9px;bottom:59px}#presets button{font-size:13px;min-height:31px}}
+#quick,#induct{position:absolute;top:18px;left:18px;display:flex;gap:6px}
+#quick button,#induct button{font-size:15px;line-height:1.2;min-height:37px;border:1px solid #777e84;background:#202325;color:white;padding:6px 15px}
+#quick button:hover,#induct button:hover{background:#444a50}
+#quick button[aria-pressed=true],#induct #dist{background:#f7f7f7;color:#15171b;border-color:#fff}
+#induct{top:68px;flex-direction:column;max-width:305px;background:rgba(29,32,34,.94);padding:13px 16px 15px;border-radius:4px;border:1px solid #5d6569}
+#induct b{font-size:18px}#induct span{font-size:14px;color:#d4d9dc}#induct div{display:flex;gap:6px;margin-top:4px}#induct div button{padding-inline:9px;font-size:14px}
+body[data-part] :is(#quick,#induct,#enginePins),body:not([data-mode=home]) :is(#quick,#induct,#enginePins),body:is([data-preset=turbo],[data-preset=throttle]) :is(#tools,#presets,#markers),body:not([data-preset=motor]) #enginePins{display:none}
+#enginePins button{position:absolute;transform:translate(-50%,-50%);background:#ffce34;color:#161718;border-color:#111;font-size:14px;padding:5px 10px;border-radius:3px}
+#enginePins button:hover{background:#fff}
+#resume{top:70px}body:is([data-preset=turbo],[data-preset=throttle]) #resume{display:none}
+@media(max-width:1050px){#quick{top:12px;left:12px}#induct{top:57px;left:12px}#presets{flex-wrap:wrap}}
+@media(max-height:720px){#induct{max-width:216px}#induct span{display:none}#induct div button{font-size:13px;min-height:29px}}
+@media(max-height:550px){#induct{top:8px;left:auto;right:8px;padding:3px}#induct b{display:none}#induct div{margin:0}#quick button{padding:3px 8px;font-size:13px;min-height:33px}}

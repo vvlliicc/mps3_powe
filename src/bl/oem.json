@@ -1,0 +1,138 @@
+[
+  {
+    "ids": [
+      "coil1",
+      "coil2",
+      "coil3",
+      "coil4"
+    ],
+    "code": "LF2L-18-100A",
+    "fig": "am3uuw00006103",
+    "n": 1,
+    "urls": [
+      "https://www.mazdapartsconnect.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/electrical--powertrain-control",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/electrical/ignition-system"
+    ],
+    "digest": "0ce664fd2ecb423c"
+  },
+  {
+    "ids": [
+      "plug1",
+      "plug2",
+      "plug3",
+      "plug4"
+    ],
+    "code": "L3YD-18-110",
+    "fig": "am3uuw00006103",
+    "n": 2,
+    "urls": [
+      "https://www.mazdapartsconnect.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/electrical--powertrain-control",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/electrical/ignition-system"
+    ],
+    "digest": "ca6aa24720d6488c"
+  },
+  {
+    "ids": [
+      "hoseLower"
+    ],
+    "code": "L3CE-15-18Y",
+    "fig": "am3uuw00006089",
+    "n": 2,
+    "urls": [
+      "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/cooling-system--cooling-system",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/belts-cooling/cooling-system"
+    ],
+    "digest": "a4e22784a1179ac2"
+  },
+  {
+    "ids": [
+      "hoses"
+    ],
+    "code": "L3CE-15-18XA",
+    "fig": "am3uuw00006089",
+    "n": 3,
+    "urls": [
+      "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/cooling-system--cooling-system",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/belts-cooling/cooling-system"
+    ],
+    "digest": "417c680fd6e5197e"
+  },
+  {
+    "ids": [
+      "coolant"
+    ],
+    "code": "L3CE-15-350A",
+    "fig": "am3zzw00008613",
+    "n": 2,
+    "urls": [
+      "https://www.mazdapartsconnect.com/v/2013/mazda/3/belts-and-cooling--hoses-and-pipes",
+      "https://www.mazda-parts.com/v/2013/mazda/3/cooling-system--cooling-system"
+    ],
+    "digest": "cf801eb7a38a0dfb"
+  },
+  {
+    "ids": [
+      "coolCap"
+    ],
+    "code": "LF50-15-205A",
+    "fig": "am3zzw00008613",
+    "n": 1,
+    "urls": [
+      "https://www.mazdapartsconnect.com/v/2013/mazda/3/belts-and-cooling--hoses-and-pipes",
+      "https://www.mazda-parts.com/v/2013/mazda/3/cooling-system--cooling-system"
+    ],
+    "digest": "7925ecb5063a5ec5"
+  },
+  {
+    "ids": [
+      "bpv"
+    ],
+    "code": "L3K9-20-250A",
+    "fig": "am3zzw00008691",
+    "n": 4,
+    "urls": [
+      "https://www.mazdapartsconnect.com/v/2013/mazda/3/air-and-fuel-delivery--switches-solenoids-and-actuators",
+      "https://www.mazdapartsnow.com/genuine/mazda~by-pass-valve~l3k920250a"
+    ],
+    "digest": "77be2c59513d63b2"
+  },
+  {
+    "ids": [
+      "sump"
+    ],
+    "code": "L3K9-10-400H",
+    "fig": "am3zzw00010858",
+    "n": 5,
+    "urls": [
+      "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--mounts",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/oil-pump"
+    ],
+    "digest": "a629c37e632921c5"
+  },
+  {
+    "ids": [
+      "camin"
+    ],
+    "code": "L3K9-12-420",
+    "fig": "am3zzw00010405",
+    "n": 2,
+    "urls": [
+      "https://www.mazdapartsfactor.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--valve-train-components?assembly=2",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/engine"
+    ],
+    "digest": "0b17ee9eaf9df72d"
+  },
+  {
+    "ids": [
+      "timingChain"
+    ],
+    "code": "L3K9-12-201A",
+    "fig": "am3zzw00021083",
+    "n": 13,
+    "urls": [
+      "https://www.mazdapartsfactor.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--valve-train-components?assembly=2",
+      "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/engine"
+    ],
+    "digest": "6368b523264b6924"
+  }
+]

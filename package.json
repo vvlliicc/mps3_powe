@@ -1,0 +1,18 @@
+{
+  "name": "mps3-powe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check-clearance.cjs",
+    "models": "node models.cjs",
+    "verify": "npm test && npm run build && node check-release.cjs",
+    "check:live": "node check-release.cjs --live",
+    "preview": "node preview.cjs",
+    "release:prepare": "node release.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

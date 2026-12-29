@@ -1,0 +1,2074 @@
+{
+  "version": "0.1.0",
+  "drawings": [
+    {
+      "k": "id0110d9800100",
+      "fig": "am3zzw00008594",
+      "name": "Engine",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "block"
+          ],
+          "group": true,
+          "digest": "ed9f6f25068608ef"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "belt"
+          ],
+          "group": false,
+          "digest": "9bb62cd74f9359b4"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "ocv"
+          ],
+          "group": false,
+          "digest": "e8832a19711aab26"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "588889c2864e578c"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "vvt"
+          ],
+          "group": false,
+          "digest": "7eae77e80787e5db"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "tappetin1"
+          ],
+          "group": true,
+          "digest": "6375c6bf07c34a68"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "headGasket"
+          ],
+          "group": false,
+          "digest": "1900582c437ef12f"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "rearSeal"
+          ],
+          "group": false,
+          "digest": "b4d99941e7f01cbe"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "timingChain"
+          ],
+          "group": false,
+          "digest": "6368b523264b6924"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "frontSeal"
+          ],
+          "group": false,
+          "digest": "0de48af87a70b416"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "f7714dee61e07dd9"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800100.html"
+    },
+    {
+      "k": "id011106800100",
+      "fig": "am3zzw00010858",
+      "name": "Lubrication",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "dip"
+          ],
+          "group": false,
+          "digest": "41e302daf09f8f00"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "oilHX"
+          ],
+          "group": false,
+          "digest": "7141fb0c7f75b0f3"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "oilP"
+          ],
+          "group": false,
+          "digest": "b7a525b803abbb30"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "oilF"
+          ],
+          "group": false,
+          "digest": "d26a5e9fa6b34f82"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "sump"
+          ],
+          "group": false,
+          "digest": "a629c37e632921c5"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "oilS"
+          ],
+          "group": false,
+          "digest": "d00235f9141d6a1f"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "oilPump"
+          ],
+          "group": false,
+          "digest": "28d56b5665052954"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011106800100.html"
+    },
+    {
+      "k": "id011209800100",
+      "fig": "am3zzw00008613",
+      "name": "Cooling",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "coolCap"
+          ],
+          "group": false,
+          "digest": "7925ecb5063a5ec5"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "coolant"
+          ],
+          "group": false,
+          "digest": "cf801eb7a38a0dfb"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "fan"
+          ],
+          "group": false,
+          "digest": "b787318db183f7ba"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "radiator"
+          ],
+          "group": false,
+          "digest": "c9944f5d2d6a2db7"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "coolPump"
+          ],
+          "group": false,
+          "digest": "73701220d8e961c6"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "thermo"
+          ],
+          "group": false,
+          "digest": "3f773687caef7a11"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011209800100.html"
+    },
+    {
+      "k": "id0113d7800100",
+      "fig": "am3zzw00008691",
+      "name": "Intake and boost",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "tmic"
+          ],
+          "group": false,
+          "digest": "4b21f45fceff6142"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "app"
+          ],
+          "group": false,
+          "digest": "5ddfc76c81bf5bfd"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "airbox"
+          ],
+          "group": false,
+          "digest": "6e5ad7f55a61628a"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "bpv"
+          ],
+          "group": false,
+          "digest": "77be2c59513d63b2"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "fresh1",
+            "fresh2",
+            "fresh3"
+          ],
+          "group": false,
+          "digest": "83b3757c2b2eea1a"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "inlet"
+          ],
+          "group": false,
+          "digest": "d6913ee74bb40b1d"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "wastegate"
+          ],
+          "group": false,
+          "digest": "ab743e5efd8bea75"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "actuator"
+          ],
+          "group": false,
+          "digest": "6e0da37470902b9d"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "turbo"
+          ],
+          "group": false,
+          "digest": "355964ea2a261a74"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "swirl"
+          ],
+          "group": false,
+          "digest": "e8227a19dc46abf9"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "vAct"
+          ],
+          "group": false,
+          "digest": "7307ca1bc877fb7b"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "throttle"
+          ],
+          "group": false,
+          "digest": "5b09dc49b89f2c57"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800100.html"
+    },
+    {
+      "k": "id0114d9800100",
+      "fig": "am3zzw00012069",
+      "name": "Engine fuel system",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "inj1",
+            "inj2",
+            "inj3",
+            "inj4"
+          ],
+          "group": false,
+          "digest": "5fba53425d46d6af"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "fuelQuick"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "hpfp"
+          ],
+          "group": false,
+          "digest": "beac6d8073d5a6c3"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "fuelR"
+          ],
+          "group": false,
+          "digest": "c1b81507e1662bcf"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "fuelrail"
+          ],
+          "group": false,
+          "digest": "4c51b22e5c082ddd"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "pumpSpeed"
+          ],
+          "group": false,
+          "digest": "2de1970223ae3636"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "pumpRelay"
+          ],
+          "group": false,
+          "digest": "5f569bfa27eb42f9"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+    },
+    {
+      "k": "id0114d9800100",
+      "fig": "am3zzw00012070",
+      "name": "Fuel tank",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "fuelCouple"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "fuelpump"
+          ],
+          "group": false,
+          "digest": "dec535a1181ba1fa"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "refuel"
+          ],
+          "group": false,
+          "digest": "c4839b1b2221ce28"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "ventFuel"
+          ],
+          "group": false,
+          "digest": "2858dff00a1d8c7e"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "filler"
+          ],
+          "group": false,
+          "digest": "24ed3c9ec3328b26"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "joinFuel"
+          ],
+          "group": false,
+          "digest": "7bda42a0bd41f330"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "fuelTank"
+          ],
+          "group": false,
+          "digest": "80bc443f6ace0a73"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0114d9800100.html"
+    },
+    {
+      "k": "id0116f3803700",
+      "fig": "am3zzw00008552",
+      "name": "EGR and crankcase ventilation",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "checkV"
+          ],
+          "group": false,
+          "digest": "c070e432540893f4"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "purge"
+          ],
+          "group": false,
+          "digest": "9136ef8480dacbdd"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "egr"
+          ],
+          "group": false,
+          "digest": "72ad3856a6e716d6"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "pcv"
+          ],
+          "group": false,
+          "digest": "f17ddf8c2be4c273"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html"
+    },
+    {
+      "k": "id0116f3803700",
+      "fig": "am3zzw00012145",
+      "name": "Catalytic converters",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "preCat"
+          ],
+          "group": false,
+          "digest": "3ac82843ff35cd85"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "mainCat"
+          ],
+          "group": false,
+          "digest": "a019d0f3d820194e"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html"
+    },
+    {
+      "k": "id0116f3803700",
+      "fig": "am3zzw00012146",
+      "name": "Evaporative emissions",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "evapSnap"
+          ],
+          "group": false,
+          "digest": "84e46e6897296384"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "rollValve"
+          ],
+          "group": false,
+          "digest": "0f9c9b2e837aa6c0"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "fillerCap"
+          ],
+          "group": false,
+          "digest": "566383746c9f8a0a"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "evapFilter"
+          ],
+          "group": false,
+          "digest": "3c8d62c513d621b3"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "canisterBL"
+          ],
+          "group": false,
+          "digest": "62ca60a0915d36e9"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0116f3803700.html"
+    },
+    {
+      "k": "id011709800100",
+      "fig": "am3uuw00006091",
+      "name": "Charging",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "battery"
+          ],
+          "group": false,
+          "digest": "f3d1701e1d575e12"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "alternator"
+          ],
+          "group": false,
+          "digest": "9123dcbb0b42652b"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011709800100.html"
+    },
+    {
+      "k": "id011806800100",
+      "fig": "am3uuw00006103",
+      "name": "Ignition",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "coil1",
+            "coil2",
+            "coil3",
+            "coil4"
+          ],
+          "group": false,
+          "digest": "0ce664fd2ecb423c"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "plug1",
+            "plug2",
+            "plug3",
+            "plug4"
+          ],
+          "group": false,
+          "digest": "ca6aa24720d6488c"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011806800100.html"
+    },
+    {
+      "k": "id011910800100",
+      "fig": "am3uuw00006107",
+      "name": "Starting",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "interlock"
+          ],
+          "group": false,
+          "digest": "986bff4f5000a2f0"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "starterMotor"
+          ],
+          "group": false,
+          "digest": "4ff9961269bf7630"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011910800100.html"
+    },
+    {
+      "k": "id0140e5804100",
+      "fig": "am3zzw00011798",
+      "name": "Engine management",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "map"
+          ],
+          "group": false,
+          "digest": "4e4280c892890a2e"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "throttle"
+          ],
+          "group": true,
+          "digest": "31d2512614770011"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "o2"
+          ],
+          "group": false,
+          "digest": "5d62e88b61abafc1"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "af"
+          ],
+          "group": false,
+          "digest": "05ba66acbe330a2c"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "clutch"
+          ],
+          "group": false,
+          "digest": "0db9f97da1b01354"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "app"
+          ],
+          "group": false,
+          "digest": "bb7c38e01c668be9"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "rail"
+          ],
+          "group": false,
+          "digest": "75b9ffab2c2969ce"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "knock"
+          ],
+          "group": false,
+          "digest": "59548661e252a6f2"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "ckp"
+          ],
+          "group": false,
+          "digest": "8eecda88dd8163dc"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "cmp"
+          ],
+          "group": false,
+          "digest": "7743d7d1ad49f149"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "ect1"
+          ],
+          "group": false,
+          "digest": "8779ff4a6fb1471c"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "maf"
+          ],
+          "group": false,
+          "digest": "30bc1f788ab0ac15"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "pcm"
+          ],
+          "group": false,
+          "digest": "26773c4ac7413cdc"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "neutral"
+          ],
+          "group": false,
+          "digest": "adb6ff12c9aa08df"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0140e5804100.html"
+    },
+    {
+      "k": "id0110d9800700",
+      "fig": "am3zzw00010405",
+      "name": "Cylinder head",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "ocv"
+          ],
+          "group": false,
+          "digest": "e8832a19711aab26"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "camin",
+            "camex"
+          ],
+          "group": false,
+          "digest": "0b17ee9eaf9df72d"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "head"
+          ],
+          "group": false,
+          "digest": "65e1e0a884a765cd"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "headGasket"
+          ],
+          "group": false,
+          "digest": "1900582c437ef12f"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9800700.html"
+    },
+    {
+      "k": "id0110d9801000",
+      "fig": "am3zzw00021083",
+      "name": "Timing drive",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "cover"
+          ],
+          "group": false,
+          "digest": "0d6c48322a7c731b"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "63394307b1e8f699"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "9e4f6dcb0df70511"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "b166e56837addccf"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "588889c2864e578c"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "belt"
+          ],
+          "group": true,
+          "digest": "588889c2864e578c"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "mount3"
+          ],
+          "group": false,
+          "digest": "10c45eab0a366ff7"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "frontSeal"
+          ],
+          "group": false,
+          "digest": "0de48af87a70b416"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "timingCover"
+          ],
+          "group": false,
+          "digest": "6e939c9b2aaa4e15"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "tensioner"
+          ],
+          "group": false,
+          "digest": "e9117bd456ee1502"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "tensionArm"
+          ],
+          "group": false,
+          "digest": "51e6bf6f2470506d"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "guide"
+          ],
+          "group": false,
+          "digest": "f7aeee880ced0f27"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "timingChain"
+          ],
+          "group": false,
+          "digest": "6368b523264b6924"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "oilTension"
+          ],
+          "group": false,
+          "digest": "a5d67bbdd57f4966"
+        },
+        {
+          "n": 15,
+          "ids": [
+            "oilGuide"
+          ],
+          "group": false,
+          "digest": "1befc28a8f2d7513"
+        },
+        {
+          "n": 16,
+          "ids": [
+            "oilDriven"
+          ],
+          "group": false,
+          "digest": "df76be5bb03eaa8b"
+        },
+        {
+          "n": 17,
+          "ids": [
+            "oilChain"
+          ],
+          "group": false,
+          "digest": "51f2402664a5d600"
+        },
+        {
+          "n": 18,
+          "ids": [
+            "crankGear"
+          ],
+          "group": false,
+          "digest": "7e89b02f9abf6e38"
+        },
+        {
+          "n": 19,
+          "ids": [
+            "oilDrive"
+          ],
+          "group": false,
+          "digest": "af369d4bb1c2605d"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0110d9801000.html"
+    },
+    {
+      "k": "id011106800800",
+      "fig": "am3zzw00010857",
+      "name": "Engine oil cooler",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "oilThermo",
+            "oilPipe"
+          ],
+          "group": false,
+          "digest": "ca73b3e5cc679aad"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "oilHX"
+          ],
+          "group": false,
+          "digest": "7141fb0c7f75b0f3"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "oilSealHX"
+          ],
+          "group": false,
+          "digest": "0835a472d8b309f5"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011106800800.html"
+    },
+    {
+      "k": "id011209801400",
+      "fig": "am3uuw00006089",
+      "name": "Radiator",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "bottleVent"
+          ],
+          "group": false,
+          "digest": "093173f1f828355e"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "hoseLower"
+          ],
+          "group": false,
+          "digest": "a4e22784a1179ac2"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "hoses"
+          ],
+          "group": false,
+          "digest": "417c680fd6e5197e"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "radMount"
+          ],
+          "group": false,
+          "digest": "722793d0237abfc3"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "radiator"
+          ],
+          "group": false,
+          "digest": "c9944f5d2d6a2db7"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id011209801400.html"
+    },
+    {
+      "k": "id0113d7800400",
+      "fig": "am3zzw00012023",
+      "name": "Intake installation",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "maf"
+          ],
+          "group": false,
+          "digest": "30bc1f788ab0ac15"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "breather"
+          ],
+          "group": false,
+          "digest": "72b2e0935a63d4a6"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "boxLid"
+          ],
+          "group": false,
+          "digest": "ddaf9b4284aed5d6"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "mafHose"
+          ],
+          "group": false,
+          "digest": "a57056991388cbe7"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "element"
+          ],
+          "group": false,
+          "digest": "916c23a29548b81b"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "airbox"
+          ],
+          "group": false,
+          "digest": "daa2dc9cbb07053c"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "fresh1"
+          ],
+          "group": false,
+          "digest": "4ee3bf8f1d2d0ee2"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "fresh2"
+          ],
+          "group": false,
+          "digest": "f6cece92a0eadd8f"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "fresh3"
+          ],
+          "group": false,
+          "digest": "f5abbb3e433597de"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "shroud"
+          ],
+          "group": false,
+          "digest": "ceb3228916a7b1d7"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "tmic"
+          ],
+          "group": false,
+          "digest": "4b21f45fceff6142"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "tmicStay"
+          ],
+          "group": false,
+          "digest": "7735a0fc8dcec45e"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "bpvHose"
+          ],
+          "group": false,
+          "digest": "2a825fe54ca9d774"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "bpv"
+          ],
+          "group": false,
+          "digest": "77be2c59513d63b2"
+        },
+        {
+          "n": 15,
+          "ids": [
+            "airPipe"
+          ],
+          "group": false,
+          "digest": "f8dfc10f98bb8f14"
+        },
+        {
+          "n": 16,
+          "ids": [
+            "coldPipe"
+          ],
+          "group": false,
+          "digest": "8faeb0770c7f5a84"
+        },
+        {
+          "n": 17,
+          "ids": [
+            "throttle"
+          ],
+          "group": false,
+          "digest": "5b09dc49b89f2c57"
+        },
+        {
+          "n": 18,
+          "ids": [
+            "chamber"
+          ],
+          "group": false,
+          "digest": "706bb2712a4ffe1a"
+        },
+        {
+          "n": 19,
+          "ids": [
+            "vacHose"
+          ],
+          "group": false,
+          "digest": "48f9d9046ebae58d"
+        },
+        {
+          "n": 20,
+          "ids": [
+            "swirl"
+          ],
+          "group": false,
+          "digest": "e8227a19dc46abf9"
+        },
+        {
+          "n": 21,
+          "ids": [
+            "inlet"
+          ],
+          "group": false,
+          "digest": "d6913ee74bb40b1d"
+        },
+        {
+          "n": 22,
+          "ids": [
+            "vacSwirl"
+          ],
+          "group": false,
+          "digest": "48f9d9046ebae58d"
+        },
+        {
+          "n": 23,
+          "ids": [
+            "wastegate"
+          ],
+          "group": false,
+          "digest": "ab743e5efd8bea75"
+        },
+        {
+          "n": 24,
+          "ids": [
+            "boostPipe"
+          ],
+          "group": false,
+          "digest": "7035148ef427772e"
+        },
+        {
+          "n": 25,
+          "ids": [
+            "heatshield"
+          ],
+          "group": false,
+          "digest": "0fa69c5892133927"
+        },
+        {
+          "n": 26,
+          "ids": [
+            "oilReturn"
+          ],
+          "group": false,
+          "digest": "5f7b552b77eb8f11"
+        },
+        {
+          "n": 27,
+          "ids": [
+            "waterBack"
+          ],
+          "group": false,
+          "digest": "ca950892a5c9ce57"
+        },
+        {
+          "n": 28,
+          "ids": [
+            "turboStay"
+          ],
+          "group": false,
+          "digest": "5fd9e04d631f3f94"
+        },
+        {
+          "n": 29,
+          "ids": [
+            "waterBolt"
+          ],
+          "group": false,
+          "digest": "5bfa87d64a3e908a"
+        },
+        {
+          "n": 30,
+          "ids": [
+            "oilFeed"
+          ],
+          "group": false,
+          "digest": "8c27991770c41be9"
+        },
+        {
+          "n": 31,
+          "ids": [
+            "waterFeed"
+          ],
+          "group": false,
+          "digest": "0bad7c062f86e145"
+        },
+        {
+          "n": 32,
+          "ids": [
+            "wgHose"
+          ],
+          "group": false,
+          "digest": "48f9d9046ebae58d"
+        },
+        {
+          "n": 33,
+          "ids": [
+            "turbo"
+          ],
+          "group": false,
+          "digest": "355964ea2a261a74"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0113d7800400.html"
+    },
+    {
+      "k": "id0115d5800200",
+      "fig": "am3zzw00012216",
+      "name": "Exhaust",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "muffler"
+          ],
+          "group": false,
+          "digest": "2e87f8e806d156db"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "underTie"
+          ],
+          "group": false,
+          "digest": "0b2094a3618e2a7f"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "exhaust"
+          ],
+          "group": false,
+          "digest": "529392e78bb1882e"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "gasketB"
+          ],
+          "group": false,
+          "digest": "892471262f74815e"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "mainCat"
+          ],
+          "group": false,
+          "digest": "a019d0f3d820194e"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "gasketA"
+          ],
+          "group": false,
+          "digest": "ba48a7b5351a8e6e"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "o2"
+          ],
+          "group": false,
+          "digest": "5d62e88b61abafc1"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "af"
+          ],
+          "group": false,
+          "digest": "05ba66acbe330a2c"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "manUpper"
+          ],
+          "group": false,
+          "digest": "7a65492ac52f1740"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "catShield"
+          ],
+          "group": false,
+          "digest": "fad2c3a4d532cd37"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "manLower"
+          ],
+          "group": false,
+          "digest": "bf9eb792b484bee5"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "catStay"
+          ],
+          "group": false,
+          "digest": "5017fc0da003f367"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "outerShield"
+          ],
+          "group": false,
+          "digest": "a4b521220c71386f"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "preCat"
+          ],
+          "group": false,
+          "digest": "3ac82843ff35cd85"
+        },
+        {
+          "n": 15,
+          "ids": [
+            "turbo"
+          ],
+          "group": false,
+          "digest": "355964ea2a261a74"
+        },
+        {
+          "n": 16,
+          "ids": [
+            "manifold"
+          ],
+          "group": false,
+          "digest": "126fa5b61e093ab5"
+        },
+        {
+          "n": 17,
+          "ids": [
+            "manSeal"
+          ],
+          "group": false,
+          "digest": "c488c09fa0833167"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0115d5800200.html"
+    },
+    {
+      "k": "id0115d5800200",
+      "fig": "am3zzw00012217",
+      "name": "Heat shields",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "shield1"
+          ],
+          "group": false,
+          "digest": "1b1c512c6eb15f86"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "shield2"
+          ],
+          "group": false,
+          "digest": "d49d01bc49d924ab"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "shield3"
+          ],
+          "group": false,
+          "digest": "49ed0156fea159ac"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "shield4"
+          ],
+          "group": false,
+          "digest": "3377c99cc6e057e9"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "shield5"
+          ],
+          "group": false,
+          "digest": "c5392f8c6d8fd660"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "shield6"
+          ],
+          "group": false,
+          "digest": "413e410accdac65f"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0115d5800200.html"
+    },
+    {
+      "k": "id0510008013c4",
+      "fig": "am3zzw00008468",
+      "name": "Clutch slave cylinder",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "clutchPipe"
+          ],
+          "group": false,
+          "digest": "f5b69f3b83c5ac8c"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "slaveBolt"
+          ],
+          "group": false,
+          "digest": "d0b3cba71f725563"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "slave"
+          ],
+          "group": false,
+          "digest": "bac0a89dfbb4e5b9"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008013c4.html"
+    },
+    {
+      "k": "id0510008014n2",
+      "fig": "am3zzw00005522",
+      "name": "Clutch · LHD",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "clutchSupply"
+          ],
+          "group": false,
+          "digest": "75a8bf67308a5441"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "clutchPipe"
+          ],
+          "group": false,
+          "digest": "f5b69f3b83c5ac8c"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "clutch"
+          ],
+          "group": true,
+          "digest": "3d939a5fb6f667b7"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "clutch"
+          ],
+          "group": false,
+          "digest": "adef83cf6e6aad3f"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "pedalNut"
+          ],
+          "group": false,
+          "digest": "7dfd8928a4a3162b"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "clutch"
+          ],
+          "group": true,
+          "digest": "cc85aee0ab1b0ea2"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "clutchMaster"
+          ],
+          "group": false,
+          "digest": "30a1ba1f3a1cf164"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0510008014n2.html"
+    },
+    {
+      "k": "id0515l18006l4",
+      "fig": "am3zzw00013321",
+      "name": "A26M-R manual transmission",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "neutral"
+          ],
+          "group": true,
+          "digest": "97f1b683f53a24e0"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "reverse"
+          ],
+          "group": true,
+          "digest": "87f0dc3dd49bf577"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "selectCable"
+          ],
+          "group": false,
+          "digest": "7ad4d15550746a1f"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "shiftCable"
+          ],
+          "group": false,
+          "digest": "a4d3a0244f3b12a3"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "cableRubber"
+          ],
+          "group": false,
+          "digest": "8315e64a6ff797d4"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "gearBond1"
+          ],
+          "group": false,
+          "digest": "0f5861864398ffd8"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "slave"
+          ],
+          "group": false,
+          "digest": "bac0a89dfbb4e5b9"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "gearBond2"
+          ],
+          "group": false,
+          "digest": "0f5861864398ffd8"
+        },
+        {
+          "n": 9,
+          "ids": [
+            "loomBracket"
+          ],
+          "group": false,
+          "digest": "6b61c645cf1addb7"
+        },
+        {
+          "n": 10,
+          "ids": [
+            "gearboxBoltTop"
+          ],
+          "group": false,
+          "digest": "672bf12ffc1fbc92"
+        },
+        {
+          "n": 11,
+          "ids": [
+            "rack"
+          ],
+          "group": true,
+          "digest": "ad0f18cd3da4f667"
+        },
+        {
+          "n": 12,
+          "ids": [
+            "linkFL",
+            "linkFR"
+          ],
+          "group": true,
+          "digest": "30daa68aa2f4574c"
+        },
+        {
+          "n": 13,
+          "ids": [
+            "armFL",
+            "armFR"
+          ],
+          "group": true,
+          "digest": "9460c3bb8a961ec0"
+        },
+        {
+          "n": 14,
+          "ids": [
+            "mount1"
+          ],
+          "group": false,
+          "digest": "dc89778a7fbec0ad"
+        },
+        {
+          "n": 15,
+          "ids": [
+            "subBracket"
+          ],
+          "group": false,
+          "digest": "8ccc71658b4a638c"
+        },
+        {
+          "n": 16,
+          "ids": [
+            "subF"
+          ],
+          "group": false,
+          "digest": "b0fb6113881822ea"
+        },
+        {
+          "n": 17,
+          "ids": [
+            "shaftFL"
+          ],
+          "group": false,
+          "digest": "cc928824eb31fe6c"
+        },
+        {
+          "n": 18,
+          "ids": [
+            "shaftFR"
+          ],
+          "group": false,
+          "digest": "811bb1f048aaf0c7"
+        },
+        {
+          "n": 19,
+          "ids": [
+            "jointShaft"
+          ],
+          "group": false,
+          "digest": "25d71c57b741eeae"
+        },
+        {
+          "n": 20,
+          "ids": [
+            "batteryBracket"
+          ],
+          "group": false,
+          "digest": "5f0b8bccc92deef2"
+        },
+        {
+          "n": 21,
+          "ids": [
+            "gearBracket"
+          ],
+          "group": false,
+          "digest": "8481b0c24944e373"
+        },
+        {
+          "n": 22,
+          "ids": [
+            "mount4"
+          ],
+          "group": false,
+          "digest": "e332f70000d845bb"
+        },
+        {
+          "n": 23,
+          "ids": [
+            "mount4stay"
+          ],
+          "group": false,
+          "digest": "2f23ec8dc352cfaa"
+        },
+        {
+          "n": 24,
+          "ids": [
+            "gearboxBoltBase"
+          ],
+          "group": false,
+          "digest": "790915bb193c33d4"
+        },
+        {
+          "n": 25,
+          "ids": [
+            "gearbox"
+          ],
+          "group": false,
+          "digest": "f2caf411cf9d606f"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html"
+    },
+    {
+      "k": "id071100801700",
+      "fig": "am3zzw00010972",
+      "name": "Heating and air conditioning",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "condenser"
+          ],
+          "group": false,
+          "digest": "07fd9e8c7c6ef5f3"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "acComp"
+          ],
+          "group": false,
+          "digest": "b92a7c14e401bd2f"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "acLines",
+            "acLow",
+            "acLiquid"
+          ],
+          "group": false,
+          "digest": "44cc805bc2abd92a"
+        },
+        {
+          "n": 4,
+          "ids": [
+            "heaterCore",
+            "evaporator"
+          ],
+          "group": true,
+          "digest": "5765e2de12f397d5"
+        },
+        {
+          "n": 5,
+          "ids": [
+            "modeDoor"
+          ],
+          "group": false,
+          "digest": "787de2085edc4fb4"
+        },
+        {
+          "n": 6,
+          "ids": [
+            "rearHeat"
+          ],
+          "group": false,
+          "digest": "da75b5eef8952a7d"
+        },
+        {
+          "n": 7,
+          "ids": [
+            "filterCabin"
+          ],
+          "group": false,
+          "digest": "3c8d62c513d621b3"
+        },
+        {
+          "n": 8,
+          "ids": [
+            "drier"
+          ],
+          "group": false,
+          "digest": "0f3db4c9f0d0637a"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id071100801700.html"
+    },
+    {
+      "k": "id071100803000",
+      "fig": "am3zzw00010980",
+      "name": "Refrigerant lines · MZR 2.3",
+      "items": [
+        {
+          "n": 1,
+          "ids": [
+            "acLines"
+          ],
+          "group": false,
+          "digest": "e6e2d9bf84626789"
+        },
+        {
+          "n": 2,
+          "ids": [
+            "acLow"
+          ],
+          "group": false,
+          "digest": "b1207ee7114cd256"
+        },
+        {
+          "n": 3,
+          "ids": [
+            "acLiquid"
+          ],
+          "group": false,
+          "digest": "ec0a3293a0f77fea"
+        }
+      ],
+      "url": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id071100803000.html"
+    }
+  ],
+  "referenceNumbers": [
+    {
+      "ids": [
+        "coil1",
+        "coil2",
+        "coil3",
+        "coil4"
+      ],
+      "code": "LF2L-18-100A",
+      "fig": "am3uuw00006103",
+      "n": 1,
+      "urls": [
+        "https://www.mazdapartsconnect.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/electrical--powertrain-control",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/electrical/ignition-system"
+      ],
+      "digest": "0ce664fd2ecb423c"
+    },
+    {
+      "ids": [
+        "plug1",
+        "plug2",
+        "plug3",
+        "plug4"
+      ],
+      "code": "L3YD-18-110",
+      "fig": "am3uuw00006103",
+      "n": 2,
+      "urls": [
+        "https://www.mazdapartsconnect.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/electrical--powertrain-control",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/electrical/ignition-system"
+      ],
+      "digest": "ca6aa24720d6488c"
+    },
+    {
+      "ids": [
+        "hoseLower"
+      ],
+      "code": "L3CE-15-18Y",
+      "fig": "am3uuw00006089",
+      "n": 2,
+      "urls": [
+        "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/cooling-system--cooling-system",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/belts-cooling/cooling-system"
+      ],
+      "digest": "a4e22784a1179ac2"
+    },
+    {
+      "ids": [
+        "hoses"
+      ],
+      "code": "L3CE-15-18XA",
+      "fig": "am3uuw00006089",
+      "n": 3,
+      "urls": [
+        "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/cooling-system--cooling-system",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/belts-cooling/cooling-system"
+      ],
+      "digest": "417c680fd6e5197e"
+    },
+    {
+      "ids": [
+        "coolant"
+      ],
+      "code": "L3CE-15-350A",
+      "fig": "am3zzw00008613",
+      "n": 2,
+      "urls": [
+        "https://www.mazdapartsconnect.com/v/2013/mazda/3/belts-and-cooling--hoses-and-pipes",
+        "https://www.mazda-parts.com/v/2013/mazda/3/cooling-system--cooling-system"
+      ],
+      "digest": "cf801eb7a38a0dfb"
+    },
+    {
+      "ids": [
+        "coolCap"
+      ],
+      "code": "LF50-15-205A",
+      "fig": "am3zzw00008613",
+      "n": 1,
+      "urls": [
+        "https://www.mazdapartsconnect.com/v/2013/mazda/3/belts-and-cooling--hoses-and-pipes",
+        "https://www.mazda-parts.com/v/2013/mazda/3/cooling-system--cooling-system"
+      ],
+      "digest": "7925ecb5063a5ec5"
+    },
+    {
+      "ids": [
+        "bpv"
+      ],
+      "code": "L3K9-20-250A",
+      "fig": "am3zzw00008691",
+      "n": 4,
+      "urls": [
+        "https://www.mazdapartsconnect.com/v/2013/mazda/3/air-and-fuel-delivery--switches-solenoids-and-actuators",
+        "https://www.mazdapartsnow.com/genuine/mazda~by-pass-valve~l3k920250a"
+      ],
+      "digest": "77be2c59513d63b2"
+    },
+    {
+      "ids": [
+        "sump"
+      ],
+      "code": "L3K9-10-400H",
+      "fig": "am3zzw00010858",
+      "n": 5,
+      "urls": [
+        "https://mazda.oempartsonline.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--mounts",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/oil-pump"
+      ],
+      "digest": "a629c37e632921c5"
+    },
+    {
+      "ids": [
+        "camin"
+      ],
+      "code": "L3K9-12-420",
+      "fig": "am3zzw00010405",
+      "n": 2,
+      "urls": [
+        "https://www.mazdapartsfactor.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--valve-train-components?assembly=2",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/engine"
+      ],
+      "digest": "0b17ee9eaf9df72d"
+    },
+    {
+      "ids": [
+        "timingChain"
+      ],
+      "code": "L3K9-12-201A",
+      "fig": "am3zzw00021083",
+      "n": 13,
+      "urls": [
+        "https://www.mazdapartsfactor.com/v-2013-mazda-3--mazdaspeed--2-3l-l4-gas/engine--valve-train-components?assembly=2",
+        "https://www.mazdapartsnow.com/parts-list/2013-mazda-3/engine/engine"
+      ],
+      "digest": "6368b523264b6924"
+    }
+  ],
+  "scope": "ESI index redraws only selected tables. No VIN fitment or physical routing certification."
+}

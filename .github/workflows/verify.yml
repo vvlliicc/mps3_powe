@@ -1,0 +1,30 @@
+name: Garage verification
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
+      - run: git diff --exit-code -- index.html version.json
+      - run: npm run models
+      - run: git diff --exit-code -- dist/Data
+      - name: Check generated export set
+        run: |
+          test "$(find dist/Models -name '*.glb' | wc -l)" -eq 7
+          test "$(git ls-files -- 'dist/Models/*.glb' | wc -l)" -eq 7

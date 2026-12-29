@@ -1,0 +1,15 @@
+// Update the version and the in-app release notes in one operation. Git tags are created explicitly.
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const [version,date,title,...changes]=process.argv.slice(2)
+if(!changes.length||changes.some(c=>!c.trim())||!title?.trim())throw Error('Use npm run release:prepare -- 0.1.1 YYYY-MM-DD "Title" "Change" ["Change"]')
+const pkg=require('./package.json'),lock=require('./package-lock.json'),notes=require('./src/bl/releases.json')
+assert.equal(notes[0].version,pkg.version)
+assert.equal(new Date(date).toISOString().slice(0,10),date)
+assert(date>=notes[0].date)
+assert(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version))
+const old=pkg.version.split('.').map(Number),next=version.split('.').map(Number)
+assert(next[next.findIndex((x,i)=>x!==old[i])]>old[next.findIndex((x,i)=>x!==old[i])],'Select a newer version')
+notes.unshift({version,date,title,changes})
+pkg.version=lock.version=lock.packages[''].version=version
+for(const [file,data] of [['package.json',pkg],['package-lock.json',lock],['src/bl/releases.json',notes]])fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n')
+console.log('Prepared v'+version+'. Run npm run verify and npm run models before committing.')

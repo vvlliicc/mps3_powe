@@ -1,0 +1,10 @@
+*.glb binary
+*.hdr binary
+*.woff2 binary
+index.html -diff text eol=lf
+src/bl/surface.json -diff text eol=lf
+src/bl/figure820.js -diff text eol=lf
+src/lib/*min.js -diff text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf

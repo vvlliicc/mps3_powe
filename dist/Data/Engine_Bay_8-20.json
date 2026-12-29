@@ -1,0 +1,74 @@
+[
+  {
+    "n": 1,
+    "ids": [
+      "coolant"
+    ],
+    "name": "Coolant reservoir",
+    "detail": "",
+    "id": "coolant"
+  },
+  {
+    "n": 2,
+    "ids": [
+      "oilCap"
+    ],
+    "name": "Oil filler cap",
+    "detail": "",
+    "id": "oilCap"
+  },
+  {
+    "n": 3,
+    "ids": [
+      "bmc"
+    ],
+    "name": "Brake and clutch reservoir",
+    "detail": "",
+    "id": "bmc"
+  },
+  {
+    "n": 4,
+    "ids": [
+      "battery"
+    ],
+    "name": "Battery · Battery",
+    "detail": "",
+    "id": "battery"
+  },
+  {
+    "n": 5,
+    "ids": [
+      "fusebox"
+    ],
+    "name": "Fuse and relay box",
+    "detail": "",
+    "id": "fusebox"
+  },
+  {
+    "n": 6,
+    "ids": [
+      "washer"
+    ],
+    "name": "Washer tank",
+    "detail": "",
+    "id": "washer"
+  },
+  {
+    "n": 7,
+    "ids": [
+      "ps"
+    ],
+    "name": "Power steering and reservoir",
+    "detail": "",
+    "id": "ps"
+  },
+  {
+    "n": 8,
+    "ids": [
+      "dip"
+    ],
+    "name": "Oil dipstick",
+    "detail": "",
+    "id": "dip"
+  }
+]

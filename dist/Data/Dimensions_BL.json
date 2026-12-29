@@ -1,0 +1,3357 @@
+[
+  {
+    "title": "Body structure · 86 items",
+    "ref": 4532,
+    "fig": "am3uub00000068",
+    "rows": [
+      {
+        "n": 1,
+        "name": "Hood",
+        "ids": [
+          "hood"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · high-strength steel · corrosion protection",
+            "t": "0.70",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,70 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 2,
+        "name": "Front bumper bracket",
+        "ids": [
+          "bl2"
+        ],
+        "layers": [
+          {
+            "desc": "2,00 mm · high-strength steel",
+            "t": "2.00",
+            "type": "-x-"
+          }
+        ],
+        "detail": "2,00 mm · high-strength steel"
+      },
+      {
+        "n": 3,
+        "name": "Inner bumper support",
+        "ids": [
+          "bl3"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · high-strength steel",
+            "t": "1.60",
+            "type": "-x-"
+          }
+        ],
+        "detail": "1,60 mm · high-strength steel"
+      },
+      {
+        "n": 4,
+        "name": "Outer bumper support",
+        "ids": [
+          "bl4"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · high-strength steel",
+            "t": "1.60",
+            "type": "-x-"
+          }
+        ],
+        "detail": "1,60 mm · high-strength steel"
+      },
+      {
+        "n": 5,
+        "name": "Radiator support side member",
+        "ids": [
+          "bl5"
+        ],
+        "layers": [
+          {
+            "desc": "Top · 2,60 mm · corrosion protection",
+            "t": "2.60",
+            "type": "--x"
+          },
+          {
+            "desc": "Bottom · 2,90 mm · corrosion protection",
+            "t": "2.90",
+            "type": "--x"
+          }
+        ],
+        "detail": "Top · 2,60 mm · corrosion protection / Bottom · 2,90 mm · corrosion protection"
+      },
+      {
+        "n": 6,
+        "name": "Inner frame rail reinforcement No. 1",
+        "ids": [
+          "bl6"
+        ],
+        "layers": [
+          {
+            "desc": "2,60 mm · high-strength steel · corrosion protection",
+            "t": "2.60",
+            "type": "-xx"
+          }
+        ],
+        "detail": "2,60 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 7,
+        "name": "Inner frame rail reinforcement No. 2",
+        "ids": [
+          "bl7"
+        ],
+        "layers": [
+          {
+            "desc": "2,60 mm · high-strength steel · corrosion protection",
+            "t": "2.60",
+            "type": "-xx"
+          }
+        ],
+        "detail": "2,60 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 8,
+        "name": "Battery tray reinforcement",
+        "ids": [
+          "bl8"
+        ],
+        "layers": [
+          {
+            "desc": "2,00 mm · corrosion protection",
+            "t": "2.00",
+            "type": "--x"
+          }
+        ],
+        "detail": "2,00 mm · corrosion protection"
+      },
+      {
+        "n": 9,
+        "name": "Side support",
+        "ids": [
+          "bl9"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · corrosion protection",
+            "t": "1.80",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,80 mm · corrosion protection"
+      },
+      {
+        "n": 10,
+        "name": "Suspension mount reinforcement",
+        "ids": [
+          "bl10"
+        ],
+        "layers": [
+          {
+            "desc": "2,00 mm · high-strength steel · corrosion protection",
+            "t": "2.00",
+            "type": "-xx"
+          }
+        ],
+        "detail": "2,00 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 11,
+        "name": "Inner front reinforcement",
+        "ids": [
+          "bl11"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · corrosion protection",
+            "t": "1.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,60 mm · corrosion protection"
+      },
+      {
+        "n": 12,
+        "name": "Inner front rail",
+        "ids": [
+          "bl12"
+        ],
+        "layers": [
+          {
+            "desc": "Front · 1,60 mm · high-strength steel · corrosion protection",
+            "t": "1.60",
+            "type": "-xx"
+          },
+          {
+            "desc": "Rear · 1,60 mm · ultra-high-strength steel",
+            "t": "1.60",
+            "type": "x--"
+          }
+        ],
+        "detail": "Front · 1,60 mm · high-strength steel · corrosion protection / Rear · 1,60 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 13,
+        "name": "Outer front rail",
+        "ids": [
+          "bl13"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · high-strength steel · corrosion protection",
+            "t": "1.60",
+            "type": "-xx"
+          }
+        ],
+        "detail": "1,60 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 14,
+        "name": "Front apron section",
+        "ids": [
+          "bl14"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm · high-strength steel · corrosion protection",
+            "t": "1.00",
+            "type": "-xx"
+          }
+        ],
+        "detail": "1,00 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 15,
+        "name": "Lower strut tower",
+        "ids": [
+          "bl15"
+        ],
+        "layers": [
+          {
+            "desc": "2,60 mm · corrosion protection",
+            "t": "2.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "2,60 mm · corrosion protection"
+      },
+      {
+        "n": 16,
+        "name": "Inner frame reinforcement",
+        "ids": [
+          "bl16"
+        ],
+        "layers": [
+          {
+            "desc": "2,30 mm · corrosion protection",
+            "t": "2.30",
+            "type": "--x"
+          }
+        ],
+        "detail": "2,30 mm · corrosion protection"
+      },
+      {
+        "n": 17,
+        "name": "Suspension support reinforcement",
+        "ids": [
+          "bl17"
+        ],
+        "layers": [
+          {
+            "desc": "2,60 mm · corrosion protection",
+            "t": "2.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "2,60 mm · corrosion protection"
+      },
+      {
+        "n": 18,
+        "name": "Radiator side panel",
+        "ids": [
+          "bl18"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · corrosion protection",
+            "t": "1.20",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,20 mm · corrosion protection"
+      },
+      {
+        "n": 19,
+        "name": "Front fender",
+        "ids": [
+          "fenderL",
+          "fenderR"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · high-strength steel · corrosion protection",
+            "t": "0.65",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,65 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 20,
+        "name": "Apron reinforcement No. 3",
+        "ids": [
+          "bl20"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm · corrosion protection",
+            "t": "1.00",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,00 mm · corrosion protection"
+      },
+      {
+        "n": 21,
+        "name": "Rail reinforcement",
+        "ids": [
+          "bl21"
+        ],
+        "layers": [
+          {
+            "desc": "2,00 mm",
+            "t": "2.00",
+            "type": "---"
+          }
+        ],
+        "detail": "2,00 mm"
+      },
+      {
+        "n": 22,
+        "name": "Rear section of front frame",
+        "ids": [
+          "bl22"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · high-strength steel · corrosion protection",
+            "t": "1.80",
+            "type": "-xx"
+          }
+        ],
+        "detail": "1,80 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 23,
+        "name": "Lower apron reinforcement",
+        "ids": [
+          "bl23"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 24,
+        "name": "Upper apron reinforcement",
+        "ids": [
+          "bl24"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm · corrosion protection",
+            "t": "1.00",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,00 mm · corrosion protection"
+      },
+      {
+        "n": 25,
+        "name": "Upper frame reinforcement",
+        "ids": [
+          "bl25"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · corrosion protection",
+            "t": "1.20",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,20 mm · corrosion protection"
+      },
+      {
+        "n": 26,
+        "name": "Fender mount",
+        "ids": [
+          "bl26"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · corrosion protection",
+            "t": "1.20",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,20 mm · corrosion protection"
+      },
+      {
+        "n": 27,
+        "name": "Floor box section",
+        "ids": [
+          "bl27"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · corrosion protection",
+            "t": "1.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,60 mm · corrosion protection"
+      },
+      {
+        "n": 28,
+        "name": "Rear panel of front frame",
+        "ids": [
+          "bl28"
+        ],
+        "layers": [
+          {
+            "desc": "0,80 mm · high-strength steel · corrosion protection",
+            "t": "0.80",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,80 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 29,
+        "name": "Cowl side reinforcement",
+        "ids": [
+          "bl29"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm · corrosion protection",
+            "t": "1.00",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,00 mm · corrosion protection"
+      },
+      {
+        "n": 30,
+        "name": "Upper pillar reinforcement A",
+        "ids": [
+          "bl30"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · high-strength steel",
+            "t": "1.40",
+            "type": "-x-"
+          }
+        ],
+        "detail": "1,40 mm · high-strength steel"
+      },
+      {
+        "n": 31,
+        "name": "Inner pillar A",
+        "ids": [
+          "bl31"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · ultra-high-strength steel",
+            "t": "1.20",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,20 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 32,
+        "name": "Inner hinge pillar",
+        "ids": [
+          "bl32"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.40",
+            "type": "x-x"
+          }
+        ],
+        "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 33,
+        "name": "Rear roof rail",
+        "ids": [
+          "bl33"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · ultra-high-strength steel",
+            "t": "1.60",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,60 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 34,
+        "name": "Inner sill",
+        "ids": [
+          "bl34"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · ultra-high-strength steel",
+            "t": "1.20",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,20 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 35,
+        "name": "Hinge reinforcement",
+        "ids": [
+          "bl35"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · ultra-high-strength steel",
+            "t": "1.60",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,60 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 36,
+        "name": "Pillar reinforcement A",
+        "ids": [
+          "bl36"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · ultra-high-strength steel",
+            "t": "1.40",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,40 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 37,
+        "name": "Inner pillar B",
+        "ids": [
+          "bl37"
+        ],
+        "layers": [
+          {
+            "desc": "Top · 1,20 mm · high-strength steel",
+            "t": "1.20",
+            "type": "-x-"
+          },
+          {
+            "desc": "Bottom · 1,20 mm · high-strength steel · corrosion protection",
+            "t": "1.20",
+            "type": "-xx"
+          }
+        ],
+        "detail": "Top · 1,20 mm · high-strength steel / Bottom · 1,20 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 38,
+        "name": "Roof rail reinforcement",
+        "ids": [
+          "bl38"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · ultra-high-strength steel",
+            "t": "1.80",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,80 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 39,
+        "name": "Inner pillar reinforcement B",
+        "ids": [
+          "bl39"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · ultra-high-strength steel",
+            "t": "1.80",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,80 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 40,
+        "name": "Pillar reinforcement B",
+        "ids": [
+          "bl40"
+        ],
+        "layers": [
+          {
+            "desc": "Top · 2,00 mm · ultra-high-strength steel",
+            "t": "2.00",
+            "type": "x--"
+          },
+          {
+            "desc": "Bottom · 1,20 mm · ultra-high-strength steel",
+            "t": "1.20",
+            "type": "x--"
+          }
+        ],
+        "detail": "Top · 2,00 mm · ultra-high-strength steel / Bottom · 1,20 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 41,
+        "name": "Sill reinforcement",
+        "ids": [
+          "bl41"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.40",
+            "type": "x-x"
+          }
+        ],
+        "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 42,
+        "name": "Outer side panel",
+        "ids": [
+          "bl42"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 43,
+        "name": "Sealing plate",
+        "ids": [
+          "bl43"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 44,
+        "name": "Inner wheel housing",
+        "ids": [
+          "bl44"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 45,
+        "name": "Inner rear pillar",
+        "ids": [
+          "bl45"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm",
+            "t": "0.65",
+            "type": "---"
+          }
+        ],
+        "detail": "0,65 mm"
+      },
+      {
+        "n": 46,
+        "name": "Upper corner plate",
+        "ids": [
+          "bl46"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm",
+            "t": "1.60",
+            "type": "---"
+          }
+        ],
+        "detail": "1,60 mm"
+      },
+      {
+        "n": 47,
+        "name": "Suspension support reinforcement",
+        "ids": [
+          "bl47"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm",
+            "t": "1.00",
+            "type": "---"
+          }
+        ],
+        "detail": "1,00 mm"
+      },
+      {
+        "n": 48,
+        "name": "Wheel arch gusset",
+        "ids": [
+          "bl48"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · corrosion protection",
+            "t": "1.80",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,80 mm · corrosion protection"
+      },
+      {
+        "n": 49,
+        "name": "Side brace",
+        "ids": [
+          "bl49"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm",
+            "t": "1.00",
+            "type": "---"
+          }
+        ],
+        "detail": "1,00 mm"
+      },
+      {
+        "n": 50,
+        "name": "Pillar reinforcement D",
+        "ids": [
+          "bl50"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm",
+            "t": "0.70",
+            "type": "---"
+          }
+        ],
+        "detail": "0,70 mm"
+      },
+      {
+        "n": 51,
+        "name": "Corner joint",
+        "ids": [
+          "bl51"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm",
+            "t": "0.70",
+            "type": "---"
+          }
+        ],
+        "detail": "0,70 mm"
+      },
+      {
+        "n": 52,
+        "name": "Outer rear pillar",
+        "ids": [
+          "bl52"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 53,
+        "name": "Corner plate",
+        "ids": [
+          "bl53"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · corrosion protection",
+            "t": "0.70",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,70 mm · corrosion protection"
+      },
+      {
+        "n": 54,
+        "name": "Lower rear pillar",
+        "ids": [
+          "bl54"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · corrosion protection",
+            "t": "0.65",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,65 mm · corrosion protection"
+      },
+      {
+        "n": 55,
+        "name": "Front door skin",
+        "ids": [
+          "frontDoorL",
+          "frontDoorR"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · high-strength steel · corrosion protection",
+            "t": "0.70",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,70 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 56,
+        "name": "Rear door skin",
+        "ids": [
+          "rearDoorL",
+          "rearDoorR"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · high-strength steel · corrosion protection",
+            "t": "0.65",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,65 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 57,
+        "name": "Liftgate skin",
+        "ids": [
+          "hatch"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · high-strength steel · corrosion protection",
+            "t": "0.70",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,70 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 58,
+        "name": "Cowl panel",
+        "ids": [
+          "bl58"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · corrosion protection",
+            "t": "0.65",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,65 mm · corrosion protection"
+      },
+      {
+        "n": 59,
+        "name": "Upper firewall beam",
+        "ids": [
+          "bl59"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · corrosion protection",
+            "t": "0.65",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,65 mm · corrosion protection"
+      },
+      {
+        "n": 60,
+        "name": "Side wiper bracket",
+        "ids": [
+          "bl60"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · corrosion protection",
+            "t": "1.40",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,40 mm · corrosion protection"
+      },
+      {
+        "n": 61,
+        "name": "Center wiper bracket",
+        "ids": [
+          "bl61"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · corrosion protection",
+            "t": "1.40",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,40 mm · corrosion protection"
+      },
+      {
+        "n": 62,
+        "name": "Upper firewall panel",
+        "ids": [
+          "bl62"
+        ],
+        "layers": [
+          {
+            "desc": "1,00 mm · corrosion protection",
+            "t": "1.00",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,00 mm · corrosion protection"
+      },
+      {
+        "n": 63,
+        "name": "Lower firewall panel",
+        "ids": [
+          "bl63"
+        ],
+        "layers": [
+          {
+            "desc": "0,80 mm · corrosion protection",
+            "t": "0.80",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,80 mm · corrosion protection"
+      },
+      {
+        "n": 64,
+        "name": "Lower firewall beam",
+        "ids": [
+          "bl64"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.40",
+            "type": "x-x"
+          }
+        ],
+        "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 65,
+        "name": "Front roof crossmember",
+        "ids": [
+          "bl65"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm",
+            "t": "0.65",
+            "type": "---"
+          }
+        ],
+        "detail": "0,65 mm"
+      },
+      {
+        "n": 66,
+        "name": "Roof reinforcement No. 1",
+        "ids": [
+          "bl66"
+        ],
+        "layers": [
+          {
+            "desc": "0,55 mm",
+            "t": "0.55",
+            "type": "---"
+          }
+        ],
+        "detail": "0,55 mm"
+      },
+      {
+        "n": 67,
+        "name": "Roof reinforcement No. 2",
+        "ids": [
+          "bl67"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · ultra-high-strength steel",
+            "t": "1.60",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,60 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 68,
+        "name": "Roof reinforcement No. 3",
+        "ids": [
+          "bl68"
+        ],
+        "layers": [
+          {
+            "desc": "0,55 mm",
+            "t": "0.55",
+            "type": "---"
+          }
+        ],
+        "detail": "0,55 mm"
+      },
+      {
+        "n": 69,
+        "name": "Roof reinforcement No. 4",
+        "ids": [
+          "bl69"
+        ],
+        "layers": [
+          {
+            "desc": "0,55 mm",
+            "t": "0.55",
+            "type": "---"
+          }
+        ],
+        "detail": "0,55 mm"
+      },
+      {
+        "n": 70,
+        "name": "Rear roof crossmember",
+        "ids": [
+          "bl70"
+        ],
+        "layers": [
+          {
+            "desc": "0,75 mm",
+            "t": "0.75",
+            "type": "---"
+          }
+        ],
+        "detail": "0,75 mm"
+      },
+      {
+        "n": 71,
+        "name": "Roof panel",
+        "ids": [
+          "roof"
+        ],
+        "layers": [
+          {
+            "desc": "0,75 mm",
+            "t": "0.75",
+            "type": "---"
+          }
+        ],
+        "detail": "0,75 mm"
+      },
+      {
+        "n": 72,
+        "name": "Floor rail",
+        "ids": [
+          "bl72"
+        ],
+        "layers": [
+          {
+            "desc": "0,90 mm · high-strength steel · corrosion protection",
+            "t": "0.90",
+            "type": "-xx"
+          }
+        ],
+        "detail": "0,90 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 73,
+        "name": "Dash bracket",
+        "ids": [
+          "bl73"
+        ],
+        "layers": [
+          {
+            "desc": "0,70 mm · high-strength steel",
+            "t": "0.70",
+            "type": "-x-"
+          }
+        ],
+        "detail": "0,70 mm · high-strength steel"
+      },
+      {
+        "n": 74,
+        "name": "Crossmember No. 2",
+        "ids": [
+          "bl74"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · ultra-high-strength steel",
+            "t": "1.20",
+            "type": "x--"
+          }
+        ],
+        "detail": "1,20 mm · ultra-high-strength steel"
+      },
+      {
+        "n": 75,
+        "name": "Seat mount",
+        "ids": [
+          "bl75"
+        ],
+        "layers": [
+          {
+            "desc": "1,80 mm · high-strength steel",
+            "t": "1.80",
+            "type": "-x-"
+          }
+        ],
+        "detail": "1,80 mm · high-strength steel"
+      },
+      {
+        "n": 76,
+        "name": "Front floor",
+        "ids": [
+          "bl76"
+        ],
+        "layers": [
+          {
+            "desc": "0,65 mm · corrosion protection",
+            "t": "0.65",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,65 mm · corrosion protection"
+      },
+      {
+        "n": 77,
+        "name": "Rear floor",
+        "ids": [
+          "bl77"
+        ],
+        "layers": [
+          {
+            "desc": "0,75 mm · corrosion protection",
+            "t": "0.75",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,75 mm · corrosion protection"
+      },
+      {
+        "n": 78,
+        "name": "Crossmember No. 3",
+        "ids": [
+          "bl78"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.40",
+            "type": "x-x"
+          }
+        ],
+        "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 79,
+        "name": "Crossmember reinforcement No. 3",
+        "ids": [
+          "bl79"
+        ],
+        "layers": [
+          {
+            "desc": "1,60 mm · corrosion protection",
+            "t": "1.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,60 mm · corrosion protection"
+      },
+      {
+        "n": 80,
+        "name": "Link bracket",
+        "ids": [
+          "bl80"
+        ],
+        "layers": [
+          {
+            "desc": "2,60 mm · high-strength steel · corrosion protection",
+            "t": "2.60",
+            "type": "-xx"
+          }
+        ],
+        "detail": "2,60 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 81,
+        "name": "Crossmember gusset No. 4",
+        "ids": [
+          "bl81"
+        ],
+        "layers": [
+          {
+            "desc": "1,40 mm · corrosion protection",
+            "t": "1.40",
+            "type": "--x"
+          }
+        ],
+        "detail": "1,40 mm · corrosion protection"
+      },
+      {
+        "n": 82,
+        "name": "Front crossmember section No. 3",
+        "ids": [
+          "bl82"
+        ],
+        "layers": [
+          {
+            "desc": "1,20 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.20",
+            "type": "x-x"
+          }
+        ],
+        "detail": "1,20 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 83,
+        "name": "Rear rail",
+        "ids": [
+          "bl83"
+        ],
+        "layers": [
+          {
+            "desc": "Front · 2,00 mm · ultra-high-strength steel · corrosion protection",
+            "t": "2.00",
+            "type": "x-x"
+          },
+          {
+            "desc": "Center · 2,60 mm · ultra-high-strength steel · corrosion protection",
+            "t": "2.60",
+            "type": "x-x"
+          },
+          {
+            "desc": "Rear · 1,80 mm · ultra-high-strength steel · corrosion protection",
+            "t": "1.80",
+            "type": "x-x"
+          }
+        ],
+        "detail": "Front · 2,00 mm · ultra-high-strength steel · corrosion protection / Center · 2,60 mm · ultra-high-strength steel · corrosion protection / Rear · 1,80 mm · ultra-high-strength steel · corrosion protection"
+      },
+      {
+        "n": 84,
+        "name": "Tie-down reinforcement",
+        "ids": [
+          "bl84"
+        ],
+        "layers": [
+          {
+            "desc": "Inner. · 2,60 mm · corrosion protection",
+            "t": "2.60",
+            "type": "--x"
+          },
+          {
+            "desc": "Outer. · 3,20 mm · high-strength steel · corrosion protection",
+            "t": "3.20",
+            "type": "-xx"
+          }
+        ],
+        "detail": "Inner. · 2,60 mm · corrosion protection / Outer. · 3,20 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 85,
+        "name": "Rear rail gusset",
+        "ids": [
+          "bl85"
+        ],
+        "layers": [
+          {
+            "desc": "2,00 mm · high-strength steel · corrosion protection",
+            "t": "2.00",
+            "type": "-xx"
+          }
+        ],
+        "detail": "2,00 mm · high-strength steel · corrosion protection"
+      },
+      {
+        "n": 86,
+        "name": "Rear panel",
+        "ids": [
+          "bl86"
+        ],
+        "layers": [
+          {
+            "desc": "0,60 mm · corrosion protection",
+            "t": "0.60",
+            "type": "--x"
+          }
+        ],
+        "detail": "0,60 mm · corrosion protection"
+      }
+    ],
+    "fit": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "look": [
+      0.91,
+      0.63,
+      1
+    ],
+    "info": "Europe · 5HB. Select a table row, to locate the part.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "body": true
+  },
+  {
+    "title": "Underbody · points A–L",
+    "ref": 4583,
+    "fig": "am3uub00000048",
+    "rows": [
+      {
+        "n": "A–A′",
+        "name": "Bumper support",
+        "value": 974,
+        "pts": [
+          [
+            -4.87,
+            4.48,
+            7.11
+          ],
+          [
+            4.87,
+            4.48,
+            7.11
+          ]
+        ],
+        "detail": "Height 723 mm from datum · origin"
+      },
+      {
+        "n": "B–B′",
+        "name": "Frame rail · Ø16",
+        "value": 958,
+        "pts": [
+          [
+            -4.79,
+            4.32,
+            4.07
+          ],
+          [
+            4.79,
+            4.32,
+            4.07
+          ]
+        ],
+        "detail": "Height 707 mm from datum · pitch from A – 304 mm"
+      },
+      {
+        "n": "C–C′",
+        "name": "Front subframe · Ø18",
+        "value": 945,
+        "pts": [
+          [
+            -4.725,
+            4.09,
+            -0.6699999999999999
+          ],
+          [
+            4.725,
+            4.09,
+            -0.6699999999999999
+          ]
+        ],
+        "detail": "Height 684 mm from datum · pitch from B – 474 mm"
+      },
+      {
+        "n": "D–D′",
+        "name": "Front subframe · Ø22",
+        "value": 722,
+        "pts": [
+          [
+            -3.61,
+            2.13,
+            -4.319999999999999
+          ],
+          [
+            3.61,
+            2.13,
+            -4.319999999999999
+          ]
+        ],
+        "detail": "Height 488 mm from datum · pitch from C – 365 mm"
+      },
+      {
+        "n": "E–E′",
+        "name": "Floor box section · Ø12",
+        "value": 930,
+        "pts": [
+          [
+            -4.65,
+            1.79,
+            -6.1499999999999995
+          ],
+          [
+            4.65,
+            1.79,
+            -6.1499999999999995
+          ]
+        ],
+        "detail": "Height 454 mm from datum · pitch from D – 183 mm"
+      },
+      {
+        "n": "F–F′",
+        "name": "Floor beam · Ø16",
+        "value": 430,
+        "pts": [
+          [
+            -2.15,
+            2,
+            -8.169999999999998
+          ],
+          [
+            2.15,
+            2,
+            -8.169999999999998
+          ]
+        ],
+        "detail": "Height 475 mm from datum · pitch from E – 202 mm"
+      },
+      {
+        "n": "G–G′",
+        "name": "Floor beam · Ø7",
+        "value": 377,
+        "pts": [
+          [
+            -1.885,
+            1.7,
+            -11.420000000000002
+          ],
+          [
+            1.885,
+            1.7,
+            -11.420000000000002
+          ]
+        ],
+        "detail": "Height 445 mm from datum · pitch from F – 325 mm"
+      },
+      {
+        "n": "H–H′",
+        "name": "Floor beam · Ø7",
+        "value": 288,
+        "pts": [
+          [
+            -1.44,
+            1.72,
+            -16.650000000000002
+          ],
+          [
+            1.44,
+            1.72,
+            -16.650000000000002
+          ]
+        ],
+        "detail": "Height 447 mm from datum · pitch from G – 523 mm"
+      },
+      {
+        "n": "I–I′",
+        "name": "Rear rail · Ø16",
+        "value": 960,
+        "pts": [
+          [
+            -4.8,
+            2.53,
+            -21.87
+          ],
+          [
+            4.8,
+            2.53,
+            -21.87
+          ]
+        ],
+        "detail": "Height 528 mm from datum · pitch from H – 522 mm"
+      },
+      {
+        "n": "J–J′",
+        "name": "Rear subframe · Ø20",
+        "value": 988,
+        "pts": [
+          [
+            -4.94,
+            3.72,
+            -24.980000000000004
+          ],
+          [
+            4.94,
+            3.72,
+            -24.980000000000004
+          ]
+        ],
+        "detail": "Height 647 mm from datum · pitch from I – 311 mm"
+      },
+      {
+        "n": "K–K′",
+        "name": "Rear rail · Ø17",
+        "value": 988,
+        "pts": [
+          [
+            -4.94,
+            3.94,
+            -27.689999999999998
+          ],
+          [
+            4.94,
+            3.94,
+            -27.689999999999998
+          ]
+        ],
+        "detail": "Height 669 mm from datum · pitch from J – 271 mm"
+      },
+      {
+        "n": "L–L′",
+        "name": "Rear rail · slot 16 × 20",
+        "value": 960,
+        "pts": [
+          [
+            -4.8,
+            3.92,
+            -31.33
+          ],
+          [
+            4.8,
+            3.92,
+            -31.33
+          ]
+        ],
+        "detail": "Height 667 mm from datum · pitch from K – 364 mm"
+      }
+    ],
+    "fit": [
+      "bl2",
+      "bl13",
+      "bl41",
+      "bl72",
+      "bl83",
+      "bl86"
+    ],
+    "look": [
+      0.001,
+      -1,
+      0.027
+    ],
+    "info": "Underbody projection. Width, height and pitch from the diagram.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Front and windshield opening",
+    "ref": 4586,
+    "fig": "am3uub00000050",
+    "rows": [
+      {
+        "n": "A–A′",
+        "name": "Roof panel joints",
+        "value": 1124,
+        "pts": [
+          [
+            -5.62,
+            13.36,
+            -11.040053475680956
+          ],
+          [
+            5.62,
+            13.36,
+            -11.040053475680956
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "B–B′",
+        "name": "A-pillar projections",
+        "value": 1418,
+        "pts": [
+          [
+            -7.09,
+            8.91,
+            -5.43
+          ],
+          [
+            7.09,
+            8.91,
+            -5.43
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "A–B",
+        "name": "Along the A-pillar",
+        "value": 731,
+        "pts": [
+          [
+            -5.62,
+            13.36,
+            -11.040053475680956
+          ],
+          [
+            -7.09,
+            8.91,
+            -5.43
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "B–A′",
+        "name": "Windshield opening diagonal",
+        "value": 1459,
+        "pts": [
+          [
+            -7.09,
+            8.91,
+            -5.43
+          ],
+          [
+            5.62,
+            13.36,
+            -11.040053475680956
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "C–C′",
+        "name": "Hood hinges · Ø10",
+        "value": 1502,
+        "pts": [
+          [
+            -7.51,
+            8.211,
+            -4.938
+          ],
+          [
+            7.51,
+            8.211,
+            -4.938
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl2",
+      "bl12",
+      "bl13",
+      "bl24",
+      "bl31",
+      "bl65",
+      "bl32",
+      "strutTower",
+      "firewall",
+      "frontBeam"
+    ],
+    "look": [
+      0.2,
+      0.707,
+      1
+    ],
+    "info": "Straight-line measurements. Labels refer to this diagram only.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Body side · 5HB",
+    "ref": 4588,
+    "fig": "am3zzb00000074",
+    "rows": [
+      {
+        "n": "C–F",
+        "name": "Fender → front sill mark",
+        "value": 630,
+        "pts": [
+          [
+            7.6069,
+            8.1392,
+            -4.3743
+          ],
+          [
+            7.7508,
+            2.898,
+            -7.8671
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–G",
+        "name": "Front door opening",
+        "value": 1279,
+        "pts": [
+          [
+            7.7508,
+            2.898,
+            -7.8671
+          ],
+          [
+            6.0773,
+            13.8339,
+            -14.2849
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "J–L",
+        "name": "Rear door opening",
+        "value": 1002,
+        "pts": [
+          [
+            6.2243,
+            12.8946,
+            -15.8001
+          ],
+          [
+            7.7195,
+            3.2548,
+            -18.0892
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "G–E",
+        "name": "Roof → lower hinge",
+        "value": 1513,
+        "pts": [
+          [
+            6.0773,
+            13.8339,
+            -14.2849
+          ],
+          [
+            7.7856,
+            3.1761,
+            -3.6826
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–I",
+        "name": "Sill → rear door hinge",
+        "value": 712,
+        "pts": [
+          [
+            7.7508,
+            2.898,
+            -7.8671
+          ],
+          [
+            7.6884,
+            4.8742,
+            -14.707
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "I–L",
+        "name": "Hinge → rear sill mark",
+        "value": 375,
+        "pts": [
+          [
+            7.6884,
+            4.8742,
+            -14.707
+          ],
+          [
+            7.7195,
+            3.2548,
+            -18.0892
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "L–K",
+        "name": "Sill → striker",
+        "value": 723,
+        "pts": [
+          [
+            7.7195,
+            3.2548,
+            -18.0892
+          ],
+          [
+            7.5796,
+            8.6012,
+            -22.9543
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "J–N",
+        "name": "Strut → bumper mount",
+        "value": 1388,
+        "pts": [
+          [
+            6.2243,
+            12.8946,
+            -15.8001
+          ],
+          [
+            7.1476,
+            8.253,
+            -28.8484
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "H–N",
+        "name": "Hinge → bumper mount",
+        "value": 1403,
+        "pts": [
+          [
+            7.7597,
+            8.21,
+            -14.8318
+          ],
+          [
+            7.1476,
+            8.253,
+            -28.8484
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–H",
+        "name": "Upper door hinges",
+        "value": 1129,
+        "pts": [
+          [
+            7.6467,
+            6.6782,
+            -3.6468
+          ],
+          [
+            7.7597,
+            8.21,
+            -14.8318
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "look": [
+      1,
+      0.059,
+      0.008
+    ],
+    "info": "Hatchback door openings. Approximate points on the model.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Rear opening · 5HB",
+    "ref": 4592,
+    "fig": "am3uub00000024",
+    "rows": [
+      {
+        "n": "A–A′",
+        "name": "Hatch hinges · Ø14",
+        "value": 700,
+        "pts": [
+          [
+            -3.5,
+            13.14,
+            -30.19
+          ],
+          [
+            3.5,
+            13.14,
+            -30.19
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "B–B′",
+        "name": "Gas strut mounts · Ø10",
+        "value": 1119,
+        "pts": [
+          [
+            -5.595,
+            12.02,
+            -31.51
+          ],
+          [
+            5.595,
+            12.02,
+            -31.51
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "C–C′",
+        "name": "Rear quarter joints",
+        "value": 1268,
+        "pts": [
+          [
+            -6.34,
+            8.21,
+            -32.896
+          ],
+          [
+            6.34,
+            8.21,
+            -32.896
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–D′",
+        "name": "Body datum holes",
+        "value": 1191,
+        "pts": [
+          [
+            -5.955,
+            7.29,
+            -33.12
+          ],
+          [
+            5.955,
+            7.29,
+            -33.12
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "E–E′",
+        "name": "Corner plates · Ø7",
+        "value": 1450,
+        "pts": [
+          [
+            -7.25,
+            8.16,
+            -32.89
+          ],
+          [
+            7.25,
+            8.16,
+            -32.89
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "G–G′",
+        "name": "Rear panel trim",
+        "value": 694,
+        "pts": [
+          [
+            -3.47,
+            4.08,
+            -32.796
+          ],
+          [
+            3.47,
+            4.08,
+            -32.796
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "I–I′",
+        "name": "Bumper mounts · M6",
+        "value": 570,
+        "pts": [
+          [
+            -2.85,
+            3.95,
+            -33.627
+          ],
+          [
+            2.85,
+            3.95,
+            -33.627
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "J–J′",
+        "name": "Rear panel holes",
+        "value": 1190,
+        "pts": [
+          [
+            -5.95,
+            4.37,
+            -33.51
+          ],
+          [
+            5.95,
+            4.37,
+            -33.51
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "K–K′",
+        "name": "Impact beam · M8",
+        "value": 1075,
+        "pts": [
+          [
+            -5.375,
+            3.928,
+            -33.72
+          ],
+          [
+            5.375,
+            3.928,
+            -33.72
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl44",
+      "bl45",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl70",
+      "bl83",
+      "bl86",
+      "rearBody",
+      "spare"
+    ],
+    "look": [
+      0.04,
+      0.25,
+      -1
+    ],
+    "info": "Straight lines between point pairs.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Cabin · front section",
+    "ref": 4589,
+    "fig": "am3uub00000058",
+    "rows": [
+      {
+        "n": "F–A",
+        "name": "Upper trim hole A",
+        "value": 1081,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            6.063445908159739,
+            13.225489372336602,
+            -10.793259395613275
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–B",
+        "name": "Lower trim hole A",
+        "value": 1099,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            6.691616474350706,
+            13.348343039259824,
+            -8.049903534652145
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–C",
+        "name": "Inner pillar A",
+        "value": 1165,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            7.797890027655734,
+            13.28563041569066,
+            -5.644737777063781
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–G",
+        "name": "Belt anchor",
+        "value": 1168,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            6.702897524679114,
+            12.938967469338046,
+            -14.606344663383492
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–H",
+        "name": "Pillar datum hole B",
+        "value": 935,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            7.841326097281195,
+            9.610621199149973,
+            -15.11915618860336
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "F–I",
+        "name": "Belt reel",
+        "value": 747,
+        "pts": [
+          [
+            5.587,
+            2.507,
+            -9.473
+          ],
+          [
+            8.049385314932737,
+            3.510082116021679,
+            -16.45378683454244
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl31",
+      "bl32",
+      "bl37",
+      "bl74"
+    ],
+    "look": [
+      1,
+      0.24,
+      0.19
+    ],
+    "info": "Straight-line measurements. 3D shows the measurement area, values from the original drawing.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Cabin · center section",
+    "ref": 4590,
+    "fig": "am3uub00000062",
+    "rows": [
+      {
+        "n": "D–A",
+        "name": "Belt anchor",
+        "value": 1047,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            6.540913359875074,
+            11.752566022958344,
+            -14.599846214406542
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–B",
+        "name": "Inner pillar B",
+        "value": 889,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            7.433068820482177,
+            8.333563617188931,
+            -14.135819189485492
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–C",
+        "name": "Belt reel",
+        "value": 841,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            7.372260371700007,
+            3.104604336159932,
+            -13.553081245733853
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–E",
+        "name": "Upper trim mount C",
+        "value": 1080,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            6.242917710276046,
+            14.251839298265073,
+            -25.044609454068876
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "D–F",
+        "name": "Pillar trim mount C",
+        "value": 1028,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            7.052863144709978,
+            12.93655603981517,
+            -26.426323986193466
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl37",
+      "bl45",
+      "bl78"
+    ],
+    "look": [
+      1,
+      0.24,
+      0.19
+    ],
+    "info": "Straight-line measurements. 3D shows the measurement area, values from the original drawing.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  },
+  {
+    "title": "Cargo area · 5HB",
+    "ref": 4591,
+    "fig": "am3uub00000022",
+    "rows": [
+      {
+        "n": "A–B",
+        "name": "Pillar trim mount C",
+        "value": 1186,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            6.604132313468818,
+            14.775451223503188,
+            -26.4923164900718
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "A–C",
+        "name": "Pillar trim mount C",
+        "value": 1281,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            7.323260408454963,
+            14.177028053549563,
+            -29.148150423835887
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "A–E",
+        "name": "Trunk trim slot",
+        "value": 1373,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            6.651435420361819,
+            9.398009659723364,
+            -34.144067528347804
+          ]
+        ],
+        "detail": ""
+      },
+      {
+        "n": "A–F",
+        "name": "Liftgate striker",
+        "value": 1389,
+        "pts": [
+          [
+            5.068,
+            4.09,
+            -21.581
+          ],
+          [
+            0.030848352380157706,
+            4.832575020810285,
+            -34.50414921438847
+          ]
+        ],
+        "detail": ""
+      }
+    ],
+    "fit": [
+      "bl44",
+      "bl45",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl70",
+      "bl83",
+      "bl86",
+      "rearBody",
+      "spare"
+    ],
+    "look": [
+      1,
+      0.24,
+      0.19
+    ],
+    "info": "Straight-line measurements. 3D shows the measurement area, values from the original drawing.",
+    "ids": [
+      "bl2",
+      "bl3",
+      "bl4",
+      "bl5",
+      "bl6",
+      "bl7",
+      "bl8",
+      "bl9",
+      "bl10",
+      "bl11",
+      "bl12",
+      "bl13",
+      "bl14",
+      "bl15",
+      "bl16",
+      "bl17",
+      "bl18",
+      "bl20",
+      "bl21",
+      "bl22",
+      "bl23",
+      "bl24",
+      "bl25",
+      "bl26",
+      "bl27",
+      "bl28",
+      "bl29",
+      "bl30",
+      "bl31",
+      "bl32",
+      "bl33",
+      "bl34",
+      "bl35",
+      "bl36",
+      "bl37",
+      "bl38",
+      "bl39",
+      "bl40",
+      "bl41",
+      "bl42",
+      "bl43",
+      "bl44",
+      "bl45",
+      "bl46",
+      "bl47",
+      "bl48",
+      "bl49",
+      "bl50",
+      "bl51",
+      "bl52",
+      "bl53",
+      "bl54",
+      "bl58",
+      "bl59",
+      "bl60",
+      "bl61",
+      "bl62",
+      "bl63",
+      "bl64",
+      "bl65",
+      "bl66",
+      "bl67",
+      "bl68",
+      "bl69",
+      "bl70",
+      "bl72",
+      "bl73",
+      "bl74",
+      "bl75",
+      "bl76",
+      "bl77",
+      "bl78",
+      "bl79",
+      "bl80",
+      "bl81",
+      "bl82",
+      "bl83",
+      "bl84",
+      "bl85",
+      "bl86",
+      "frontBeam",
+      "bulk",
+      "strutTower",
+      "aprons",
+      "tieFront",
+      "upperTie",
+      "rearBody",
+      "spare",
+      "panRails",
+      "cargo",
+      "pan",
+      "firewall"
+    ],
+    "dim": true
+  }
+]

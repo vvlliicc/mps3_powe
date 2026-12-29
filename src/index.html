@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPS UA Garage · Mazda 3 BL</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="bl/atlas.css">
+</head><body data-mode="home">
+<div id="bar"><button id="brand"></button><div id="sections" role="navigation" aria-label="Sections"><button data-section="jobs">Jobs</button><button data-section="car">BL model</button><button data-section="wiring">Wiring</button><button data-section="cars">Garage</button></div>
+<button id="release" aria-haspopup="dialog" title="What's new">Updates</button>
+<button id="join">Manual</button>
+<label id="find"><input id="search" type="search" placeholder="Part, job or pin" aria-label="Part, job or pin" autocomplete="off"><kbd>/</kbd></label></div>
+<div id="side" hidden><header><button id="up" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg><span id="upText"></span></button><h1 id="title"></h1><p id="sub"><span id="stage"></span><span id="count" aria-live="polite"></span></p><i id="far"></i></header>
+<section id="sheet" aria-label="Jobs and steps"></section></div>
+<dialog id="updates" aria-labelledby="updateTitle"><header><h2 id="updateTitle">What's new</h2><button id="closeUpdates" aria-label="Close updates">×</button></header>
+<p id="versionState" role="status"></p><div id="updateTools"><button id="reloadGarage" hidden>Reload garage</button><button id="checkRelease">Check for updates</button></div>
+<div id="releaseLog"></div></dialog>
+<main id="view"><canvas id="gl" aria-label="3D-model. Drag to rotate. Select a part to inspect it."></canvas>
+<div id="groundLabels" aria-label="Ground points"></div>
+<svg id="leader" aria-hidden="true"><line id="l1"/><line id="l2"/><circle id="dot" r="5"/></svg><b id="tag"></b><span id="tip" hidden></span>
+<section id="resume" aria-label="Under way" hidden></section>
+<div id="named" hidden><b></b><button id="hideNamed">Hide</button><button id="more">Details</button><button id="unname" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
+<div id="quick"><button id="blBody">BL body</button><button id="blEngine">Diagrams</button><button id="throttleMode">Throttle</button><button id="turboMode">Turbo</button></div>
+<div id="baySwitch" aria-label="Engine bay setup">
+ <button id="bayFactory" aria-pressed="true">Factory</button><button id="bayCustom" aria-pressed="false">My setup</button>
+ <button id="bayPage" aria-haspopup="dialog">Figure 8-20</button><button id="bayFitment" aria-haspopup="dialog">Assembly</button>
+</div>
+<dialog id="baySheet" aria-labelledby="bayTitle">
+ <header><div><small>MAZDA3  ·  2013  /  MZR 2.3 DISI TURBO</small><h2 id="bayTitle">Engine bay</h2></div><button id="closeBay" aria-label="Close figure">×</button></header>
+ <nav id="bayTabs" aria-label="Figures Mazda"></nav><div id="figureBay"><img id="manualBay" alt="Engine bay diagram MZR 2.3 DISI Turbo, Mazda USA, page 8-20" width="1304" height="552"></div>
+ <p id="bayHint"></p>
+ <div id="listBay"></div><footer><a id="linkBay" target="_blank" rel="noopener">Mazda USA · Owner’s Manual · 8-20 ↗</a><button id="toBayIndex">All labels in 3D</button></footer>
+</dialog>
+<div id="induct" hidden><b id="inductName"></b><span id="inductDesc"></span><div><button id="wetPart">Coolant hoses</button><button id="dist"></button><button id="inductExit">Whole car</button></div></div>
+<div id="disconnected" hidden>Intercooler removed. Both open hoses connect to the TMIC. <button id="refit">Refit TMIC</button></div>
+<div id="mechanics" hidden>
+ <nav id="mechTabs"></nav>
+ <div id="machineInfo"><strong id="mechTitle"></strong><span id="mechText"></span></div>
+ <div id="mechNav"><div id="motion"><button id="playMotor">Run</button><input type="range" min="0" max="360" value="0" id="angleMotor" aria-label="Crankshaft angle"><output id="mechAngle">0°</output></div>
+ <button id="mechReturn">Engine</button></div>
+</div>
+<div id="coolView" hidden>
+ <nav aria-label="System connections" id="coolTabs"></nav>
+ <div id="coolKey"><strong id="coolName"></strong><div id="coolLines"></div><small id="coolNote"></small></div>
+ <div id="coolNav"><button id="normalHoses">Original colors</button><button id="coolReset">Reset view</button><button id="backToBay">Engine bay</button></div>
+</div>
+<div id="studyCredit"><b>BL 2010 · BaysonR</b><span>Comparison body · <a href="https://www.thingiverse.com/thing:4806492" target="_blank" rel="noopener">fedotbegimot</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></div>
+<div id="enginePins"><button id="throttlePin">Throttle</button><button id="turboPin">Turbo</button></div>
+<div id="markers"  hidden></div>
+<div id="familyName"></div><div id="presets"><button id="modelHome" data-preset="car" hidden>Whole car</button><button data-preset="bay">Engine bay</button><button data-preset="mechanism" id="mechGo">Engine internals</button><button id="bayAngle" hidden>Top view</button><button data-preset="cooling" id="seeWater">Hoses & cables</button><button id="casing" hidden>Remove cover</button><button id="intercooler" hidden>Remove TMIC</button><button data-preset="chassis">Frame</button><button data-preset="motor">Engine only</button><button data-preset="under">Underbody</button><button id="numbers">Labels</button><button data-preset="study">BL 2010</button></div>
+<div id="tools"><button id="body" title="B" hidden>Hide body</button><button id="hood" title="O" hidden>Open hood</button><button id="reset" title="R" hidden>View</button><span id="peel" hidden><button id="undo" title="U">Back</button><button id="showAll" title="A">All</button></span></div>
+<button id="keys" aria-expanded="false" aria-controls="keyList">Keys</button>
+<dl id="keyList" hidden></dl>
+<p id="load">Loading Mazda</p></main>
+<section id="detail" aria-label="Part details" hidden></section>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="lib/three.core.min.js">
+<link rel="modulepreload" href="js/car.js">
+<link rel="modulepreload" href="js/viewer.js">
+<link rel="modulepreload" href="js/scene.js">
+<link rel="modulepreload" href="js/join.js">
+<link rel="modulepreload" href="js/coarse.js">
+<link rel="modulepreload" href="js/fade.js">
+<link rel="modulepreload" href="js/places.js">
+<link rel="modulepreload" href="lib/OrbitControls.js">
+<link rel="modulepreload" href="lib/GLTFLoader.js">
+<link rel="modulepreload" href="lib/BufferGeometryUtils.js">
+<link rel="modulepreload" href="lib/meshopt_decoder.module.js">
+<link rel="modulepreload" href="lib/three-mesh-bvh.module.js">
+<script type="module" src="js/app.js"></script>
+</body></html>

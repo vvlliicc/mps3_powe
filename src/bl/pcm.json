@@ -1,0 +1,1359 @@
+{
+  "source": "https://workshop-manuals.com/mazda/3_bl_2011_2013/engine_performance/engine_control_systems/engine_control_system_mzr_2_3_disi_turbo/pcm_inspection/without_using_the_m_mds/pcm_terminal_voltage_table_reference/",
+  "nodes": [
+    {
+      "id": "starter",
+      "title": "Starter relay",
+      "category": "Power",
+      "pos": [
+        335,
+        500,
+        790
+      ],
+      "pins": [
+        "1B"
+      ],
+      "search": "Starter relay"
+    },
+    {
+      "id": "clutch",
+      "title": "Clutch switch (CPP)",
+      "category": "Cabin",
+      "pos": [
+        875,
+        440,
+        450
+      ],
+      "pins": [
+        "1D"
+      ],
+      "search": "CPP switch"
+    },
+    {
+      "id": "pumpRelay",
+      "title": "Fuel pump relay",
+      "category": "Power",
+      "pos": [
+        360,
+        555,
+        780
+      ],
+      "pins": [
+        "1H"
+      ],
+      "search": "Fuel pump relay"
+    },
+    {
+      "id": "ac",
+      "title": "A/C relay",
+      "category": "Power",
+      "pos": [
+        360,
+        475,
+        780
+      ],
+      "pins": [
+        "1I"
+      ],
+      "search": "A/C relay"
+    },
+    {
+      "id": "maf",
+      "title": "MAF / IAT",
+      "category": "Sensors",
+      "pos": [
+        -170,
+        272,
+        670
+      ],
+      "pins": [
+        "1M",
+        "1P",
+        "1AK",
+        "1AR"
+      ],
+      "search": "MAF/IAT sensor"
+    },
+    {
+      "id": "tank",
+      "title": "Fuel tank pressure sensor",
+      "category": "Fuel",
+      "pos": [
+        2200,
+        80,
+        425
+      ],
+      "pins": [
+        "1N",
+        "1AG",
+        "1AR"
+      ],
+      "search": "Fuel tank pressure sensor"
+    },
+    {
+      "id": "app",
+      "title": "Accelerator pedal APP",
+      "category": "Cabin",
+      "pos": [
+        820,
+        285,
+        455
+      ],
+      "pins": [
+        "1Q",
+        "1U",
+        "1Y",
+        "1AC",
+        "1AV"
+      ],
+      "search": "APP sensor"
+    },
+    {
+      "id": "neutral",
+      "title": "Neutral switch",
+      "category": "Gearbox",
+      "pos": [
+        160,
+        520,
+        620
+      ],
+      "pins": [
+        "1S"
+      ],
+      "search": "Neutral switch"
+    },
+    {
+      "id": "cruise",
+      "title": "Cruise buttons",
+      "category": "Cabin",
+      "pos": [
+        955,
+        380,
+        1070
+      ],
+      "pins": [
+        "1W",
+        "1AQ"
+      ],
+      "search": "Cruise control switch"
+    },
+    {
+      "id": "pumpSpeed",
+      "title": "Fuel pump speed relay",
+      "category": "Power",
+      "pos": [
+        410,
+        525,
+        790
+      ],
+      "pins": [
+        "1AA"
+      ],
+      "search": "Fuel pump speed control relay"
+    },
+    {
+      "id": "brake",
+      "title": "Brake switch",
+      "category": "Cabin",
+      "pos": [
+        845,
+        400,
+        495
+      ],
+      "pins": [
+        "1AB"
+      ],
+      "search": "Brake switch"
+    },
+    {
+      "id": "fan",
+      "title": "Fan controller",
+      "category": "Cooling",
+      "pos": [
+        -525,
+        210,
+        630
+      ],
+      "pins": [
+        "1AE"
+      ],
+      "search": "Fan control module"
+    },
+    {
+      "id": "can",
+      "title": "CAN · connected modules",
+      "category": "CAN",
+      "pos": [
+        765,
+        120,
+        760
+      ],
+      "pins": [
+        "1AI",
+        "1AM"
+      ],
+      "search": "CAN system related modules"
+    },
+    {
+      "id": "cv",
+      "title": "EVAP · vent solenoid",
+      "category": "Fuel",
+      "pos": [
+        2350,
+        -280,
+        430
+      ],
+      "pins": [
+        "1AS"
+      ],
+      "search": "CV solenoid valve"
+    },
+    {
+      "id": "mainRelay",
+      "title": "Main relay",
+      "category": "Power",
+      "pos": [
+        310,
+        535,
+        790
+      ],
+      "pins": [
+        "1AT",
+        "1BE",
+        "1BF",
+        "2E"
+      ],
+      "search": "Main relay"
+    },
+    {
+      "id": "alternator",
+      "title": "Alternator",
+      "category": "Power",
+      "pos": [
+        190,
+        -448,
+        495
+      ],
+      "pins": [
+        "1AW",
+        "1AX"
+      ],
+      "search": "Generator (terminal D)"
+    },
+    {
+      "id": "ignition",
+      "title": "Ignition switch / ignition relay",
+      "category": "Cabin",
+      "pos": [
+        780,
+        430,
+        910
+      ],
+      "pins": [
+        "1AY"
+      ],
+      "search": "Ignition switch (1) , Ignition relay No.1 (2)"
+    },
+    {
+      "id": "ground",
+      "title": "Body ground / engine",
+      "category": "Ground",
+      "pos": [
+        390,
+        612,
+        460
+      ],
+      "pins": [
+        "1AZ",
+        "1BB",
+        "1BD",
+        "1BG",
+        "1BH",
+        "2H"
+      ],
+      "search": "Ground"
+    },
+    {
+      "id": "battery",
+      "title": "Battery +",
+      "category": "Power",
+      "pos": [
+        -20,
+        520,
+        790
+      ],
+      "pins": [
+        "1BA"
+      ],
+      "search": "Battery (positive terminal)"
+    },
+    {
+      "id": "throttle",
+      "title": "Throttle · motor and TP",
+      "category": "Intake",
+      "pos": [
+        -390,
+        50,
+        660
+      ],
+      "pins": [
+        "2A",
+        "2B",
+        "2X",
+        "2AJ",
+        "2AK",
+        "2AL",
+        "2AO"
+      ],
+      "search": "Throttle body (throttle valve actuator)"
+    },
+    {
+      "id": "af",
+      "title": "Sensor A/F (upstream of catalyst)",
+      "category": "Exhaust",
+      "pos": [
+        445,
+        -200,
+        552
+      ],
+      "pins": [
+        "2C",
+        "2M",
+        "2X",
+        "2Y",
+        "2Z",
+        "2AC",
+        "2AD"
+      ],
+      "search": "A/F sensor heater"
+    },
+    {
+      "id": "o2",
+      "title": "HO2S · oxygen sensor",
+      "category": "Exhaust",
+      "pos": [
+        720,
+        -140,
+        300
+      ],
+      "pins": [
+        "2D",
+        "2I",
+        "2Q"
+      ],
+      "search": "HO2S heater"
+    },
+    {
+      "id": "hpfp",
+      "title": "HPFP · Spill valve",
+      "category": "Fuel",
+      "pos": [
+        70,
+        72,
+        795
+      ],
+      "pins": [
+        "2F",
+        "2G"
+      ],
+      "search": "High pressure fuel pump (Spill valve control solenoid valve)"
+    },
+    {
+      "id": "rail",
+      "title": "Rail pressure sensor",
+      "category": "Fuel",
+      "pos": [
+        -115,
+        32,
+        690
+      ],
+      "pins": [
+        "2K",
+        "2P",
+        "2R"
+      ],
+      "search": "Fuel pressure sensor"
+    },
+    {
+      "id": "map",
+      "title": "MAP / BAT",
+      "category": "Sensors",
+      "pos": [
+        -245,
+        -25,
+        690
+      ],
+      "pins": [
+        "2N",
+        "2AG",
+        "2AU",
+        "2AV"
+      ],
+      "search": "MAP/boost air temperature sensor"
+    },
+    {
+      "id": "ocv",
+      "title": "OCV · valve timing",
+      "category": "Engine",
+      "pos": [
+        78,
+        -425,
+        728
+      ],
+      "pins": [
+        "2O",
+        "2AF"
+      ],
+      "search": "OCV"
+    },
+    {
+      "id": "cmp",
+      "title": "CMP · camshaft sensor",
+      "category": "Sensors",
+      "pos": [
+        115,
+        38,
+        745
+      ],
+      "pins": [
+        "2S",
+        "2X"
+      ],
+      "search": "CMP sensor"
+    },
+    {
+      "id": "knock",
+      "title": "KS · knock sensor",
+      "category": "Sensors",
+      "pos": [
+        180,
+        -210,
+        570
+      ],
+      "pins": [
+        "2U",
+        "2V",
+        "2X"
+      ],
+      "search": "KS"
+    },
+    {
+      "id": "ckp",
+      "title": "CKP · crankshaft sensor",
+      "category": "Sensors",
+      "pos": [
+        125,
+        -415,
+        390
+      ],
+      "pins": [
+        "2W",
+        "2X"
+      ],
+      "search": "CKP sensor"
+    },
+    {
+      "id": "wastegate",
+      "title": "Control solenoid",
+      "category": "Intake",
+      "pos": [
+        360,
+        -320,
+        740
+      ],
+      "pins": [
+        "2AA"
+      ],
+      "search": "Wastegate control solenoid valve"
+    },
+    {
+      "id": "purge",
+      "title": "EVAP · canister purge",
+      "category": "Fuel",
+      "pos": [
+        -240,
+        315,
+        665
+      ],
+      "pins": [
+        "2AB"
+      ],
+      "search": "Purge solenoid valve"
+    },
+    {
+      "id": "swirlSwitch",
+      "title": "Swirl position sensor",
+      "category": "Intake",
+      "pos": [
+        -290,
+        -340,
+        670
+      ],
+      "pins": [
+        "2AE"
+      ],
+      "search": "Variable swirl shutter valve switch"
+    },
+    {
+      "id": "ect1",
+      "title": "ECT 1 · coolant temperature",
+      "category": "Cooling",
+      "pos": [
+        -65,
+        -475,
+        710
+      ],
+      "pins": [
+        "2AH"
+      ],
+      "search": "ECT sensor (No.1)"
+    },
+    {
+      "id": "egr",
+      "title": "Valve EGR",
+      "category": "Exhaust",
+      "pos": [
+        235,
+        -160,
+        750
+      ],
+      "pins": [
+        "2AM",
+        "2AN",
+        "2AQ",
+        "2AR"
+      ],
+      "search": "EGR valve"
+    },
+    {
+      "id": "ect2",
+      "title": "ECT 2 · coolant temperature",
+      "category": "Cooling",
+      "pos": [
+        -560,
+        -350,
+        650
+      ],
+      "pins": [
+        "1AR",
+        "2AP"
+      ],
+      "search": "MAF/IAT sensor, fuel tank pressure sensor, ECT sensor No.2"
+    },
+    {
+      "id": "ectGround",
+      "title": "Ground ECT · common terminal",
+      "category": "Ground",
+      "pos": [
+        -100,
+        -420,
+        710
+      ],
+      "pins": [
+        "2AY"
+      ],
+      "search": "ECT sensor"
+    },
+    {
+      "id": "swirl",
+      "title": "Intake swirl solenoid",
+      "category": "Intake",
+      "pos": [
+        -280,
+        35,
+        705
+      ],
+      "pins": [
+        "2AS"
+      ],
+      "search": "Variable swirl solenoid valve"
+    },
+    {
+      "id": "coil1",
+      "title": "Ignition coil 1",
+      "category": "Ignition",
+      "pos": [
+        40,
+        -355,
+        837
+      ],
+      "pins": [
+        "2BA"
+      ],
+      "search": "Ignition coil (No.1 cylinders)"
+    },
+    {
+      "id": "coil2",
+      "title": "Ignition coil 2",
+      "category": "Ignition",
+      "pos": [
+        40,
+        -245,
+        837
+      ],
+      "pins": [
+        "2AW"
+      ],
+      "search": "Ignition coil (No.2 cylinders)"
+    },
+    {
+      "id": "coil3",
+      "title": "Ignition coil 3",
+      "category": "Ignition",
+      "pos": [
+        40,
+        -135,
+        837
+      ],
+      "pins": [
+        "2AX"
+      ],
+      "search": "Ignition coil (No.3 cylinders)"
+    },
+    {
+      "id": "coil4",
+      "title": "Ignition coil 4",
+      "category": "Ignition",
+      "pos": [
+        40,
+        -25,
+        837
+      ],
+      "pins": [
+        "2AT"
+      ],
+      "search": "Ignition coil (No.4 cylinders)"
+    },
+    {
+      "id": "inj1",
+      "title": "Injector 1",
+      "category": "Fuel",
+      "pos": [
+        -67,
+        -355,
+        655
+      ],
+      "pins": [
+        "2BB",
+        "2BG"
+      ],
+      "search": "Fuel injector (No.1)"
+    },
+    {
+      "id": "inj2",
+      "title": "Injector 2",
+      "category": "Fuel",
+      "pos": [
+        -67,
+        -245,
+        655
+      ],
+      "pins": [
+        "2BC",
+        "2BH"
+      ],
+      "search": "Fuel injector (No.2)"
+    },
+    {
+      "id": "inj3",
+      "title": "Injector 3",
+      "category": "Fuel",
+      "pos": [
+        -67,
+        -135,
+        655
+      ],
+      "pins": [
+        "2BD",
+        "2BH"
+      ],
+      "search": "Fuel injector (No.3)"
+    },
+    {
+      "id": "inj4",
+      "title": "Injector 4",
+      "category": "Fuel",
+      "pos": [
+        -67,
+        -25,
+        655
+      ],
+      "pins": [
+        "2AZ",
+        "2BG"
+      ],
+      "search": "Fuel injector (No.4)"
+    },
+    {
+      "id": "injectorRelay",
+      "title": "Injector relay",
+      "category": "Power",
+      "pos": [
+        415,
+        485,
+        790
+      ],
+      "pins": [
+        "2BE",
+        "2BF"
+      ],
+      "search": "Fuel Injector relay"
+    }
+  ],
+  "pins": [
+    {
+      "pin": "1B",
+      "kind": "Control",
+      "nodes": [
+        "starter"
+      ]
+    },
+    {
+      "pin": "1D",
+      "kind": "Signal",
+      "nodes": [
+        "clutch"
+      ]
+    },
+    {
+      "pin": "1H",
+      "kind": "Control",
+      "nodes": [
+        "pumpRelay"
+      ]
+    },
+    {
+      "pin": "1I",
+      "kind": "Signal",
+      "nodes": [
+        "ac"
+      ]
+    },
+    {
+      "pin": "1M",
+      "kind": "Signal",
+      "nodes": [
+        "maf"
+      ]
+    },
+    {
+      "pin": "1N",
+      "kind": "Power",
+      "nodes": [
+        "tank"
+      ]
+    },
+    {
+      "pin": "1P",
+      "kind": "Ground",
+      "nodes": [
+        "maf"
+      ]
+    },
+    {
+      "pin": "1Q",
+      "kind": "Power",
+      "nodes": [
+        "app"
+      ]
+    },
+    {
+      "pin": "1S",
+      "kind": "Signal",
+      "nodes": [
+        "neutral"
+      ]
+    },
+    {
+      "pin": "1U",
+      "kind": "Ground",
+      "nodes": [
+        "app"
+      ]
+    },
+    {
+      "pin": "1W",
+      "kind": "Ground",
+      "nodes": [
+        "cruise"
+      ]
+    },
+    {
+      "pin": "1Y",
+      "kind": "Signal",
+      "nodes": [
+        "app"
+      ]
+    },
+    {
+      "pin": "1AA",
+      "kind": "Control",
+      "nodes": [
+        "pumpSpeed"
+      ]
+    },
+    {
+      "pin": "1AB",
+      "kind": "Signal",
+      "nodes": [
+        "brake"
+      ]
+    },
+    {
+      "pin": "1AC",
+      "kind": "Signal",
+      "nodes": [
+        "app"
+      ]
+    },
+    {
+      "pin": "1AE",
+      "kind": "Control",
+      "nodes": [
+        "fan"
+      ]
+    },
+    {
+      "pin": "1AG",
+      "kind": "Signal",
+      "nodes": [
+        "tank"
+      ]
+    },
+    {
+      "pin": "1AI",
+      "kind": "CAN",
+      "nodes": [
+        "can"
+      ]
+    },
+    {
+      "pin": "1AK",
+      "kind": "Signal",
+      "nodes": [
+        "maf"
+      ]
+    },
+    {
+      "pin": "1AM",
+      "kind": "CAN",
+      "nodes": [
+        "can"
+      ]
+    },
+    {
+      "pin": "1AQ",
+      "kind": "Control",
+      "nodes": [
+        "cruise"
+      ]
+    },
+    {
+      "pin": "1AR",
+      "kind": "Ground",
+      "nodes": [
+        "maf",
+        "tank",
+        "ect2"
+      ]
+    },
+    {
+      "pin": "1AS",
+      "kind": "Control",
+      "nodes": [
+        "cv"
+      ]
+    },
+    {
+      "pin": "1AT",
+      "kind": "Control",
+      "nodes": [
+        "mainRelay"
+      ]
+    },
+    {
+      "pin": "1AV",
+      "kind": "Ground",
+      "nodes": [
+        "app"
+      ]
+    },
+    {
+      "pin": "1AW",
+      "kind": "Control",
+      "nodes": [
+        "alternator"
+      ]
+    },
+    {
+      "pin": "1AX",
+      "kind": "Signal",
+      "nodes": [
+        "alternator"
+      ]
+    },
+    {
+      "pin": "1AY",
+      "kind": "Power",
+      "nodes": [
+        "ignition"
+      ]
+    },
+    {
+      "pin": "1AZ",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "1BA",
+      "kind": "Power",
+      "nodes": [
+        "battery"
+      ]
+    },
+    {
+      "pin": "1BB",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "1BD",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "1BE",
+      "kind": "Power",
+      "nodes": [
+        "mainRelay"
+      ]
+    },
+    {
+      "pin": "1BF",
+      "kind": "Power",
+      "nodes": [
+        "mainRelay"
+      ]
+    },
+    {
+      "pin": "1BG",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "1BH",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "2A",
+      "kind": "Control",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2B",
+      "kind": "Control",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2C",
+      "kind": "Control",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2D",
+      "kind": "Control",
+      "nodes": [
+        "o2"
+      ]
+    },
+    {
+      "pin": "2E",
+      "kind": "Power",
+      "nodes": [
+        "mainRelay"
+      ]
+    },
+    {
+      "pin": "2F",
+      "kind": "Control",
+      "nodes": [
+        "hpfp"
+      ]
+    },
+    {
+      "pin": "2G",
+      "kind": "Control",
+      "nodes": [
+        "hpfp"
+      ]
+    },
+    {
+      "pin": "2H",
+      "kind": "Ground",
+      "nodes": [
+        "ground"
+      ]
+    },
+    {
+      "pin": "2I",
+      "kind": "Ground",
+      "nodes": [
+        "o2"
+      ]
+    },
+    {
+      "pin": "2K",
+      "kind": "Power",
+      "nodes": [
+        "rail"
+      ]
+    },
+    {
+      "pin": "2M",
+      "kind": "Ground",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2N",
+      "kind": "Signal",
+      "nodes": [
+        "map"
+      ]
+    },
+    {
+      "pin": "2O",
+      "kind": "Control",
+      "nodes": [
+        "ocv"
+      ]
+    },
+    {
+      "pin": "2P",
+      "kind": "Ground",
+      "nodes": [
+        "rail"
+      ]
+    },
+    {
+      "pin": "2Q",
+      "kind": "Signal",
+      "nodes": [
+        "o2"
+      ]
+    },
+    {
+      "pin": "2R",
+      "kind": "Signal",
+      "nodes": [
+        "rail"
+      ]
+    },
+    {
+      "pin": "2S",
+      "kind": "Signal",
+      "nodes": [
+        "cmp"
+      ]
+    },
+    {
+      "pin": "2U",
+      "kind": "Signal",
+      "nodes": [
+        "knock"
+      ]
+    },
+    {
+      "pin": "2V",
+      "kind": "Signal",
+      "nodes": [
+        "knock"
+      ]
+    },
+    {
+      "pin": "2W",
+      "kind": "Signal",
+      "nodes": [
+        "ckp"
+      ]
+    },
+    {
+      "pin": "2X",
+      "kind": "Ground",
+      "nodes": [
+        "throttle",
+        "af",
+        "cmp",
+        "knock",
+        "ckp"
+      ]
+    },
+    {
+      "pin": "2Y",
+      "kind": "Signal",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2Z",
+      "kind": "Power",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2AA",
+      "kind": "Control",
+      "nodes": [
+        "wastegate"
+      ]
+    },
+    {
+      "pin": "2AB",
+      "kind": "Signal",
+      "nodes": [
+        "purge"
+      ]
+    },
+    {
+      "pin": "2AC",
+      "kind": "Signal",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2AD",
+      "kind": "Signal",
+      "nodes": [
+        "af"
+      ]
+    },
+    {
+      "pin": "2AE",
+      "kind": "Signal",
+      "nodes": [
+        "swirlSwitch"
+      ]
+    },
+    {
+      "pin": "2AF",
+      "kind": "Control",
+      "nodes": [
+        "ocv"
+      ]
+    },
+    {
+      "pin": "2AG",
+      "kind": "Signal",
+      "nodes": [
+        "map"
+      ]
+    },
+    {
+      "pin": "2AH",
+      "kind": "Signal",
+      "nodes": [
+        "ect1"
+      ]
+    },
+    {
+      "pin": "2AJ",
+      "kind": "Ground",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2AK",
+      "kind": "Signal",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2AL",
+      "kind": "Signal",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2AM",
+      "kind": "Control",
+      "nodes": [
+        "egr"
+      ]
+    },
+    {
+      "pin": "2AN",
+      "kind": "Control",
+      "nodes": [
+        "egr"
+      ]
+    },
+    {
+      "pin": "2AO",
+      "kind": "Power",
+      "nodes": [
+        "throttle"
+      ]
+    },
+    {
+      "pin": "2AP",
+      "kind": "Signal",
+      "nodes": [
+        "ect2"
+      ]
+    },
+    {
+      "pin": "2AQ",
+      "kind": "Control",
+      "nodes": [
+        "egr"
+      ]
+    },
+    {
+      "pin": "2AR",
+      "kind": "Control",
+      "nodes": [
+        "egr"
+      ]
+    },
+    {
+      "pin": "2AS",
+      "kind": "Control",
+      "nodes": [
+        "swirl"
+      ]
+    },
+    {
+      "pin": "2AT",
+      "kind": "Control",
+      "nodes": [
+        "coil4"
+      ]
+    },
+    {
+      "pin": "2AU",
+      "kind": "Power",
+      "nodes": [
+        "map"
+      ]
+    },
+    {
+      "pin": "2AV",
+      "kind": "Ground",
+      "nodes": [
+        "map"
+      ]
+    },
+    {
+      "pin": "2AW",
+      "kind": "Control",
+      "nodes": [
+        "coil2"
+      ]
+    },
+    {
+      "pin": "2AX",
+      "kind": "Control",
+      "nodes": [
+        "coil3"
+      ]
+    },
+    {
+      "pin": "2AY",
+      "kind": "Ground",
+      "nodes": [
+        "ectGround"
+      ]
+    },
+    {
+      "pin": "2AZ",
+      "kind": "Control",
+      "nodes": [
+        "inj4"
+      ]
+    },
+    {
+      "pin": "2BA",
+      "kind": "Control",
+      "nodes": [
+        "coil1"
+      ]
+    },
+    {
+      "pin": "2BB",
+      "kind": "Control",
+      "nodes": [
+        "inj1"
+      ]
+    },
+    {
+      "pin": "2BC",
+      "kind": "Control",
+      "nodes": [
+        "inj2"
+      ]
+    },
+    {
+      "pin": "2BD",
+      "kind": "Control",
+      "nodes": [
+        "inj3"
+      ]
+    },
+    {
+      "pin": "2BE",
+      "kind": "Power",
+      "nodes": [
+        "injectorRelay"
+      ]
+    },
+    {
+      "pin": "2BF",
+      "kind": "Power",
+      "nodes": [
+        "injectorRelay"
+      ]
+    },
+    {
+      "pin": "2BG",
+      "kind": "Control",
+      "nodes": [
+        "inj1",
+        "inj4"
+      ]
+    },
+    {
+      "pin": "2BH",
+      "kind": "Control",
+      "nodes": [
+        "inj2",
+        "inj3"
+      ]
+    }
+  ],
+  "positionStatus": "approximate",
+  "wireColorStatus": "visualization only"
+}

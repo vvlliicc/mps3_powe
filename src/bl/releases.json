@@ -1,0 +1,14 @@
+[
+  {
+    "version": "0.1.0",
+    "date": "2026-12-29",
+    "title": "First versioned release",
+    "changes": [
+      "Browse the garage, jobs and part cards in English. Search by name, PCM pin or a published OEM number.",
+      "Trace cooling, A/C and gearbox connections. Inspect the crankshaft, pistons, valve train and spark plug in close-up.",
+      "Open Manual checks to compare 214 positions with 25 Mazda workshop drawings. Grouped positions are marked.",
+      "Inspect the BL body, engine bay and wiring. Compare the BK hatchback and GG sedan as separate exterior studies.",
+      "Open this panel to see the installed version and check for updates without losing your view."
+    ]
+  }
+]

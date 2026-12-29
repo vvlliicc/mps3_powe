@@ -1,0 +1,1330 @@
+[
+  {
+    "n": 1,
+    "name": "Hood",
+    "ids": [
+      "hood"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · high-strength steel · corrosion protection",
+        "t": "0.70",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,70 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 2,
+    "name": "Front bumper bracket",
+    "ids": [
+      "bl2"
+    ],
+    "layers": [
+      {
+        "desc": "2,00 mm · high-strength steel",
+        "t": "2.00",
+        "type": "-x-"
+      }
+    ],
+    "detail": "2,00 mm · high-strength steel"
+  },
+  {
+    "n": 3,
+    "name": "Inner bumper support",
+    "ids": [
+      "bl3"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · high-strength steel",
+        "t": "1.60",
+        "type": "-x-"
+      }
+    ],
+    "detail": "1,60 mm · high-strength steel"
+  },
+  {
+    "n": 4,
+    "name": "Outer bumper support",
+    "ids": [
+      "bl4"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · high-strength steel",
+        "t": "1.60",
+        "type": "-x-"
+      }
+    ],
+    "detail": "1,60 mm · high-strength steel"
+  },
+  {
+    "n": 5,
+    "name": "Radiator support side member",
+    "ids": [
+      "bl5"
+    ],
+    "layers": [
+      {
+        "desc": "Top · 2,60 mm · corrosion protection",
+        "t": "2.60",
+        "type": "--x"
+      },
+      {
+        "desc": "Bottom · 2,90 mm · corrosion protection",
+        "t": "2.90",
+        "type": "--x"
+      }
+    ],
+    "detail": "Top · 2,60 mm · corrosion protection / Bottom · 2,90 mm · corrosion protection"
+  },
+  {
+    "n": 6,
+    "name": "Inner frame rail reinforcement No. 1",
+    "ids": [
+      "bl6"
+    ],
+    "layers": [
+      {
+        "desc": "2,60 mm · high-strength steel · corrosion protection",
+        "t": "2.60",
+        "type": "-xx"
+      }
+    ],
+    "detail": "2,60 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 7,
+    "name": "Inner frame rail reinforcement No. 2",
+    "ids": [
+      "bl7"
+    ],
+    "layers": [
+      {
+        "desc": "2,60 mm · high-strength steel · corrosion protection",
+        "t": "2.60",
+        "type": "-xx"
+      }
+    ],
+    "detail": "2,60 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 8,
+    "name": "Battery tray reinforcement",
+    "ids": [
+      "bl8"
+    ],
+    "layers": [
+      {
+        "desc": "2,00 mm · corrosion protection",
+        "t": "2.00",
+        "type": "--x"
+      }
+    ],
+    "detail": "2,00 mm · corrosion protection"
+  },
+  {
+    "n": 9,
+    "name": "Side support",
+    "ids": [
+      "bl9"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · corrosion protection",
+        "t": "1.80",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,80 mm · corrosion protection"
+  },
+  {
+    "n": 10,
+    "name": "Suspension mount reinforcement",
+    "ids": [
+      "bl10"
+    ],
+    "layers": [
+      {
+        "desc": "2,00 mm · high-strength steel · corrosion protection",
+        "t": "2.00",
+        "type": "-xx"
+      }
+    ],
+    "detail": "2,00 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 11,
+    "name": "Inner front reinforcement",
+    "ids": [
+      "bl11"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · corrosion protection",
+        "t": "1.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,60 mm · corrosion protection"
+  },
+  {
+    "n": 12,
+    "name": "Inner front rail",
+    "ids": [
+      "bl12"
+    ],
+    "layers": [
+      {
+        "desc": "Front · 1,60 mm · high-strength steel · corrosion protection",
+        "t": "1.60",
+        "type": "-xx"
+      },
+      {
+        "desc": "Rear · 1,60 mm · ultra-high-strength steel",
+        "t": "1.60",
+        "type": "x--"
+      }
+    ],
+    "detail": "Front · 1,60 mm · high-strength steel · corrosion protection / Rear · 1,60 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 13,
+    "name": "Outer front rail",
+    "ids": [
+      "bl13"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · high-strength steel · corrosion protection",
+        "t": "1.60",
+        "type": "-xx"
+      }
+    ],
+    "detail": "1,60 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 14,
+    "name": "Front apron section",
+    "ids": [
+      "bl14"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm · high-strength steel · corrosion protection",
+        "t": "1.00",
+        "type": "-xx"
+      }
+    ],
+    "detail": "1,00 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 15,
+    "name": "Lower strut tower",
+    "ids": [
+      "bl15"
+    ],
+    "layers": [
+      {
+        "desc": "2,60 mm · corrosion protection",
+        "t": "2.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "2,60 mm · corrosion protection"
+  },
+  {
+    "n": 16,
+    "name": "Inner frame reinforcement",
+    "ids": [
+      "bl16"
+    ],
+    "layers": [
+      {
+        "desc": "2,30 mm · corrosion protection",
+        "t": "2.30",
+        "type": "--x"
+      }
+    ],
+    "detail": "2,30 mm · corrosion protection"
+  },
+  {
+    "n": 17,
+    "name": "Suspension support reinforcement",
+    "ids": [
+      "bl17"
+    ],
+    "layers": [
+      {
+        "desc": "2,60 mm · corrosion protection",
+        "t": "2.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "2,60 mm · corrosion protection"
+  },
+  {
+    "n": 18,
+    "name": "Radiator side panel",
+    "ids": [
+      "bl18"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · corrosion protection",
+        "t": "1.20",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,20 mm · corrosion protection"
+  },
+  {
+    "n": 19,
+    "name": "Front fender",
+    "ids": [
+      "fenderL",
+      "fenderR"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · high-strength steel · corrosion protection",
+        "t": "0.65",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,65 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 20,
+    "name": "Apron reinforcement No. 3",
+    "ids": [
+      "bl20"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm · corrosion protection",
+        "t": "1.00",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,00 mm · corrosion protection"
+  },
+  {
+    "n": 21,
+    "name": "Rail reinforcement",
+    "ids": [
+      "bl21"
+    ],
+    "layers": [
+      {
+        "desc": "2,00 mm",
+        "t": "2.00",
+        "type": "---"
+      }
+    ],
+    "detail": "2,00 mm"
+  },
+  {
+    "n": 22,
+    "name": "Rear section of front frame",
+    "ids": [
+      "bl22"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · high-strength steel · corrosion protection",
+        "t": "1.80",
+        "type": "-xx"
+      }
+    ],
+    "detail": "1,80 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 23,
+    "name": "Lower apron reinforcement",
+    "ids": [
+      "bl23"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 24,
+    "name": "Upper apron reinforcement",
+    "ids": [
+      "bl24"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm · corrosion protection",
+        "t": "1.00",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,00 mm · corrosion protection"
+  },
+  {
+    "n": 25,
+    "name": "Upper frame reinforcement",
+    "ids": [
+      "bl25"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · corrosion protection",
+        "t": "1.20",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,20 mm · corrosion protection"
+  },
+  {
+    "n": 26,
+    "name": "Fender mount",
+    "ids": [
+      "bl26"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · corrosion protection",
+        "t": "1.20",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,20 mm · corrosion protection"
+  },
+  {
+    "n": 27,
+    "name": "Floor box section",
+    "ids": [
+      "bl27"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · corrosion protection",
+        "t": "1.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,60 mm · corrosion protection"
+  },
+  {
+    "n": 28,
+    "name": "Rear panel of front frame",
+    "ids": [
+      "bl28"
+    ],
+    "layers": [
+      {
+        "desc": "0,80 mm · high-strength steel · corrosion protection",
+        "t": "0.80",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,80 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 29,
+    "name": "Cowl side reinforcement",
+    "ids": [
+      "bl29"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm · corrosion protection",
+        "t": "1.00",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,00 mm · corrosion protection"
+  },
+  {
+    "n": 30,
+    "name": "Upper pillar reinforcement A",
+    "ids": [
+      "bl30"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · high-strength steel",
+        "t": "1.40",
+        "type": "-x-"
+      }
+    ],
+    "detail": "1,40 mm · high-strength steel"
+  },
+  {
+    "n": 31,
+    "name": "Inner pillar A",
+    "ids": [
+      "bl31"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · ultra-high-strength steel",
+        "t": "1.20",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,20 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 32,
+    "name": "Inner hinge pillar",
+    "ids": [
+      "bl32"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.40",
+        "type": "x-x"
+      }
+    ],
+    "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 33,
+    "name": "Rear roof rail",
+    "ids": [
+      "bl33"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · ultra-high-strength steel",
+        "t": "1.60",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,60 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 34,
+    "name": "Inner sill",
+    "ids": [
+      "bl34"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · ultra-high-strength steel",
+        "t": "1.20",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,20 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 35,
+    "name": "Hinge reinforcement",
+    "ids": [
+      "bl35"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · ultra-high-strength steel",
+        "t": "1.60",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,60 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 36,
+    "name": "Pillar reinforcement A",
+    "ids": [
+      "bl36"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · ultra-high-strength steel",
+        "t": "1.40",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,40 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 37,
+    "name": "Inner pillar B",
+    "ids": [
+      "bl37"
+    ],
+    "layers": [
+      {
+        "desc": "Top · 1,20 mm · high-strength steel",
+        "t": "1.20",
+        "type": "-x-"
+      },
+      {
+        "desc": "Bottom · 1,20 mm · high-strength steel · corrosion protection",
+        "t": "1.20",
+        "type": "-xx"
+      }
+    ],
+    "detail": "Top · 1,20 mm · high-strength steel / Bottom · 1,20 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 38,
+    "name": "Roof rail reinforcement",
+    "ids": [
+      "bl38"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · ultra-high-strength steel",
+        "t": "1.80",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,80 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 39,
+    "name": "Inner pillar reinforcement B",
+    "ids": [
+      "bl39"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · ultra-high-strength steel",
+        "t": "1.80",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,80 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 40,
+    "name": "Pillar reinforcement B",
+    "ids": [
+      "bl40"
+    ],
+    "layers": [
+      {
+        "desc": "Top · 2,00 mm · ultra-high-strength steel",
+        "t": "2.00",
+        "type": "x--"
+      },
+      {
+        "desc": "Bottom · 1,20 mm · ultra-high-strength steel",
+        "t": "1.20",
+        "type": "x--"
+      }
+    ],
+    "detail": "Top · 2,00 mm · ultra-high-strength steel / Bottom · 1,20 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 41,
+    "name": "Sill reinforcement",
+    "ids": [
+      "bl41"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.40",
+        "type": "x-x"
+      }
+    ],
+    "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 42,
+    "name": "Outer side panel",
+    "ids": [
+      "bl42"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 43,
+    "name": "Sealing plate",
+    "ids": [
+      "bl43"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 44,
+    "name": "Inner wheel housing",
+    "ids": [
+      "bl44"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 45,
+    "name": "Inner rear pillar",
+    "ids": [
+      "bl45"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm",
+        "t": "0.65",
+        "type": "---"
+      }
+    ],
+    "detail": "0,65 mm"
+  },
+  {
+    "n": 46,
+    "name": "Upper corner plate",
+    "ids": [
+      "bl46"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm",
+        "t": "1.60",
+        "type": "---"
+      }
+    ],
+    "detail": "1,60 mm"
+  },
+  {
+    "n": 47,
+    "name": "Suspension support reinforcement",
+    "ids": [
+      "bl47"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm",
+        "t": "1.00",
+        "type": "---"
+      }
+    ],
+    "detail": "1,00 mm"
+  },
+  {
+    "n": 48,
+    "name": "Wheel arch gusset",
+    "ids": [
+      "bl48"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · corrosion protection",
+        "t": "1.80",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,80 mm · corrosion protection"
+  },
+  {
+    "n": 49,
+    "name": "Side brace",
+    "ids": [
+      "bl49"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm",
+        "t": "1.00",
+        "type": "---"
+      }
+    ],
+    "detail": "1,00 mm"
+  },
+  {
+    "n": 50,
+    "name": "Pillar reinforcement D",
+    "ids": [
+      "bl50"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm",
+        "t": "0.70",
+        "type": "---"
+      }
+    ],
+    "detail": "0,70 mm"
+  },
+  {
+    "n": 51,
+    "name": "Corner joint",
+    "ids": [
+      "bl51"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm",
+        "t": "0.70",
+        "type": "---"
+      }
+    ],
+    "detail": "0,70 mm"
+  },
+  {
+    "n": 52,
+    "name": "Outer rear pillar",
+    "ids": [
+      "bl52"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 53,
+    "name": "Corner plate",
+    "ids": [
+      "bl53"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · corrosion protection",
+        "t": "0.70",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,70 mm · corrosion protection"
+  },
+  {
+    "n": 54,
+    "name": "Lower rear pillar",
+    "ids": [
+      "bl54"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · corrosion protection",
+        "t": "0.65",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,65 mm · corrosion protection"
+  },
+  {
+    "n": 55,
+    "name": "Front door skin",
+    "ids": [
+      "frontDoorL",
+      "frontDoorR"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · high-strength steel · corrosion protection",
+        "t": "0.70",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,70 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 56,
+    "name": "Rear door skin",
+    "ids": [
+      "rearDoorL",
+      "rearDoorR"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · high-strength steel · corrosion protection",
+        "t": "0.65",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,65 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 57,
+    "name": "Liftgate skin",
+    "ids": [
+      "hatch"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · high-strength steel · corrosion protection",
+        "t": "0.70",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,70 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 58,
+    "name": "Cowl panel",
+    "ids": [
+      "bl58"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · corrosion protection",
+        "t": "0.65",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,65 mm · corrosion protection"
+  },
+  {
+    "n": 59,
+    "name": "Upper firewall beam",
+    "ids": [
+      "bl59"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · corrosion protection",
+        "t": "0.65",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,65 mm · corrosion protection"
+  },
+  {
+    "n": 60,
+    "name": "Side wiper bracket",
+    "ids": [
+      "bl60"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · corrosion protection",
+        "t": "1.40",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,40 mm · corrosion protection"
+  },
+  {
+    "n": 61,
+    "name": "Center wiper bracket",
+    "ids": [
+      "bl61"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · corrosion protection",
+        "t": "1.40",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,40 mm · corrosion protection"
+  },
+  {
+    "n": 62,
+    "name": "Upper firewall panel",
+    "ids": [
+      "bl62"
+    ],
+    "layers": [
+      {
+        "desc": "1,00 mm · corrosion protection",
+        "t": "1.00",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,00 mm · corrosion protection"
+  },
+  {
+    "n": 63,
+    "name": "Lower firewall panel",
+    "ids": [
+      "bl63"
+    ],
+    "layers": [
+      {
+        "desc": "0,80 mm · corrosion protection",
+        "t": "0.80",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,80 mm · corrosion protection"
+  },
+  {
+    "n": 64,
+    "name": "Lower firewall beam",
+    "ids": [
+      "bl64"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.40",
+        "type": "x-x"
+      }
+    ],
+    "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 65,
+    "name": "Front roof crossmember",
+    "ids": [
+      "bl65"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm",
+        "t": "0.65",
+        "type": "---"
+      }
+    ],
+    "detail": "0,65 mm"
+  },
+  {
+    "n": 66,
+    "name": "Roof reinforcement No. 1",
+    "ids": [
+      "bl66"
+    ],
+    "layers": [
+      {
+        "desc": "0,55 mm",
+        "t": "0.55",
+        "type": "---"
+      }
+    ],
+    "detail": "0,55 mm"
+  },
+  {
+    "n": 67,
+    "name": "Roof reinforcement No. 2",
+    "ids": [
+      "bl67"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · ultra-high-strength steel",
+        "t": "1.60",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,60 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 68,
+    "name": "Roof reinforcement No. 3",
+    "ids": [
+      "bl68"
+    ],
+    "layers": [
+      {
+        "desc": "0,55 mm",
+        "t": "0.55",
+        "type": "---"
+      }
+    ],
+    "detail": "0,55 mm"
+  },
+  {
+    "n": 69,
+    "name": "Roof reinforcement No. 4",
+    "ids": [
+      "bl69"
+    ],
+    "layers": [
+      {
+        "desc": "0,55 mm",
+        "t": "0.55",
+        "type": "---"
+      }
+    ],
+    "detail": "0,55 mm"
+  },
+  {
+    "n": 70,
+    "name": "Rear roof crossmember",
+    "ids": [
+      "bl70"
+    ],
+    "layers": [
+      {
+        "desc": "0,75 mm",
+        "t": "0.75",
+        "type": "---"
+      }
+    ],
+    "detail": "0,75 mm"
+  },
+  {
+    "n": 71,
+    "name": "Roof panel",
+    "ids": [
+      "roof"
+    ],
+    "layers": [
+      {
+        "desc": "0,75 mm",
+        "t": "0.75",
+        "type": "---"
+      }
+    ],
+    "detail": "0,75 mm"
+  },
+  {
+    "n": 72,
+    "name": "Floor rail",
+    "ids": [
+      "bl72"
+    ],
+    "layers": [
+      {
+        "desc": "0,90 mm · high-strength steel · corrosion protection",
+        "t": "0.90",
+        "type": "-xx"
+      }
+    ],
+    "detail": "0,90 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 73,
+    "name": "Dash bracket",
+    "ids": [
+      "bl73"
+    ],
+    "layers": [
+      {
+        "desc": "0,70 mm · high-strength steel",
+        "t": "0.70",
+        "type": "-x-"
+      }
+    ],
+    "detail": "0,70 mm · high-strength steel"
+  },
+  {
+    "n": 74,
+    "name": "Crossmember No. 2",
+    "ids": [
+      "bl74"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · ultra-high-strength steel",
+        "t": "1.20",
+        "type": "x--"
+      }
+    ],
+    "detail": "1,20 mm · ultra-high-strength steel"
+  },
+  {
+    "n": 75,
+    "name": "Seat mount",
+    "ids": [
+      "bl75"
+    ],
+    "layers": [
+      {
+        "desc": "1,80 mm · high-strength steel",
+        "t": "1.80",
+        "type": "-x-"
+      }
+    ],
+    "detail": "1,80 mm · high-strength steel"
+  },
+  {
+    "n": 76,
+    "name": "Front floor",
+    "ids": [
+      "bl76"
+    ],
+    "layers": [
+      {
+        "desc": "0,65 mm · corrosion protection",
+        "t": "0.65",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,65 mm · corrosion protection"
+  },
+  {
+    "n": 77,
+    "name": "Rear floor",
+    "ids": [
+      "bl77"
+    ],
+    "layers": [
+      {
+        "desc": "0,75 mm · corrosion protection",
+        "t": "0.75",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,75 mm · corrosion protection"
+  },
+  {
+    "n": 78,
+    "name": "Crossmember No. 3",
+    "ids": [
+      "bl78"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.40",
+        "type": "x-x"
+      }
+    ],
+    "detail": "1,40 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 79,
+    "name": "Crossmember reinforcement No. 3",
+    "ids": [
+      "bl79"
+    ],
+    "layers": [
+      {
+        "desc": "1,60 mm · corrosion protection",
+        "t": "1.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,60 mm · corrosion protection"
+  },
+  {
+    "n": 80,
+    "name": "Link bracket",
+    "ids": [
+      "bl80"
+    ],
+    "layers": [
+      {
+        "desc": "2,60 mm · high-strength steel · corrosion protection",
+        "t": "2.60",
+        "type": "-xx"
+      }
+    ],
+    "detail": "2,60 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 81,
+    "name": "Crossmember gusset No. 4",
+    "ids": [
+      "bl81"
+    ],
+    "layers": [
+      {
+        "desc": "1,40 mm · corrosion protection",
+        "t": "1.40",
+        "type": "--x"
+      }
+    ],
+    "detail": "1,40 mm · corrosion protection"
+  },
+  {
+    "n": 82,
+    "name": "Front crossmember section No. 3",
+    "ids": [
+      "bl82"
+    ],
+    "layers": [
+      {
+        "desc": "1,20 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.20",
+        "type": "x-x"
+      }
+    ],
+    "detail": "1,20 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 83,
+    "name": "Rear rail",
+    "ids": [
+      "bl83"
+    ],
+    "layers": [
+      {
+        "desc": "Front · 2,00 mm · ultra-high-strength steel · corrosion protection",
+        "t": "2.00",
+        "type": "x-x"
+      },
+      {
+        "desc": "Center · 2,60 mm · ultra-high-strength steel · corrosion protection",
+        "t": "2.60",
+        "type": "x-x"
+      },
+      {
+        "desc": "Rear · 1,80 mm · ultra-high-strength steel · corrosion protection",
+        "t": "1.80",
+        "type": "x-x"
+      }
+    ],
+    "detail": "Front · 2,00 mm · ultra-high-strength steel · corrosion protection / Center · 2,60 mm · ultra-high-strength steel · corrosion protection / Rear · 1,80 mm · ultra-high-strength steel · corrosion protection"
+  },
+  {
+    "n": 84,
+    "name": "Tie-down reinforcement",
+    "ids": [
+      "bl84"
+    ],
+    "layers": [
+      {
+        "desc": "Inner. · 2,60 mm · corrosion protection",
+        "t": "2.60",
+        "type": "--x"
+      },
+      {
+        "desc": "Outer. · 3,20 mm · high-strength steel · corrosion protection",
+        "t": "3.20",
+        "type": "-xx"
+      }
+    ],
+    "detail": "Inner. · 2,60 mm · corrosion protection / Outer. · 3,20 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 85,
+    "name": "Rear rail gusset",
+    "ids": [
+      "bl85"
+    ],
+    "layers": [
+      {
+        "desc": "2,00 mm · high-strength steel · corrosion protection",
+        "t": "2.00",
+        "type": "-xx"
+      }
+    ],
+    "detail": "2,00 mm · high-strength steel · corrosion protection"
+  },
+  {
+    "n": 86,
+    "name": "Rear panel",
+    "ids": [
+      "bl86"
+    ],
+    "layers": [
+      {
+        "desc": "0,60 mm · corrosion protection",
+        "t": "0.60",
+        "type": "--x"
+      }
+    ],
+    "detail": "0,60 mm · corrosion protection"
+  }
+]
