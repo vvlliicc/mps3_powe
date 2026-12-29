@@ -18,16 +18,27 @@ export function initReleases(){
   tag.href=repository+'/tree/v'+version;tag.rel='noreferrer';tag.target='_blank'
   const list=elt('ul','')
   for(const change of changes)list.append(elt('li',change))
-  item.append(elt('time',date),elt('h3',title),list,tag);by('releaseLog').append(item)
+  const stamp=elt('time',date);stamp.dateTime=date
+  const heading=elt('div','');heading.className='releaseStamp'
+  heading.append(elt('b','v'+version),stamp)
+  item.append(heading,elt('h3',title),list,tag);by('releaseLog').append(item)
  }
  const label='v'+current
- badge.textContent=label
+ const seenKey='mps3-powe:seen-release'
+ const showVersion=()=>{
+  const caption=elt('span',"What's new")
+  badge.replaceChildren(caption,document.createTextNode(label))
+  badge.title="What's new · "+label+' · '+releases[0].date
+ }
+ showVersion()
+ try{badge.classList.toggle('unread',localStorage.getItem(seenKey)!==current)}catch{}
+ window.addEventListener('storage',e=>{if(e.key===seenKey&&e.newValue===current)badge.classList.remove('unread')})
  const update=(version)=>{
   const newer=isNewer(version)
   reload.hidden=!newer
   badge.classList.toggle('fresh',newer)
-  badge.textContent=newer?'New v'+version:label
-  badge.title=newer?'Update available · open release notes':"What's new · "+label
+  if(newer){badge.textContent='New v'+version;badge.title='Update available · open release notes'}
+  else showVersion()
   message.textContent=newer?'You are using '+label+'. Version '+version+' is ready. Reload when you are finished.':
     version===current?'You are running the latest release, '+label+'.':'This tab is running '+label+'. The server is on v'+version+'.'
  }
@@ -45,7 +56,12 @@ export function initReleases(){
   }catch{message.textContent='Running '+label+'. The update check is currently unavailable.'}
   finally{check.disabled=false}
  }
- const open=()=>{if(!panel.open)panel.showModal();poll(true)}
+ const open=()=>{
+  if(!panel.open)panel.showModal()
+  badge.classList.remove('unread')
+  try{localStorage.setItem(seenKey,current)}catch{}
+  poll(true)
+ }
  badge.onclick=open
  panel.addEventListener('keydown',e=>e.stopPropagation())
  panel.onclick=e=>{if(e.target===panel)panel.close()}

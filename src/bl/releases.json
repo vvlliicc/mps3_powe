@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.1.1",
+    "date": "2026-12-29",
+    "title": "Visible release history",
+    "changes": [
+      "Find What’s new next to the version in the top bar. A gold dot marks release notes you haven’t opened on this device.",
+      "See the release number and date for each update in the history. An open tab still lets you choose when to reload."
+    ]
+  },
+  {
     "version": "0.1.0",
     "date": "2026-12-29",
     "title": "First versioned release",

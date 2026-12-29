@@ -175,3 +175,16 @@ body[data-preset=record] :is(#body,#hood,#numbers){display:none!important}
 body:not([data-preset=bay]):not([data-preset=motor]) #quick :is(#turboMode,#throttleMode){display:none!important}
 body:is([data-preset=bk],[data-preset=gg],[data-preset=record]) #quick{display:none!important}
 @media(min-width:1201px) and (max-width:1350px){#bar{gap:17px}#find{width:246px}}
+
+#bar #release{display:inline-flex;align-items:center;gap:7px;cursor:pointer;line-height:1.25}
+#release span{font-size:13px;font-weight:600;color:white}
+#bar #release.unread:not(.fresh)::before{content:"";width:7px;height:7px;background:#ffcf39;border-radius:50%;flex:none}
+#releaseLog .releaseStamp{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#releaseLog .releaseStamp b{font-size:14px;color:#cee7df}
+#releaseLog .releaseStamp time{margin:0}
+#releaseLog article:first-child .releaseStamp b{color:#ffd867}
+#releaseLog li{list-style:disc}
+@media(min-width:1001px) and (max-width:1199px),(min-width:701px) and (max-height:500px),(max-width:375px){#release span{display:none}}
+@media(min-width:1200px) and (max-width:1450px){#bar{gap:15px}#find{width:220px}}
+@media(max-width:700px){#bar #brand{max-width:53%}#bar #release{margin-left:auto}}
+@media(max-width:380px){#bar #brand{max-width:62%;font-size:14px}}
