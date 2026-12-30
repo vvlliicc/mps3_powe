@@ -2,6 +2,8 @@ import {S,pi,tau,cos,sin,mix,smooth,abs,sample,curve,mat,black,seal,piano,alloy,
 import {relief} from '../bl/relief.js'
 const enamel=mat(0xc50c1b,.37,.18),ruby=mat(0x96000b,.34,.123),stop=mat(0xe91e24,.34,.16)
 const reflector=mat(0xc6cbd4,.739,.21),lens=mat(0x9eb8c9,.22,.068,{transparent:true,opacity:.124,depthWrite:false})
+const coverSeat=mat(0x232629,.22,.455,{name:'Headlamp flange'})
+lens.name='Outer lamp cover'
 const projector=mat(0x405269,.71,.084),bowl=mat(0x34393f,.622,.185),mesh=mat(0x52585e,.33,.436)
 const smoke=mat(0x171b22,.45,.207),blue=mat(0x24374b,.429,.061),quartz=mat(0xdde5ee,.68,.134),silver=mat(0x868b94,.81,.254)
 const path=(m,f,r=.022,n=28)=>line(m,sample(n,f),r,n*2)
@@ -175,7 +177,8 @@ function lamps(g,dir,s,opening){
    const t=smooth((x-6.007)/.603)
    return [mix(p[0],inset[0],t),p[1],mix(mix(p[2],base,rim),inset[2],t)]
   }
-  grid(housing,steps,front?32:16,front?pocket:(u,v)=>face(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
+  const rows=front?32:16
+  grid(housing,steps,rows,front?pocket:(u,v)=>face(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
   if(front)surround(absDark,face,.043,.041)
   else for(const k of [0,1]){
    path(absDark,t=>face(t,k,.041),.043,steps)
@@ -186,15 +189,18 @@ function lamps(g,dir,s,opening){
     path(seam,t=>face(k,t,.124),.016,22)
    }
   }
+  // The front return shares the entire edge of the lens, including
+  // the two narrow end walls where the surface wraps around the wing.
   for(const k of [0,1]){
-   grid(bowl,52,4,(u,v)=>face(u,k,.027+v*.078))
-   grid(bowl,14,4,(u,v)=>face(k,u,.027+v*.078))
+   const depth=v=>front?.124*v:.027+v*.078
+   grid(front?coverSeat:bowl,front?steps:52,4,(u,v)=>face(u,k,depth(v)))
+   grid(front?coverSeat:bowl,front?rows:14,4,(u,v)=>face(k,u,depth(v)))
   }
   grid(front?bowl:steel,56,5,(u,v)=>face(u,.907+v*.077,front?-.193+.283*v:.071+.045*v))
-  grid(front?metalDark:silver,56,4,(u,v)=>face(u,.026+(front?.096:.186)*v,front?.061-.254*v:.119-.06*v))
-  path(front?black:chrome,u=>face(u,.04,.116),.018,50)
+  grid(front?metalDark:silver,56,4,(u,v)=>face(u,(front?.013:.026)+(front?.039:.186)*v,front?.061-.254*v:.119-.06*v))
+  path(front?black:chrome,u=>face(u,.04,front?.078:.116),.018,50)
   path(front?silver:chrome,u=>face(u,.944,.097),.014,48)
-  grid(lens,front?64:steps,18,(u,v)=>face(u,v,.124+.141*sin(v*pi)**.66*sin(u*pi)**.4))
+  grid(lens,steps,front?rows:18,(u,v)=>face(u,v,.124+.141*sin(v*pi)**.66*sin(u*pi)**.4))
  }
  if(front){
   // The ribbed end of the clear lens continues into the side return.
@@ -213,15 +219,15 @@ function lamps(g,dir,s,opening){
    cyl(steel,[x,y+.031,z-.148],.087,.022,'y')
    cyl(alloy,[x,y+.068,z-.148],.061,.062,'y',6)
    frontOptic(at,s,.647,6.393,.554,.111,.259,'main')
-   frontOptic(at,s,.788,6.53,.627,.374,.218,'beam')
+   frontOptic(at,s,.788,6.575,.599,.374,.218,'beam')
    frontOptic(at,s,.907,6.739,.448,.519,.375,'turn')
-   path(satin,t=>project(.035+.708*t,.091+.029*t,.084),.014)
+   path(satin,t=>project(.035+.708*t,.047+.011*t,.084),.014)
   }else{
    // GG, inboard to outboard, main reflector, position, indicator, dipped.
    frontOptic(at,s,.62,6.093,.535,.13,.25,'main')
    frontOptic(at,s,.728,6.221,.344,.318,.178,'position')
    frontOptic(at,s,.811,6.289,.335,.367,.25,'turn')
-   frontOptic(at,s,.907,6.512,.501,.612,.231,'beam')
+   frontOptic(at,s,.896,6.564,.471,.612,.231,'beam')
   }
  }else{
   if(bk){

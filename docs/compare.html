@@ -45,7 +45,7 @@ p{max-width:77ch;margin:16px 0 24px}
 <div id="stage">
 <img id="after" alt="Updated model">
 <img id="before" alt="Previous model">
-<div id="bar"></div><span id="previous">v0.3.10</span><span id="current" class="new">v0.3.11</span>
+<div id="bar"></div><span id="previous">v0.3.10</span><span id="current" class="new">v0.3.12</span>
 </div>
 <input id="split" type="range" max="100" value="36" aria-label="Share of the previous model shown on the left">
 <figcaption>Drag across the car or use the slider. Both images are 3D renders with the same camera and lighting.</figcaption>
@@ -55,7 +55,7 @@ p{max-width:77ch;margin:16px 0 24px}
 </main>
 <script>
 const previous=new URLSearchParams(location.search).get('pair')==='previous'
-const versions=previous?['v0.3.9','v0.3.10']:['v0.3.10','v0.3.11']
+const versions=previous?['v0.3.9','v0.3.10']:['v0.3.10','v0.3.12']
 const profiles={
  bk:'Follow the roof from the windscreen to the spoiler. The high point moved forward. The three light units now sit behind the cover, with a smaller indicator at the outer edge.',
  bl:'Look at the slope behind the front seats and the upper edge of the headlamp. The roof bows, mirror foot, light sensor and liftgate pivots also moved with the glass.',

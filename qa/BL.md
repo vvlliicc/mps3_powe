@@ -41,7 +41,7 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 811 of 818 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 26,658 of 328,455 pairs. Triangle tests found 4,358 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 811 of 818 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 26,657 of 328,455 pairs. Triangle tests found 4,348 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,11 +51,11 @@ The [contact list](bl-contacts.csv) records one row per touching pair. The stock
 | Electrical devices | 61 | 58 | 304 | 0 |
 | Engine | 94 | 157 | 154 | 11 |
 | Exhaust | 22 | 16 | 62 | 0 |
-| Exterior | 82 | 176 | 96 | 0 |
+| Exterior | 82 | 174 | 88 | 0 |
 | Fuel and EVAP | 46 | 53 | 113 | 0 |
 | HVAC | 16 | 15 | 42 | 0 |
 | Oil and cooling | 40 | 34 | 98 | 0 |
-| Structure | 92 | 303 | 449 | 0 |
+| Structure | 92 | 303 | 441 | 0 |
 | Transmission | 48 | 58 | 48 | 0 |
 | Wiring | 161 | 1958 | 896 | 0 |
 
@@ -66,7 +66,7 @@ Cross-system pairs appear once at each end of the table. Each CSV row has one re
 | `listed-interface` | 298 |
 | `loom-overlap` | 1,958 |
 | `moving-part` | 104 |
-| `other-contact` | 1,102 |
+| `other-contact` | 1,092 |
 | `wiring-route` | 896 |
 
 ### Selected static separations

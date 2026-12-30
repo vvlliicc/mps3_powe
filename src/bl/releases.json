@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.3.12",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Headlamp lens fit",
+    "changes": [
+      "The BL projector and high-beam trim sit deeper behind the clear cover. The lower trim on BK and GG follows the inside of each lamp.",
+      "Each of the six front lenses now meets a separate rim along its full perimeter. A new mesh test checks seating and clearance on both sides. The dimensions are model estimates."
+    ]
+  },
+  {
     "version": "0.3.11",
     "manualSignOff": "open",
     "date": "2026-12-30",

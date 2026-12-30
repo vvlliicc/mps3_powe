@@ -72,7 +72,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.11 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.12 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |

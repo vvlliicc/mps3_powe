@@ -10,7 +10,7 @@ Each pair uses the same camera, paint and lighting. The pictures are renders of 
 
 Look above the rear door. The old roof turned down near the centre pillar. The new roof stays flatter above the rear seats and meets a shorter rear window. The base of the aerial sits nearer the rear edge. The forward edge of the parcel shelf remains on the rear seat partition.
 
-| v0.3.10 | v0.3.11 |
+| v0.3.10 | v0.3.12 |
 | --- | --- |
 | ![GG earlier side](images/stock/gg-side.jpg) | ![GG sedan roof and rear screen](images/roof/gg-side.jpg) |
 | ![GG earlier three-quarter](images/stock/gg.jpg) | ![GG recessed lamps and amber side marker](images/roof/gg.jpg) |
@@ -22,7 +22,7 @@ Look above the rear door. The old roof turned down near the centre pillar. The n
 
 The crest moved forward. The roof now slopes down gradually towards the hatch and its spoiler. Each lamp has a main reflector, a recessed projector and an amber indicator inside the swept cover. The right case has a shallow lower corner to clear the high-pressure A/C pipe.
 
-| v0.3.10 | v0.3.11 |
+| v0.3.10 | v0.3.12 |
 | --- | --- |
 | ![BK earlier side](images/stock/bk-side.jpg) | ![BK revised roof, quarter window and spoiler](images/roof/bk-side.jpg) |
 | ![BK earlier three-quarter](images/stock/bk.jpg) | ![BK lamps inside the front wings](images/roof/bk.jpg) |
@@ -34,17 +34,39 @@ The crest moved forward. The roof now slopes down gradually towards the hatch an
 
 The windscreen meets the roof farther back. The roof falls more gradually towards a lower spoiler seat. The upper lamp edge dips towards the projector, and only the outer end carries a bright fluted reflector. The mirror shoe and light sensor follow the new windscreen angle.
 
-| v0.3.10 | v0.3.11 |
+| v0.3.10 | v0.3.12 |
 | --- | --- |
 | ![BL earlier side](images/stock/bl-side.jpg) | ![BL new roof, rear quarter and swept lens](images/roof/bl-side.jpg) |
 | ![BL earlier three-quarter](images/stock/bl.jpg) | ![BL revised windscreen and lamp housings](images/roof/bl.jpg) |
 | ![BL earlier front](images/stock/bl-front.jpg) | ![BL projector, main beam and indicator compartments](images/roof/bl-front.jpg) |
 
+## Headlamps up close
+
+The quarter views below use the same lens and lighting. Follow the bright ring around each projector. The projector sits in the outer section of the GG lamp, between the reflector and indicator on BK, and beneath the curved upper trim on BL.
+
+| [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) | [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#front) |
+| --- | --- | --- |
+| ![GG outer projector, indicator and two inner reflectors](images/roof/gg-lamp.jpg) | ![BK reflector, projector and indicator](images/roof/bk-lamp.jpg) | ![BL projector and fluted outer reflector](images/roof/bl-lamp.jpg) |
+
+### What changed since v0.3.11
+
+The old assembly check could miss a reflector cutting through the cover within one part. The [new test](../qa/fit-check.cjs) checks the two sides of the flange separately. Each segment on its outer edge must match the lens. Each segment on its inner edge must meet the housing. A second pass measures the distance from the cover to the nearest interior surface, excluding the flange.
+
+| Lamp | Seated edges per cover | Left, mm | Right, mm | Projector rim visible per side |
+| --- | ---: | ---: | ---: | ---: |
+| GG | 204 | 0.993 | 0.993 | 96 of 96 rays |
+| BK | 204 | 0.731 | 0.731 | 96 of 96 rays |
+| BL | 198 | 1.273 | 1.273 | 96 of 96 rays |
+
+These are mesh distances. Mazda's service drawings identify the assemblies but do not specify these internal gaps. The [visibility test](../qa/body-finish.cjs) looks through each cover from the gallery angle. It cannot establish beam alignment or light output.
+
+The revised BL housings clear the bonnet, upper tie bar, radiator side panels, aprons and their reinforcements. [Both lamps](../qa/bl-review.csv) retain contact with the adjacent wing, bumper, HID ballast and wiring branch. This check addresses the closed model only.
+
 ## How to read the profile
 
 The front axle is at 0% and the rear axle at 100%. The [profile test](../qa/body-finish.cjs) samples the centre of the roof and the top of the vehicle above the rear axle. On the GG that second point is on the rear glass. The percentages below describe the geometry. The comparison with photographs is approximate because the camera position and focal length vary.
 
-| Model | Crest in v0.3.10 | Crest in v0.3.11 | Drop at rear axle in v0.3.10 | Drop at rear axle in v0.3.11 |
+| Model | Crest in v0.3.10 | Crest in v0.3.12 | Drop at rear axle in v0.3.10 | Drop at rear axle in v0.3.12 |
 | --- | ---: | ---: | ---: | ---: |
 | GG | 66% | 72% | 9.31% of wheelbase | 4.47% |
 | BK | 75% | 67% | 1.00% | 2.35% |

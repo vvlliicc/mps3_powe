@@ -129,6 +129,9 @@ function build(c,key,below=Infinity,pose=null){
  const id=c+(key==='MPS'?'':'_')+key
  const node=models.body.getObjectByName(id)
  if(!node)throw Error('No mesh '+id)
+ return clusterNode(node,below,pose)
+}
+function clusterNode(node,below=Infinity,pose=null){
  node.updateWorldMatrix(true,true)
  const box=new T.Box3()
  const children=node.children.map(m=>{
@@ -144,12 +147,52 @@ function build(c,key,below=Infinity,pose=null){
   const kept=Number.isFinite(below)?ids.filter(i=>[0,1,2].every(j=>pos.getY(index[3*i+j])<below)):ids
   if(!kept.length)return null
   const group=cluster(pos,index,kept)
+  group.material=m.material.name
   box.union(group.box)
   return group
  })
  return {box,children:children.filter(Boolean)}
 }
 
+// Split the merged assembly at material boundaries. Pairwise tests
+// between part IDs cannot see an optic breaking through its own lens.
+function checkHeadlamp(id){
+ const groups=clusterNode(models.body.getObjectByName(id)).children
+ const byName=name=>groups.filter(g=>g.material===name)
+ const [lens]=byName('Outer lamp cover'),[seat]=byName('Headlamp flange')
+ assert.equal(byName('Outer lamp cover').length,1,id+' cover')
+ assert.equal(byName('Headlamp flange').length,1,id+' flange')
+ const rest=groups.filter(g=>g!==lens&&g!==seat)
+ assert(rest.length>=12,id+' missing optics')
+ // Weld coincident vertices at 0.01 mm for edge matching only. The
+ // setback test below uses the original unrounded triangle coordinates.
+ const vertex=(pos,i)=>[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>Math.round(x*10000)).join(',')
+ function edges({pos,index},boundary){
+  const found=new Map()
+  const points=Array.from({length:pos.count},(_,i)=>vertex(pos,i))
+  for(let i=0;i<index.length;i+=3){
+   const tri=[points[index[i]],points[index[i+1]],points[index[i+2]]]
+   if(new Set(tri).size<3)continue
+   for(let k=0;k<3;k++){
+    const a=tri[k],b=tri[(k+1)%3],key=a<b?a+'/'+b:b+'/'+a
+    found.set(key,(found.get(key)||0)+1)
+   }
+  }
+  return new Set([...found].filter(([,n])=>!boundary||n===1).map(([k])=>k))
+ }
+ const rim=edges(lens,true),flange=edges(seat,true)
+ assert(rim.size>100,id+' incomplete lens perimeter')
+ for(const e of rim)assert(flange.delete(e),id+' unsupported cover edge '+e)
+ assert.equal(flange.size,rim.size,id+' open flange')
+ for(const g of rest)for(const e of edges(g,false))flange.delete(e)
+ assert.equal(flange.size,0,id+' flange detached from case')
+ let closest=Infinity
+ for(const g of rest)closest=Math.min(closest,measure(lens,g,closest))
+ // Numerical regression threshold only, not a workshop tolerance.
+ assert(closest>.1,id+' internal part touches lens '+closest+' mm')
+ console.log(id,'seated edges',rim.size,'minimum internal separation mm',closest.toFixed(3))
+}
+for(const lamp of ['light','bk_head','gg_head'])for(const side of ['L','R'])checkHeadlamp(lamp+side)
 
 // These are drawing row-to-group checks, independent of the dynamic row count.
 const rows={

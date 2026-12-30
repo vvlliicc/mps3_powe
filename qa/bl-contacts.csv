@@ -129,8 +129,6 @@ aprons,gndG01,Structure,Wiring,wiring-route
 aprons,gndG02,Structure,Wiring,wiring-route
 aprons,gndG03,Structure,Wiring,wiring-route
 aprons,injectorRelay,Structure,Electrical devices,other-contact
-aprons,lightL,Structure,Exterior,other-contact
-aprons,lightR,Structure,Exterior,other-contact
 aprons,ps,Structure,Chassis,other-contact
 aprons,pumpSpeed,Structure,Electrical devices,other-contact
 aprons,radiator,Structure,Oil and cooling,other-contact
@@ -386,8 +384,6 @@ bl18,bl23,Structure,Structure,other-contact
 bl18,bl24,Structure,Structure,other-contact
 bl18,bl25,Structure,Structure,other-contact
 bl18,bl5,Structure,Structure,other-contact
-bl18,lightL,Structure,Exterior,other-contact
-bl18,lightR,Structure,Exterior,other-contact
 bl18,upperTie,Structure,Structure,other-contact
 bl18,wire_sys20,Structure,Wiring,wiring-route
 bl18,wire_sys27,Structure,Wiring,wiring-route
@@ -432,8 +428,6 @@ bl24,bl26,Structure,Structure,other-contact
 bl24,bl58,Structure,Structure,other-contact
 bl24,bulk,Structure,Structure,other-contact
 bl24,fusebox,Structure,Electrical devices,other-contact
-bl24,lightL,Structure,Exterior,other-contact
-bl24,lightR,Structure,Exterior,other-contact
 bl24,upperTie,Structure,Structure,other-contact
 bl24,wire_sys19,Structure,Wiring,wiring-route
 bl24,wire_sys28,Structure,Wiring,wiring-route
@@ -1787,8 +1781,6 @@ heaterB,heaterCore,Oil and cooling,HVAC,listed-interface
 heaterB,waterRail,Oil and cooling,Oil and cooling,listed-interface
 hidBallast,lightL,Exterior,Exterior,other-contact
 hidBallast,lightR,Exterior,Exterior,other-contact
-hood,lightL,Exterior,Exterior,other-contact
-hood,lightR,Exterior,Exterior,other-contact
 hood,scoop,Exterior,Exterior,other-contact
 hood,windshield,Exterior,Exterior,other-contact
 hood,wipers,Exterior,Exterior,other-contact
@@ -1864,9 +1856,7 @@ jointShaft,shaftFR,Transmission,Transmission,listed-interface
 knock,wire_knock_2U,Electrical devices,Wiring,wiring-route
 knock,wire_knock_2V,Electrical devices,Wiring,wiring-route
 lamp,wire_sys15,Electrical devices,Wiring,wiring-route
-lightL,upperTie,Exterior,Structure,other-contact
 lightL,wire_sys27,Exterior,Wiring,wiring-route
-lightR,upperTie,Exterior,Structure,other-contact
 lightR,wire_sys19,Exterior,Wiring,wiring-route
 linkFL,strutFL,Chassis,Chassis,listed-interface
 linkFL,swayF,Chassis,Chassis,listed-interface

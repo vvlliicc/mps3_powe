@@ -387,6 +387,8 @@ ball(piano,[0,6.531,noseZ+.072],[.727,.658,.107],[-.58,0,0],42)
 wingMark(chrome,[0,6.531,noseZ+.163],1.394,'z',.659)
 const lens=mat(0x8da2b6,.19,.119,{transparent:true,opacity:.178,depthWrite:false}),projector=mat(0x24344a,.404,.132),beam=mat(0xe4e5e6,.634,.178),glint=mat(0xb9c8da,.55,.108)
 const reflector=mat(0xcdced0,.935,.155),polished=mat(0x90969b,.896,.206),ringDark=mat(0x27292e,.543,.182), optic=mat(0x495974,.22,.062,{transparent:true,opacity:.352,depthWrite:false})
+const coverSeat=mat(0x15171a,.16,.52,{name:'Headlamp flange'})
+lens.name='Outer lamp cover'
 for(const s of S){
  let suffix=s===1?'L':'R'
  shell('fog'+suffix,'Fog light · '+suffix)
@@ -418,19 +420,31 @@ for(const s of S){
  const L=(a,y,d=.06)=>F(s*a,y,d), lensAt=(a,v,d=.061)=>L(a,mix(lowEdge(a),highEdge(a),v),d)
  // A deep reflector tub sits behind a clear swept cover. The projector
  // faces the road, independent of the rake of the external lens.
- const cup=(u,v)=>lensAt(mix(ll,tip,u),v,.012-1.328*(sin(pi*v)*sin(pi*u))**.427)
- grid(ringDark,80,32,cup)
+ const arch=t=>t===0||t===1?0:sin(pi*t)
+ const cup=(u,v)=>{
+  // The inboard end of the tub folds under the hood lip and has less
+  // depth above the upper radiator support than at the projector.
+  const a=mix(ll,tip,u),depth=mix(.858,1.328,rise(6.062,6.85,a))*(arch(v)*arch(u))**.427
+  const p=lensAt(a,v,.012-depth)
+  p[1]-=.167*rise(7.035,7.405,p[1])*rise(5.86,5.48,a)*rise(0,.127,depth)
+  const well=rise(6.039,6.257,abs(p[0]))*rise(6.384,6.532,p[1])*rise(7.734,7.55,p[1])
+  p[2]=mix(p[2],Math.min(p[2],6.12),well*rise(.053,.357,depth))
+  return p
+ }
+ grid(ringDark,99,32,cup)
  for(let edge of [0,1]){
-  outline(seam,a=>lensAt(a,edge,.021),ll,tip,.037,91)
-  outline(polished,a=>lensAt(a,.051+edge*.892,.025),ll+.156,tip-.143,.022,79)
+  // Match both mesh boundaries so that the glazing closes on the flange.
+  grid(coverSeat,99,2,(u,v)=>lensAt(mix(ll,tip,u),edge,mix(.012,.063,v)))
+  outline(seam,a=>lensAt(a,edge,-.009),ll,tip,.025,99)
+  outline(polished,a=>lensAt(a,.053+edge*.90,-.015),ll+.156,tip-.48,.016,79)
   grid(edge?ringDark:polished,76,8,(u,v)=>{
     const a=mix(ll+.171,tip-.171,u),f=edge?1-v:v
-    return lensAt(a,edge?.863+.096*v:.085+.143*v,.014-.39*sin(pi*u)*f)
+    return lensAt(a,edge?.938+.041*v:.06+.044*v,.014-.28*sin(pi*u)*f)
   })
  }
- grid(piano,76,4,(u,v)=>lensAt(mix(ll+.057,tip-.141,u),.016+.073*v,.02))
+ grid(piano,76,4,(u,v)=>lensAt(mix(ll+.057,tip-.141,u),.041+.056*v,.02))
  // The inner high-beam reflector has separate faceted surfaces.
- const hi=(a,r,d)=>L(5.741+.686*cos(a)*r+.192*sin(a)*r,6.821+.524*sin(a)*r,d)
+ const hi=(a,r,d)=>L(5.852+.625*cos(a)*r+.204*sin(a)*r,6.807+.489*sin(a)*r,d-.048)
  for(let j=0;j<26;j++){
   grid([polished,ringDark,reflector,polished,glint][j%5],3,9,(u,v)=>hi((j+u)*tau/26,v,-.644+.672*v*v+.014*sin(pi*u)))
  }
@@ -438,25 +452,35 @@ for(const s of S){
  outline(polished,t=>hi(t*tau,1,.065),0,1,.024,51)
  ball(steel,hi(0,0,-.267),[.159,.135,.116])
  line(chrome,[hi(0,0,-.262),hi(-pi/2,.791,-.306)],.033,8)
- const origin=[s*6.915,7.078,6.336]
- const O=(t,r,d)=>up(origin,s*(cos(t*tau)*r*.959+d*.283),sin(t*tau)*r+.091*d,d*.953-.274*cos(t*tau)*r-.094*sin(t*tau)*r)
+ const origin=[s*6.915,7.063,6.244]
+ const O=(t,r,d)=>{
+   const x=cos(t*tau)*r*.914,y=sin(t*tau)*r*.914
+   return up(origin,s*(x*.995+d*.097),y+.017*d,d*.995-.097*x-.017*y)
+ }
  const surround=(m,r,R,d,D,n=5)=>grid(m,65,n,(t,v)=>O(t,mix(r,R,v),mix(d,D,v)))
  const bead=(r,d,m,w)=>outline(m,t=>O(t,r,d),0,1,w,68)
  // Fluted chrome funnel, turned bezel and convex projection lens.
- surround(black,.709,.694,-.691,-.022)
+ // The barrel narrows behind the lens carrier, clear of the two apron
+ // reinforcements and the top of the radiator side panel.
+ surround(black,.259,.308,-.372,-.193)
+ surround(black,.308,.694,-.193,-.022)
  grid(ringDark,66,6,(t,v)=>{
-   const outer=L(7.092+.967*cos(t*tau)+.207*sin(t*tau),7.022+.647*sin(t*tau),.038)
+   const outer=L(7.092+.967*cos(t*tau)+.207*sin(t*tau),7.026+.647*sin(t*tau),-.113)
+   // Fold the bezel behind the bright ring on the downturned outboard
+   // corner. A straight loft to the face masks the ring in a 3/4 view.
+   outer[2]=Math.min(outer[2],6.18+.18*rise(6.712,6.395,abs(outer[0])))
+   outer[1]+=.142*rise(6.988,6.632,abs(outer[0]))*rise(6.813,6.491,outer[1])
    return lerp(O(t,.686,.01),outer,v)
  })
  for(let j=0;j<45;j++){
    grid(j%3===0?bright:reflector,1,4,(u,v)=>O((u+j)/45,.508+.165*v,.056-.038*v))
  }
  bead(.677,.03,chrome,.039)
- surround(polished,.507,.527,-.271,.041)
+ surround(polished,.507,.527,-.119,.041)
  surround(ringDark,.411,.507,-.081,.036)
  bead(.499,.054,bright,.024);bead(.406,-.052,chrome,.025)
  surround(projector,0,.412,-.128,-.062)
- ball(piano,O(0,0,-.15),[.335,.343,.151],[0,.32*s,0],38)
+ ball(piano,O(0,0,-.15),[.282,.282,.143],[0,.097*s,0],38)
  grid(optic,58,16,(u,v)=>O(u,.397*v,.191-.22*v*v))
  grid(glint,23,2,(u,v)=>O(.095+.337*u,.289+.021*v,.089-.027*v))
  grid(beam,15,2,(u,v)=>O(.56+.131*u,.287+.021*v,.09-.018*v))
@@ -468,7 +492,7 @@ for(const s of S){
    let a=8.174+.101*j
    grid(j<8?polished:j%5===0?bright:reflector,2,10,(u,v)=>lensAt(a+.036*u+.243*(1-v),.231+.523*v,.017+.02*sin(u*pi)))
  }
- grid(lens,99,32,(u,v)=>lensAt(mix(ll,tip,u),v,.063+.257*sin(pi*u)**.56*sin(pi*v)))
+ grid(lens,99,32,(u,v)=>lensAt(mix(ll,tip,u),v,.063+.257*arch(u)**.56*arch(v)))
 
 }
 // Continuous roof, windscreen and hatch glass. The upper side rail is the common boundary.

@@ -50,6 +50,29 @@ for(const [code,light,hood,wheelbase,ratio,minSpan] of [
  console.log(code,'lamp to front axle', (tips[0]*100).toFixed(2),'% wheelbase, bonnet width',(100*span).toFixed(1),'mm')
 }
 
+// Check that the bezel is visible through the clear cover, including
+// the swept corner. These are the viewer's projector centres and radii
+// in scene units, not a physical specification for aiming a headlight.
+for(const [name,x,y,z,r,yaw,tilt,offset] of [
+ ['light',6.915,7.063,6.244,.56,.097,.017,.034],
+ ['bk_head',6.60716,6.575,6.89612,.53311,.218,.084,.022],
+ ['gg_head',7.6124,6.564,6.08709,.41919,.231,.084,.022]
+])for(const sign of [1,-1]){
+ const id=name+(sign===1?'L':'R')
+ const opaque=node(id).children.filter(m=>!m.material.transparent)
+ const eye=new T.Vector3(.485*sign,.139,.865).normalize().multiplyScalar(34)
+ eye.add(name==='light'?new T.Vector3(sign*6.63,7.05,5.607):new T.Vector3(sign*6.23,y,6.35))
+ for(let i=0;i<96;i++){
+  const t=2*Math.PI*i/96,dx=r*Math.cos(t),dy=r*Math.sin(t)
+  const target=new T.Vector3(sign*(x+dx*Math.cos(yaw)+offset*Math.sin(yaw)),y+dy,
+   z+offset*Math.cos(yaw)-dx*Math.sin(yaw)-dy*tilt)
+  const ray=new T.Raycaster(eye,target.clone().sub(eye).normalize(),0,40)
+  const hit=ray.intersectObjects(opaque,false)[0]
+  assert(hit&&hit.point.distanceTo(target)<.01,id+' obscured projector ring at sample '+i)
+ }
+ console.log(id,'projector rim visible at 96 sample points')
+}
+
 // The nominal seams can pass even when the bumper beam breaks through
 // the lamp or the inner rail shows through a door. Check the visible order
 // on both sides, including the quarter where the rocker turns upwards.

@@ -2,9 +2,9 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.11** · [Compare the three roof profiles and headlamps with v0.3.10](docs/roof-lamps.md). The front, side and three-quarter images show the exported geometry. Rear views come from v0.3.9. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.12** · [Compare the three roof profiles and headlamps with v0.3.10](docs/roof-lamps.md). The front, side and three-quarter images show the exported geometry. Rear views come from v0.3.9. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
-[Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
+[Headlamp close-ups and fit checks](docs/roof-lamps.md#headlamps-up-close) · [Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
 
 ## Pick a chassis
 
@@ -126,6 +126,7 @@ The preview runs at [127.0.0.1:8180/garage/](http://127.0.0.1:8180/garage/). It 
 - [src/bl](src/bl) contains procedural geometry, wiring, references, drawing data and release notes.
 - [src/js](src/js) contains the viewer, search and interaction code.
 - [dist/Models](dist/Models) contains the seven 3D exports. [dist/Data](dist/Data) contains the parts, measurements, links, routes and coverage data.
+- The GLB files together contain 1,373 distinct viewer groups. Five BL alternatives stay in the browser only. These are the 2010 comparison body, manual headlamp level switch, key illumination, optional PCM cover bolts and additional crossmember bracket.
 - [check.cjs](check.cjs) tests geometry, wiring references, drawing links and motion. [check-clearance.cjs](check-clearance.cjs) checks service lines against selected bay geometry.
 - [check-release.cjs](check-release.cjs) tests English output, startup, release metadata and HTML integrity.
 
@@ -141,7 +142,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.11 -m "Garage v0.3.11"`. Push the branch and that tag together with `git push --atomic origin main v0.3.11`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.12 -m "Garage v0.3.12"`. Push the branch and that tag together with `git push --atomic origin main v0.3.12`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

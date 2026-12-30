@@ -300,6 +300,15 @@ async function scan() {
     actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL','wheelFL'],brakeHoseFR:['frontLinerR','wheelFR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
     pan:['tyreRR','tyreRL','filler','ventFuel','fuelTank'],fuelTank:['exhaust'],
     rearSeats:['tyreRL','tyreRR','filler','ventFuel','joinFuel','rollValve','evapSnap','canisterBL','evapFilter']}
+  // Check the back of each lamp with the bonnet shut. Its electrical
+  // connections must still meet after changing the projector depth.
+  for(const [side,wire] of [['L','wire_sys27'],['R','wire_sys19']]){
+    const lamp='light'+side
+    required[lamp]=['fender'+side,'bumperF',wire,'hidBallast']
+    for(const id of ['hood','bl18','bl23','bl24','aprons','upperTie','radiator','acLiquid','acLow']){
+      assert(!hits[lamp].includes(id),lamp+' crosses '+id)
+    }
+  }
   for(const route of ['ReverseL','ReverseR','ReGroundL','ReGroundR']){
     const checks=['hatch','backWindow','quarter'+route.at(-1)]
     if(route.startsWith('Reverse'))checks.push('filler','rearLinerL','strutRL','brakePipeRR','battery')
