@@ -1,4 +1,4 @@
-# Technical review · v0.3.14
+# Technical review · v0.3.15
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -33,6 +33,17 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
+### Rear lamp fittings in v0.3.15
+
+The [lamp back views](../docs/rear-lamps.md#from-inside-the-car--v0315) isolate each side. The [test](rear-visibility.cjs) checks 14 sockets and their plugs, 16 nuts, eight clamp feet, eight outer seats and 30 occupied contacts. It tests the necks against the reflector meshes and the hardware against body and trim. The service openings use shared outline vertices. Dimensions, seals, stud drilling, latch travel and cable slack remain unverified.
+
+| US workshop material | Housing and bracket drawings | Terminal face drawings, tail / turn / reverse / stop |
+| --- | --- | --- |
+| [BK five-door](https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Diagrams/Electrical%20Diagrams/) | 1088218696 items 1–4, 1088225127 items 1–5 and section A–A in 1088232932. Access covers 1088189134 and 1088192449. | 1084622972, 1055855743, 1031391784, 1036805499 |
+| [GG sport sedan](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Diagrams/Electrical%20Diagrams/) | 770757445 and 770786954 items 1–4, seating in 770796051. | 769650261, 764732581, 755774851, 758506884 |
+
+The US diagrams assign 13 connector faces to this selection. The red left BK insert follows continental photographs and has no US pin labels in the model. Each lamp side remains one selectable group.
 
 ### Rear lamps in v0.3.14
 

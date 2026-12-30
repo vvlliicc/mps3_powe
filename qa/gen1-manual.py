@@ -232,7 +232,7 @@ def checks(mesh):
             require(gap>0 and abs(gap-part('tail'+('L' if side=='R' else 'R'))['coverGap'])<.02,
                     prefix+'rear cover symmetry')
             note(['tail'+side],('1088218696 + 1088225127' if bk else '770757445 + 770786954')+
-                 f'. Two transparent covers. Minimum model separation {gap} mm. Inner mounting unresolved.')
+                 f'. Two transparent covers. Minimum model separation {gap} mm. Inner clamp dimensions and hole locations open.')
             note(['fog'+side],('1049708874. Mazdaspeed3 view.' if bk else '763674576 item 4.')+
                  ' Lamp location checked separately from the fascia covers.')
             if bk:

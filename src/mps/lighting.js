@@ -1,3 +1,4 @@
+import {rearPanel,rearCarriers,carrierLayout} from './rear-carriers.js'
 import {enclosure,gen1Rear} from '../bl/rear-optics.js'
 import {S,pi,tau,cos,sin,mix,smooth,abs,sample,curve,mat,black,seal,piano,alloy,chrome,steel,amber,seam,grid,line,box,ball,tor,badge,cyl} from '../bl/kit.js'
 import {relief} from '../bl/relief.js'
@@ -117,14 +118,22 @@ function rearOpening(bk){
   span:u=>mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
  }
 }
+function lampDescription(bk,s){
+ const notes=bk?
+  'The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert.':
+  'The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets.'
+ const plugs=carrierLayout(bk,s>0).filter(r=>r[3]).map(([,,role,n,row])=>
+  role+' 0918-'+n+' ['+row.map(x=>x||'unused').join(', ')+']')
+ return notes+' US diagram order · '+plugs.join(' · ')+'. Connector seats and apertures are estimates. Check vehicle market and equipment.'
+}
 function lamps(g,dir,s,opening){
  const {bk,piece,end,color}=g,front=dir===1
  piece((front?'head':'tail')+(s>0?'L':'R'),(front?'Headlamp':'Rear combination lamp')+(s>0?' · left':' · right'),
   'skin',front?'frontLight':'rearLight',
-  front?(bk?'Mazdaspeed3 tab and bolt shown at the inner edge.':''):
-   bk?'Two housings. The outer clear LED array sits above the turn signal. The red left fog insert follows continental European photos. Check the market before using the US inboard procedure.':
-   'Two housings. The quarter carries the stop and turn lamps. The lid carries the position and reverse lamps. Each small reflector sits forward of its adjacent red optic.',
-  {drawingRows:front?(bk?[4,8,9]:[4]):[3]})
+  front?(bk?'Mazdaspeed3 tab and bolt shown at the inner edge.':''):lampDescription(bk,s),
+  front?{drawingRows:bk?[4,8,9]:[4]}:{
+   drawingRows:[1,2,3,4],inboardRows:bk?[1,2,3,4,5]:[1,2,3,4],
+   lampPlugs:carrierLayout(bk,s>0).map(([,,role,n,row])=>({role,number:n&&'0918-'+n,row}))})
  const at=(x,y,d=0)=>end(dir,x*s,y,front?d:.041+(d-.041)*(.677-.373*smooth((x-.917)/.083)))
  // Upper/lower edges are measured in normalized half-widths in front elevation.
  const {lower,upper,span,split}=opening||rearOpening(bk)
@@ -213,7 +222,7 @@ function lamps(g,dir,s,opening){
    frontOptic(at,s,.811,6.289,.335,.367,.25,'turn')
    frontOptic(at,s,.896,6.564,.471,.612,.231,'beam')
   }
- }else gen1Rear(at,bk,s)
+ }else{gen1Rear(at,bk,s);rearCarriers(at,bk,s)}
  // Body-side seam runs into the outboard lamp seal.
  const jointX=span((front?(bk?23:25):(bk?24:25))/28)
  bumperJoint(g,dir,s,jointX,lower(jointX))
@@ -515,7 +524,7 @@ export function fascia(g){
     strip(s,span,upper,lid,70,12)
     strip(s,t=>1-(1-span(1))*(1-t)**2,sill,lid,4,72)
    }
-  }else grid(g.color,g.bk?204:182,g.bk?74:61,face)
+  }else rearPanel(g,face)
   path(f?seal:g.color,t=>face(t,.016,.026),.059,98)
   if(f)path(seam,t=>face(.5+(t-.5)*2*Math.asin(g.seamU(true,1))/pi,1,.008),.019,65)
   if(f&&!g.bk)path(g.color,t=>face(t,.069,.014),.039,91)

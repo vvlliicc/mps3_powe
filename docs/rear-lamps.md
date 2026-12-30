@@ -1,10 +1,20 @@
-# Rear lamps · v0.3.13 to v0.3.14
+# Rear combination lamps
 
 Choose a close-up to open the live car with the surrounding panels in place.
 
 | [3 MPS · BK](https://api.mps.powe.pro/garage/#bk-lamps) | [3 MPS · BL](https://api.mps.powe.pro/garage/#lamps) | [6 MPS · GG](https://api.mps.powe.pro/garage/#gg-lamps) |
 | --- | --- | --- |
 | [![BK clear LED ring](images/taillights/bk-lamp-14.jpg)](https://api.mps.powe.pro/garage/#bk-lamps) | [![BL clear lens and red return](images/taillights/bl-lamp-14.jpg)](https://api.mps.powe.pro/garage/#lamps) | [![GG overlapping cups](images/taillights/gg-lamp-14.jpg)](https://api.mps.powe.pro/garage/#gg-lamps) |
+
+## From inside the car · v0.3.15
+
+| [BK left](https://api.mps.powe.pro/garage/#bk-sockets) · [right](https://api.mps.powe.pro/garage/#bk-socketsr) | [GG left](https://api.mps.powe.pro/garage/#gg-sockets) · [right](https://api.mps.powe.pro/garage/#gg-socketsr) |
+| --- | --- |
+| [![BK socket housings and folded retainers](images/taillights/bk-sockets-15.jpg)](https://api.mps.powe.pro/garage/#bk-sockets) | [![GG position, reverse, turn and stop connectors](images/taillights/gg-sockets-15.jpg)](https://api.mps.powe.pro/garage/#gg-sockets) |
+
+Both renders show the left lamp looking out from the luggage compartment. On BK the inboard case has one socket. On GG the boot carries separate position and reversing lamps. The outsides of the sockets, their clips and the terminal colours follow the [workshop review](../qa/README.md#rear-lamp-fittings-in-v0315). The continental red insert in the BK photo set has no verified pinout. Its connector is deliberately blank.
+
+## From outside · v0.3.13 to v0.3.14
 
 For an interactive comparison, open [compare.html](compare.html) in a local checkout and choose **Rear lamps**. Drag the divider across the lens, rear elevation or rear three-quarter view. All images below are renders of the exported model files under the same camera and lighting for both versions. Click an image to see its original size.
 

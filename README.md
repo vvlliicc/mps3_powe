@@ -2,7 +2,7 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.14** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Rear views show this release. [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.15** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Inspect the sockets on [BK](https://api.mps.powe.pro/garage/#bk-sockets) and [GG](https://api.mps.powe.pro/garage/#gg-sockets). [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
 [Headlamp close-ups and fit checks](docs/roof-lamps.md#headlamps-up-close) · [Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
 
@@ -144,7 +144,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.14 -m "Garage v0.3.14"`. Push the branch and that tag together with `git push --atomic origin main v0.3.14`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.15 -m "Garage v0.3.15"`. Push the branch and that tag together with `git push --atomic origin main v0.3.15`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

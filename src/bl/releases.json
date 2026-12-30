@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.15",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Rear lamp fittings on BK and GG",
+    "changes": [
+      "Choose Lamp back · L or Lamp back · R in Views to inspect the twist sockets, locking tabs, studs and folded retainers. Each hand has a different connector layout.",
+      "The service openings follow the lamp housings. The BK liner clears the plugs and the GG outer reflector curves around its socket.",
+      "The US connector drawings cover 30 occupied terminals. The European-style left BK insert has no assigned pinout. Hole positions, sealing and harness runs remain under review."
+    ]
+  },
+  {
     "version": "0.3.14",
     "manualSignOff": "open",
     "date": "2026-12-30",

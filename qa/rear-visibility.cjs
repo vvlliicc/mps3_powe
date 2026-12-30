@@ -21,9 +21,19 @@ const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts
 const type=m=>m.material.name||m.material.color.getHexString()
 
 let defects=0, tested=0, rays=0
-function components(mesh){
+function components(mesh,weld=false){
  const g=mesh.geometry,pts=g.attributes.position, idx=g.index.array
  const refs=Int32Array.from({length:pts.count},(_,i)=>i)
+ // Rejoin the duplicated vertex rings of cylinders and the closing
+ // edges of the folded tabs. The 0.001 mm grid is only for indexing.
+ if(weld===true){
+  const keys=new Map()
+  for(let i=0;i<pts.count;i++){
+   const key=[pts.getX(i),pts.getY(i),pts.getZ(i)].map(x=>Math.round(x*100000)).join(',')
+   if(keys.has(key))refs[i]=keys.get(key)
+   else keys.set(key,i)
+  }
+ }
  function find(i){while(refs[i]!==i){refs[i]=refs[refs[i]];i=refs[i]}return i}
  for(let i=0;i<idx.length;i+=3){
   const a=find(idx[i]);refs[find(idx[i+1])]=a;refs[find(idx[i+2])]=a
@@ -188,6 +198,40 @@ function checkCover(cover,other,lamp,outer,s,scene){
  if(flipped)defects++
  tested++
 }
+function checkRearHardware(code,lamp,scene){
+ const id=lamp.name, count=code==='bk'?3:4
+ const hardware=lamp.children.filter(m=>type(m).startsWith('Rear service '))
+ const chunks=name=>hardware.filter(m=>type(m)==='Rear service '+name).flatMap(m=>components(m,true))
+ const plugs=['plug','yellow plug','grey plug'].flatMap(chunks)
+ const bed=lamp.children.find(m=>type(m)==='Rear lamp bed')
+ const panel=group(code+'_bumperR'),onPanel=m=>panel.children.some(b=>hit(m,b))
+ const matches=(a,list)=>list.filter(b=>hit(a,b)).length
+ const toes=chunks('toe'),nuts=chunks('nut'),necks=chunks('neck'),sockets=chunks('socket'),contacts=chunks('terminal')
+ for(const [items,n,kind] of [[plugs,count,'plugs'],[necks,count,'necks'],[sockets,count,'sockets'],
+   [nuts,4,'nuts'],[toes,2,'folded toes'],[contacts,code==='gg'?9:id.endsWith('L')?5:7,'terminals']]){
+  assert.equal(items.length,n,id+' '+kind)
+ }
+ for(const m of hardware){
+  const allowPanel=['stud','washer','toe'].includes(type(m).slice(13))
+  for(const other of scene){
+   if(allowPanel&&other.parent===panel)continue
+   const where=hit(m,other)
+   assert(!where,label(m)+' vs '+label(other)+' at '+where)
+  }
+  for(const o of lamp.children.filter(x=>/^Rear (primary|secondary) /.test(type(x)))){
+   assert(!hit(m,o),label(m)+' protrudes into '+type(o))
+  }
+ }
+ const one=name=>hardware.find(m=>type(m)==='Rear service '+name)
+ for(const m of necks)assert(hit(m,bed)&&hit(m,one('base')),id+' unsupported neck')
+ for(const m of sockets)assert.equal(matches(m,plugs),1,id+' plug fit')
+ for(const m of toes)assert(onPanel(m)&&hit(m,one('bracket')),id+' retainer not seated')
+ for(const m of nuts)assert(hit(m,one('stud'))&&hit(m,one('washer')),id+' nut not seated')
+ assert.equal(chunks('washer').filter(onPanel).length,2,id+' outer supports')
+ const seals=hardware.filter(m=>type(m).startsWith('Rear service seal '))
+ for(const m of contacts)assert(matches(m,seals)>0,id+' terminal without insulator')
+ console.log(id,sockets.length,'sockets,',contacts.length,'terminals, 4 nuts, 2 folded retainers and 2 outer seats')
+}
 for(const code of ['bl','bk','gg']){
  const ids=stock(code),all=ids.flatMap(id=>group(id).children)
  for(const s of [1,-1]){
@@ -197,6 +241,7 @@ for(const code of ['bl','bk','gg']){
   assert.equal(covers.length,2,id+' expected two disconnected covers')
   // Keep every adjacent body and wiring mesh. Views and cover points lie behind the front axle.
   const scene=all.filter(m=>m.parent!==lamp&&box(m).min.z< -20)
+  if(code!=='bl')checkRearHardware(code,lamp,scene)
   cups(lamp,covers,scene,s)
   for(const i of [0,1])checkCover(covers[i],covers[1-i],lamp,i===1,s,scene)
  }

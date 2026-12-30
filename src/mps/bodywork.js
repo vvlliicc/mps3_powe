@@ -370,7 +370,22 @@ export function bodywork(g){
     return side(s,z,belt(z)-.053-2.39*v,-.241)
    })
    grid(charcoal,48,8,(u,v)=>roof(s,mix(tail+.352,hinge-.475,u),.84+.081*v,-.303))
-   grid(black,42,11,(u,v)=>g.end(-1,s*.85*u,mix(6.37,9.28,v),-.31))
+   // BK 5HB service covers, 1088189134 and 1088192449. Recess the
+   // inner trim over the two bays so it clears the turn-lock sockets.
+   const liner=(x,y,d=0)=>{
+    const ledge=smooth((x-.372)/.094)*smooth((y-6.47)/.65)*smooth((9.28-y)/.45)
+    return g.end(-1,s*x,y,-.31-.68*ledge-d)
+   }
+   grid(black,76,32,(u,v)=>liner(.955*u,mix(6.37,9.28,v)))
+   for(const x of [.536,.803]){
+    const door=(u,v)=>liner(x+(u-.5)*.186,7.32+1.444*v,.023)
+    grid(charcoal,14,12,door)
+    for(const k of [0,1]){
+     seamPath(t=>door(k,t),.016,black,12)
+     seamPath(t=>door(t,k),.016,black,14)
+    }
+    box(black,door(.5,.86),[.387,.081,.042],.014)
+   }
    grid(black,64,7,(u,v)=>{const z=mix(endWindow,w.front,u);return at(s,z,lowGlass(z)*v,-.247)})
    for(const [a,b] of [[tail,endWindow],[w.front,cowl]])grid(charcoal,18,8,(u,v)=>at(s,mix(a,b,u),v*.726,-.368))
    grid(black,68,5,(u,v)=>{const z=mix(endWindow,w.front,u);return at(s,z,mix(topGlass(z),1,v),-.28)})

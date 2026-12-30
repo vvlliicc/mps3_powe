@@ -18,6 +18,8 @@ const views={
  front:['Front',[.001,.071,1],.63],
  side:['Side',[1,.055,.001],.843],
  rear:['Rear',[.001,.061,-1],.686],
+ sockets:['Lamp back · L',[-.42,.126,1],.76],
+ socketsr:['Lamp back · R',[.42,.126,1],.76],
  lamps:['Rear lamps',[.52,.073,-1],.78],
  back:['Rear ¾',[.948,.225,-1],.769],
  under:['Underbody',[.001,-1,.016],.762],
@@ -77,7 +79,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  }
  const jump=$('vehicleView')
  const viewGroups={
-  'Body':['overview','front','side','rear','lamps','back','under'],
+  'Body':['overview','front','side','rear','lamps','sockets','socketsr','back','under'],
   'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac'],
   'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','cabin']
  }
@@ -235,6 +237,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  const powerUnit=p=>['engine','air','fuelRail','ignition'].includes(p.system)||['hotManifold','heat','heatLower','manifoldGasket','neck','thermostat','tbFeed','tbReturn','tbBypass','psPump','waterPump','oilCooler','oilCoolerWater','oilCoolerPipe','turboPipe','turboWater','egr','turboEgr','oilThermo','oilWater','egrWater'].includes(p.key)
  const removed=new Set(['icCover','cooler','boost','cold','bypass','recirc','vacuum','airbox','suction','maf','breather','wgReturn','heat','heatLower','resonator'])
  function visible(code,view){
+  if(view==='sockets'||view==='socketsr')return [code+(view==='sockets'?'_tailL':'_tailR')]
   if(view==='brakes')return brakeScene(code).ids
   return familyIds(parts,code,p=>view==='internals'?p.sectionOnly:
    p.sectionOnly?false:

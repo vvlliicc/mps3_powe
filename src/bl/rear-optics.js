@@ -87,7 +87,9 @@ function cup(surface,style,forward=false){
  }
  if(coloured){
   const colors=[cherry,wine,cherry,hot,cherry,cherry,hot]
-  ring(wine,.0,.869,.143,.241)
+  // Follow the curvature of the cup. A single chord from the centre
+  // to the rim of the GG reflector passed through its mounting neck.
+  draw(wine,56,8,(u,v)=>p(tau*u,.869*v,mix(.143,.241,v)))
   facets(draw,p,.105,.854,.291,.155,colors,9,[9,13,18,23,29,34,40,45,51])
   ring(cherry,0,.106,.549,.292)
   ring(hot,.816,.839,.57,.56)

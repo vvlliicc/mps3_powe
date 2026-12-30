@@ -1,5 +1,5 @@
 {
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "Scene units are 100 mm. Routes and seat positions are illustrative.",
   "service": [
     {

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -14529,12 +14529,15 @@
     {
       "id": "bk_tailR",
       "name": "Rear combination lamp · right · BK",
-      "description": "Two housings. The outer clear LED array sits above the turn signal. The red left fog insert follows continental European photos. Check the market before using the US inboard procedure. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. US diagram order · reverse 0918-603 [B, G/O] · turn 0918-505 [unused, B, L/R] · stop / tail 0918-304 [unused, B, R/G, O]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
       "drawingRows": [
-        3
+        1,
+        2,
+        3,
+        4
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
@@ -14543,12 +14546,15 @@
     {
       "id": "bk_tailL",
       "name": "Rear combination lamp · left · BK",
-      "description": "Two housings. The outer clear LED array sits above the turn signal. The red left fog insert follows continental European photos. Check the market before using the US inboard procedure. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. US diagram order · turn 0918-504 [unused, B, L] · stop / tail 0918-303 [unused, B, R/O, O/W]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
       "drawingRows": [
-        3
+        1,
+        2,
+        3,
+        4
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
@@ -18119,12 +18125,15 @@
     {
       "id": "gg_tailR",
       "name": "Rear combination lamp · right · GG",
-      "description": "Two housings. The quarter carries the stop and turn lamps. The lid carries the position and reverse lamps. Each small reflector sits forward of its adjacent red optic. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. US diagram order · inboard tail 0918-309 [unused, LG/B, B] · reverse 0918-602 [B, R/Y] · turn 0918-502 [B, G/W] · stop / tail 0918-302 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",
       "drawingRows": [
-        3
+        1,
+        2,
+        3,
+        4
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
@@ -18133,12 +18142,15 @@
     {
       "id": "gg_tailL",
       "name": "Rear combination lamp · left · GG",
-      "description": "Two housings. The quarter carries the stop and turn lamps. The lid carries the position and reverse lamps. Each small reflector sits forward of its adjacent red optic. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. US diagram order · inboard tail 0918-308 [unused, LG/B, B] · reverse 0918-601 [B, R/Y] · turn 0918-501 [B, G/O] · stop / tail 0918-301 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",
       "drawingRows": [
-        3
+        1,
+        2,
+        3,
+        4
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
