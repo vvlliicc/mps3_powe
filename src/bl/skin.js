@@ -1,4 +1,5 @@
 import {wingMark,relief} from './relief.js'
+import {headlampPlug} from './headlamp.js'
 import {T,S,pi,tau,sin,cos,abs,sq,mix,clamp,smooth,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge} from './kit.js'
 const lerp=(a,b,k)=>a.map((q,i)=>mix(q,b[i],k)),up=(p,x=0,y=0,z=0)=>[p[0]+x,p[1]+y,p[2]+z]
 const rise=(a,b,t)=>smooth((t-a)/(b-a)),bell=(x,w)=>Math.exp(-sq(x/w)),sm=(x,b=.06)=>(Math.hypot(x,b)+x)/2
@@ -388,6 +389,8 @@ wingMark(chrome,[0,6.531,noseZ+.163],1.394,'z',.659)
 const lens=mat(0x8da2b6,.19,.119,{transparent:true,opacity:.178,depthWrite:false}),projector=mat(0x24344a,.404,.132),beam=mat(0xe4e5e6,.634,.178),glint=mat(0xb9c8da,.55,.108)
 const reflector=mat(0xcdced0,.935,.155),polished=mat(0x90969b,.896,.206),ringDark=mat(0x27292e,.543,.182), optic=mat(0x495974,.22,.062,{transparent:true,opacity:.352,depthWrite:false})
 const coverSeat=mat(0x15171a,.16,.52,{name:'Headlamp flange'})
+const lampSocket=mat(0x28292f,.16,.52,{name:'Headlamp rear socket'})
+const lampCup=mat(0x27292e,.543,.182,{name:'Headlamp rear case'})
 lens.name='Outer lamp cover'
 for(const s of S){
  let suffix=s===1?'L':'R'
@@ -416,7 +419,7 @@ for(const s of S){
  for(let i=0;i<26;i++)grid(i%3?reflector:polished,1,5,(u,v)=>place(.148+.221*v,tau*(i+u)/26,.244+.047*v*v))
  ball(bright,place(0,0,.293),[.103,.121,.069],[0,yaw,0])
  ball(lens,place(0,0,.251),[.417,.411,.131],[0,yaw,0])
- shell('light'+suffix,'Headlamp assembly · '+suffix)
+ shell('light'+suffix,'Headlamp assembly · '+suffix,'Discharge lamp with a rear harness socket. The housing, internal optics and plug dimensions are approximate.')
  const L=(a,y,d=.06)=>F(s*a,y,d), lensAt=(a,v,d=.061)=>L(a,mix(lowEdge(a),highEdge(a),v),d)
  // A deep reflector tub sits behind a clear swept cover. The projector
  // faces the road, independent of the rake of the external lens.
@@ -431,7 +434,10 @@ for(const s of S){
   p[2]=mix(p[2],Math.min(p[2],6.12),well*rise(.053,.357,depth))
   return p
  }
- grid(ringDark,99,32,cup)
+ grid(lampCup,99,32,cup)
+ const plug=headlampPlug(s)
+ box(lampSocket,up(plug,0,0,.166),[.311,.247,.082],.018)
+ box(lampSocket,up(plug,0,0,.143),[.269,.205,.107],.014)
  for(let edge of [0,1]){
   // Match both mesh boundaries so that the glazing closes on the flange.
   grid(coverSeat,99,2,(u,v)=>lensAt(mix(ll,tip,u),edge,mix(.012,.063,v)))

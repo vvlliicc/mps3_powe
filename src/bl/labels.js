@@ -10,7 +10,7 @@ hood Hood MPS|Key O opens the hood with the scoop.
 scoop Hood scoop|Directs air to the top mount.
 smile Bumper grille and air intake
 frontBadge Badge Mazda
-roof Roof panel
+roof Roof panel|Five-door roof panel. Bodyshop drawing am3uub00000068, position 71. The roof curvature is estimated from production photos.
 windshield Windshield
 backWindow Heated rear window
 wipers Front wipers
@@ -118,7 +118,7 @@ blower Heater blower
 horn Horn
 audio Head unit
 lamp Front map light`
-function label(id,name,desc=''){
+function label(id,name,desc=parts[id]?.does||''){
  let p=parts[id];if(!p)throw Error(id);p.search=(p.search||'')+' '+p.name;p.name=name;p.does=desc
 }
 for(let row of data.split('\n')){

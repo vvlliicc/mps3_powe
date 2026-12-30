@@ -1,5 +1,6 @@
 import {mazda} from './bodybook.js'
 import {sillToGate} from './hatch-route.js'
+import {headlampFeed,headlampBends,headlampPlug} from './headlamp.js'
 import {paintCodes,mapColor,pcmFace,pcmVariant} from './ewd.js'
 import {pcmSeat,pcmExit} from './pcm-exit.js'
 import {terminals} from './contacts.js'
@@ -64,6 +65,7 @@ const appear=(id,p)=>{
 }
 export const strands={}
 const socket=mat(0xdbd9c8,.155,.401),boot=mat(0x18191d,.058,.499),tab=mat(0x8d9192,.479,.373)
+const lampPlug=mat(0x55585b,.15,.46,{name:'Headlamp harness plug'})
 function finishBranch(pts,id){
  let path=new T.CatmullRomCurve3(pts.map(V),false,'catmullrom',.43)
  const size=path.getLength()
@@ -78,6 +80,13 @@ function finishBranch(pts,id){
    collar(.621,.074,.057,tab)
  }
  const e=pts.at(-1)
+ if(id==='sys19'||id==='sys27'){
+  // EWD 0918-1 is a circuit reference, not a terminal-face drawing.
+  box(lampPlug,hop(e,0,0,-.014),[.234,.176,.231],.018)
+  box(boot,hop(e,0,0,-.131),[.202,.149,.057],.015)
+  box(tab,hop(e,0,.097,-.031),[.103,.036,.102],.009)
+  return
+ }
  if(id==='sys7'){
   cyl(boot,e,.055,.086,'x',12)
   return
@@ -249,7 +258,7 @@ const systems=[
 for(let s of S){
  let k=s>0?'L':'R',suffix=s>0?' · left':' · right'
  for(let [id,p,n,idx,from] of [
-  ['light',[6.78*s,6.816,6.41],'Headlight',21,'fusebox'],['fog',[6.995*s,3.058,7.006],'Fog light',8,'fusebox'],['tail',[7.921*s,8.107,-32.279],'Tail lamp',8,'bcm'],['mirror',[7.74*s,9.29,-7.1],'Mirror',14,'bcm'],['frontDoor',[7.937*s,6.114,-10.271],'Front power window',17,'bcm'],['rearDoor',[7.883*s,6.316,-19.698],'Rear power window',17,'bcm']
+  ['light',headlampPlug(s),'Headlight',21,'fusebox'],['fog',[6.995*s,3.058,7.006],'Fog light',8,'fusebox'],['tail',[7.921*s,8.107,-32.279],'Tail lamp',8,'bcm'],['mirror',[7.74*s,9.29,-7.1],'Mirror',14,'bcm'],['frontDoor',[7.937*s,6.114,-10.271],'Front power window',17,'bcm'],['rearDoor',[7.883*s,6.316,-19.698],'Rear power window',17,'bcm']
  ]){dots[id+k]=p;systems.push([from,id+k,n+suffix,idx])}
  for(let z of [0,-26.4]){
   let q='speed'+(z?'R':'F')+k,p=z?[6.35*s,3.52,z-.09]:[6.814*s,3.844,-.184]
@@ -315,8 +324,10 @@ function bodyRoute(i,a,b,p,q){
  const feed=a==='bcm'?[...dash,[5.18,6.31,-4.331],[5.656,6.114,-1.208],[5.642,6.202,1.169]]:[]
  const support=sign<0?[[4.049,6.409+k,6.431],[1.093,6.475+k,6.614],[-2.781,6.522+k,6.617],[-5.462,6.358+k,6.159]]:[]
  let u
- if(/^(light|fog)/.test(b)){
-   u=[...front,...support,[sign*6.281,6.14+k,5.652],...(b.startsWith('fog')?[[sign*6.529,5.485,6.253],[sign*6.935,4.162,6.406],[sign*7.022,3.318,6.414],[sign*6.995,3.058,6.643]]:[])]
+ if(b==='lightL'||b==='lightR'){
+   return [headlampFeed(sign),...headlampBends(sign),q]
+ }else if(b.startsWith('fog')){
+   u=[...front,...support,[sign*6.281,6.14+k,5.652],[sign*6.529,5.485,6.253],[sign*6.935,4.162,6.406],[sign*7.022,3.318,6.414],[sign*6.995,3.058,6.643]]
  }else if(b==='ps'||b==='washer'||b==='horn'){
    u=[...feed,...front,...(b==='horn'?[...support.slice(0,3),[-3.239,6.198,6.704]]:[...support,[-5.824,5.783,5.274],[-5.676,4.778,4.918]])]
  }else if(b==='fan')u=[...front,[4.767,6.038,5.498],[3.74,6.095,5.249]]

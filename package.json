@@ -1,6 +1,6 @@
 {
   "name": "mps3-powe",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "private": true,
   "scripts": {
     "build": "node build.cjs",

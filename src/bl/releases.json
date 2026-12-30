@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.13",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Headlamp wiring and workshop links",
+    "changes": [
+      "Both BL lighting branches now connect at the back of the lamp. Open either headlamp and select Show assembly to see its plug and supply path.",
+      "GG washer jets sit below the lamp seal. Checks include clearance around both pairs of jets and visibility through all six front lamp covers.",
+      "BL part cards and GLB files now carry the numbered workshop references from the review register. Grouped links identify assemblies. Factory fit and exact harness routes remain open."
+    ]
+  },
+  {
     "version": "0.3.12",
     "manualSignOff": "open",
     "date": "2026-12-30",

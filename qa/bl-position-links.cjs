@@ -20,6 +20,21 @@ Function('module',buildSync({entryPoints:['src/mps/workshop-review.js'],platform
   format:'cjs',write:false}).outputFiles[0].text)(review)
 const {assemblyTargets,reviewData}=review.exports
 const registers=JSON.parse(execFileSync('python3',[path.join(__dirname,'registers.py'),'--bundle'],{encoding:'utf8',maxBuffer:4*1024*1024}))
+const {linkBLDrawings}=review.exports
+// Merge overlaps once even when the same drawing is already present
+// in the illustrated index. Check both the article and the position.
+const prefix=require('../check.cjs').mazda
+linkBLDrawings(parts,registers.drawings,prefix)
+linkBLDrawings(parts,registers.drawings,prefix)
+for(const [article,fig,n,,,,status,ids] of registers.drawings)for(const id of ids){
+ const refs=parts[id].esi.filter(r=>r.fig===fig&&r.n===Number(n)&&r.url===prefix+'esicont/srvc/html/'+article+'.html')
+ assert.equal(refs.length,1,id+' '+fig+'/'+n)
+ assert.equal(refs[0].group,status==='group',id+' '+fig+'/'+n)
+}
+for(const [lamp,lead] of [['lightL','wire_sys27'],['lightR','wire_sys19']]){
+ assert(parts[lamp].doc.endsWith('/id091800800700.html')&&parts[lamp].does)
+ assert.deepEqual(assemblyFor(lamp,parts).ids,[lamp,lead,'fusebox'])
+}
 const cards=reviewData({...registers,parts,mazda:'https://example.invalid/'}).fig
 const actions=new Map(cards.filter(r=>r.added).map(r=>[r.drawingKey,assemblyTargets(r)]))
 assert.equal(actions.size,124)

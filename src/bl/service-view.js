@@ -70,6 +70,12 @@ section('lightStalk columnSwitch anglePickup keyLamp','column ignition',[-.47,.4
 section('vanityLights consoleAccent roofDome','lamp bl65 bl67',[.42,-1,.51])
 section('cargoLight','bl54')
 export function assemblyFor(id,parts){
+ if(id==='lightL'||id==='lightR'){
+  const left=id==='lightL',lead=left?'wire_sys27':'wire_sys19'
+  if(!parts[lead]?.ends?.includes(id))throw Error('Missing BL headlamp feed '+id)
+  const ids=[id,lead,'fusebox']
+  return {ids,trace:ids,fit:[id],look:[left?-.8:.8,.36,-1],margin:.74}
+ }
  if(id==='pcm'){
   // Upper guards come off for a view of both connectors and the loom loop.
   const wires=Object.keys(parts).filter(k=>!parts[k].vehicle&&k.startsWith('wire_')&&parts[k].ends?.includes('pcm'))

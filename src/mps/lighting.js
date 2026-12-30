@@ -18,6 +18,8 @@ const surround=(m,f,r=.025,d=.0)=>{
 const metalBright=mat(0xdbe4e9,.84,.138),metalDark=mat(0x42434b,.68,.158)
 const stopGlass=mat(0x9f020a,.4,.144,{emissive:0x280002,emissiveIntensity:.41})
 const absDark=mat(0x101216,.23,.328)
+const washerBase=mat(0x101216,.23,.328,{name:'Headlamp washer base'})
+const washerJet=mat(0x171b22,.45,.207,{name:'Headlamp washer jet'})
 // The perimeter is used twice. Split the painted fascia around the
 // aperture and seat the lamp case on those same edges. Each station is
 // [fraction of front half-width, lower edge, upper edge] in elevation.
@@ -400,11 +402,13 @@ function nose(g){
    const side=(t,v,d)=>end(1,s*(.96+.031*v*cos(t*tau)),5.209+.146*v*sin(t*tau)-.063*v*cos(t*tau),d)
    grid(amber,36,6,(u,v)=>side(u,v,.083-.046*v*v))
    path(bowl,t=>side(t,1,.035),.014)
+   // Seat the washer bases in the bumper below the lower lamp seal.
+   const opening=headOpening(false)
    for(const x of [.59,.858]){
-    const y=x<.7?5.398:5.553
-    const p=end(1,s*x,y,.105)
-    ball(absDark,p,[.071,.124,.103])
-    ball(smoke,end(1,s*x,y+.018,.178),[.069,.083,.072])
+    const y=opening.lower(x)-.194
+    const p=end(1,s*x,y,.079)
+    ball(washerBase,p,[.071,.124,.103])
+    ball(washerJet,end(1,s*x,y+.018,.149),[.069,.083,.072])
    }
   }
  }

@@ -997,8 +997,6 @@
         "total": 334,
         "withoutWorkshopLink": [
           "ac",
-          "batteryLid",
-          "brake",
           "can",
           "cruise",
           "cv",
@@ -1012,7 +1010,6 @@
           "injectorRelay",
           "mainRelay",
           "oilCap",
-          "ps",
           "starter",
           "swirlSwitch",
           "tank",
@@ -1022,24 +1019,10 @@
       "body": {
         "total": 107,
         "withoutWorkshopLink": [
-          "bumperF",
-          "bumperR",
           "displayPlate",
-          "fenderL",
-          "fenderR",
-          "fogL",
-          "fogR",
-          "frontBadge",
           "frontLinerL",
           "frontLinerR",
-          "lightL",
-          "lightR",
-          "ref2010",
-          "reflectorL",
-          "reflectorR",
-          "roof",
-          "smile",
-          "spoiler"
+          "ref2010"
         ]
       },
       "cabin": {
@@ -1047,7 +1030,6 @@
         "withoutWorkshopLink": [
           "blower",
           "column",
-          "shifter",
           "wheelSteer"
         ]
       },
@@ -1055,10 +1037,6 @@
         "total": 170,
         "withoutWorkshopLink": [
           "aprons",
-          "armFL",
-          "armFR",
-          "brakeFL",
-          "brakeFR",
           "frontBeam",
           "pan",
           "rearBody",
@@ -1079,8 +1057,6 @@
           "wire_ect2_1AR",
           "wire_ect2_2AP",
           "wire_swirlSwitch_2AE",
-          "wire_sys0",
-          "wire_sys1",
           "wire_sys10",
           "wire_sys11",
           "wire_sys12",
@@ -1090,13 +1066,11 @@
           "wire_sys16",
           "wire_sys17",
           "wire_sys19",
-          "wire_sys2",
           "wire_sys20",
           "wire_sys21",
           "wire_sys22",
           "wire_sys23",
           "wire_sys24",
-          "wire_sys25",
           "wire_sys26",
           "wire_sys27",
           "wire_sys28",
@@ -1105,13 +1079,9 @@
           "wire_sys30",
           "wire_sys31",
           "wire_sys32",
-          "wire_sys33",
           "wire_sys34",
-          "wire_sys4",
-          "wire_sys5",
           "wire_sys6",
           "wire_sys7",
-          "wire_sys8",
           "wire_sys9",
           "wire_tank_1AG",
           "wire_tank_1AR",
@@ -1281,8 +1251,8 @@
     "groups": 818,
     "htmlArticles": {
       "entries": 4888,
-      "linked": 121,
-      "unlinked": 4767
+      "linked": 136,
+      "unlinked": 4752
     },
     "htmlLinks": {
       "esicont/engine/A13/html/id015000800100.html": [
@@ -1341,7 +1311,18 @@
         "timingChain",
         "vvt"
       ],
+      "esicont/srvc/html/id0110d9800400.html": [
+        "batteryBracket",
+        "block",
+        "gearbox",
+        "mount1",
+        "mount3",
+        "mount4",
+        "subF"
+      ],
       "esicont/srvc/html/id0110d9800500.html": [
+        "beltAuto",
+        "beltIdler2",
         "cover",
         "sump"
       ],
@@ -1368,7 +1349,13 @@
         "valvein7",
         "valvein8"
       ],
+      "esicont/srvc/html/id0110d9800800.html": [
+        "crankLock",
+        "crankPulley",
+        "frontSeal"
+      ],
       "esicont/srvc/html/id0110d9800900.html": [
+        "rearSeal",
         "sealBolts"
       ],
       "esicont/srvc/html/id0110d9801000.html": [
@@ -1396,6 +1383,7 @@
         "vvt"
       ],
       "esicont/srvc/html/id0110d9801300.html": [
+        "ocv",
         "ocvBolt"
       ],
       "esicont/srvc/html/id011106800100.html": [
@@ -1408,7 +1396,17 @@
         "sump"
       ],
       "esicont/srvc/html/id011106800200.html": [
-        "dipSeal"
+        "dip",
+        "dipSeal",
+        "sump"
+      ],
+      "esicont/srvc/html/id011106800600.html": [
+        "oilChain",
+        "oilDriven",
+        "oilGuide",
+        "oilPump",
+        "oilS",
+        "oilTension"
       ],
       "esicont/srvc/html/id011106800800.html": [
         "oilHX",
@@ -1427,14 +1425,19 @@
         "waterNeck"
       ],
       "esicont/srvc/html/id011209800700.html": [
-        "pumpOSeal"
+        "coolPump",
+        "pumpOSeal",
+        "pumpPulley"
       ],
       "esicont/srvc/html/id011209801000.html": [
         "bottleLower",
-        "bottleReturn"
+        "bottleReturn",
+        "bottleVent",
+        "coolant"
       ],
       "esicont/srvc/html/id011209801200.html": [
         "hoseLower",
+        "oilThermo",
         "thermo",
         "thermoSeal"
       ],
@@ -1444,6 +1447,10 @@
         "hoses",
         "radMount",
         "radiator"
+      ],
+      "esicont/srvc/html/id011209801600.html": [
+        "fan",
+        "wire_sys4"
       ],
       "esicont/srvc/html/id0113d7800100.html": [
         "actuator",
@@ -1500,6 +1507,9 @@
         "wgHose",
         "wgReturn"
       ],
+      "esicont/srvc/html/id0113d7801400.html": [
+        "app"
+      ],
       "esicont/srvc/html/id0114d9800100.html": [
         "filler",
         "fuelCouple",
@@ -1520,12 +1530,25 @@
         "ventFuel"
       ],
       "esicont/srvc/html/id0114d9800600.html": [
+        "fuelrail",
+        "hpfp",
+        "inj1",
+        "inj2",
+        "inj3",
+        "inj4",
         "injSeat1",
         "injSeat2",
         "injSeat3",
         "injSeat4"
       ],
+      "esicont/srvc/html/id0114d9800900.html": [
+        "fuelCouple",
+        "fuelpump",
+        "pumpRing",
+        "pumpSeal"
+      ],
       "esicont/srvc/html/id0114d9801000.html": [
+        "fuelpump",
         "pumpPressureFilter",
         "pumpRegulator",
         "pumpSender",
@@ -1575,7 +1598,14 @@
         "underTie"
       ],
       "esicont/srvc/html/id0116f3096400.html": [
-        "canisterMount"
+        "canisterBL",
+        "canisterMount",
+        "evapSnap",
+        "rollValve"
+      ],
+      "esicont/srvc/html/id0116f3801000.html": [
+        "egr",
+        "waterBack"
       ],
       "esicont/srvc/html/id0116f3803700.html": [
         "canisterBL",
@@ -1593,21 +1623,33 @@
         "rollValve"
       ],
       "esicont/srvc/html/id0116f3804300.html": [
+        "checkV",
+        "evapHose2",
+        "evapHose3",
+        "purge",
         "purgeStay",
-        "vapourLine"
+        "vapourLine",
+        "wire_purge_2AB"
       ],
       "esicont/srvc/html/id0116f3819800.html": [
+        "pcv",
         "pcvRing",
         "pcvSeparator"
+      ],
+      "esicont/srvc/html/id0116f3832300.html": [
+        "evapFilter"
       ],
       "esicont/srvc/html/id011709800100.html": [
         "alternator",
         "battery"
       ],
       "esicont/srvc/html/id011709800200.html": [
+        "alternator",
         "genBLBracket",
         "genBLDuct",
-        "genBLOutput"
+        "genBLOutput",
+        "wire_alternator_1AW",
+        "wire_alternator_1AX"
       ],
       "esicont/srvc/html/id011709800400.html": [
         "alternator",
@@ -1621,9 +1663,14 @@
         "genBLStator"
       ],
       "esicont/srvc/html/id011709800500.html": [
+        "battery",
+        "batteryLid",
+        "pcm",
         "pcmBLBolts",
         "pcmBLGuard1",
-        "pcmBLLoom"
+        "pcmBLLoom",
+        "wire_sys0",
+        "wire_sys1"
       ],
       "esicont/srvc/html/id011806800100.html": [
         "coil1",
@@ -1639,7 +1686,11 @@
         "coil1",
         "coil2",
         "coil3",
-        "coil4"
+        "coil4",
+        "wire_coil1_2BA",
+        "wire_coil2_2AW",
+        "wire_coil3_2AX",
+        "wire_coil4_2AT"
       ],
       "esicont/srvc/html/id011806800500.html": [
         "plug1",
@@ -1658,7 +1709,8 @@
         "startBLRear",
         "startBLShaft",
         "startBLShims",
-        "startBLYoke"
+        "startBLYoke",
+        "starterMotor"
       ],
       "esicont/srvc/html/id011910800100.html": [
         "interlock",
@@ -1666,12 +1718,16 @@
       ],
       "esicont/srvc/html/id011910800200.html": [
         "startBLBracket",
-        "startBLFeed"
+        "startBLFeed",
+        "starterMotor",
+        "waterRail",
+        "wire_sys2"
       ],
       "esicont/srvc/html/id0140e5800600.html": [
         "ckp"
       ],
       "esicont/srvc/html/id0140e5802400.html": [
+        "pcm",
         "pcmBLGuard2",
         "pcmBLMount"
       ],
@@ -1692,10 +1748,31 @@
         "tpSensor"
       ],
       "esicont/srvc/html/id0213008004d8.html": [
+        "linkFL",
+        "linkFR",
         "swayF"
       ],
       "esicont/srvc/html/id0213008010e1.html": [
-        "cradleOption"
+        "armFL",
+        "armFR",
+        "ballJointFL",
+        "ballJointFR",
+        "brakeClipFL",
+        "brakeClipFR",
+        "cradleOption",
+        "linkFL",
+        "linkFR",
+        "mount1",
+        "psPressure",
+        "psReturn",
+        "rack",
+        "subBracket",
+        "subF",
+        "swayF",
+        "tieEndFL",
+        "tieEndFR",
+        "wire_sys25",
+        "wire_sys33"
       ],
       "esicont/srvc/html/id021300801400.html": [
         "springFL",
@@ -1731,29 +1808,53 @@
         "hubRL",
         "hubRR"
       ],
+      "esicont/srvc/html/id031300800100.html": [
+        "jointShaft",
+        "shaftFL",
+        "shaftFR"
+      ],
       "esicont/srvc/html/id0313008009l1.html": [
+        "ballJointFR",
         "damperFR",
-        "jointClip"
+        "jointClip",
+        "jointShaft",
+        "linkFR",
+        "tieEndFR",
+        "wire_sys25"
       ],
       "esicont/srvc/html/id0313008010k7.html": [
         "jointBearing",
         "jointCarrier",
         "jointDustL",
-        "jointDustR"
+        "jointDustR",
+        "jointShaft"
       ],
       "esicont/srvc/html/id0313008011k7.html": [
         "jointBearing",
         "jointCarrier",
         "jointDustL",
-        "jointDustR"
+        "jointDustR",
+        "jointShaft"
       ],
       "esicont/srvc/html/id031300801900.html": [
+        "ballJointFL",
+        "ballJointFR",
+        "brakeClipFL",
+        "brakeClipFR",
         "damperFL",
         "damperFR",
         "jointClip",
+        "linkFL",
+        "linkFR",
         "shaftClipFL",
+        "shaftFL",
+        "shaftFR",
         "shaftLockFL",
-        "shaftLockFR"
+        "shaftLockFR",
+        "speedFL",
+        "speedFR",
+        "tieEndFL",
+        "tieEndFR"
       ],
       "esicont/srvc/html/id0411001903p3.html": [
         "brakeClipFL",
@@ -1772,10 +1873,22 @@
         "brakePipeRR"
       ],
       "esicont/srvc/html/id041100800100.html": [
+        "bmc",
+        "brake",
+        "brakeFL",
+        "brakeFR",
         "brakeFluid",
+        "brakeRL",
+        "brakeRR",
+        "caliperFL",
+        "caliperFR",
+        "caliperRL",
+        "caliperRR",
         "servoVac"
       ],
       "esicont/srvc/html/id041100800300.html": [
+        "caliperRL",
+        "caliperRR",
         "parkCable"
       ],
       "esicont/srvc/html/id041100800400.html": [
@@ -1783,20 +1896,48 @@
         "brakeRR"
       ],
       "esicont/srvc/html/id041100800500.html": [
+        "brakeClipRL",
+        "brakeClipRR",
+        "brakeHoseRL",
+        "brakeHoseRR",
+        "brakePipeRL",
+        "brakePipeRR",
+        "brakeRL",
+        "brakeRR",
         "caliperRL",
         "caliperRR",
         "parkCable"
       ],
+      "esicont/srvc/html/id041100800600.html": [
+        "caliperRL",
+        "caliperRR"
+      ],
+      "esicont/srvc/html/id0411008007p3.html": [
+        "brakeClipFL",
+        "brakeClipFR",
+        "caliperFL",
+        "caliperFR"
+      ],
       "esicont/srvc/html/id0411008009p3.html": [
+        "brakeFL",
+        "brakeFR",
+        "brakeHoseFL",
+        "brakeHoseFR",
+        "caliperFL",
+        "caliperFR"
+      ],
+      "esicont/srvc/html/id0411008010p3.html": [
         "caliperFL",
         "caliperFR"
       ],
       "esicont/srvc/html/id0411008013p3.html": [
         "bmc",
+        "clutchSupply",
         "masterPrimary",
         "masterSecondary"
       ],
       "esicont/srvc/html/id0411008037p3.html": [
+        "bmc",
         "servoGasket",
         "servoNuts",
         "servoPin",
@@ -1820,12 +1961,24 @@
       ],
       "esicont/srvc/html/id041500801000.html": [
         "abs",
+        "brakePipeFL",
+        "brakePipeFR",
+        "brakePipeRL",
+        "brakePipeRR",
         "dscBolt",
-        "dscBracket"
+        "dscBracket",
+        "masterPrimary",
+        "masterSecondary",
+        "wire_sys8"
       ],
       "esicont/srvc/html/id041500802100.html": [
+        "abs",
         "dscOff",
-        "dscPressure"
+        "dscPressure",
+        "speedFL",
+        "speedFR",
+        "speedRL",
+        "speedRR"
       ],
       "esicont/srvc/html/id0510008003c4.html": [
         "clutchBoot",
@@ -1836,8 +1989,25 @@
         "pressurePlate",
         "releaseBearing"
       ],
+      "esicont/srvc/html/id051000800400.html": [
+        "bmc",
+        "clutchDisc",
+        "clutchMaster",
+        "clutchPedal",
+        "flywheel",
+        "pilotBearing",
+        "pressurePlate",
+        "releaseBearing",
+        "slave"
+      ],
       "esicont/srvc/html/id051000801200.html": [
-        "interlockPlug"
+        "clutch",
+        "clutchMaster",
+        "clutchPedal",
+        "clutchPlug",
+        "interlock",
+        "interlockPlug",
+        "pedalNut"
       ],
       "esicont/srvc/html/id0510008013c4.html": [
         "clutchMaster",
@@ -1897,16 +2067,28 @@
         "wire_sysGearA",
         "wire_sysGearB"
       ],
+      "esicont/srvc/html/id051600800100.html": [
+        "selectCable",
+        "shiftCable",
+        "shifter"
+      ],
       "esicont/srvc/html/id051600800200.html": [
         "cableBoot",
-        "cableClip"
+        "cableClip",
+        "selectCable",
+        "shiftCable",
+        "shifter"
       ],
       "esicont/srvc/html/id0614008009d3.html": [
         "rack",
         "rackScreen"
       ],
       "esicont/srvc/html/id061400805000.html": [
-        "ehpasStay"
+        "ehpasStay",
+        "ps",
+        "psPressure",
+        "psReturn",
+        "wire_sys5"
       ],
       "esicont/srvc/html/id0614008070d3.html": [
         "psPressure",
@@ -1914,7 +2096,8 @@
       ],
       "esicont/srvc/html/id071100360100.html": [
         "cabinDoor",
-        "cabinScrew"
+        "cabinScrew",
+        "filterCabin"
       ],
       "esicont/srvc/html/id071100800200.html": [
         "heaterA",
@@ -1925,7 +2108,8 @@
         "txv"
       ],
       "esicont/srvc/html/id071100800900.html": [
-        "ductRivets"
+        "ductRivets",
+        "rearHeat"
       ],
       "esicont/srvc/html/id071100801700.html": [
         "acComp",
@@ -1953,20 +2137,28 @@
         "airdamScrewF",
         "bumperAirGuide",
         "bumperClipB",
+        "bumperF",
         "bumperGuard",
         "bumperSealPlate",
+        "fogL",
+        "fogR",
+        "frontBadge",
         "frontMeshClipG",
         "guardScrewA",
         "guideScrewC",
         "rearMeshScrewE",
-        "sealPlateScrewD"
+        "sealPlateScrewD",
+        "smile"
       ],
       "esicont/srvc/html/id091000800700.html": [
         "diffuser"
       ],
       "esicont/srvc/html/id091000800800.html": [
+        "bumperR",
         "rearCornerBracket",
         "rearCornerClipA",
+        "reflectorL",
+        "reflectorR",
         "reflectorScrewB"
       ],
       "esicont/srvc/html/id091000899800.html": [
@@ -1976,12 +2168,17 @@
       "esicont/srvc/html/id091100520000.html": [
         "frontCheck",
         "frontDoorCarrier",
+        "frontDoorL",
         "frontDoorPad",
+        "frontDoorR",
         "frontHinge",
+        "hatch",
         "hatchHinge",
         "hatchStay",
         "rearCheck",
         "rearDoorCarrier",
+        "rearDoorL",
+        "rearDoorR",
         "rearHinge"
       ],
       "esicont/srvc/html/id091100520600.html": [
@@ -2056,17 +2253,32 @@
         "cargoLight",
         "columnSwitch",
         "consoleAccent",
+        "fogL",
+        "fogR",
         "gloveLamp",
         "hazardButton",
         "hidBallast",
         "keyLamp",
+        "lamp",
         "levelWheel",
+        "lightL",
+        "lightR",
         "lightStalk",
+        "mirrorL",
+        "mirrorR",
         "numberPlateLights",
         "rearLevelLink",
+        "reverse",
         "roofDome",
+        "spoiler",
+        "tailL",
+        "tailR",
         "vanityLights",
         "windowAccent"
+      ],
+      "esicont/srvc/html/id091800800700.html": [
+        "lightL",
+        "lightR"
       ],
       "esicont/srvc/html/id091800801000.html": [
         "tailL",
@@ -2175,7 +2387,16 @@
         "bl86",
         "bl9",
         "bulk",
+        "fenderL",
+        "fenderR",
         "firewall",
+        "frontDoorL",
+        "frontDoorR",
+        "hatch",
+        "hood",
+        "rearDoorL",
+        "rearDoorR",
+        "roof",
         "strutTower",
         "tieFront",
         "upperTie"
@@ -2201,7 +2422,7 @@
       ]
     },
     "indexPathsSha256": "fdda6f8f7a17113c2eb477e0cd6a872848cca4b329a6f01384b95a006d18006d",
-    "linkedGroups": 718,
+    "linkedGroups": 748,
     "perChapter": {
       "engine/A01": {
         "entries": 39,
@@ -2240,8 +2461,8 @@
       },
       "srvc/01": {
         "entries": 2373,
-        "linked": 38,
-        "unlinked": 2335
+        "linked": 46,
+        "unlinked": 2327
       },
       "srvc/02": {
         "entries": 55,
@@ -2250,18 +2471,18 @@
       },
       "srvc/03": {
         "entries": 35,
-        "linked": 6,
-        "unlinked": 29
+        "linked": 7,
+        "unlinked": 28
       },
       "srvc/04": {
         "entries": 140,
-        "linked": 14,
-        "unlinked": 126
+        "linked": 17,
+        "unlinked": 123
       },
       "srvc/05": {
         "entries": 638,
-        "linked": 7,
-        "unlinked": 631
+        "linked": 9,
+        "unlinked": 629
       },
       "srvc/06": {
         "entries": 43,
@@ -2280,8 +2501,8 @@
       },
       "srvc/09": {
         "entries": 1050,
-        "linked": 38,
-        "unlinked": 1012
+        "linked": 39,
+        "unlinked": 1011
       },
       "srvc/94": {
         "entries": 1,
@@ -2343,8 +2564,8 @@
       },
       "explicitTurbo": {
         "entries": 333,
-        "linked": 51,
-        "unlinked": 282
+        "linked": 61,
+        "unlinked": 272
       },
       "lineKeyword": {
         "entries": 39,
@@ -2363,8 +2584,8 @@
       },
       "untaggedTitle": {
         "entries": 952,
-        "linked": 58,
-        "unlinked": 894
+        "linked": 63,
+        "unlinked": 889
       }
     }
   },
@@ -3734,5 +3955,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.12"
+  "version": "0.3.13"
 }

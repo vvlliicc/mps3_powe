@@ -2,7 +2,7 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.12** · [Compare the three roof profiles and headlamps with v0.3.10](docs/roof-lamps.md). The front, side and three-quarter images show the exported geometry. Rear views come from v0.3.9. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.13** · [Compare the three roof profiles and headlamps with v0.3.10](docs/roof-lamps.md). The front, side and three-quarter images show the exported geometry. Rear views come from v0.3.9. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
 [Headlamp close-ups and fit checks](docs/roof-lamps.md#headlamps-up-close) · [Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
 
@@ -32,6 +32,7 @@ The engine, wiring and chassis views below open directly in the garage. Some wor
 | Car | View | What to inspect |
 | --- | --- | --- |
 | BK | [Boost control](https://api.mps.powe.pro/garage/#bk-boost), [Turbo oil](https://api.mps.powe.pro/garage/#bk-oil) and [Engine bay](https://api.mps.powe.pro/garage/#bk-bay) | Compressor pressure, actuator, solenoid, intake return and turbo oil lines. The bay also shows two washer motors, the bonnet latch and battery cover. |
+| BL | [Left headlamp](https://api.mps.powe.pro/garage/#assembly-lightL) · [Right headlamp](https://api.mps.powe.pro/garage/#assembly-lightR) | Turn the lamp around to follow the feed from the fuse box to the rear socket. The plug, harness bends and housing dimensions are estimates. |
 | BL | [PCM connectors](https://api.mps.powe.pro/garage/#assembly-pcm) | Select one of the two 60-position PCM connectors and a cavity to trace its branches. Amber identifies variant positions. |
 | BL | [Throttle](https://api.mps.powe.pro/garage/#assembly-throttle) | Inspect the six throttle leads, both heating hoses, harness-side colours and shield drain. Use **Trace to PCM** to see the whole branch. |
 | BL | [Rotor](https://api.mps.powe.pro/garage/#assembly-genBLRotor), [Stator](https://api.mps.powe.pro/garage/#assembly-genBLStator) | Inspect the drive and stator groups separately, as shown in drawing am3uuw00006094. |
@@ -142,7 +143,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.12 -m "Garage v0.3.12"`. Push the branch and that tag together with `git push --atomic origin main v0.3.12`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.13 -m "Garage v0.3.13"`. Push the branch and that tag together with `git push --atomic origin main v0.3.13`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

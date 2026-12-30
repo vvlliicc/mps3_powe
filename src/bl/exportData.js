@@ -1,5 +1,6 @@
 export {parts,models,circuits,jobs} from '../js/car.js'
-export {eu,datum,bareIds,doc} from './bodybook.js'
+export {eu,datum,bareIds,doc,mazda} from './bodybook.js'
+export {linkBLDrawings} from '../mps/workshop-review.js'
 export {control,mapColor,plug,pcmFace,pcmVariant} from './ewd.js'
 export {plates} from './plates.js'
 export {terminals} from './contacts.js'

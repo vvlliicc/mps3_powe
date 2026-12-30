@@ -305,6 +305,7 @@ async function scan() {
   for(const [side,wire] of [['L','wire_sys27'],['R','wire_sys19']]){
     const lamp='light'+side
     required[lamp]=['fender'+side,'bumperF',wire,'hidBallast']
+    assert.deepEqual(hits[wire].slice().sort(),['fusebox',lamp],wire+' must reach only the fuse box and its own lamp')
     for(const id of ['hood','bl18','bl23','bl24','aprons','upperTie','radiator','acLiquid','acLow']){
       assert(!hits[lamp].includes(id),lamp+' crosses '+id)
     }

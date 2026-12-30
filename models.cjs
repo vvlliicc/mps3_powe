@@ -1,5 +1,8 @@
 const {parts,models,gen1Pose,circuits,eu,datum,bareIds,plates,doc,control,mapColor,pcmFace,pcmVariant,terminals,coolingLinks,grounds,strands,checked,catalog}=require('./check.cjs')
 const fs=require('fs'),path=require('path'),validator=require('gltf-validator')
+const {linkBLDrawings,mazda}=require('./check.cjs')
+const {drawings}=JSON.parse(require('node:child_process').execFileSync('python3',['qa/registers.py','--bundle'],{encoding:'utf8',maxBuffer:4*1024*1024}))
+linkBLDrawings(parts,drawings,mazda)
 const dir='dist/Models'
 fs.mkdirSync(dir,{recursive:true})
 const align=n=>(n+3)&~3
@@ -56,7 +59,7 @@ async function exportModel(filename,accept){
    engineCar=p.vehicle
    sectionNodes.set(id,root.nodes.length)
   }
-  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||(p.vehicle?p.manual:undefined)}})-1)
+  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||p.manual||p.esi?.[0]?.url}})-1)
  }
  // The cutaway is an alternative to the assembled car. Animate only the
  // moving groups from the same pose function as the site's angle control.

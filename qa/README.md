@@ -1,11 +1,11 @@
-# Technical review · v0.3.12
+# Technical review · v0.3.13
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
 | Reference vehicle | Model groups | With a workshop link | Fit review | Manual sign-off |
 | --- | ---: | ---: | --- | --- |
 | 2007 Mazdaspeed3 · BK | 221 | 207 | [94 route ends, 222 adjacent pairs](FIT.md) · 65 additional contacts open | Open |
-| 2013 Mazdaspeed3 · BL | 818 | 718 | [124 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
+| 2013 Mazdaspeed3 · BL | 818 | 748 | [124 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
 | 2006 Mazdaspeed6 · GG | 339 | 324 | [192 route ends, 389 adjacent pairs](FIT.md) · 76 additional contacts open | Open |
 
 One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,378 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
@@ -34,13 +34,21 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
 
+### Front lamp wiring in v0.3.13
+
+BL ESI id091800800700 shows a rear connector in am3zzw00017068 and the discharge assembly in am3zzw00017071. Location index am3zzw00011637, item 4, identifies a shared assembly. EWD 0918-1 identifies the lighting circuit. The two branches in the viewer are schematic. The electrical pins, loom slack and individual grounding paths remain open.
+
+The [left](https://api.mps.powe.pro/garage/#assembly-lightL) and [right](https://api.mps.powe.pro/garage/#assembly-lightR) branches each touch exactly two stock groups, the fuse box and their own lamp. In each lamp the plug touches only the rear socket. The [material check](fit-check.cjs) measures 6.950 mm to the nearest other lamp surface. The [visibility test](body-finish.cjs) checks 480 lines of sight per BL lamp with the loom in place. On GG the washer feet clear the lenses by at least 6.734 mm. These values describe the model.
+
+The part cards and exported BL meshes share numbered references from the two review registers. An article, figure and position are combined only once per group. Assembly links retain their grouped status.
+
 ## Review the evidence
 
 Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test](bl-position-links.cjs) follows all 130 model links, including five corrected rows. The [per-position ledger](bl-positions-036.csv) pairs each drawing hash with its group checks and inspection view. Open `#review` in the local viewer for a searchable register. The **BL drawings** filter combines the 450-row baseline and the 27-row rear supplement. The build rejects duplicate article / figure / position keys and missing or cross-model references. The separate 245-position app diagrams overlap these sources and are excluded from the combined count.
 
 - [BK and GG group comparison](gen1-manual.md) · 560 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 143 paths through the mesh.
 - [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 192 pairs now show separation. One further pair meets at the BK washer mounting tab. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,348 contacts, including 1,092 unclassified ones, 104 involving moving parts and 2,854 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,312 contacts, including 1,092 unclassified ones, 104 involving moving parts and 2,818 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 811 stock groups separately. All four see only their expected support. The 3,244 comparisons and selected distances are separate from the stock totals.

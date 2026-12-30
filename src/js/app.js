@@ -1,7 +1,7 @@
 import './car.js'
 import {initModelPicker, modelChoices, linkModel, modelPreset} from '../bl/model-picker.js'
 import {assemblyFor} from '../bl/service-view.js'
-import {initWorkshopReview} from '../mps/workshop-review.js'
+import {initWorkshopReview,linkBLDrawings} from '../mps/workshop-review.js'
 import {initReleases} from '../bl/releases.js'
 import {checked,catalog} from '../bl/verification.js'
 const openUpdates=initReleases()
@@ -741,6 +741,7 @@ function inspectBL(id,mode='record'){
  openPart(id)
 }
 import {inspectionView} from '../mps/controls.js'
+linkBLDrawings(parts,GARAGE_FIGURES,mazda)
 const reviewIndex=initWorkshopReview({
   parts,groups:GARAGE_REVIEWS,drawings:GARAGE_FIGURES,mazda,
   inspect(id,mode){
@@ -877,7 +878,8 @@ function partRecord(id,p){
    el('small',{textContent:'Technical review open. Exact geometry, routing and OEM fitment are unconfirmed.'}))
  }
  if(p.study||id==='ref2010')return null
- const words=(p.esi||[]).map(r=>reference(r.url,r.title+' · '+r.fig+' / '+r.n+(r.group?' · grouped':'')))
+ let words=(p.esi||[]).map(r=>reference(r.url,r.title+' · '+r.fig+' / '+r.n+(r.group?' · grouped':'')))
+ if(words.length>3)words=[el('details',{className:'reviewCard'},el('summary',{},el('span',{textContent:'Workshop drawings'}),el('small',{textContent:String(words.length)})),...words)]
  if(id==='ckp'||id==='crankPulley')words.push(reference(mazda+'esicont/srvc/html/id0140e5800500.html','CKP gap · am3zzw00011777'))
  const sku=p.oem
  const info=p.consumable?'Fluid volume · no component number.':sku?'US 2013 Mazdaspeed3 · factory reference. Check fit by VIN before ordering.':

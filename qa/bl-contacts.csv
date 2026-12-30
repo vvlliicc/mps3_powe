@@ -45,9 +45,7 @@ ac,wire_mainRelay_2E,Electrical devices,Wiring,wiring-route
 ac,wire_sys11,Electrical devices,Wiring,wiring-route
 ac,wire_sys14,Electrical devices,Wiring,wiring-route
 ac,wire_sys18,Electrical devices,Wiring,wiring-route
-ac,wire_sys19,Electrical devices,Wiring,wiring-route
 ac,wire_sys20,Electrical devices,Wiring,wiring-route
-ac,wire_sys27,Electrical devices,Wiring,wiring-route
 ac,wire_sys28,Electrical devices,Wiring,wiring-route
 ac,wire_sys4,Electrical devices,Wiring,wiring-route
 ac,wire_sys5,Electrical devices,Wiring,wiring-route
@@ -90,8 +88,6 @@ airbox,maf,Air and boost,Air and boost,other-contact
 airbox,strutTower,Air and boost,Structure,other-contact
 airbox,wire_sys14,Air and boost,Wiring,wiring-route
 airbox,wire_sys18,Air and boost,Wiring,wiring-route
-airbox,wire_sys19,Air and boost,Wiring,wiring-route
-airbox,wire_sys27,Air and boost,Wiring,wiring-route
 airbox,wire_sys28,Air and boost,Wiring,wiring-route
 airbox,wire_sys4,Air and boost,Wiring,wiring-route
 airdamScrewF,bumperF,Exterior,Exterior,other-contact
@@ -141,9 +137,7 @@ aprons,wire_injectorRelay_2BF,Structure,Wiring,wiring-route
 aprons,wire_pumpSpeed_1AA,Structure,Wiring,wiring-route
 aprons,wire_sys11,Structure,Wiring,wiring-route
 aprons,wire_sys14,Structure,Wiring,wiring-route
-aprons,wire_sys19,Structure,Wiring,wiring-route
 aprons,wire_sys20,Structure,Wiring,wiring-route
-aprons,wire_sys27,Structure,Wiring,wiring-route
 aprons,wire_sys28,Structure,Wiring,wiring-route
 aprons,wire_sys4,Structure,Wiring,wiring-route
 aprons,wire_sys5,Structure,Wiring,wiring-route
@@ -348,9 +342,7 @@ bl14,washer,Structure,Exterior,other-contact
 bl14,wire_sys11,Structure,Wiring,wiring-route
 bl14,wire_sys14,Structure,Wiring,wiring-route
 bl14,wire_sys18,Structure,Wiring,wiring-route
-bl14,wire_sys19,Structure,Wiring,wiring-route
 bl14,wire_sys20,Structure,Wiring,wiring-route
-bl14,wire_sys27,Structure,Wiring,wiring-route
 bl14,wire_sys28,Structure,Wiring,wiring-route
 bl14,wire_sys4,Structure,Wiring,wiring-route
 bl14,wire_sys5,Structure,Wiring,wiring-route
@@ -386,7 +378,6 @@ bl18,bl25,Structure,Structure,other-contact
 bl18,bl5,Structure,Structure,other-contact
 bl18,upperTie,Structure,Structure,other-contact
 bl18,wire_sys20,Structure,Wiring,wiring-route
-bl18,wire_sys27,Structure,Wiring,wiring-route
 bl18,wire_sys28,Structure,Wiring,wiring-route
 bl2,bl3,Structure,Structure,other-contact
 bl2,bl4,Structure,Structure,other-contact
@@ -429,7 +420,6 @@ bl24,bl58,Structure,Structure,other-contact
 bl24,bulk,Structure,Structure,other-contact
 bl24,fusebox,Structure,Electrical devices,other-contact
 bl24,upperTie,Structure,Structure,other-contact
-bl24,wire_sys19,Structure,Wiring,wiring-route
 bl24,wire_sys28,Structure,Wiring,wiring-route
 bl25,bl5,Structure,Structure,other-contact
 bl25,radMount,Structure,Oil and cooling,other-contact
@@ -438,9 +428,7 @@ bl25,tieFront,Structure,Structure,other-contact
 bl25,upperTie,Structure,Structure,other-contact
 bl25,wire_sys11,Structure,Wiring,wiring-route
 bl25,wire_sys14,Structure,Wiring,wiring-route
-bl25,wire_sys19,Structure,Wiring,wiring-route
 bl25,wire_sys20,Structure,Wiring,wiring-route
-bl25,wire_sys27,Structure,Wiring,wiring-route
 bl25,wire_sys28,Structure,Wiring,wiring-route
 bl25,wire_sys4,Structure,Wiring,wiring-route
 bl25,wire_sys5,Structure,Wiring,wiring-route
@@ -891,7 +879,6 @@ boxLid,wire_maf_1AR,Air and boost,Wiring,wiring-route
 boxLid,wire_maf_1M,Air and boost,Wiring,wiring-route
 boxLid,wire_maf_1P,Air and boost,Wiring,wiring-route
 boxLid,wire_sys14,Air and boost,Wiring,wiring-route
-boxLid,wire_sys19,Air and boost,Wiring,wiring-route
 boxLid,wire_sys4,Air and boost,Wiring,wiring-route
 bpv,bpvHose,Air and boost,Air and boost,listed-interface
 bpv,tmic,Air and boost,Air and boost,listed-interface
@@ -1661,7 +1648,6 @@ genBLRegulator,wire_alternator_1AW,Electrical devices,Wiring,wiring-route
 genBLRegulator,wire_alternator_1AX,Electrical devices,Wiring,wiring-route
 gndG01,wire_sys11,Wiring,Wiring,loom-overlap
 gndG01,wire_sys20,Wiring,Wiring,loom-overlap
-gndG01,wire_sys27,Wiring,Wiring,loom-overlap
 gndG01,wire_sys28,Wiring,Wiring,loom-overlap
 gndG01,wire_sys5,Wiring,Wiring,loom-overlap
 gndG02,wire_sys20,Wiring,Wiring,loom-overlap
@@ -2305,9 +2291,7 @@ strutTower,tyreFR,Structure,Chassis,other-contact
 strutTower,wire_sys0,Structure,Wiring,wiring-route
 strutTower,wire_sys11,Structure,Wiring,wiring-route
 strutTower,wire_sys14,Structure,Wiring,wiring-route
-strutTower,wire_sys19,Structure,Wiring,wiring-route
 strutTower,wire_sys20,Structure,Wiring,wiring-route
-strutTower,wire_sys27,Structure,Wiring,wiring-route
 strutTower,wire_sys28,Structure,Wiring,wiring-route
 strutTower,wire_sys3,Structure,Wiring,wiring-route
 strutTower,wire_sys4,Structure,Wiring,wiring-route
@@ -2395,9 +2379,7 @@ tyreRR,wheelRR,Chassis,Chassis,other-contact
 upperTie,wire_fan_1AE,Structure,Wiring,wiring-route
 upperTie,wire_sys11,Structure,Wiring,wiring-route
 upperTie,wire_sys14,Structure,Wiring,wiring-route
-upperTie,wire_sys19,Structure,Wiring,wiring-route
 upperTie,wire_sys20,Structure,Wiring,wiring-route
-upperTie,wire_sys27,Structure,Wiring,wiring-route
 upperTie,wire_sys28,Structure,Wiring,wiring-route
 upperTie,wire_sys4,Structure,Wiring,wiring-route
 upperTie,wire_sys5,Structure,Wiring,wiring-route
@@ -4208,9 +4190,7 @@ wire_swirlSwitch_2AE,wire_throttle_2AL,Wiring,Wiring,loom-overlap
 wire_swirlSwitch_2AE,wire_wastegate_2AA,Wiring,Wiring,loom-overlap
 wire_swirl_2AS,wire_throttle_2AO,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys1,Wiring,Wiring,loom-overlap
-wire_sys0,wire_sys19,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys20,Wiring,Wiring,loom-overlap
-wire_sys0,wire_sys27,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys28,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys4,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys5,Wiring,Wiring,loom-overlap
@@ -4229,7 +4209,6 @@ wire_sys11,wire_sys14,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys15,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys18,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys20,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys27,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys31,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys32,Wiring,Wiring,loom-overlap
@@ -4244,7 +4223,6 @@ wire_sys13,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys13,wire_sys31,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys16,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys18,Wiring,Wiring,loom-overlap
-wire_sys14,wire_sys19,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys28,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys4,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys7,Wiring,Wiring,loom-overlap
@@ -4261,16 +4239,7 @@ wire_sys17,wire_sys29,Wiring,Wiring,loom-overlap
 wire_sys17,wire_sys3,Wiring,Wiring,loom-overlap
 wire_sys17,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys18,wire_sys2,Wiring,Wiring,loom-overlap
-wire_sys18,wire_sys27,Wiring,Wiring,loom-overlap
 wire_sys18,wire_sysAcF4,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys20,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys27,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys28,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys4,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys5,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sys9,Wiring,Wiring,loom-overlap
-wire_sys19,wire_sysAcF4,Wiring,Wiring,loom-overlap
-wire_sys20,wire_sys27,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys28,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys4,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys5,Wiring,Wiring,loom-overlap
@@ -4295,11 +4264,6 @@ wire_sys24,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys25,wire_sys33,Wiring,Wiring,loom-overlap
 wire_sys26,wire_sys3,Wiring,Wiring,loom-overlap
 wire_sys26,wire_sys34,Wiring,Wiring,loom-overlap
-wire_sys27,wire_sys28,Wiring,Wiring,loom-overlap
-wire_sys27,wire_sys4,Wiring,Wiring,loom-overlap
-wire_sys27,wire_sys5,Wiring,Wiring,loom-overlap
-wire_sys27,wire_sys9,Wiring,Wiring,loom-overlap
-wire_sys27,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sys4,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sys5,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sys9,Wiring,Wiring,loom-overlap

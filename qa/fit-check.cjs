@@ -191,6 +191,37 @@ function checkHeadlamp(id){
  // Numerical regression threshold only, not a workshop tolerance.
  assert(closest>.1,id+' internal part touches lens '+closest+' mm')
  console.log(id,'seated edges',rim.size,'minimum internal separation mm',closest.toFixed(3))
+ if(id.startsWith('gg_head')){
+  const bumper=clusterNode(models.body.getObjectByName('gg_bumperF')).children
+  for(const name of ['Headlamp washer base','Headlamp washer jet']){
+   const jets=bumper.filter(g=>g.material===name)
+   assert.equal(jets.length,1,id+' missing '+name)
+   const gap=measure(lens,jets[0],40)
+   assert(gap>.1&&gap<40,id+' misplaced '+name+' '+gap+' mm')
+   console.log(id,name,'cover clearance mm',gap.toFixed(3))
+  }
+ }
+ if(id.startsWith('light')){
+  // The old group-to-group check passed when the connector went through
+  // the projector. Only the keyed plug may touch the dedicated socket.
+  const wire=id==='lightL'?'wire_sys27':'wire_sys19'
+  const branch=clusterNode(models.electro.getObjectByName(wire)).children
+  const [socket]=byName('Headlamp rear socket'),[cup]=byName('Headlamp rear case')
+  const plug=branch.find(g=>g.material==='Headlamp harness plug')
+  assert(plug&&socket&&cup,id+' missing plug, socket or rear case')
+  assert.equal(measure(plug,socket,1),0,id+' detached plug')
+  assert.equal(measure(socket,cup,1),0,id+' detached socket')
+  let gap=Infinity
+  for(const g of groups){
+   if(g!==socket&&g!==cup)assert(measure(g,socket,1)>.1,id+' socket cuts through optics')
+   for(const w of branch){
+    if(g===socket&&w===plug)continue
+    gap=Math.min(gap,measure(g,w,Math.min(gap,35)))
+   }
+  }
+  assert(gap>.1,wire+' outside the connector seat')
+  console.log(id,wire,'clear of all other lamp surfaces mm',gap.toFixed(3))
+ }
 }
 for(const lamp of ['light','bk_head','gg_head'])for(const side of ['L','R'])checkHeadlamp(lamp+side)
 

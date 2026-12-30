@@ -60,17 +60,25 @@ for(const [name,x,y,z,r,yaw,tilt,offset] of [
 ])for(const sign of [1,-1]){
  const id=name+(sign===1?'L':'R')
  const opaque=node(id).children.filter(m=>!m.material.transparent)
+ const cover=node(id).children.find(m=>m.material.name==='Outer lamp cover')
+ const loom=name==='light'?models.electro.getObjectByName(sign===1?'wire_sys27':'wire_sys19'):null
+ if(name==='light')assert(loom,id+' missing harness')
  const eye=new T.Vector3(.485*sign,.139,.865).normalize().multiplyScalar(34)
  eye.add(name==='light'?new T.Vector3(sign*6.63,7.05,5.607):new T.Vector3(sign*6.23,y,6.35))
- for(let i=0;i<96;i++){
-  const t=2*Math.PI*i/96,dx=r*Math.cos(t),dy=r*Math.sin(t)
+ for(const radius of (loom?[r,.34,.26,.18,.10]:[r]))for(let i=0;i<96;i++){
+  const t=2*Math.PI*i/96,dx=radius*Math.cos(t),dy=radius*Math.sin(t)
   const target=new T.Vector3(sign*(x+dx*Math.cos(yaw)+offset*Math.sin(yaw)),y+dy,
    z+offset*Math.cos(yaw)-dx*Math.sin(yaw)-dy*tilt)
   const ray=new T.Raycaster(eye,target.clone().sub(eye).normalize(),0,40)
   const hit=ray.intersectObjects(opaque,false)[0]
-  assert(hit&&hit.point.distanceTo(target)<.01,id+' obscured projector ring at sample '+i)
+  if(radius===r)assert(hit&&hit.point.distanceTo(target)<.01,id+' obscured projector ring at sample '+i)
+  assert(hit&&ray.intersectObject(cover,false)[0]?.distance<hit.distance,id+' missing cover in front of optics')
+  if(loom){
+   const wire=ray.intersectObject(loom,true)[0]
+   assert(!wire||wire.distance>hit.distance,id+' wire obstructs optic at radius '+radius+' sample '+i)
+  }
  }
- console.log(id,'projector rim visible at 96 sample points')
+ console.log(id,'projector rim visible at 96 sample points',loom?'and 480 clear lines of sight with wiring':'')
 }
 
 // The nominal seams can pass even when the bumper beam breaks through

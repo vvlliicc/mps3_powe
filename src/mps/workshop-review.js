@@ -26,6 +26,28 @@ const node=(tag,text,cls)=>{
 }
 const normal=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 
+// Keep the numbered review drawings on the part itself, including in the
+// downloaded model. An assembly link must never promote a part to an OEM match.
+export function linkBLDrawings(parts,drawings,mazda){
+  for(const [article,fig,num,title,,,status,ids] of drawings){
+    if(status!=='direct'&&status!=='group')continue
+    const url=mazda+'esicont/srvc/html/'+article+'.html'
+    const n=Number(num),group=status==='group'
+    for(const id of ids){
+      const p=parts[id]
+      if(!p||p.vehicle||!Number.isInteger(n))throw Error('Invalid BL drawing link '+id)
+      const rows=p.esi??=[]
+      const existing=rows.find(r=>r.url===url&&r.fig===fig&&r.n===n)
+      if(existing){
+        if(existing.group!==group)throw Error('Conflicting BL assembly status '+id+' '+fig+'/'+n)
+        continue
+      }
+      rows.push({url,fig,n,title,group})
+      p.search=[p.search||'',article,fig,title].join(' ')
+    }
+  }
+}
+
 export function reviewData({parts,groups,drawings,mazda}){
   const lists={bk:[],bl:[],gg:[],fig:[]}
   const add=(car,entry)=>{
@@ -36,7 +58,7 @@ export function reviewData({parts,groups,drawings,mazda}){
   for(const [id,[status,source,observation,open,url]] of Object.entries(groups)){
     const p=parts[id]
     add(p.vehicle||'bl',{title:p.name,ref:id,status,source,observation,open,ids:[id],
-      url:url||p.doc||p.manual,extra:[p.system,p.oem?.code].filter(Boolean).join(' ')})
+      url:url||p.doc||p.manual||p.esi?.[0]?.url,extra:[p.system,p.oem?.code].filter(Boolean).join(' ')})
   }
   for(const [article,fig,num,topic,title,scope,status,ids,set] of drawings){
     const sample=set==='esi-rear-brakes'?'Rear brake supplement':'Main sample'
