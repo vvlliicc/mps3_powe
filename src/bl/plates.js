@@ -84,7 +84,7 @@ for(const [title,key,fig,list,fit,look,context] of [
 export const wiredRows=Object.keys(control).map(id=>{
  const c=circuits[id];if(!c)return null
  const key=control[id]
- return {n:plug[id]||key.ref.slice(-2),id,ids:['pcm',...c.links,id],name:parts[id].name,detail:key.ref+' · '+c.pins.map(k=>wirelabel(k)).join('   /   '),ref:key.url}
+ return {n:plug[id]||key.ref.slice(-2),id,ids:['pcm',...c.links,id,...(id==='alternator'?['genBLRegulator']:[])],name:parts[id].name,detail:key.ref+' · '+c.pins.map(k=>wirelabel(k)).join('   /   '),ref:key.url}
 }).filter(Boolean)
 plates.electric=[{title:'Engine management · 0140-7',ref:pdf(141),fig:'5866-1A-11H',rows:wiredRows,look:[.621,.875,1],fit:engineFocus,ids:overview,wire:true,info:'Wire color codes at PCM from wiring diagram MPS. Harness routes are approximate.'}]
 

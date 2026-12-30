@@ -1,0 +1,28 @@
+article,figure,number,scope,topic,label,status,ids,digest
+id0411001904h5,am3zzw00007511,1,16-inch,Rear hose,Pipe,direct,brakePipeRL+brakePipeRR,a5ab172028523296
+id0411001904h5,am3zzw00007511,2,16-inch,Rear hose,Wheelhouse clip,direct,brakeClipRL+brakeClipRR,67905ad3cc2dd52b
+id0411001904h5,am3zzw00007511,3,16-inch,Rear hose,Flexible hose,direct,brakeHoseRL+brakeHoseRR,376b523ce90434ca
+id041100800300,am3zzw00007512,1,shared,Rear pad service,Parking brake cable,direct,parkCable,b795765903fc2e6a
+id041100800300,am3zzw00007512,2,shared,Rear pad service,Spring clip,group,caliperRL+caliperRR,b465c91cd1f297f0
+id041100800300,am3zzw00007512,3,shared,Rear pad service,Guide cap,group,caliperRL+caliperRR,45e84635bc4803c5
+id041100800300,am3zzw00007512,4,shared,Rear pad service,Slider bolt,group,caliperRL+caliperRR,d0b3cba71f725563
+id041100800300,am3zzw00007512,5,shared,Rear pad service,Caliper,direct,caliperRL+caliperRR,58783b218b78dfcf
+id041100800300,am3zzw00007512,6,shared,Rear pad service,Pad pair,group,caliperRL+caliperRR,4bfc56a82de203b9
+id041100800500,am3uuw00003135,1,shared,Rear brake mounting,Parking brake cable,direct,parkCable,b795765903fc2e6a
+id041100800500,am3uuw00003135,2,shared,Rear brake mounting,Pipe,direct,brakePipeRL+brakePipeRR,a5ab172028523296
+id041100800500,am3uuw00003135,3,shared,Rear brake mounting,Wheelhouse clip,direct,brakeClipRL+brakeClipRR,67905ad3cc2dd52b
+id041100800500,am3uuw00003135,4,shared,Rear brake mounting,Spring clip,group,caliperRL+caliperRR,b465c91cd1f297f0
+id041100800500,am3uuw00003135,5,shared,Rear brake mounting,Guide cap,group,caliperRL+caliperRR,45e84635bc4803c5
+id041100800500,am3uuw00003135,6,shared,Rear brake mounting,Slider bolt,group,caliperRL+caliperRR,d0b3cba71f725563
+id041100800500,am3uuw00003135,7,shared,Rear brake mounting,Caliper and attached hose,group,caliperRL+caliperRR+brakeHoseRL+brakeHoseRR,dc3bf34024b60506
+id041100800500,am3uuw00003135,8,shared,Rear brake mounting,Guide boot,group,caliperRL+caliperRR,4509beb0ab401d71
+id041100800500,am3uuw00003135,9,shared,Rear brake mounting,Flexible hose,direct,brakeHoseRL+brakeHoseRR,376b523ce90434ca
+id041100800500,am3uuw00003135,10,shared,Rear brake mounting,Caliper,direct,caliperRL+caliperRR,58783b218b78dfcf
+id041100800500,am3uuw00003135,11,shared,Rear brake mounting,Pad pair,group,caliperRL+caliperRR,4bfc56a82de203b9
+id041100800500,am3uuw00003135,12,shared,Rear brake mounting,Carrier bolt,group,caliperRL+caliperRR,d0b3cba71f725563
+id041100800500,am3uuw00003135,13,shared,Rear brake mounting,Fixed carrier,group,caliperRL+caliperRR,3d35f1cdd23d32a5
+id041100800500,am3uuw00003135,14,shared,Rear brake mounting,Rotor,direct,brakeRL+brakeRR,25d8bb44322f2432
+id041100800600,am3uuw00003136,1,shared,Rear caliper housing,Piston dust seal,group,caliperRL+caliperRR,d6624e441f6f26bb
+id041100800600,am3uuw00003136,2,shared,Rear caliper housing,Bleeder cap,group,caliperRL+caliperRR,8109c330a17b46d5
+id041100800600,am3uuw00003136,3,shared,Rear caliper housing,Bleeder,group,caliperRL+caliperRR,aca90c0a92cb44aa
+id041100800600,am3uuw00003136,4,shared,Rear caliper housing,Casting,group,caliperRL+caliperRR,609be3bb2d02134a

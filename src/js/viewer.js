@@ -1,3 +1,4 @@
+import {brakeColour} from '../mps/brake-view.js'
 import {contactRenderer,materialDetail} from '../bl/finish.js'
 import {bayPoints} from '../bl/underhood.js'
 import { footprint } from '../bl/studio.js';
@@ -127,7 +128,11 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   // a job on the body itself keeps it on
   const onBody = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => shell.has(n)); }, stripped = () => bare && !onBody();
   const mine = n => !!sel && list(sel.id).includes(n) || !!pre && list(pre.id).includes(n);
-  let onlyBL=null,factoryBL=false; const shown = n => mine(n) || need.has(n) && !away?.has(n) || (!onlyBL || onlyBL.has(n)) && (!wiry(n) || (trace && trace.includes(n)) || (iso && stay.has(n))) && !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && (away || (factoryBL ? !["filter","downpipe"].includes(n) : !spare(n))); // a spare part is not on the car until a step fits it
+  let onlyBL=null,factoryBL=false,inspectionOption=null
+  // trace and iso are null outside inspection. Three.js culls a subtree
+  // only for visible === false, so a null from short-circuit logic leaks
+  // hidden wiring and connectors into the stock body and engine bay.
+  const shown = n => Boolean(mine(n) || need.has(n) && !away?.has(n) || (!onlyBL || onlyBL.has(n)) && (!wiry(n) || (trace && trace.includes(n)) || (iso && stay.has(n))) && !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && (away || (factoryBL ? !["filter","downpipe"].includes(n) && (!parts[owner[n]]?.alternative || onlyBL?.size===1 || owner[n]===inspectionOption) : !spare(n)))); // a spare part is not on the car until a step fits it
   // bring every object in line with what is hidden and faint; `now` skips the fade
   function settle(now) {
     fill(need, step ? [step.part, ...(step.with || []), ...(step.fits || []), ...(step.removes || [])] : focus ? [focus.id] : []); fill(gone, hidden.flatMap(kit), true); fill(stay, iso ? kit(iso) : []); if (trace && !iso) for (const n of trace) stay.add(n);
@@ -367,7 +372,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   let last = null;
   // the nearest place, looking along `look`, from which all of `fit` is in the picture
   function around(v) {
-    const z = V(v.look).normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x), ky = Math.tan(camera.fov * Math.PI / 360) * (v.margin||.855), kx = ky * camera.aspect, q = new THREE.Vector3(), L = [-1, -1, -1, -1].map(() => -Infinity);
+    const z = V(v.look).normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x), ky = Math.tan(camera.fov * Math.PI / 360) * (v.margin||.855), kx = ky * camera.aspect * (v.uncovered?Math.max(.22,1-cover):1), q = new THREE.Vector3(), L = [-1, -1, -1, -1].map(() => -Infinity);
     for (const n of v.fit) for (const c of nodes[n] ? cloudsOf(nodes[n]) : []) for (let i = 0; i < c.n; i++) { q.fromArray(c.p, i * 3); const a = q.dot(x), b = q.dot(y), d = q.dot(z); [d + a / kx, d - a / kx, d + b / ky, d - b / ky].forEach((w, j) => { L[j] = Math.max(L[j], w); }); }
     const d = Math.max((L[0] + L[1]) / 2, (L[2] + L[3]) / 2), a = (L[0] - L[1]) * kx / 2, b = (L[2] - L[3]) * ky / 2, p = new THREE.Vector3().addScaledVector(x, a).addScaledVector(y, b).addScaledVector(z, d); let mid = 0, k = 0;
     for (const n of v.fit) if (nodes[n]) { mid += new THREE.Box3().setFromObject(nodes[n]).getCenter(q).dot(z); k++; }
@@ -392,7 +397,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   function hold(set, k = 1, from) { for (const id in set) { const mat = stance(set[id], id, k, from?.[id]); for (const o of of(id)) pose(o, mat); } }
 
   // light whatever the screen is about: the selected part if there is one, otherwise the step's or job's part
-  // Diagram colours apply only to the dedicated GG traces. Preserve the
+  // Diagram colours apply only to the dedicated inspection views. Preserve the
   // original jacket materials in the assembled vehicle and model export.
   const traceColours={
     batteryLead:0xfd7759,batteryEarth:0x99b4d7,engineFeed:0xf1bf42,coilLoom:0xf1bf42,
@@ -402,12 +407,13 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   }
   function traceColour(id){
     const part=parts[id]
-    if(part?.vehicle!=='gg')return
-    const colour=part.key.startsWith('injectorTail')?0x57e2ab:traceColours[part.key]
+    const brake=brakeColour(id)
+    if(!brake&&part?.vehicle!=='gg')return
+    const colour=brake||(part.key.startsWith('injectorTail')?0x57e2ab:traceColours[part.key])
     if(!colour)return
     for(const m of nodes[id]?.meshes||[]){
       const base=m.userData.base
-      if(base.metalness>.45&&part.system!=='hvac')continue
+      if(base.metalness>.45&&part.system!=='hvac'&&base.name!=='brake_tube')continue
       if(!m.userData.routeColour){
         const c=m.userData.routeColour=base.clone()
         c.color.setHex(colour)
@@ -421,7 +427,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     clearLight(); restPose(); arrow.visible = dim.visible = false; settle(); const lead = pre?.id || sel?.id || step?.part || focus?.id;
     for (const id of ghosts) if (id !== lead && id !== sel?.id) ghost(id);
     if (sel) { if (sel.apart) light(step.part); if (!panels.has(lead) || pre || sel.apart) light(lead); if (pre) calmly(sel.id); return; }
-    if(trace && !iso && onlyBL?.has('ggMPS')) trace.forEach(traceColour)
+    if(trace && !iso && onlyBL) trace.forEach(traceColour)
     const id = step?.part || focus?.id; if (id) light(id); if (step?.motion?.out) (step.with || []).forEach(calmly); arrow.visible = step?.motion?.kind === 'turn'; dim.visible = !!step?.measure; t0 = performance.now() / 1000 + .5;
   }
 
@@ -520,7 +526,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
      reset();web=true;trace=lines.filter(n=>nodes[n]);mark()
      go({fit:fit.filter(n=>nodes[n]?.visible),look,margin})
     },
-    modeBL(ids,fit,look,margin,highlight,stock=false,photo=false){
+    modeBL(ids,fit,look,margin,highlight,stock=false,photo=false,showOption=null){
+     inspectionOption=showOption;
      factoryBL=stock;
      const close=photo||ids?.includes('shroud')&&ids?.includes('upperTie')
 
@@ -548,11 +555,16 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     // details of one part. Tapped: the view stays put. Reached from a link: fly to where it can be seen.
     preview,
     // `apart`: during a step on a touch screen the step's part stays yellow, and the tapped one lights up in blue
-    select(id, point, apart) {
+    select(id, point, apart, inspection=false) {
       letGo();
       const back = sel ? sel.back : fly ? { p: fly.p1, a: fly.a1 } : { p: camera.position.clone(), a: controls.target.clone() };
       sel = { id, apart: apart && step && id !== step.part, at: point, pivot: pivot(id, point), back, t: performance.now() / 1000 };
-      if (!point) { sel.linked = true; auto.clear(); settle(); const v = vantage(id); sel.side = v.side; flight(...beside(v.p, v.a)); }
+      if (!point && inspection && last?.fit?.length) {
+        // Keep the complete service group in the open part of the viewport.
+        // A normal search result still flies directly to its selected mesh.
+        auto.clear(); settle()
+        flight(...beside(...around({...last,uncovered:true})))
+      } else if (!point) { sel.linked = true; auto.clear(); settle(); const v = vantage(id); sel.side = v.side; flight(...beside(v.p, v.a)); }
       else { const x = o1.copy(point).project(camera).x, over = x - (free() - .12); if (cover && over > 0) { const d = o1.copy(point).sub(camera.position).dot(camera.getWorldDirection(o0)), v = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(over * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect); flight(camera.position.clone().add(v), controls.target.clone().add(v), .5); } } // clicked where the details are now
       sel.spot = point || middle[id]; mark(); ahead(); if (!point) sel.spot = seat(id, sel.side ? middle[id] : undefined);
     },

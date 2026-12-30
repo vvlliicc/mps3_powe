@@ -55,7 +55,7 @@ Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/s
 | `fresh2/tieFront` | 56.30 | 12023 #8 | Flexible duct between sections 1 and 3. Passage estimated. |
 | `fresh2/upperTie` | 4.56 | 12023 #8 | Flexible duct between sections 1 and 3. Passage estimated. |
 | `fresh3/upperTie` | 25.46 | 12023 #9 | Lower elbow into the airbox. Passage estimated. |
-| `inlet/vacSwirl` | 1.06 | 05758, 12023 #19–21 | The actuator line ends at the solenoid and actuator. |
+| `inlet/vacSwirl` | 17.00 | 05758, 12023 #19–21 | The actuator line ends at the solenoid and actuator. |
 | `swirl/vacHose` | Contact | 05758, 12023 #19–20 | Swirl solenoid supply from the vacuum chamber. |
 | `vacHose/vacSwirl` | 19.57 | 05758, 12023 #19–20 | Solenoid separates the two vacuum lines. |
 
@@ -67,10 +67,14 @@ Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/s
 
 ## Hose and pipe ends
 
-Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All 76 ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.
+Each row below checks both ends of the original tube mesh before group merging. The last column shows how many longitudinal segments the test examined at each end. The two sleeved fuel connections use the inner lips at both ends and check each lip against the hose wall. All 84 ends touch their nominated surfaces. A patch touching its host cannot establish insertion depth, sealing or continuous flow. The PCV hose now ends closer to the manifold wall. The short MAF sleeve follows the intake duct.
 
 | Group and tube | First host | Last host | End segments / total |
 | --- | --- | --- | --- |
+| `servoVac` · 1 | `inlet` | `bmc` | 8 / 208 |
+| `parkCable` · 1 | `parkAdjust` | Same assembly, separate primitive | 8 / 22 |
+| `parkCable` · 2 | Same assembly, separate primitive | `caliperRR` | 4 / 112 |
+| `parkCable` · 3 | Same assembly, separate primitive | `caliperRL` | 4 / 112 |
 | `pcv` · 1 | Same assembly, separate primitive | `inlet` | 8 / 22 |
 | `evapHose2` · 1 | `checkV` | `purge` | 7 / 22 |
 | `evapHose3` · 1 | `checkV` | `inlet` | 8 / 22 |
@@ -95,18 +99,18 @@ Each row below checks both ends of the original tube mesh before group merging. 
 | `wgReturn` · 1 | `wastegate` | `airPipe` | 8 / 22 |
 | `oilFeed` · 1 | `turbo` | `block` | 3 / 22 |
 | `oilReturn` · 1 | `turbo` | `sump` | 6 / 22 |
-| `brakePipeFL` · 1 | `abs` | `brakeHoseFL` | 14 / 72 |
-| `brakeHoseFL` · 1 | `brakePipeFL` | `caliperFL` | 9 / 62 |
-| `brakePipeFR` · 1 | `abs` | `brakeHoseFR` | 3 / 72 |
-| `brakeHoseFR` · 1 | `brakePipeFR` | `caliperFR` | 9 / 62 |
+| `brakePipeFL` · 1 | `abs` | `brakeHoseFL` | 8 / 116 |
+| `brakeHoseFL` · 1 | `brakePipeFL` | `caliperFL` | 7 / 62 |
+| `brakePipeFR` · 1 | `abs` | `brakeHoseFR` | 6 / 190 |
+| `brakeHoseFR` · 1 | `brakePipeFR` | `caliperFR` | 7 / 62 |
 | `brakePipeRL` · 1 | `abs` | `brakeHoseRL` | 4 / 220 |
 | `brakeHoseRL` · 1 | `brakePipeRL` | `caliperRL` | 12 / 51 |
 | `brakePipeRR` · 1 | `abs` | `brakeHoseRR` | 3 / 220 |
 | `brakeHoseRR` · 1 | `brakePipeRR` | `caliperRR` | 12 / 51 |
 | `psPressure` · 1 | `ps` | `rack` | 6 / 115 |
 | `psReturn` · 1 | `ps` | `rack` | 6 / 115 |
-| `masterPrimary` · 1 | `bmc` | `abs` | 10 / 52 |
-| `masterSecondary` · 1 | `bmc` | `abs` | 11 / 52 |
+| `masterPrimary` · 1 | `bmc` | `abs` | 9 / 62 |
+| `masterSecondary` · 1 | `bmc` | `abs` | 15 / 62 |
 | `fresh2` · 1 | `fresh1` | `fresh3` | 12 / 36 |
 | `fresh3` · 1 | `fresh2` | `airbox` | 12 / 36 |
 
@@ -126,6 +130,7 @@ The check measures the original model surfaces before merging. Each stop is the 
 | `am3zzw00012204` | Joint hose, neck stop to band center | 13 | 13 |
 | `am3zzw00007712` | Pilot bearing recess from crankshaft end | 4.5 | 4.0–5.0 |
 | `am3zzw00008761` | Left drive shaft clip outside diameter, opening up | 33.2 | 33.2 |
+| `am3uuw00006183` | Joint shaft clip outside diameter, opening up | 31.2 | ≤ 31.2 |
 
 The 8–12 mm detail and 30° orientation marks in view A of `am3zzw00012204` have not been validated. Clamp ears, torque, hose stiffness, pressure integrity and insertion under load remain open.
 
@@ -135,6 +140,18 @@ The test requires exactly these solid contacts in the assembled pose. A listed c
 
 | Part | Expected solid contacts |
 | --- | --- |
+| `servoVac` | `inlet`, `bmc` |
+| `parkCable` | `parkAdjust`, `parkNuts`, `caliperRR`, `caliperRL`, `rearBody` |
+| `rackScreen` | `rack` |
+| `interlockPlug` | `interlock` |
+| `cableClip` | `shiftCable`, `selectCable` |
+| `cableBoot` | `firewall`, `bl63`, `shiftCable`, `selectCable` |
+| `jointCarrier` | `block`, `jointBearing`, `jointDustL`, `jointDustR` |
+| `jointClip` | `jointShaft`, `shaftFR` |
+| `pcvRing` | `pcvSeparator`, `pcv` |
+| `pumpOSeal` | `block`, `coolPump` |
+| `dipSeal` | `dip`, `block` |
+| `ocvBolt` | `ocv`, `head`, `cover` |
 | `flywheel` | `clutchDisc`, `pressurePlate`, `crankshaft` |
 | `pilotBearing` | `crankshaft` |
 | `clutchDisc` | `flywheel`, `pressurePlate` |
@@ -143,11 +160,12 @@ The test requires exactly these solid contacts in the assembled pose. A listed c
 | `clutchFork` | `releaseBearing`, `slave`, `clutchBoot` |
 | `diffSealL` | `gearbox`, `shaftFL` |
 | `diffSealR` | `gearbox`, `jointShaft` |
-| `shaftFL` | `hubFL`, `shaftClipFL`, `gearbox`, `diffSealL` |
-| `shaftFR` | `hubFR`, `jointShaft` |
-| `jointShaft` | `shaftFR`, `gearbox`, `diffSealR` |
+| `shaftFL` | `hubFL`, `shaftClipFL`, `gearbox`, `diffSealL`, `shaftLockFL` |
+| `shaftFR` | `hubFR`, `jointShaft`, `jointClip`, `shaftLockFR` |
+| `jointShaft` | `shaftFR`, `gearbox`, `diffSealR`, `jointClip`, `jointBearing`, `jointDustR`, `jointDustL` |
 | `shaftClipFL` | `shaftFL`, `gearbox` |
-| `pcv` | `block`, `inlet` |
+| `pcv` | `inlet`, `pcvSeparator`, `pcvRing` |
+| `pcvSeparator` | `block`, `pcv`, `pcvRing` |
 | `actuator` | `turbo`, `wgHose` |
 | `wastegate` | `turbo`, `wgHose`, `wgReturn` |
 | `mount3` | `bl15`, `timingCover` |
@@ -161,32 +179,37 @@ The test requires exactly these solid contacts in the assembled pose. A listed c
 | `crankLock` | `crankPulley` |
 | `crankPulley` | `crankshaft`, `belt`, `crankLock` |
 | `pumpPulley` | `coolPump`, `belt` |
-| `alternator` | `belt`, `timingCover` |
+| `alternator` | `belt`, `genBLRotor` |
+| `genBLFront` | `genBLBearing`, `genBLStator`, `genBLRear`, `timingCover` |
 | `beltIdler1` | `belt`, `timingCover` |
 | `beltIdler2` | `belt`, `timingCover` |
 | `beltAuto` | `belt`, `timingCover` |
-| `hubFL` | `armFL`, `shaftFL`, `brakeFL`, `wheelFL` |
+| `hubFL` | `armFL`, `shaftFL`, `brakeFL`, `wheelFL`, `shaftLockFL` |
 | `ballJointFL` | `armFL` |
 | `tieEndFL` | `armFL`, `rack` |
-| `linkFL` | `strutFL`, `swayF` |
+| `linkFL` | `strutFL`, `swayF`, `damperFL` |
 | `brakePipeFL` | `abs`, `brakeClipFL`, `brakeHoseFL` |
 | `brakeClipFL` | `brakePipeFL`, `brakeHoseFL` |
 | `brakeHoseFL` | `brakePipeFL`, `brakeClipFL`, `caliperFL`, `strutFL` |
-| `hubFR` | `armFR`, `shaftFR`, `brakeFR`, `wheelFR` |
+| `caliperFL` | `armFL`, `brakeHoseFL` |
+| `hubFR` | `armFR`, `shaftFR`, `brakeFR`, `wheelFR`, `shaftLockFR` |
 | `ballJointFR` | `armFR` |
 | `tieEndFR` | `armFR`, `rack` |
-| `linkFR` | `strutFR`, `swayF` |
+| `linkFR` | `strutFR`, `swayF`, `damperFR` |
 | `brakePipeFR` | `abs`, `brakeClipFR`, `brakeHoseFR` |
 | `brakeClipFR` | `brakePipeFR`, `brakeHoseFR` |
 | `brakeHoseFR` | `brakePipeFR`, `brakeClipFR`, `caliperFR`, `strutFR` |
+| `caliperFR` | `armFR`, `brakeHoseFR` |
 | `hubRL` | `armRL`, `brakeRL`, `wheelRL` |
 | `brakePipeRL` | `abs`, `brakeClipRL`, `brakeHoseRL` |
 | `brakeClipRL` | `brakePipeRL`, `brakeHoseRL` |
 | `brakeHoseRL` | `brakePipeRL`, `brakeClipRL`, `caliperRL` |
+| `caliperRL` | `armRL`, `brakeHoseRL`, `parkCable` |
 | `hubRR` | `armRR`, `brakeRR`, `wheelRR` |
 | `brakePipeRR` | `abs`, `brakeClipRR`, `brakeHoseRR` |
 | `brakeClipRR` | `brakePipeRR`, `brakeHoseRR` |
 | `brakeHoseRR` | `brakePipeRR`, `brakeClipRR`, `caliperRR` |
+| `caliperRR` | `armRR`, `brakeHoseRR`, `parkCable` |
 | `psPressure` | `ps`, `rack` |
 | `psReturn` | `ps`, `rack` |
 | `masterPrimary` | `bmc`, `abs` |

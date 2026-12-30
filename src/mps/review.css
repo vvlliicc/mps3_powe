@@ -1,0 +1,62 @@
+#updates #updateTools{flex-wrap:wrap}
+#updates #browseAdditions{color:#ffcf39;border-color:#ffcf3966}
+#workshopReview{width:min(790px,95vw);height:min(750px,90dvh);margin:auto;padding:0;border-radius:15px;border:1px solid #526063;box-shadow:0 28px 90px #0009;color:#f5f8f7;background:#192022;color-scheme:dark}
+#workshopReview[open]{display:flex;flex-direction:column}
+#workshopReview::backdrop{background:rgba(7,11,13,.78)}
+#workshopReview header{padding:20px 24px 12px;background:#20292b;border-bottom:1px solid #ffffff1f}
+#workshopReview .reviewTop{display:flex;align-items:center;gap:12px}
+#workshopReview h2{margin:0;font-size:24px}
+#workshopReview .reviewTop span{color:#ffcf39;font-size:14px}
+#workshopReview .reviewTop span:before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin:0 6px 2px 0}
+#workshopReview button{color:inherit;background:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+#workshopReview :focus-visible{outline:2px solid #ffcf39;outline-offset:-2px}
+#workshopReview #dismissReview{margin-left:auto;font-size:25px;padding:0 6px}
+#workshopReview header p{margin:6px 0 18px;color:#c3ced0;line-height:1.3;font-size:15px}
+#reviewVehicles{display:flex;gap:7px}
+#reviewVehicles button{flex:1 0 auto;font-size:15px;background:#313d40;border-radius:6px;padding:10px 8px}
+#reviewVehicles button small{font-size:13px;font-weight:600;opacity:.78;margin-left:9px}
+#reviewVehicles button[aria-pressed=true]{color:#151d1e;background:#ffcf39}
+.reviewFilters{display:grid;gap:8px;grid-template-columns:1fr min(41%,260px);margin-top:12px}
+.reviewFilters input,.reviewFilters select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:6px;border:1px solid #536064;color:#f6faf9;background:#141b1c}
+#reviewCount{font-size:14px;color:#aac4c5;margin-top:11px;font-variant-numeric:tabular-nums}
+#reviewResults{overflow:auto;overscroll-behavior:contain;padding:0 24px 14px;scrollbar-color:#6e8286 transparent}
+#reviewResults .reviewActions .assemblyLink{background:#ffcf39;border-color:#ffcf39;color:#161d1f}
+#reviewResults .reviewOption{background:#33474a;color:#d8f1ed;font-weight:600;font-size:13px;padding:4px 9px;border-radius:5px;display:inline-block;margin:4px 0 8px}
+#reviewResults details{border-bottom:1px solid #ffffff1e}
+#reviewResults summary{display:flex;gap:12px;align-items:center;cursor:pointer;margin:0;padding:13px 0;list-style:none}
+#reviewResults summary::-webkit-details-marker{display:none}
+#reviewResults summary:after{display:none}
+#reviewResults summary:before{content:'›';font-size:20px;color:#ffcf39}
+#reviewResults details[open] summary:before{transform:rotate(90deg)}
+#reviewResults summary:hover strong{color:#ffdb78}
+#reviewResults summary strong{display:block;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+#reviewResults small{display:block;margin-top:3px;font-size:13px;color:#aebec0;overflow-wrap:anywhere}
+#reviewResults .reviewBadge{color:#a4d7ce;text-align:right;margin-left:auto;font-size:14px;line-height:1.15;max-width:35%;flex:none}
+#reviewResults :is([data-status=open],[data-status=unresolved],[data-status=discrepancy]) .reviewBadge{color:#ffd173}
+#reviewResults .reviewBody{margin:0 0 13px 18px;padding:12px 16px 14px;background:#111819;border-radius:8px;font-size:15px;line-height:1.38;overflow-wrap:anywhere}
+.reviewBody b{color:#ffd173}
+.reviewBody p{margin:5px 0 10px}
+.reviewActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#reviewResults .reviewActions button,#reviewResults .reviewMore{border:1px solid #607476;padding:8px 12px;border-radius:5px;background:#263436}
+#reviewResults .reviewMore{width:100%;margin:14px 0}
+.reviewLocation{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;width:100%;border-top:1px solid #354446;padding-top:10px}
+.reviewLocation span{font-weight:600;line-height:1.23}
+@media(max-width:540px){
+ .reviewLocation{grid-template-columns:1fr 1fr}
+ .reviewLocation span{grid-column:1/-1}
+}
+.reviewActions a{color:#adcfdf;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:580px){
+ #workshopReview header{padding:13px}
+ #reviewResults{padding:0 12px 10px}
+ #workshopReview h2{font-size:20px}
+ #workshopReview header p{font-size:13px;margin-bottom:12px}
+ #reviewVehicles{gap:4px}
+ #reviewVehicles button{padding:7px 4px;font-size:13px}
+ #reviewVehicles button small{display:block;font-size:12px;margin:3px auto 0}
+ .reviewFilters{grid-template-columns:1fr;gap:5px}
+ .reviewFilters input,.reviewFilters select{padding:8px}
+ #reviewResults summary{gap:8px}
+ #reviewResults .reviewBadge{font-size:13px}
+ #reviewResults .reviewBody{margin-left:0}
+}

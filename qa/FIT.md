@@ -6,17 +6,19 @@ Run `node qa/fit-check.cjs --all` from the repository root for the endpoint tabl
 
 | Static review | BK | GG |
 | --- | ---: | ---: |
-| Groups in assembled scene | 198 | 236 |
+| Groups in assembled scene | 208 | 326 |
 | Groups in separate engine section | 13 | 13 |
-| Distinct assembled group pairs screened | 19,503 | 27,730 |
+| Distinct assembled group pairs screened | 21,528 | 52,975 |
 | Distinct section pairs per sampled position | 78 | 78 |
-| Declared route ends checked locally | 82 | 120 |
-| Expected assembled adjacencies checked | 199 | 253 |
+| Declared route ends checked locally | 94 | 192 |
+| Expected assembled adjacencies checked | 222 | 389 |
 | Front and rear suspension rows mapped | 6 + 9 | 9 + 8 |
 
-The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
+The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and DSC outlets, 12 mm for caliper fittings and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
 
-The reviewed scene had no separated expected pairs or open route ends in the static scan. The test checks 35 named routes on BK and 46 on GG against independently declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and two GG electrical branches. The endpoint count does not describe every physical line in a car.
+The reviewed scene had no separated expected pairs or open route ends in the static scan. The model tests compare named routes against separately declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and two GG electrical branches. The endpoint count does not describe every physical line in a car.
+
+The [per-group comparison](gen1-manual.md) now checks that each of the 47 BK and 96 GG routes has a connected path between its two seated ends. These checks use the rendered meshes, including the throttle coolant fittings.
 
 ## Exterior measurements
 
@@ -30,24 +32,25 @@ The wing crowns now belong to the body. Lifting the bonnet leaves both sides of 
 
 The [Mazda US overview, page 8-11](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263) shows separate coolant reservoir and pressure caps. Compare the [factory photo](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg) for the battery strap, intake, air guide and position of the DSC block by the right washer filler. The DSC mount check now targets the apron bracket. The BK keeps its own checks.
 
-[HVAC drawing 593118482](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/) identifies the unit, compressor, condenser, heater hoses and refrigerant lines at positions 3, 5, 6, 7 and 8. The two bulkhead connections represent the cabin side. Bends and engine-side junctions are estimates. The route tests cover five HVAC runs and thirteen additional wiring runs, with four separate injector legs. The loom is an installation study. Display colours distinguish branches only. They cannot establish a wire colour, pin or electrical continuity.
+[HVAC drawing 593118482](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/) identifies the unit, compressor, condenser, heater hoses and refrigerant lines at positions 3, 5, 6, 7 and 8. The original two bulkhead connections have been extended through the bulkhead to the GG heater and evaporator in v0.3.7. Bends and engine-side junctions are estimates. The local viewer now includes eleven GG HVAC runs. The cabin test checks these and both clutch lines. Injector wiring includes four separate legs. The loom is an installation study. Display colours distinguish branches only. They cannot establish a wire colour, pin or electrical continuity.
 
-## Follow-up measurements · v0.3.4
+## Follow-up measurements · v0.3.7
 
-The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. The 97 priority crossings and 96 other pairs now have a positive static distance. The 141 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
+The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. 192 pairs now have positive static distance. The BK washer tab meets its apron mount. The [mounting test](gen1-boost.cjs) restricts that contact to the tab. The 141 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
 
 | Review status | BK | GG | Both |
 | --- | ---: | ---: | ---: |
 | Original observations | 92 | 114 | 206 |
 | Added Gen 1 observations | 68 | 60 | 128 |
 | All reviewed pairs | 160 | 174 | 334 |
-| Separated in current geometry | 95 | 98 | 193 |
+| Separated in current geometry | 94 | 98 | 192 |
+| Washer tab at its mount | 1 | 0 | 1 |
 | Possible mating or mounting surfaces | 35 | 45 | 80 |
 | Panel, glass and trim overlays | 26 | 25 | 51 |
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.4 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.7 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -58,20 +61,28 @@ The ledger retains the 0.3.0 observation and records the 0.3.4 status and minimu
 | Final drive to engine block | 12.550 | 12.550 |
 | Final drive to sump | 10.245 | 10.100 |
 | Floor to tank | 17.655 | 17.652 |
-| Reinforcement to tank | 18.490 | 18.490 |
+| Reinforcement to tank | 18.490 | 18.277 |
 | Front support to fan carrier | 8.727 | 8.727 |
 | Rear bumper to floor | 45.318 | 29.583 |
 | Throttle heating hose to bypass vacuum hose | 14.229 | 14.235 |
-| Dipstick guide to cylinder head | 14.446 | 14.446 |
+| Dipstick guide to cylinder head | 14.446 | 14.432 |
 | Front apron to front tyre, each side | 46.791 | 48.898 |
-| Relay enclosure to apron | 14.456 | 22.074 |
-| Battery group to bulkhead | 1.300 | 12.400 |
+| Relay enclosure to apron | 14.456 | 18.478 |
+| Battery group to bulkhead | 0.600 | 12.400 |
 | Brake pipe 1 to brake pipe 2 | 9.420 | 6.700 |
 | Steering pressure line to return | 2.036 | 2.045 |
 | Steering pressure line to accessory drive | 19.782 | 18.814 |
 | Steering return to accessory drive | 50.731 | 36.065 |
 | Steering suction hose to accessory drive | 12.477 | Pump-mounted tank |
 | Brake vacuum hose to cold charge pipe | 44.287 | 47.571 |
+| Turbo oil supply to oil drain | 59.482 | 59.381 |
+| Turbo oil drain to steering rack | 14.486 | 11.653 |
+| Turbo oil supply to exhaust manifold | 2.715 | 4.543 |
+| Turbo coolant connection to steering rack | 7.993 | 3.424 |
+| Turbo oil drain to turbo coolant connection | 9.744 | 30.528 |
+| Turbo oil supply to EGR coolant hose | 23.909 | 9.599 |
+
+The turbo coolant comparison uses the rigid water pipe on BK and the turbo side of the transfer cooler hose on GG. The BK upper oil line runs close to the exhaust manifold in this reconstruction. Its exact bends, thermal shielding and clearance under engine movement remain unverified. The test checks for static interference only.
 
 Both suspension drawings distinguish the lower, trailing and lateral links. Their revised outer pickups still meet the knuckles. The floor turns up around each rear damper. For the body-only measurement the test includes triangles entirely below the upper 30 mm of the assembly and checks the upper mount separately for contact. The ten uncertain pairs consist of four tower interfaces, four mirror bases at the pillars and two GG cable boots. The source views do not dimension the exact openings. The GG wiring stays clear of the rail and tank. The BK rail clears the fan carrier by 41.549 mm.
 
@@ -80,16 +91,17 @@ Both suspension drawings distinguish the lower, trailing and lateral links. Thei
 The brake booster, master cylinder, DSC bracket and steering pulley must contact their supports. The roof antenna attachment is also screened separately. In both models the two master-to-DSC pipes have separate entry regions. The model places the master assembly ahead of the firewall on the left-hand-drive side. The absolute DSC body position, clip layout and production pipe shapes remain unverified.
 
 - BK figures 650940073, 650366650 and 629757814 with table 629768277 identify the booster at row 5, master and tank at 7–8, DSC assembly at 3 and its pipes at 2. Figure 651053310 associates the vacuum connection with the intake manifold. The L3 turbo procedure calls for a hose clip at the booster. The master cylinder reserve connection is separate.
-- GG figures 558478826, 557614319 and 189586970 locate the booster at row 6, vacuum hose at 1, master at 5 and DSC at 4. The alternative non-DSC pipe in the master cylinder table is excluded. The manual-transmission reserve hose remains unmodeled.
-- Drawings 629776309 and 189602507 show different port layouts. The mesh test reads both metal feed ends, checks two hexes per car at 10 mm across flats and probes all four wheel outlets at the DSC. Only the inlets have pipes. Exact pipe bends, production mounting positions and master-cylinder port identities remain open.
+- GG figures 558478826, 557614319 and 189586970 locate the booster at row 6, vacuum hose at 1, master at 5 and DSC at 4. The alternative non-DSC pipe in the master cylinder table is excluded. The reservoir supply hose now leads to the clutch master cylinder. Its routing and the clips still require verification.
+- Drawings 629776309 and 189602507 show different port layouts. The mesh test reads both metal feed ends, checks two hexes per car at 10 mm across flats and probes all four wheel outlets at the DSC. All four outlets now lead to wheel fittings on each car. Figure 214916776 places BK front calipers ahead of the axle and rear calipers behind it (items 9 and 10). GG figure 558960200 places both pairs ahead of their axles (items 7 and 8) and shows the rear line joints at item 6. Exact pipe bends, production mounting positions and master-cylinder port identities remain open.
 - BK figure 681712452 distinguishes a belt-driven pump at 5, separate tank at 6 and suction hose and bands at 4 and 3. The tank bracket must meet the inner panel. GG 573170842 shows the reservoir at 8 clipped to the pump with a seal. The test checks tank-to-pump contact on GG and rejects an extra BK-style suction hose.
-- Wheel-end brake plumbing, steering cooler or intermediate pipe detail, check valves, sensor wiring and pressure-switch continuity remain open. The pressure and return paths to the rack are schematic. Check the narrow 1.300 mm BK battery gap and approximately 2 mm steering-line spacing against physical brackets, movement and thermal expansion. Hose seating does not certify hydraulic function.
+- Run `node qa/gen1-wheel-lines.cjs` to check each caliper and hose against the rotating rim in one-degree increments (2,880 poses). The upright and carrier must touch. Run `node qa/body-finish.cjs` to check all eight bumper seams from arch to lamp seal. These are reconstruction checks. The tools cannot establish factory panel datums, optical compliance or dynamic clearance.
+- Exact wheel hose travel, steering cooler or intermediate pipe detail, check valves, sensor wiring and pressure-switch continuity remain open. The pressure and return paths to the rack are schematic. Check the narrow 0.600 mm BK battery gap and approximately 2 mm steering-line spacing against physical brackets, movement and thermal expansion. Hose seating does not certify hydraulic function.
 
 ## Gen 1 section
 
 The engine section replaces the external castings in the viewer. Its 13 groups are checked separately. The test verifies a nominal 87.5 mm ring envelope on both horizontal axes, 47 mm crank throw, 94 mm stroke, matching positions on piston pairs 1 and 4 and 2 and 3, wrist-pin closure and half-speed camshaft rotation. It evaluates 145 poses every five degrees including both ends of the cycle.
 
-At eight sampled crank positions the mesh test found the expected 13 contacts between rods, pistons, crankshaft, camshafts, timing system and valve assembly. Earlier piston-to-valve contact was removed. The smallest observed gap was 0.034 mm at a dead centre, with 54.551 mm at the intermediate quarter turns. The valve springs, valves and chain are fixed in this display. These numbers cannot establish working valve clearance, dynamic interference or correct timing. Section meshes are never compared with hidden external casting solids.
+At eight sampled crank positions the mesh test checks the expected contacts between rods, pistons, crankshaft, camshafts, timing system and valve assembly. The smallest piston-to-valve distances were 0.034 mm for BK and 8.409 mm for GG at a dead centre. The intermediate quarter turns gave 54.551 and 62.926 mm respectively. GG uses full-length fixed valves with raised camshaft axes in the section. The valve springs, valves and chain are fixed in both displays. These numbers cannot establish working valve clearance, dynamic interference or correct timing. Section meshes are never compared with hidden external casting solids.
 
 ## Engine and route evidence
 

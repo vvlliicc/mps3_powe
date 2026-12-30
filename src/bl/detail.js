@@ -41,7 +41,9 @@ for(let s of S){
  box(paint,[s*(s>0?6.315:6.096),6.135,-2.589],[.254,2.424,2.777],.122)
 }
 frame('bulk','Upper firewall panel')
-box(pressing,[0,7.337,-4.86],[13.977,2.013,.331],.147)
+// LHD booster recess in the lower lip, clear of the top two studs.
+box(pressing,[0,7.623,-4.86],[13.977,1.441,.331],.12)
+for(const [x,w] of [[-2.196,9.584],[5.402,3.172]])box(pressing,[x,6.658,-4.86],[w,.655,.331],.093)
 for(let x of [-4.45,-3.984,-2.889,-1.816,1.788,2.687,3.243,4.059])cyl(black,[x,7.607,-4.698],.184,.029,'z',18)
 line(rub,sample(32,t=>[(t-.5)*14,8.321-.289*(2*t-1)**2,-4.328-.617*(2*t-1)**2]),.158,34)
 for(let i=0;i<15;i++){let u=i/7-1;tor(plastic,[6.881*u,8.32-.289*u*u,-4.328-.617*u*u],.162,.032,'x',16)}

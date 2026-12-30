@@ -1,10 +1,10 @@
 {
   "name": "mps3-powe",
-  "version": "0.3.4",
+  "version": "0.3.7",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node check-clearance.cjs && node qa/gg-bay-views.cjs && node qa/esi-gaps.cjs && node qa/gen1-gaps.cjs && node qa/bk-dimensions.cjs && python3 qa/registers.py && node qa/esi-clutch.cjs && node qa/bl-check.cjs && node qa/fit-check.cjs --strict --snapshot --motion",
+    "test": "node check-clearance.cjs && node qa/gg-bay-views.cjs && node qa/bl-position-links.cjs && node qa/gen1-boost.cjs && node qa/gg-engine-detail.cjs && node qa/gg-loom-detail.cjs && node qa/gg-cabin-detail.cjs && node qa/gg-fuel-oil.cjs && node qa/gen1-wheel-lines.cjs && node qa/esi-gaps.cjs && node qa/gen1-gaps.cjs && node qa/body-finish.cjs && node qa/body-positions.cjs && node qa/electric-positions.cjs && python3 qa/gen1-manual.py && node qa/bk-dimensions.cjs && python3 qa/registers.py && node qa/esi-clutch.cjs && node qa/bl-check.cjs && node qa/fit-check.cjs --strict --snapshot --motion",
     "check:workshop": "node verify-workshop.cjs",
     "models": "node models.cjs && node qa/glb-section.cjs",
     "verify": "npm test && npm run build && node check-release.cjs",

@@ -1,3 +1,4 @@
+import {mazda} from './bodybook.js'
 import {parts} from './kit.js'
 import cat from './catalog.json'
 export const jobs={},menu=[],procedures={},places={intake:{name:'Intake',now:'Cone filter · model variant',options:{stock:'Factory airbox'}}}
@@ -5,6 +6,18 @@ export const booklet='https://www.mazdausa.com/siteassets/pdf/owners-optimized/2
 export const spec='https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf'
 const urls={hpfp:569,tmic:592,shroud:592,coil1:1327,coolant:500,turbo:608,gearbox:1403,brakeFL:1958,belt:628,maf:706,inj1:551}
 for(let [id,n] of Object.entries(urls))parts[id].doc=cat.items[n].url
+const workshop=k=>mazda+'esicont/srvc/html/id'+k+'.html'
+parts.bmc.doc=workshop('0411008013p3')
+parts.abs.doc=workshop('041500801000')
+for(const side of ['FL','FR']){
+ parts['caliper'+side].doc=workshop('0411008009p3')
+ parts['caliper'+side].manual=workshop('0411008010p3')
+}
+for(const side of ['RL','RR']){
+ parts['caliper'+side].doc=workshop('041100800500')
+ parts['caliper'+side].manual=workshop('041100800600')
+ parts['brake'+side].doc=workshop('041100800400')
+}
 for(let [id,p] of Object.entries(parts)){
  if('coolant oilCap bmc battery fusebox washer ps dip coolCap'.split(' ').includes(id))p.manual=booklet+'#page=484'
  if(id.startsWith('tyre'))p.doc=booklet+'#page=596'

@@ -10,35 +10,47 @@
 
 | Position status | Service figures | 5HB European materials | Total |
 | --- | ---: | ---: | ---: |
-| Direct model identity | 138 | 86 | 224 |
-| Related assembly only | 80 | 0 | 80 |
-| No defensible match yet | 141 | 0 | 141 |
+| Direct model identity | 260 | 86 | 346 |
+| Related assembly only | 99 | 0 | 99 |
+| Unlinked in this sample | 0 | 0 | 0 |
 | Variant excluded | 5 | 0 | 5 |
 | Total | 364 | 86 | 450 |
 
-The [BL review](bl-review.md) adds three direct identities and eleven grouped positions to the original row mapping. The LH shaft retaining clip is position 9 of am3uuw00008416. The intermediate clip at 10 remains open. Battery clamp 5 in am3zzw00012318 shares its model with the battery. The alternative PCM set bolts at 7 remain open. Purge hoses No. 2 and No. 3 are individual model groups at positions 3 and 6 of am3zzw00012147. The canister line, mirror repeaters, combination lights and front map light have only assembly-level matches. The stabilizer bushings and brackets share the anti-roll bar assembly. Each front pad view points to the caliper assembly. The suction and return hoses use the pump and return-line groups. The master-cylinder tube pair, steering line pair and ignition coil connectors now point to the corresponding line or lead groups. Individual geometry and mounting details remain open.
+The [rear brake supplement](esi-rear-brakes.csv) covers four further figures, separate from the 450 positions above. Of the 27 callouts, 11 identify model groups directly and 16 are represented within an assembly. Two identify the same parking brake cable as the lever illustration. The check reads the 280 mm version of the rear hose drawing (am3zzw00007511) and shared pad, mounting and caliper figures am3zzw00007512, am3uuw00003135 and am3uuw00003136.
+
+The [brake review](bl-review.md) adds 19 assembly matches. The two front calipers include the retaining spring, guide caps and bolts in am3uuw00005750 (2–4) and am3uuw00005751 (2–4), plus the guide boot, support bolts and carrier in am3uuw00005751 (7–9). Each caliper includes the bleeder, cap, piston, dust boot and hydraulic seal in am3uuw00005672 (1–5). The LHD master cylinder group includes both sets of nuts, the shield, its bracket and the fluid level plug in am3uuw00005754 (1–3 and 6–7). Repeated callouts count once per illustration, even when two illustrations refer to the same component. No new individually selectable IDs are claimed.
+
+The earlier BL review added three direct identities and eleven grouped positions to the original row mapping. The LH shaft retaining clip is position 9 of am3uuw00008416. Position 10 now identifies the intermediate shaft clip. Battery clamp 5 in am3zzw00012318 shares its model with the battery. PCM set bolts at 7 are an equipment alternative. Purge hoses No. 2 and No. 3 are individual model groups at positions 3 and 6 of am3zzw00012147. The canister line, mirror repeaters, combination lights and front map light have only assembly-level matches. The stabilizer bushings and brackets share the anti-roll bar assembly. Each front pad view points to the caliper assembly. The suction and return hoses use the pump and return-line groups. The master-cylinder tube pair, steering line pair and ignition coil connectors now point to the corresponding line or lead groups. Individual geometry and mounting details remain open.
 
 A direct match identifies a named model object with indexed triangles. It leaves location, routing, contact, material and function open unless separately measured. A group identifies a likely host. An open row can represent a missing part or a detail that cannot be distinguished inside an assembly. The body table independently matches the steel flags and nominal thickness fields of all 93 layers in [the sheet schedule](../src/bl/sheetmetal.json). Physical thickness was not measured. Figure positions are local to each illustration. They cannot be used as orderable part numbers.
 
 The review compares common figure, number, source-label digest, IDs and group flag against [the app](../src/bl/verified.json). The first four integrated illustrations account for **31 overlapping positions**. Count each position once, even when a component occurs in several views. The 16-character digest uses the app convention for service rows. A sheet digest covers the source cells of all layers of that position.
 
+## The 124 positions added in v0.3.6
+
+Use `#review-new` to browse all 39 affected figures. The [position key list](../src/bl/esi-targets.json) stores the original article ID and label digest. Every entry is reconciled with the archive before attaching its model IDs. Of the 124 former gaps, 122 now lead to named groups and two identify larger assemblies. The rotor and stator assemblies occupy positions 1 and 2 of am3uuw00006094. The [drive end](../index.html#assembly-genBLRotor) shows 3–6, and the [stator side](../index.html#assembly-genBLStator) shows 7–11. A separate control opens the complete generator from either record. The pulley at 3 remains a separate selection. The [electrical geometry check](electric-positions.cjs) projects every stator triangle into the bearing plane and compares its nearest radius with the largest rotor radius. The two envelopes in this model have at least 1.961 mm of radial separation. This is a geometric bound. The source drawing supplies no running clearance for that comparison. The geometry adds 119 selectable groups in total. In v0.3.7 the [inspection test](bl-position-links.cjs) resolves 130 group targets across the 124 rows. It also checks that each selected part belongs to its inspection view.
+
+- [Powertrain, controls and fittings](esi-detail.cjs) checks host contact, the three equalizer branches and prohibited wire crossings. [Measurements and limitations](bl-review.md) distinguish fitted model values from service limits.
+- [Starting and charging](electric-positions.cjs) checks the starter, generator, PCM mounting and power leads.
+- [Body and lamps](body-positions.cjs) checks 39 positions, including separate door and fascia supports. Lighting options and brackets need VIN-specific evidence.
+
 ## Priorities and gaps
 
-Of the original 29 priority figures, 12 had numbered legends. They cover 71 positions including the shared clutch legend. Of these 57 have direct matches, six have only a host, seven remain open and one is a stop-start variant. In the clutch location index the pedal drawing contains positions 1–4. The A26M-R drawing begins at position 5. For the LHD pedal, shifter and cabin filter, the applicable legend appears after a later illustration.
+Of the original 29 priority figures, 12 had numbered legends. They cover 71 positions including the shared clutch legend. Of these 64 have direct matches, six have only a host and one is a stop-start variant. In the clutch location index the pedal drawing contains positions 1–4. The A26M-R drawing begins at position 5. For the LHD pedal, shifter and cabin filter, the applicable legend appears after a later illustration.
 
-| Figure | Open positions or unresolved connection |
+| Figure | Position and remaining inspection |
 | --- | --- |
-| `am6xuw00002303` | 3, water pump seal |
-| `am3zzw00016446` | 3, injector retainer |
-| `am3zzw00012149` | 2 and 3, separator and keeper |
-| `am3zzw00006225` | 3, interlock connector |
-| `am3zzw00005940` | 1 and 2, cable retainer and bulkhead grommet |
-| `am3zzw00010584` | Vacuum line and clamp on the LHD brake servo |
+| `am6xuw00002303` | 3, water pump seal compression |
+| `am3zzw00016446` | 3, injector retainer orientation and preload |
+| `am3zzw00012149` | 2 and 3, separator seal profile and keeper fit |
+| `am3zzw00006225` | 3, interlock connector pinout |
+| `am3zzw00005940` | 1 and 2, cable retainer engagement and grommet compression |
+| `am3zzw00010584` | Vacuum hose path and clamp location on the LHD brake servo |
 | `am3zzw00010964` | Expansion valve seals and insulation |
 | `am3zzw00010965` | Compressor ports, seals and connector seating |
 | `am3zzw00008744` and `am3zzw00008745` | Switch seals, connector fit and independent circuit tracing |
 
-The last four rows are unnumbered features outside the 71 numbered positions. Other open areas include the parking brake, caliper internals, individual vapour hoses, pump filters, washer lines, charging and starter internals. The selector cables reverse their numbering between the shift-control and transaxle installation sheets. The cable identities were kept distinct. The tank pipe shield is optional.
+The last four rows are unnumbered features outside the 71 numbered positions. Other open areas include parking brake travel, internal caliper passages, individual vapour hoses, filter media dimensions, washer lines, charging and starter internals. The selector cables reverse their numbering between the shift-control and transaxle installation sheets. The cable identities were kept distinct. The tank pipe shield is optional.
 
 ## BL exterior sections
 
@@ -86,4 +98,4 @@ node qa/esi-gaps.cjs
 node qa/esi-clutch.cjs
 ```
 
-The Python check rebuilds scene IDs in memory and compares three CSV files. [The standards ledger](esi-standards.csv) lists 52 additional reference values or designations from selected inspection and specification articles. Each value and unit was located in the indicated article or articles. A successful source check does not measure a working vehicle, certify an assembly torque, or verify a dynamic operating limit. For the separate internal-engine tests see [the A13 review](ENGINE.md). Regenerate the CSV files by omitting `--check` only after investigating differences.
+The Python check rebuilds scene IDs in memory and compares four CSV files. [The standards ledger](esi-standards.csv) lists 53 additional reference values or designations from selected inspection and specification articles. Each value and unit was located in the indicated article or articles. A successful source check does not measure a working vehicle, certify an assembly torque, or verify a dynamic operating limit. For the separate internal-engine tests see [the A13 review](ENGINE.md). Regenerate the CSV files by omitting `--check` only after investigating differences.

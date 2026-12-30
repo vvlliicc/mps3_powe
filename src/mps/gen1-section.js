@@ -2,6 +2,7 @@
 // market specifications. The 150.70 mm rod follows the inspection range midpoint.
 // Pitch and the drawings' offsets are approximate. This section is displayed instead of the external castings.
 import {S,tau,pi,sin,cos,sample,mix,put,T,grid,box,cyl,tor,line,rod,mat,alloy,steel,chrome,black,seal} from '../bl/kit.js'
+import {ggValves,ggCamY} from './gg-engine-detail.js'
 const journal=.25995
 const Y=4.269,Z=.894,X=-.876,pitch=1.019,throwR=.47,rodL=1.507
 const pin=i=>X+(i-1.5)*pitch
@@ -17,10 +18,12 @@ export function gen1Pose(car,t){
   const b=offset(i,0),p=offset(i,t)
   pose.push(['piston'+(i+1),b.piston,Z,p.piston,Z,0],['conrod'+(i+1),b.y,b.z,p.y,p.z,p.angle])
  }
- for(const s of S)pose.push([s<0?'exCam':'inCam',6.949,Z+s*.374,6.949,Z+s*.374,t/2])
+ const camY=car==='gg'?ggCamY:6.949
+ for(const s of S)pose.push([s<0?'exCam':'inCam',camY,Z+s*.374,camY,Z+s*.374,t/2])
  return pose.map(([k,...p])=>[car+'_'+k,...p])
 }
 export function gen1Section({piece,bk}){
+ const camY=bk?6.949:ggCamY
  const section=(k,label,ref,rows,note='')=>piece(k,label,'internal',ref,note,{drawingRows:rows,sectionOnly:true})
  section('crank','Crankshaft · 94 mm stroke','mechanism',[3],'Five main journals and four crankpins, Ø51.99 mm. Standard size in Crankshaft Inspection, step 3. Bearing fits are illustrative.')
  for(let i=0;i<=4;i++){
@@ -79,7 +82,7 @@ export function gen1Section({piece,bk}){
   })
  }
  for(const s of S){
-  const z=Z+s*.374,y=6.949
+  const z=Z+s*.374,y=camY
   section(s===1?'inCam':'exCam',s===1?'Intake camshaft and VVT rotor':'Exhaust camshaft and sprocket','valves',[])
   cyl(iron,[X,y,z],.084,4.821,'x',24)
   for(let i=0;i<=4;i++)cyl(chrome,[X+(i-2)*pitch,y,z],.12485,.173,'x')
@@ -102,6 +105,8 @@ export function gen1Section({piece,bk}){
    box(steel,[xs,y+.324*cos(a),z+.324*sin(a)],[.114,.038,.05],.008,[a,0,0])
   }
  }
+ if(!bk)ggValves(piece)
+ else{
  section('valves','Sixteen valves, springs and retainers','head',[2,3,4,5])
  for(let i=0;i<4;i++)for(const k of S)for(const s of S){
   const x=pin(i)+k*.198
@@ -111,6 +116,7 @@ export function gen1Section({piece,bk}){
   line(iron,sample(54,t=>{const [x,y,z]=v(.054+t*.136);return [x+.079*cos(t*9*pi),y,z+.064*sin(t*9*pi)]}),.014,70)
   rod(alloy,v(.179),v(.208),.091,20)
  }
+ }
  section('timing','Timing chain, guides and crank sprocket','timing',[])
  const x=X-2.35
  cyl(iron,[x,Y,Z],.186,.129,'x')
@@ -119,7 +125,7 @@ export function gen1Section({piece,bk}){
   const a=s===1?0:-pi/2
   for(let j=0;j<=13;j++){
    const t=a+j*pi/26
-   points.push([x,6.949+.363*cos(t),Z+s*.374+.363*sin(t)])
+   points.push([x,camY+.363*cos(t),Z+s*.374+.363*sin(t)])
   }
  }
  for(let j=0;j<=20;j++){
@@ -133,5 +139,5 @@ export function gen1Section({piece,bk}){
   cyl(oil,a,.032,.135,'x',10)
   for(const k of S)rod(steel,[x+k*.046,...a.slice(1)],[x+k*.046,...b.slice(1)],.025,8)
  }
- for(const s of S)rod(iron,[x,4.542,Z+s*.327],[x,6.51,Z+s*.75],.041)
+ for(const s of S)rod(iron,[x,4.542,Z+s*.327],[x,camY-.439,Z+s*.75],.041)
 }

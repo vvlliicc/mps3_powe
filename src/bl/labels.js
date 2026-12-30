@@ -1,4 +1,4 @@
-import {control,caveat,plug,wirelabel} from './ewd.js'
+import {control,caveat,plug,wirelabel,pcmWarning} from './ewd.js'
 // Search indexes alternate part names and technical abbreviations.
 import {parts} from './kit.js'
 import {circuits,colors} from './wiring.js'
@@ -46,7 +46,7 @@ dip Oil dipstick
 gearbox Six-speed manual transmission · 6MT|Front-wheel drive. Gearbox and differential shown together.
 clutchDisc Clutch disc
 belt Drive belt
-alternator Alternator
+alternator Alternator|The belt drives this pulley. Show the assembly to see its bearing, shaft, rotor, stator, regulator and housing.
 starterMotor Starter
 acComp A/C compressor
 fuelrail Fuel rail|Pressure sensor on the rail.
@@ -70,8 +70,8 @@ pcm Powertrain control module · PCM|Pins from the terminal table PCM for MZR 2.
 coolant Coolant reservoir
 washer Washer tank
 ps Electrohydraulic power steering · EHPAS|Power steering pump and reservoir.
-bmc Brake and clutch reservoir|The model shows, brake master cylinder.
-abs Hydraulic unit ABS / DSC
+bmc Brake master cylinder and reservoir|LHD assembly with two tank mounts, a fluid level plug, a shield and its bracket. The electrical circuit and vacuum line are still open.
+abs Hydraulic unit ABS / DSC|The four upper unions connect both master cylinder circuits and the two front wheels. The two rear lines join the motor face. Port order follows am3uuw00002730. Pipe bends and electrical routes are estimates.
 radiator Radiator
 upperTie Upper crossmember
 hoses Upper radiator hose|Radiator and head outlet housing. In figure am3uuw00006089 this is item 3. Geometry is approximate.
@@ -103,7 +103,7 @@ map MAP / BAT · boost pressure and air temperature
 ocv Oil control valve · OCV
 cmp Camshaft position sensor · CMP
 knock Knock sensor · KS
-ckp Crankshaft position sensor · CKP
+ckp Crankshaft position sensor · CKP|Twin-bolt pickup facing the crank pulley pulse wheel. The sensor aligns with tooth 20 in this view. The measured static gap is 1.0 mm. Mazda specifies 0.5–1.5 mm. Installed timing and runout remain unverified.
 wastegate Boost control solenoid
 purge Purge valve EVAP
 swirlSwitch Swirl flap position sensor
@@ -130,7 +130,17 @@ for(let side of ['L','R']){
  for(let axle of ['F','R']){
   let f=axle==='F',code=axle+side,more=' · '+code
   for(let [k,n] of Object.entries({tyre:'Tire 225/40 R18',brake:'Brake disc '+(f?320:280)+' mm',caliper:'Brake caliper',wheel:'Alloy wheel 18 × 7,5',strut:f?'Strut McPherson':'Shock absorber',spring:'Spring',arm:f?'Lower control arm':'Rear suspension arms',link:'Anti-roll bar link',speed:'Sensor ABS'}))label(k+code,n+more,(f?'Front axle':'Rear axle')+(side==='L'?', left side.':', right side.'))
-  if(f)label('shaft'+code,'Front drive shaft'+more)
+  const brake=parts['caliper'+code]
+  if(f){
+   label('shaft'+code,'Front drive shaft'+more)
+   brake.name='Front brake caliper'+more
+   brake.does='Ahead of the axle. Two pads, one piston, a fixed carrier and two sliding guides. The seals, spring, bleeder and caps share this group. Shapes and running gaps are estimates.'
+   brake.search+=' bleeder dust seal boot pads piston carrier retaining clip guide pin am3uuw00005750 am3uuw00005751 am3uuw00005672'
+  }else{
+   brake.name='Rear brake caliper'+more
+   brake.does='Behind the axle. The fixed carrier holds a sliding caliper with two pads, a return spring and a bleeder. Each parking brake cable branch ends at its caliper lever. Shapes and running gaps are estimates.'
+   brake.search+=' rear carrier support guides dust seal spring handbrake lever bleeder am3uuw00003135 am3uuw00003136 am3zzw00007511'
+  }
  }
 }
 const phrases={'Power':'Power','Sensors':'Sensors','Fuel':'Fuel','Cooling':'Cooling','Ground':'Ground','Exhaust':'Exhaust','Engine':'Engine','Ignition':'Ignition','Boost':'Boost','Electrical system':'Electrical system','Lighting':'Lighting','Doors and mirrors':'Doors and mirrors','Chassis and ABS':'Chassis and ABS','Connectors':'Connectors','Wiring diagrams':'Wiring diagrams','Engine / manual transmission':'Engine / mechanical','Engine / control':'Engine / control','Suspension':'Suspension','Locations':'Locations','HVAC / heater':'Climate and heating','Brakes':'Brakes','Gearbox / clutch':'Transmission and clutch','Drive shafts / hubs':'Drive shafts and hubs','Steering':'Steering','Body / cabin':'Body and cabin'}
@@ -144,6 +154,7 @@ for(let [id,c] of Object.entries(circuits)){
    if(id==='throttle')c.does='6 terminals. '+c.does
    if(id==='wastegate')c.does+=' 2AA runs to the solenoid. The pneumatic actuator is hose-operated.'
   }
+  if(c.pins.includes('2AE'))c.does+=' '+pcmWarning('2AE')
   c.links.forEach((w,j)=>{
    let pin=c.pins[j],desc=(c.ewd?wirelabel(pin)+' · ':'')+terminals[pin]+'. '+c.does
    label(w,'PCM '+pin+' · '+c.name,desc)

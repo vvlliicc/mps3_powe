@@ -33,6 +33,7 @@ scope,condition,reference,sources,evidence
 2.3 Turbo,Service spark gap,0.60—0.80 mm,id0150d7800100+id011806800500,source only
 2.3 Turbo,New plug spark gap reference,0.60—0.70 mm,id0150d7800100+id011806800500,source only
 2.3 Turbo,Spark plug at 25 °C,3.0—7.5 kilohms,id0150d7800100,source only
+2.3 Turbo,CKP sensor to pulse wheel,0.5—1.5 mm,id0140e5800500,source only
 2.3 Turbo,Starter pinion clearance,0.5—2.0 mm,id0150d7800100,source only
 2.3 Turbo,Maximum armature runout,0.1 mm,id0150d7800100,source only
 2.3 Turbo,Commutator diameter,29.4 mm,id0150d7800100,source only

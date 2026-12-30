@@ -1,3 +1,7 @@
+import {ggCabinDetail} from '../mps/gg-cabin-detail.js'
+import {ggLoomDetail} from '../mps/gg-loom-detail.js'
+import {ggFuelOil} from '../mps/gg-fuel-oil.js'
+import {bkExtra} from '../mps/bk-extra.js'
 import {bk} from '../mps/bk.js'
 import {gg} from '../mps/gg.js'
 import {geometry} from '../mps/surfaces.js'
@@ -19,4 +23,10 @@ for(const profile of [bk,gg]){
  platform(g)
  coolingCircuit(g)
  g.accessories?.(g)
+ if(g.bk)bkExtra(g)
+ else{
+  ggFuelOil(g)
+  ggCabinDetail(g)
+  ggLoomDetail(g)
+ }
 }

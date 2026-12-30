@@ -18,6 +18,8 @@ python3 qa/bl-review.py /tmp/bl-review.json /path/to/mazdabl-esi.zip --check
 
 Omit `--check` from the last two commands to regenerate the CSV, the [route follow-up](bl-routes.md) and the marked section below after a model edit. The JSON lists all BL groups, their contact neighbours, every selected drawing row, both ends of the 20 routed service lines and contact flags. Use `--routes fuelLine ventFuel`, `--wire`, `--locate` or `--pairs mirrorCab/windshield` for interference coordinates in scene units. Use `--nearest boostPipe shroud` for the closest points within 5 mm. These are model coordinates, with 100 mm per scene unit.
 
+For a focused check, run `node qa/bl-check.cjs --brakes`. It checks the two reservoir seats, pump port order, all four caliper supports, hose inlets and 360 angles per wheel. The full scan also measures 30 separations between the five schematic DSC branches and six rigid brake pipes. See the [brake review](bl-review.md#front-brakes-and-master-cylinder) for the workshop drawings and limitations.
+
 ## Surface test
 
 A previous battery-to-steering-shaft result changed when the two meshes were exchanged. All four reported triangle hits in one order and six in the other involved a face with repeated vertices and zero area. The old routine could also return the scene origin as a placeholder for coplanar contact.
@@ -26,11 +28,12 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 
 ## Evidence
 
+- The [124 drawing additions](bl-positions-036.csv) have a separate register for v0.3.6. Their 39 figures overlap the larger BL drawing sample. The CKP inspection in id0140e5800500 gives 0.5–1.5 mm. After alignment at tooth 20 per am3zzw00011803, all 58 modeled tooth faces measure 1.0 mm from the tip when individually rotated to the sensor. This checks the reference geometry only.
 - The [independent BL review](bl-review.md) includes a [per-group audit](bl-review.csv), wheel and rotor measurements, lamp and door carrier gaps, and the four PCM positions requiring market confirmation.
 - The workshop index covers 245 positions across 29 selected figures, involving 244 distinct BL groups. The display check compares all 124 numbered rows in the 12 linked workshop views against this index. Two broad callouts remain grouped. Engine item 1 points to the block and HVAC item 4 points to the heater core and evaporator. Direct links can include more than one physical instance, such as the 16 tappets. The drawing labels identify parts. They do not establish the precise port, bend radius or installation angle.
-- The [fuel and intake follow-up](bl-routes.md) revisits 43 earlier flags and records 76 additional hose and pipe ends, measured clamp dimensions, pilot bearing depth and drive shaft clip diameter. The diagrams support component identification and selected dimensions. No full-vehicle workshop sign-off has been issued.
+- The [fuel and intake follow-up](bl-routes.md) revisits 43 earlier flags and records 84 additional line and cable ends, measured clamp dimensions, pilot bearing depth and drive shaft clip diameter. The diagrams support component identification and selected dimensions. No full-vehicle workshop sign-off has been issued.
 - The check tracks port primitives separately before merging meshes. All 40 hose, pipe and cable ends contact the generated port and that port touches the original host. All 190 line pairs were compared. The smallest static gap measured 5.397 mm between the lower radiator hose and an oil cooler hose. No Mazda minimum for that pair has been established.
-- The only additional contacts on these 20 lines are the inlet pipe bolt and the two cable retainer contacts. The test also checks selected air, oil and fuel links for contact with their intended assemblies. The table below separates listed interfaces from other contacts with these routes.
+- The only additional contacts on these 20 lines are the inlet pipe bolt and each cable meeting the rubber support, clip and bulkhead boot. The test also checks selected air, oil and fuel links for contact with their intended assemblies. The table below separates listed interfaces from other contacts with these routes.
 - All four spark gaps measured 0.650 mm between electrode meshes. The new-plug reference range in Mazda ESI `esicont/srvc/html/id011806800500.html` is 0.60–0.70 mm. This check applies to the displayed stock reference. Installed plug fitment and condition remain unknown.
 - The battery touches its bracket, both rear reflectors touch the rear bumper, the cabin mirror touches the windshield and each of the four ring groups touches the cylinder block.
 - No static piston surface crossed any of the 16 valves, four wrist pins, four connecting rods or four big-end groups in 112 comparisons. The four pin-to-rod checks also found no crossings. The pin and piston clearances are intentional. The engine check separately measures selected dimensions.
@@ -38,33 +41,33 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 696 of 699 groups. It excludes the comparison body, cone filter and modified downpipe. Bounds overlapped for 23,855 of 241,860 pairs. Triangle tests found 5,399 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 811 of 818 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 26,629 of 328,455 pairs. Triangle tests found 4,385 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |
-| Air and boost | 35 | 44 | 248 | 0 |
-| Cabin | 7 | 2 | 85 | 0 |
-| Chassis | 76 | 108 | 146 | 0 |
-| Electrical devices | 33 | 12 | 430 | 0 |
-| Engine | 94 | 156 | 154 | 11 |
+| Air and boost | 35 | 44 | 172 | 0 |
+| Cabin | 19 | 8 | 101 | 0 |
+| Chassis | 95 | 128 | 165 | 1 |
+| Electrical devices | 61 | 58 | 304 | 0 |
+| Engine | 94 | 157 | 154 | 11 |
 | Exhaust | 22 | 16 | 62 | 0 |
-| Exterior | 56 | 135 | 126 | 0 |
-| Fuel and EVAP | 36 | 39 | 125 | 0 |
-| HVAC | 13 | 11 | 42 | 0 |
-| Oil and cooling | 33 | 30 | 93 | 0 |
-| Structure | 92 | 295 | 505 | 0 |
-| Transmission | 38 | 43 | 43 | 0 |
-| Wiring | 161 | 2878 | 1201 | 0 |
+| Exterior | 82 | 178 | 124 | 0 |
+| Fuel and EVAP | 46 | 53 | 113 | 0 |
+| HVAC | 16 | 15 | 42 | 0 |
+| Oil and cooling | 40 | 34 | 98 | 0 |
+| Structure | 92 | 295 | 477 | 0 |
+| Transmission | 48 | 58 | 48 | 0 |
+| Wiring | 161 | 1961 | 900 | 0 |
 
 Cross-system pairs appear once at each end of the table. Each CSV row has one review bucket. The buckets prioritize listed interfaces, wiring, fuel routes, intake routes and moving parts in that order. The remaining pairs need individual classification. Grouped details such as clips and attached wire sleeves share their host ID. A contact alone cannot establish interference or factory approval.
 
 | Review bucket | Unique pairs |
 | --- | ---: |
-| `listed-interface` | 209 |
-| `loom-overlap` | 2,878 |
+| `listed-interface` | 298 |
+| `loom-overlap` | 1,961 |
 | `moving-part` | 104 |
-| `other-contact` | 1,007 |
-| `wiring-route` | 1,201 |
+| `other-contact` | 1,122 |
+| `wiring-route` | 900 |
 
 ### Selected static separations
 
@@ -111,9 +114,23 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `psPressure/subF` | 12.17 |
 | `psReturn/acLiquid` | 38.68 |
 | `psReturn/subF` | 7.09 |
-| `masterPrimary/masterSecondary` | 8.84 |
-| `masterPrimary/clutchSupply` | 42.79 |
-| `masterSecondary/clutchSupply` | 20.42 |
+| `masterPrimary/masterSecondary` | 23.80 |
+| `masterPrimary/clutchSupply` | 2.08 |
+| `masterSecondary/clutchSupply` | 38.42 |
+| `bmc/bulk` | 13.15 |
+| `abs/strutTower` | 1.00 |
+| `caliperFL/brakeFL` | 0.30 |
+| `caliperFL/wheelFL` | 6.09 |
+| `caliperFR/brakeFR` | 0.30 |
+| `caliperFR/wheelFR` | 6.09 |
+| `caliperRL/brakeRL` | 0.30 |
+| `caliperRL/wheelRL` | 7.88 |
+| `caliperRL/hubRL` | 1.55 |
+| `caliperRL/speedRL` | 3.33 |
+| `caliperRR/brakeRR` | 0.30 |
+| `caliperRR/wheelRR` | 7.88 |
+| `caliperRR/hubRR` | 1.55 |
+| `caliperRR/speedRR` | 3.33 |
 | `brakePipeRR/fuelLine` | 9.79 |
 | `brakePipeRR/vapourLine` | 11.75 |
 | `brakePipeRR/brakePipeRL` | 51.13 |
@@ -146,14 +163,16 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `actuator/preCat` | 7.72 |
 | `mount3/coolant` | 14.75 |
 | `mount3/strutTower` | 1.15 |
-| `belt/acLiquid` | 5.16 |
+| `belt/acLiquid` | 11.92 |
 | `belt/subF` | 8.02 |
-| `belt/mount3` | 26.51 |
+| `belt/mount3` | 86.93 |
 | `jointShaft/oilReturn` | 5.16 |
 | `jointShaft/rack` | 26.93 |
 | `jointShaft/clutchDisc` | 66.30 |
 | `brakeHoseFL/frontLinerL` | 8.40 |
+| `brakeHoseFL/wheelFL` | 30.50 |
 | `brakeHoseFR/frontLinerR` | 8.40 |
+| `brakeHoseFR/wheelFR` | 30.50 |
 | `battery/column` | 164.11 |
 | `battery/strutFL` | 1.70 |
 | `battery/gearbox` | 21.40 |
@@ -175,6 +194,90 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `rearSeats/evapSnap` | 40.09 |
 | `rearSeats/canisterBL` | 23.50 |
 | `rearSeats/evapFilter` | 41.79 |
+| `wire_sysReverseL/hatch` | 22.91 |
+| `wire_sysReverseL/backWindow` | 11.94 |
+| `wire_sysReverseL/quarterL` | 32.43 |
+| `wire_sysReverseL/filler` | 102.57 |
+| `wire_sysReverseL/rearLinerL` | 203.65 |
+| `wire_sysReverseL/strutRL` | 103.70 |
+| `wire_sysReverseL/brakePipeRR` | 13.87 |
+| `wire_sysReverseL/battery` | 1.71 |
+| `wire_sysReverseR/hatch` | 23.01 |
+| `wire_sysReverseR/backWindow` | 12.17 |
+| `wire_sysReverseR/quarterR` | 32.59 |
+| `wire_sysReverseR/filler` | 100.29 |
+| `wire_sysReverseR/rearLinerL` | 199.95 |
+| `wire_sysReverseR/strutRL` | 101.72 |
+| `wire_sysReverseR/brakePipeRR` | 13.79 |
+| `wire_sysReverseR/battery` | 1.75 |
+| `wire_sysReGroundL/hatch` | 27.22 |
+| `wire_sysReGroundL/backWindow` | 17.86 |
+| `wire_sysReGroundL/quarterL` | 38.98 |
+| `wire_sysReGroundR/hatch` | 27.40 |
+| `wire_sysReGroundR/backWindow` | 17.93 |
+| `wire_sysReGroundR/quarterR` | 39.28 |
+| `wire_sys8/masterPrimary` | 39.72 |
+| `wire_sys8/masterSecondary` | 28.99 |
+| `wire_sys8/brakePipeFL` | 38.81 |
+| `wire_sys8/brakePipeFR` | 20.40 |
+| `wire_sys8/brakePipeRL` | 80.90 |
+| `wire_sys8/brakePipeRR` | 2.61 |
+| `wire_sys25/masterPrimary` | 55.66 |
+| `wire_sys25/masterSecondary` | 74.25 |
+| `wire_sys25/brakePipeFL` | 81.58 |
+| `wire_sys25/brakePipeFR` | 50.14 |
+| `wire_sys25/brakePipeRL` | 118.72 |
+| `wire_sys25/brakePipeRR` | 23.50 |
+| `wire_sys25/frontLinerR` | 12.63 |
+| `wire_sys25/strutTower` | 21.05 |
+| `wire_sys26/masterPrimary` | 42.41 |
+| `wire_sys26/masterSecondary` | 64.58 |
+| `wire_sys26/brakePipeFL` | 34.04 |
+| `wire_sys26/brakePipeFR` | 14.69 |
+| `wire_sys26/brakePipeRL` | 89.05 |
+| `wire_sys26/brakePipeRR` | 3.48 |
+| `wire_sys33/masterPrimary` | 36.74 |
+| `wire_sys33/masterSecondary` | 47.26 |
+| `wire_sys33/brakePipeFL` | 50.18 |
+| `wire_sys33/brakePipeFR` | 77.52 |
+| `wire_sys33/brakePipeRL` | 103.77 |
+| `wire_sys33/brakePipeRR` | 64.68 |
+| `wire_sys33/frontLinerL` | 12.73 |
+| `wire_sys33/strutTower` | 20.56 |
+| `wire_sys34/masterPrimary` | 28.22 |
+| `wire_sys34/masterSecondary` | 31.41 |
+| `wire_sys34/brakePipeFL` | 39.29 |
+| `wire_sys34/brakePipeFR` | 22.01 |
+| `wire_sys34/brakePipeRL` | 89.24 |
+| `wire_sys34/brakePipeRR` | 3.01 |
+| `servoVac/hoses` | 3.65 |
+| `servoVac/airbox` | 23.50 |
+| `servoVac/battery` | 0.72 |
+| `servoVac/gearbox` | 2.56 |
+| `servoVac/batteryBracket` | 4.73 |
+| `servoVac/pcmBLMount` | 0.57 |
+| `servoVac/clutchSupply` | 18.02 |
+| `servoVac/neutralPlug` | 15.98 |
+| `parkCable/rearLinerR` | 1.63 |
+| `parkCable/rearLinerL` | 1.63 |
+| `parkCable/brakeClipRL` | 0.71 |
+| `parkCable/brakeClipRR` | 0.71 |
+| `parkCable/brakeHoseRL` | 3.72 |
+| `parkCable/brakeHoseRR` | 3.72 |
+| `parkCable/fuelTank` | 15.05 |
+| `parkCable/exhaust` | 64.45 |
+| `parkCable/subR` | 76.07 |
+| `parkCable/wheelRL` | 23.10 |
+| `parkCable/wheelRR` | 23.10 |
+| `jointCarrier/jointShaft` | 2.25 |
+| `jointCarrier/oilFeed` | 10.47 |
+| `jointCarrier/turboStay` | 7.74 |
+| `jointCarrier/catStay` | 0.77 |
+| `cableClip/column` | 1.34 |
+| `rackScreen/psReturn` | 1.90 |
+| `rackScreen/psPressure` | 14.17 |
+| `shaftLockFL/brakeFL` | 5.58 |
+| `shaftLockFR/brakeFR` | 5.58 |
 
 ### Fuel and intake review
 
@@ -209,16 +312,16 @@ The middle column excludes the explicitly listed interfaces and wiring overlay. 
 
 | Group | Other solid groups touching this route | Wiring groups |
 | --- | --- | ---: |
-| `fuelLine` | None detected | 9 |
-| `airPipe` | None detected | 8 |
-| `breather` | None detected | 8 |
-| `mafHose` | None detected | 9 |
+| `fuelLine` | None detected | 8 |
+| `airPipe` | None detected | 1 |
+| `breather` | None detected | 0 |
+| `mafHose` | None detected | 1 |
 | `wgReturn` | None detected | 0 |
 | `wgHose` | None detected | 0 |
 | `boostPipe` | None detected | 5 |
-| `coldPipe` | None detected | 34 |
-| `bpv` | None detected | 21 |
-| `bpvHose` | None detected | 7 |
+| `coldPipe` | None detected | 23 |
+| `bpv` | None detected | 15 |
+| `bpvHose` | None detected | 5 |
 | `vacHose` | None detected | 1 |
 | `vacSwirl` | None detected | 5 |
 | `checkV` | None detected | 0 |
@@ -230,11 +333,11 @@ The middle column excludes the explicitly listed interfaces and wiring overlay. 
 | `ventFuel` | None detected | 0 |
 | `joinFuel` | None detected | 0 |
 | `refuel` | None detected | 0 |
-| `filler` | None detected | 2 |
+| `filler` | None detected | 0 |
 | `tankVapourSnap` | None detected | 0 |
-| `vapourLine` | None detected | 13 |
+| `vapourLine` | None detected | 7 |
 
-Groups without a touching neighbour include `mainBearing2`, `mainBearing3`, `mainBearing4`, `pin1`, `pin2`, `pin3`, `pin4`, `piston1`, `piston2`, `piston3`, `piston4`. A running clearance may explain separation. Check bearing supports and enclosed parts individually.
+Groups without a touching neighbour include `dscPressure`, `mainBearing2`, `mainBearing3`, `mainBearing4`, `pin1`, `pin2`, `pin3`, `pin4`, `piston1`, `piston2`, `piston3`, `piston4`. A running clearance may explain separation. Check bearing supports and enclosed parts individually.
 
 <!-- END BL CONTACTS -->
 

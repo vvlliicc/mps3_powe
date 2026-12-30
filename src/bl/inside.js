@@ -111,7 +111,7 @@ for(let z of [0,-26.4]){
    frame('shaft'+code,'Front drive shaft · '+side,'Transfers torque to the wheel.')
    // The differential output is behind the clutch. A separate joint
    // shaft carries the right output across the engine.
-   const inner=s>0?4.66:3.06,stub=s>0?4.12:2.51
+   const inner=s>0?4.66:3.06,stub=s>0?4.12:2.844
    if(s>0){
     cyl(steel,[4.18,3.015,-1.27],.152,.12,'x',40)
     // am3zzw00008761. Inboard LH shaft clip. Positive Y is up.
@@ -124,6 +124,7 @@ for(let z of [0,-26.4]){
    rod(steel,[s*(s>0?4.229:stub),3.015,-1.27],[s*inner,3.015,-1.27],.17)
    rod(steel,[s*inner,3.015,-1.27],[s*6.36,3.19,0],.17)
    rod(steel,[s*6.36,3.19,0],[s*7.72,3.19,0],.21)
+   cyl(steel,[s*7.896,3.19,0],.131,.426,'x',28)
    frame('hub'+code,'Front wheel hub · '+side,'Bearing seat, splines and offsets estimated.')
    cyl(iron,[s*7.542,3.19,0],.343,.808,'x',44)
    cyl(steel,[s*7.968,3.19,0],.643,.141,'x',48)
@@ -194,7 +195,10 @@ for(let x of [2.904,4.62]){
 }
 interior('console','Console and armrest')
 // The shift cables depart through the hollow front of the console.
-box(plastic,[0,3.93,-13.241],[2.56,1.64,4.778],.22)
+// Hollow tunnel below the armrest for the parking brake equalizer.
+box(plastic,[0,3.93,-11.789],[2.56,1.64,1.874],.158)
+box(plastic,[0,4.663,-14.173],[2.56,.174,2.914],.147)
+for(const s of S)box(plastic,[s*1.14,3.844,-14.173],[.28,1.46,2.914],.076)
 box(plastic,[0,4.686,-9.413],[2.559,.128,3.206],.085)
 for(const s of S)box(plastic,[1.176*s,3.915,-9.413],[.208,1.61,3.206],.099)
 box(leather,[0,5.08,-14.32],[2.16,.791,3.11],.28)
@@ -305,15 +309,16 @@ for(let i=0;i<14;i++){let a=i*tau/14;if(a<.618||a>1.092)cyl(steel,bell(a,2.382,1
 cyl(iron,[3.083,3.015,-1.27],.484,2.457,'x',32)
 part('clutchDisc','Clutch disc')
 // 01-10 am3zzw00008594 and am3zzw00021083. The shop views identify
-// the wheels. Pitch diameters, offsets and belt wrap are estimates.
+// the wheels. EWD 0117-1 puts the generator on the exhaust side.
+// Pitch diameters, offsets and belt wrap are estimates.
 const drive=[
  ['crankPulley','Crankshaft pulley',.83,3.39,.666],
  ['acComp','A/C compressor',2.557,3.042,.514],
  ['pumpPulley','Water pump pulley',2.195,4.236,-.401],
- ['alternator','Alternator',3.134,4.326,.298],
  ['beltIdler2','Drive belt idler · bracket type',1.796,5.626,.324],
- ['beltIdler1','Drive belt idler · plain',.653,5.056,.307],
- ['beltAuto','Drive belt auto tensioner',-.093,3.823,.293]
+ ['beltIdler1','Drive belt idler · plain',.959,4.445,-.241],
+ ['alternator','Alternator',-1.221,3.879,.268],
+ ['beltAuto','Drive belt auto tensioner',-.138,3.792,-.255]
 ]
 const driveX=-3.94
 for(const [id,title,z,y,signed] of drive){
@@ -323,12 +328,22 @@ for(const [id,title,z,y,signed] of drive){
  for(const s of S)tor(iron,[driveX+s*.12,y,z],r-.019,.019,'x',64)
  cyl(iron,[driveX-.122,y,z],.77*r,.037,'x',40)
  tor(steel,[driveX-.144,y,z],.65*r,.023,'x',46)
- cyl(steel,[driveX+.171,y,z],id==='pumpPulley'?.072:.138,id==='crankPulley'||id==='pumpPulley'?.17:.293,'x')
+ if(id==='alternator')cyl(steel,[driveX+.14,y,z],.115,.043,'x')
+ else cyl(steel,[driveX+.171,y,z],id==='pumpPulley'?.072:.138,id==='crankPulley'||id==='pumpPulley'?.17:.293,'x')
  if(id!=='crankPulley')cyl(chrome,[driveX-.16,y,z],.088,.082,'x',6)
- else for(let k=0;k<6;k++)cyl(black,[driveX-.146,y+.317*cos(k*pi/3),z+.317*sin(k*pi/3)],.077,.015,'x')
+ else {
+  for(let k=0;k<6;k++)cyl(black,[driveX-.146,y+.317*cos(k*pi/3),z+.317*sin(k*pi/3)],.077,.015,'x')
+  // ESI am3zzw00011803. Illustrate the index gap and the twentieth
+  // tooth in the reference pose. Pitch, phase and air gap are estimates.
+  cyl(iron,[-3.79,y,z],.681,.073,'x',120)
+  for(let i=1;i<=58;i++){
+   const a=(i-20)*pi/30+1.917
+   box(steel,[-3.771,y+.692*cos(a),z-.692*sin(a)],[.049,.034,.032],0,[-a,0,0])
+  }
+ }
  if(id==='beltAuto'){
-  rod(alu,[-3.754,y,z],[-3.754,4.214,.208],.161)
-  cyl(dark,[-3.728,4.214,.208],.23,.178,'x')
+  rod(alu,[-3.754,y,z],[-3.754,4.024,-.057],.161)
+  cyl(dark,[-3.728,4.024,-.057],.135,.178,'x')
  }
  if(id==='beltIdler2'){
   rod(alu,[-3.731,y,z],[-3.731,5.964,1.576],.122)
@@ -356,14 +371,8 @@ const edge=(x,h)=>t=>{
 }
 for(const h of [0,.04])belt(seal,edge(-.094,h),edge(.094,h),wrap.length,1)
 for(const s of S)belt(rubber,edge(.094*s,0),edge(.094*s,.04),wrap.length,1)
-part('alternator')
-cyl(alloy,[-3.476,4.326,3.134],.444,.608,'x',36)
-for(let i=0;i<16;i++)rod(steel,[-3.751,4.326+.443*sin(i*pi/8),3.134+.443*cos(i*pi/8)],[-3.195,4.326+.443*sin(i*pi/8),3.134+.443*cos(i*pi/8)],.034,6)
-// Standoff between the alternator housing and the front cover.
-rod(alu,[-3.641,4.631,2.953],[-3.64,4.953,2.062],.081)
-cyl(steel,[-3.64,4.953,2.043],.062,.191,'x',6)
 part('starterMotor','Starter motor')
-cyl(iron,[2.05,4.98,2.568],.444,1.81,'x');cyl(black,[2.204,5.217,2.633],.236,1.081,'x')
+// Magnetic switch and starter mechanism in esi-electric.js.
 part('acComp','A/C compressor')
 cyl(alu,[-3.123,3.042,2.557],.706,1.194,'x')
 part('fuelrail','High-pressure fuel rail','The rail has a pressure sensor, connected to the PCM.')
@@ -387,8 +396,10 @@ cyl(alu,[1.928,6.534,.267],.406,1.319);cyl(iron,[1.954,6.624,.267],.522,.271)
 cyl(black,[1.936,7.162,.267],.309,.404);box(black,[2.229,7.23,.267],[.485,.29,.273],.057)
 line(alu,[[1.93,6.437,.534],[2.259,6.239,.869],[2.369,6.347,2.159],[2.308,6.293,2.979],[2.163,5.821,3.295],[1.185,5.733,3.076],[.974,5.927,2.917]],.061,26)
 part('inlet','Intake manifold')
-for(let i=0;i<4;i++){let x=-2.561+i*1.046;line(iron,[[x,5.396,2.374],[x,5.633,3.029],[x,5.261,3.649],[x+.138,4.556,3.773],[x+.13,4.307,3.41]],.344,23,false,14)}
+for(let i=0;i<4;i++){let x=-2.561+i*1.046;line(iron,[[x,5.149,2.374],[x,5.31,3.029],[x,5.227,3.649],[x+.138,4.556,3.773],[x+.13,4.307,3.41]],.234,29,false,14)}
 cyl(alu,[-.926,4.253,3.558],.597,4.32,'x',26)
+// Purge vacuum take-off on the fourth intake runner.
+rod(alu,[.584,5.288,3.464],[.597,5.746,3.55],.082,22,.066)
 part('throttle','Electronic throttle · TP')
 part('manifold','Exhaust manifold')
 for(let i=0;i<4;i++){
@@ -446,9 +457,12 @@ part('bmc','Brake master cylinder')
 part('abs','Hydraulic unit ABS / DSC')
 box(alloy,[5.534,6.42,-3.31],[.98,1.261,.792],.091)
 cyl(black,[5.534,6.352,-2.722],.388,.514,'z')
-// Two front outlets. The two rear outlets and master feeds are in
-// service.js. No unconnected fifth stub on the hydraulic unit.
-for(let i=0;i<2;i++)line(alu,[[5.216+.19*i,7.014,-3.329],[5.136+.123*i,7.475,-3.347],[5.062+.119*i,7.491,-4.033],[5.346+.214*i,6.498,-4.405],[5.185+.224*i,3.532,-4.482]],.042,20)
+// Pump and face hardware, ESI am3uuw00002730. The six complete
+// rigid lines including their hydraulic unions belong to service.js.
+tor(steel,[5.534,6.352,-2.488],.373,.022)
+cyl(steel,[5.534,6.352,-2.457],.124,.04,'z',30)
+cyl(black,[5.534,6.352,-2.432],.081,.032,'z',26)
+for(const i of S)for(const j of S)cyl(steel,[5.534+i*.169,6.352+j*.169,-2.459],.027,.032,'z',10)
 part('radiator','Radiator')
 box(black,[0,4.308,5.946],[10.53,4.346,.698],.249)
 box(steel,[0,4.227,6.275],[9.75,3.751,.112])
@@ -465,7 +479,8 @@ for(let i=0;i<8;i++)box(black,[-2.071,2.62+.43*i,5.55],[4.257,.213,.18],.053)
 box(steel,[-4.362,4.275,5.556],[.163,4.041,.117])
 frame('fuelTank','Fuel tank','Nominal volume 60 L.')
 for(let s of S)box(dark,[s*3.125,3.04,-21.405],[4.949,2.101,4.524],.721)
-box(steel,[0,3.679,-21.439],[9.402,.277,3.714],.132)
+// Raised bridge between the two tank lobes. Leave the pump well clear.
+box(steel,[0,3.679,-21.439],[1.922,.277,3.714],.132)
 // The tank outlets and pipe stubs are open. The joint and breather
 // sleeves are separate groups in systems.js. The arch contour is estimated.
 line(dark,[[5.49,3.55,-20.77],[5.6,3.55,-20.77],[5.875,3.55,-20.77]],.205,10,false,28)
@@ -484,7 +499,7 @@ for(const [x,y,z] of [fillerRun[4],fillerRun[6]]){
  cyl(alu,[x-.381,y+.045,z],.068,.079,'y',6)
 }
 frame('fuelpump','In-tank pump')
-cyl(bottle,[-3.449,3.625,-21.049],.83,1.866)
+// The pump insert and strainer live inside the module, see esi-service.js.
 cyl(iron,[-3.449,4.573,-21.049],.688,.134)
 cyl(steel,[-3.449,4.604,-21.049],.193,.085)
 frame('fuelLine','Fuel feed to HPFP')

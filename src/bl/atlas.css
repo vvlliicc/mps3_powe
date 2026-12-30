@@ -211,12 +211,18 @@ body:is([data-preset=bk],[data-preset=gg],[data-preset=record]) #quick{display:n
 @media(max-width:365px){#modelPicker button{gap:9px;padding-inline:7px}#modelPicker .modelOptions button>svg:first-child{width:58px}#modelPicker small{font-size:13px}#modelPicker strong{font-size:16px}#chooseModel::after{margin-left:6px}}
 
 /* Model-specific controls are kept out of BL jobs, wiring and search. */
-#familyViews{display:none}
+#familyDock{display:none}
 body:is([data-preset=bk],[data-preset=gg]) :is(#bar #find,#presets,#sections [data-section=jobs]),body[data-preset=bk] #sections [data-section=wiring]{display:none!important}
 body:is([data-preset=bk],[data-preset=gg]) #familyName{z-index:4;cursor:pointer;font-size:14px}
 body:is([data-preset=bk],[data-preset=gg]) #familyName:hover{color:#ffcf39}
-body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyViews{display:flex;position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 232px);overflow:auto;padding:4px;border:1px solid #d7e1e029;border-radius:9px;background:#151c1df5;gap:2px}
-#familyViews button{font:inherit;color:#e9eeed;background:none;border:none;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap;border-radius:5px}
+body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyDock{display:flex;position:absolute;bottom:17px;left:50%;transform:translateX(-50%);z-index:6;width:max-content;max-width:calc(100% - 208px);padding:4px;border:1px solid #d7e1e029;border-radius:9px;background:#151c1df5;gap:4px}
+#familyJump{display:none;position:relative;align-items:center;gap:9px;padding:0 11px;font-weight:650;font-size:14px;color:#f1f5f5;border-radius:5px;background:#ffffff14;flex:none}
+#familyJump:after{content:"";height:6px;width:6px;transform:translateY(-2px) rotate(45deg);border:solid #ffcf39;border-width:0 1.6px 1.6px 0}
+#familyJump select{cursor:pointer;opacity:0;position:absolute;inset:0;width:100%;height:100%;font-size:16px}
+#familyJump:focus-within{outline:2px solid #ffcf39}
+#familyViews{position:relative;display:flex;flex:1 1 auto;overflow-x:auto;overscroll-behavior-inline:contain;gap:2px}
+#familyViews button{font:inherit;flex:none;min-width:max-content;min-height:41px;color:#e9eeed;background:none;border:none;padding:7px 10px;font-weight:600;font-size:14px;white-space:nowrap;border-radius:5px}
+@media(max-width:1550px){#familyJump{display:flex}}
 #familyViews button:hover{background:#ffffff14}
 #familyViews button[aria-pressed=true]{background:#ffcf39;color:#171c20}
 #familyManual{width:min(594px,96vw);border-radius:12px;border:1px solid #526063;background:#1c2225;color:white;max-height:88dvh;padding:0;overscroll-behavior:contain}
@@ -237,8 +243,8 @@ body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #fam
 #familyContent button:hover{color:#ffcf39}
 body[data-part] #familyName{display:none!important}
 @media(max-width:960px){
- body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyViews{bottom:58px;max-width:96%}
- #familyViews button{padding:9px}
+ body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyDock{bottom:58px;max-width:96%}
+ #familyViews button{padding:8px 11px;min-height:42px}
  body:is([data-preset=bk],[data-preset=gg]) #bar #join{display:inline-block;white-space:nowrap}
  body:is([data-preset=bk],[data-preset=gg]) #bar{height:auto;min-height:53px;flex-wrap:wrap;gap:7px}
  body:is([data-preset=bk],[data-preset=gg]) #bar #sections{width:auto}
@@ -251,11 +257,43 @@ body[data-part] #familyName{display:none!important}
 #genAngle{width:min(42vw,283px);accent-color:#ffcf39;cursor:ew-resize}
 #genDegree{font-variant-numeric:tabular-nums;font-size:14px;min-width:35px;text-align:right}
 #genPlay{padding:7px 12px;border:0;border-radius:6px;background:#ffcf39;color:#171c20;font-weight:700;min-width:70px}
-#familyViews{scrollbar-width:thin;scrollbar-color:#87959866 transparent}
-@media(max-width:760px){#genControls:not([hidden]){bottom:126px}}
+#familyViews{scrollbar-width:thin;scrollbar-color:#87959866 transparent;mask-image:linear-gradient(to right,var(--fadeL,#000),#000 18px,#000 calc(100% - 18px),var(--fadeR,#000))}
+#familyViews[data-start=false]{--fadeL:transparent}
+#familyViews[data-end=false]{--fadeR:transparent}
+@media(max-width:960px){#genControls:not([hidden]){bottom:126px}}
 @media(min-width:1024px) and (max-width:1310px){#familyViews button{padding-inline:8px;font-size:13px}}
 
 /* The GG loom and HVAC views have their own endpoints, separate from BL. */
+/* Wheel circuits use the same controls on all three platforms. */
+#brakeView[hidden],body[data-part] #brakeView,body:not([data-mode=home]) #brakeView,body:has(#brakeView:not([hidden])) :is(#markers,#quick,#numbers){display:none!important}
+#brakeView{position:absolute;z-index:5;right:16px;top:14px;background:#151c1df5;border:1px solid #ffffff26;border-radius:9px;padding:8px;color:#eff4f4;display:grid;grid-template-columns:1fr auto;gap:6px 10px;box-shadow:0 6px 24px #0002}
+#brakeLines,#brakeZoom{display:flex;gap:2px}
+#brakeLines{grid-column:1/-1;border-bottom:1px solid #ffffff21;padding-bottom:6px}
+#brakeView button{padding:7px 9px;min-height:31px;font-family:inherit;line-height:1.15;font-size:13px;font-weight:600;border:0;border-radius:5px;background:transparent;color:inherit;white-space:nowrap}
+#brakeView button:enabled:hover{background:#ffffff1f}
+#brakeView button[aria-pressed=true]{background:#414d51;color:white}
+#brakeView button:disabled{opacity:.45;cursor:default}
+#brakeView button:focus-visible{outline:2px solid #ffcf39}
+#brakeLines button{flex:1 0 auto}
+#brakeLines button:not(:first-child)::before{display:inline-block;content:'';width:8px;height:8px;margin-right:5px;background:var(--line);border-radius:50%}
+#brakeView #brakeInspect{color:#141d20;background:#ffcf39;min-width:109px}
+#brakeView #brakeInspect:hover{background:#ffdd79}
+#brakeNote{grid-column:1/-1;margin-left:8px;font-size:12px;color:#bfced1}
+@media(max-width:780px){
+ body:has(#brakeView:not([hidden])) #familyName{display:none!important}
+ #brakeView{left:8px;right:8px;top:8px;padding:6px;gap:4px}
+ #brakeView button{padding:6px 4px;font-size:clamp(10px,2.9vw,13px)}
+ #brakeView #brakeInspect{min-width:0}
+ #brakeLines button:not(:first-child)::before{width:6px;height:6px;margin-right:3px}
+ #brakeZoom button{flex:1 0 auto}
+ #brakeNote{margin-left:4px;font-size:11px}
+}
+@media(max-width:369px){
+ #brakeLines button{white-space:normal;flex:1;line-height:1.2;padding:3px 1px}
+ #brakeLines button:first-child{flex:.6}
+ #brakeZoom button{padding:5px 3px}
+}
+
 #familyViews button[hidden],#bayRoutes[hidden],#bayRoutes button[hidden],body[data-part] #bayRoutes{display:none!important}
 #bayRoutes{position:absolute;right:16px;top:14px;z-index:5;width:min(340px,46%);padding:10px 12px;border-radius:9px;border:1px solid #ffffff20;background:#151c1df5;box-shadow:0 6px 24px #0002;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;color:#f5f7f6}
 #bayRoutes select,#bayRoutes button{line-height:1.4;font-family:inherit;font-size:14px;font-weight:600;background:#2c3435;color:inherit;min-width:0;border:1px solid #ffffff24;border-radius:5px;padding:7px;cursor:pointer}
@@ -275,6 +313,10 @@ body[data-part] #familyName{display:none!important}
 #detail .pinFace:before{content:"";position:absolute;top:-10px;left:38%;width:24%;height:8px;border:2px solid #9da8ae;border-bottom:0;border-radius:5px 5px 0 0}
 #detail .pinFace span{background:#141c20;padding:6px 2px;border-radius:4px;text-align:center}
 #detail .pinFace b{color:#ffcf39;display:block}
+#detail .pinFace.throttleFace{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#detail .throttleFace span{border-top:4px solid var(--lead);padding:4px 0}
+#detail .throttleFace b{color:var(--lead);font-size:14px}
+#detail .throttleFace small{font-size:12px;font-variant-numeric:tabular-nums}
 #detail .reviewCard{font-size:15px;line-height:1.38;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #detail .reviewCard summary{display:flex;align-items:center;gap:9px;justify-content:space-between;cursor:pointer;padding:12px 0;list-style:none}
 #detail .reviewCard summary::-webkit-details-marker{display:none}
@@ -285,3 +327,19 @@ body[data-part] #familyName{display:none!important}
 #detail .reviewCard strong{font-size:14px;color:#ffcf42}
 #detail .reviewCard p{margin:4px 0 12px;font-weight:500}
 #detail .reviewCard .evidence{font-size:13px;color:var(--soft);margin-bottom:7px}
+
+#detail .pcmCard{margin-top:10px;min-width:0}
+#detail .pcmTabs{display:flex;gap:5px;margin:10px 0}
+#detail .pcmTabs button{flex:1;font-size:13px;min-height:34px;padding:6px;color:var(--soft);border:1px solid var(--line);border-radius:5px}
+#detail .pcmTabs button[aria-pressed=true]{background:#c1e8e0;color:#102425;border-color:#c1e8e0}
+#detail .pcmScroll{max-width:100%;overflow:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+#detail .pcmMatrix{position:relative;min-width:340px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));padding:6px;gap:2px;border:2px solid #849390;border-radius:8px;background:#141a1c}
+#detail .pcmMatrix button{min-width:0;min-height:29px;position:relative;border-radius:2px;border:1px solid #4b5b5d;line-height:1;background:#273234;font:650 11px/1 system-ui,sans-serif;color:#edf5f5;padding:0 0 3px;letter-spacing:-.03em}
+#detail .pcmMatrix button.populated:after{content:"";position:absolute;bottom:3px;left:20%;right:20%;height:3px;background:var(--lead);border-radius:1px}
+#detail .pcmMatrix button:nth-child(n+31):nth-child(-n+45){margin-top:6px}
+#detail .pcmMatrix button.variant{color:#ffcf70;border-color:#a9761f;background:#362e23}
+#detail .pcmMatrix button.empty{color:#98a5a6;background:#171e20;border-color:#303a3b}
+#detail .pcmMatrix button:is([aria-pressed=true],:focus-visible,:hover){background:#ddf6f1;color:#071d21;outline:1px solid #ddf6f1;z-index:1}
+#detail .pcmSelection{margin:9px 0 7px}
+#detail .pcmSelection button{display:block;margin:6px 0;padding:8px;max-width:100%;font-size:14px;text-align:left}
+#detail .pcmCaution{color:#ffcf70}

@@ -30,7 +30,11 @@ export function bodywork(g){
    if(!arc)panels.patch(steps,14,(u,v)=>outer(zAt(u),mix(sill,3.28,v)))
    panels.patch(steps,48,(u,v)=>{
     const z=zAt(u)
-    return outer(z,mix(edge(u),belt(z),1-(1-v)**1.47))
+    // Concentrate the first rows on the flare under each bumper joint.
+    // The door side and both shared tangents keep their original stations.
+    const flare=arc?Math.max(0,(i===1?1:-1)*sin(tau*u))**2:0
+    const row=v*(1-.69*flare*(1-v)**4)
+    return outer(z,mix(edge(u),belt(z),1-(1-row)**1.47))
    })
    if(!arc)grid(color,28,4,(u,v)=>outer(zAt(u),sill-.087*sin(pi*v),-.51*v))
   }
@@ -88,17 +92,8 @@ export function bodywork(g){
   }
   panels.choose(0)
   if(s===1)grid(seam,84,2,(t,u)=>outer(-A-1.43+(.76+.034*(u-.5))*cos(t*tau),7.65+(.745+.034*(u-.5))*sin(t*tau),.004))
-  // End the bumper cuts at the actual wheel opening rather than at a
-  // constant z, which leaves a loose line where the arch is circular.
   for(const dir of S){
    const front=dir===1, start=front?axFront:axRear
-   const y0=front?(bk?5.81:5.63):(bk?5.47:5.85), y1=front?(bk?5.56:5.48):(bk?5.35:5.45)
-   const stop=(front?0:-A)+dir*Math.sqrt(arch**2-(y1-3.28)**2)
-   grid(seam,72,2,(t,u)=>{
-    const y=front?mix(y0,y1,smooth(t/.61)):
-     mix(y1,bk?6.434:6.564,(1-t)**5)
-    return outer(mix(start,stop,t),y+.034*(u-.5),.004)
-   })
    const bottom=t=>outer(mix(start,front?arch:-A-arch,t),sill+.11,.022)
    seamPath(bottom,front?.063:.049,front?seal:color)
   }
@@ -182,7 +177,22 @@ export function bodywork(g){
   grid(smoke,42,34,(u,v)=>roof(s,mix(tail,hinge,u),v*.922))
   for(let i=1;i<13;i++)seamPath(t=>roof(s,mix(tail,hinge,i/13),t*.893,.011),.006,steel,15)
  }
- if(bk)seamPath(t=>roof(-1,tail+.39+.147*sin(pi*t),.68*t,.089),.066,seal)
+ if(bk){
+  // The hatch wiper parks to the right. Follow the compound curvature of
+  // the glass for both the wiping edge and the moulded bridge above it.
+  const sweep=(u,h)=>roof(-1,tail+.225+.21*u+.068*sin(pi*u),.69*u,h)
+  rod(seal,sweep(0,-.021),sweep(0,.165),.149,24,.124)
+  ball(black,sweep(0,.184),[.152,.131,.146])
+  seamPath(t=>sweep(.216+.784*t,.039),.041,black)
+  seamPath(t=>sweep(.216+.784*t,.103),.056,seal)
+  const arm=t=>sweep(t,.147+.113*(1-t)+.08*sin(pi*t))
+  grid(black,48,18,(u,v)=>{
+   const [x,y,z]=arm(u), r=.055+.069*(1-u)+.029*(1-u)**8
+   return [x,y+r*cos(v*tau),z+1.18*r*sin(v*tau)]
+  })
+  for(const t of [.356,.791])rod(black,sweep(t,.117),arm(t),.047)
+  ball(black,arm(1),[.057,.057,.064])
+ }
  for(const s of S){
   piece('glass'+flankName(s),'Side glazing · '+flankName(s))
   grid(smoke,90,15,(u,v)=>{
@@ -241,10 +251,11 @@ export function bodywork(g){
  piece('interior','Cabin · seats and instrument panel','cabin')
  const dashZ=cowl-(bk?2.129:1.459)
  box(black,[0,7.628,dashZ],[bk?15.203:14.72,2.109,3.324],.644)
- box(black,[0,5.24,-16.922],[2.16,1.338,10.1],.36)
+ box(black,[0,5.24,bk?-16.922:-15.561],[2.16,1.338,bk?10.1:7.378],.36)
  box(black,[0,8.766,tail+(bk?4.73:2.81)],[13.58,1.124,4.51],.481)
  for(const s of S){
   for(const [z,high] of [[-14.23,11.31],[-23.513,11.02]]){
+   if(!bk&&z<-22)continue // GG uses the sedan split seats and partition in gg-cabin-detail.js
    const x=(z<-22?3.158:3.76)*s
    box(charcoal,[x,z<-22?5.814:5.282,z+1.74],[5.97,1.15,4.667],.527)
    box(charcoal,[x,z<-22?8.106:7.868,z],[5.27,z<-22?5.134:5.623,1.287],.589,[-.196,0,0])

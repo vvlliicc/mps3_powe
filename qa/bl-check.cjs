@@ -117,7 +117,7 @@ async function scan() {
     // CAMS 3-11-002, BL MPS homologation p.6 g4/g5. Measure the
     // braking surfaces independently of the central bell and trim rings.
     const front=side[0]==='F'
-    const faces=originals['brake'+side].filter(g=>g.type==='CylinderGeometry'&&g.parameters.radiusTop>1.2)
+    const faces=originals['brake'+side].filter(g=>g.type==='LatheGeometry'?g.parameters.points[1].x>1.2:g.type==='CylinderGeometry'&&g.parameters.radiusTop>1.2)
     assert.equal(faces.length,front?2:1)
     const span=new T.Box3()
     for(const g of faces)span.union(box(g))
@@ -135,15 +135,19 @@ async function scan() {
       return +pcd.toFixed(3)
     })
   }
-  if(process.argv.includes('--routes')){
-    const requested=process.argv.slice(process.argv.indexOf('--routes')+1)
+  const calipers=require('./bl-caliper.cjs')({T,originals,groups,box,tree,crossing,touches,distance})
+  if(process.argv.includes('--brakes')){console.log(calipers);return}
+  const {caliperFL,caliperFR,caliperRL,caliperRR}=calipers
+  const frontCalipers={caliperFL,caliperFR},rearCalipers={caliperRL,caliperRR}
+  if(process.argv.includes('--routes')||process.argv.includes('--all-routes')){
+    const requested=process.argv.slice(process.argv.findIndex(s=>['--routes','--all-routes'].includes(s))+1)
     const seen=new Set()
     for(const a of requested){
       assert(groups[a],a)
       console.log('Bounds',a,[...bounds[a].min,...bounds[a].max].map(n=>+n.toFixed(3)).join(' '))
       for(const b of all){
         const pair=[a,b].sort().join('/')
-        if(a===b||seen.has(pair)||!bounds[a].intersectsBox(bounds[b])||parts[b].file==='electro')continue
+        if(a===b||seen.has(pair)||!bounds[a].intersectsBox(bounds[b])||parts[b].file==='electro'&&!process.argv.includes('--all-routes'))continue
         seen.add(pair)
         const hit=intersections(a,b)
         if(hit.length)console.log(a,b,hit.join(' '))
@@ -179,7 +183,7 @@ async function scan() {
     }
     return
   }
-  const out={units:'mm',groups:all.length,stockExcluded:['filter','downpipe','ref2010'],seats:[],links:[],drawingRows:[],pairs:0,candidates:0,contacts:0}
+  const out={units:'mm',groups:all.length,stockExcluded:['filter','downpipe','ref2010',...all.filter(k=>parts[k].alternative||parts[k].serviceDetail&&parts[k].spare===true)],seats:[],links:[],drawingRows:[],pairs:0,candidates:0,contacts:0}
   out.sparkGapMM=[]
   for(const k of ['plug1','plug2','plug3','plug4']){
     const pin=originals[k].at(-2),strap=originals[k].at(-1)
@@ -251,6 +255,7 @@ async function scan() {
       return {host,surface,centerToSurfaceMM:+gap.toFixed(2)}
     })
   }
+  out.serviceReview=require("./esi-detail.cjs")({T,box,parts,callouts:bundle.exports.callouts,groups,originals,bounds,hits,touches,distance,stock})
   out.metrics=Object.fromEntries(all.map(id=>[id,{
     name:parts[id].name,source:parts[id].doc||parts[id].manual,
     sizeMM:bounds[id].getSize(new T.Vector3()).multiplyScalar(100).toArray().map(n=>+n.toFixed(2)),
@@ -267,6 +272,15 @@ async function scan() {
     fresh1:['fresh2'],fresh2:['fresh3'],fresh3:['airbox'],joinFuel:['fuelTank','filler']}
   assert.equal(parts.lamp.name,'Front map light')
   assert(parts.wire_sys15.name.includes('Front map light'))
+  // The BCM is inside the dashboard envelope. Only the heater reaches the glass.
+  const liftgate={
+    12:['bcm','dash','hatch'],13:['backWindow','bcm','dash'],
+    ReverseBcm:['bcm','dash','reverse'],ReverseL:['reverse','tailL'],ReverseR:['reverse','tailR'],
+    ReGroundL:['tailL'],ReGroundR:['tailR']}
+  for(const [route,solids] of Object.entries(liftgate)){
+    const id='wire_sys'+route
+    assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),solids.slice().sort(),id+' liftgate solid contacts')
+  }
   const clearancePairs={
     spare:['exhaust','muffler','shield1','shield2','swayR','subR','bl77'],
     cargo:['exhaust','muffler','swayR','fuelTank','springRL','springRR','armRL','armRR','canisterBL','tankVapourSnap','evapFilter','rollValve','rearSeats'],
@@ -275,14 +289,40 @@ async function scan() {
     shield3:['fuelTank'],checkV:['inlet','purge'],evapHose2:['evapHose3'],
     ps:['washer'],psPressure:['psReturn','acLiquid','subF'],psReturn:['acLiquid','subF'],
     masterPrimary:['masterSecondary','clutchSupply'],masterSecondary:['clutchSupply'],
+    bmc:['bulk'],
+    abs:['strutTower'],caliperFL:['brakeFL','wheelFL'],caliperFR:['brakeFR','wheelFR'],
+    caliperRL:['brakeRL','wheelRL','hubRL','speedRL'],caliperRR:['brakeRR','wheelRR','hubRR','speedRR'],
     brakePipeRR:['fuelLine','vapourLine','brakePipeRL','firewall'],
     brakeHoseRL:['rearLinerL','wheelRL'],brakeHoseRR:['rearLinerR','wheelRR'],
     bl8:['neutral','reverse','springFL','gearbox','loomBracket','cableRubber'],
     rack:['swayF','mount1','bl7','bl12','bl22','shaftFL','shaftFR','gearbox','catStay'],
     swayF:['mount1','ps','armFR','armFL','shaftFR','shaftFL'],
-    actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL'],brakeHoseFR:['frontLinerR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
+    actuator:['preCat'],mount3:['coolant','strutTower'],belt:['acLiquid','subF','mount3'],jointShaft:['oilReturn','rack','clutchDisc'],brakeHoseFL:['frontLinerL','wheelFL'],brakeHoseFR:['frontLinerR','wheelFR'],battery:['column','strutFL','gearbox','neutral','reverse'],batteryLid:['strutFL'],
     pan:['tyreRR','tyreRL','filler','ventFuel','fuelTank'],fuelTank:['exhaust'],
     rearSeats:['tyreRL','tyreRR','filler','ventFuel','joinFuel','rollValve','evapSnap','canisterBL','evapFilter']}
+  for(const route of ['ReverseL','ReverseR','ReGroundL','ReGroundR']){
+    const checks=['hatch','backWindow','quarter'+route.at(-1)]
+    if(route.startsWith('Reverse'))checks.push('filler','rearLinerL','strutRL','brakePipeRR','battery')
+    clearancePairs['wire_sys'+route]=checks
+  }
+  // Verify the pump's signal loom and all four wheel speed branches
+  // against every one of the six pressure lines, even near the connector.
+  for(const route of [8,25,26,33,34]){
+    const key='wire_sys'+route
+    clearancePairs[key]=['masterPrimary','masterSecondary','brakePipeFL','brakePipeFR','brakePipeRL','brakePipeRR']
+    const side=route===25?'FR':route===33?'FL':null
+    if(side){
+      const targets=hits[key].filter(k=>parts[k].file!=='electro')
+      assert.deepEqual(targets.sort(),['abs','arm'+side,'speed'+side],key+' front wheel branch solid contacts')
+      clearancePairs[key].push('frontLiner'+side[1],'strutTower')
+    }
+  }
+  Object.assign(clearancePairs,{
+    servoVac:['hoses','airbox','battery','gearbox','batteryBracket','pcmBLMount','clutchSupply','neutralPlug'],
+    parkCable:['rearLinerR','rearLinerL','brakeClipRL','brakeClipRR','brakeHoseRL','brakeHoseRR','fuelTank','exhaust','subR','wheelRL','wheelRR'],
+    jointCarrier:['jointShaft','oilFeed','turboStay','catStay'],cableClip:['column'],rackScreen:['psReturn','psPressure'],
+    shaftLockFL:['brakeFL'],shaftLockFR:['brakeFR']
+  })
   const forbidden={oilFeed:['turboStay','preCat','downpipe','manLower'],oilReturn:['rack','turboStay'],
     fuelLine:['bmc','heaterA','acLow'],...clearancePairs}
   const solidInterfaces={fuelLine:['fuelpump','hpfp','fuelQuick','fuelCouple','tankFeedSnap'],
@@ -294,27 +334,35 @@ async function scan() {
     fresh1:['upperTie','fresh2'],fresh2:['fresh1','fresh3'],fresh3:['fresh2','airbox'],
     ventFuel:['fuelTank','filler'],joinFuel:['fuelTank','filler'],refuel:['fuelTank'],filler:['joinFuel','ventFuel','fillerCap','neckProtector','fillerShield'],
     tankVapourSnap:['canisterBL','vapourLine'],vapourLine:['tankVapourSnap','purge']}
-  const serviceInterfaces={flywheel:['clutchDisc','pressurePlate','crankshaft'],pilotBearing:['crankshaft'],
+  const serviceInterfaces={
+    servoVac:['inlet','bmc'],parkCable:['parkAdjust','parkNuts','caliperRR','caliperRL','rearBody'],
+    rackScreen:['rack'],interlockPlug:['interlock'],cableClip:['shiftCable','selectCable'],
+    cableBoot:['firewall','bl63','shiftCable','selectCable'],
+    jointCarrier:['block','jointBearing','jointDustL','jointDustR'],
+    jointClip:['jointShaft','shaftFR'],pcvRing:['pcvSeparator','pcv'],
+    pumpOSeal:['block','coolPump'],dipSeal:['dip','block'],ocvBolt:['ocv','head','cover'],
+    flywheel:['clutchDisc','pressurePlate','crankshaft'],pilotBearing:['crankshaft'],
     clutchDisc:['flywheel','pressurePlate'],pressurePlate:['clutchDisc','flywheel','releaseBearing'],
     releaseBearing:['clutchFork','pressurePlate'],clutchFork:['releaseBearing','slave','clutchBoot'],
     diffSealL:['gearbox','shaftFL'],diffSealR:['gearbox','jointShaft'],
-    shaftFL:['hubFL','shaftClipFL','gearbox','diffSealL'],shaftFR:['hubFR','jointShaft'],
-    jointShaft:['shaftFR','gearbox','diffSealR'],shaftClipFL:['shaftFL','gearbox'],
-    pcv:['block','inlet'],actuator:['turbo','wgHose'],wastegate:['turbo','wgHose','wgReturn'],mount3:['bl15','timingCover'],
+    shaftFL:['hubFL','shaftClipFL','gearbox','diffSealL','shaftLockFL'],shaftFR:['hubFR','jointShaft','jointClip','shaftLockFR'],
+    jointShaft:['shaftFR','gearbox','diffSealR','jointClip','jointBearing','jointDustR','jointDustL'],shaftClipFL:['shaftFL','gearbox'],
+    pcv:['inlet','pcvSeparator','pcvRing'],pcvSeparator:['block','pcv','pcvRing'],actuator:['turbo','wgHose'],wastegate:['turbo','wgHose','wgReturn'],mount3:['bl15','timingCover'],
     neutralPlug:['neutral'],reversePlug:['reverse'],clutchPlug:['clutch'],
     clutch:['clutchPedal','clutchPlug'],clutchPedal:['clutch','clutchMaster','interlock'],tpSensor:['throttle'],
     belt:['crankPulley','acComp','alternator','pumpPulley','beltIdler1','beltIdler2','beltAuto'],
     crankLock:['crankPulley'],crankPulley:['crankshaft','belt','crankLock'],pumpPulley:['coolPump','belt'],
-    alternator:['belt','timingCover'],beltIdler1:['belt','timingCover'],beltIdler2:['belt','timingCover'],beltAuto:['belt','timingCover']}
+    alternator:['belt','genBLRotor'],genBLFront:['genBLBearing','genBLStator','genBLRear','timingCover'],beltIdler1:['belt','timingCover'],beltIdler2:['belt','timingCover'],beltAuto:['belt','timingCover']}
   for(const side of ['FL','FR']){
     const pipe='brakePipe'+side,hose='brakeHose'+side,clip='brakeClip'+side
-    serviceInterfaces['hub'+side]=['arm'+side,'shaft'+side,'brake'+side,'wheel'+side]
+    serviceInterfaces['hub'+side]=['arm'+side,'shaft'+side,'brake'+side,'wheel'+side,'shaftLock'+side]
     serviceInterfaces['ballJoint'+side]=['arm'+side]
     serviceInterfaces['tieEnd'+side]=['arm'+side,'rack']
-    serviceInterfaces['link'+side]=['strut'+side,'swayF']
+    serviceInterfaces['link'+side]=['strut'+side,'swayF','damper'+side]
     serviceInterfaces[pipe]=['abs',clip,hose]
     serviceInterfaces[clip]=[pipe,hose]
     serviceInterfaces[hose]=[pipe,clip,'caliper'+side,'strut'+side]
+    serviceInterfaces['caliper'+side]=['arm'+side,hose]
   }
   for(const side of ['RL','RR']){
     const pipe='brakePipe'+side,hose='brakeHose'+side,clip='brakeClip'+side
@@ -322,15 +370,22 @@ async function scan() {
     serviceInterfaces[pipe]=['abs',clip,hose]
     serviceInterfaces[clip]=[pipe,hose]
     serviceInterfaces[hose]=[pipe,clip,'caliper'+side]
+    serviceInterfaces['caliper'+side]=['arm'+side,hose,'parkCable']
   }
   for(const id of ['psPressure','psReturn'])serviceInterfaces[id]=['ps','rack']
   for(const id of ['masterPrimary','masterSecondary'])serviceInterfaces[id]=['bmc','abs']
   Object.assign(required,{neckDust:['neckProtector'],pumpSeal:['fuelpump','fuelTank'],pumpRing:['fuelpump'],tankStraps:['fuelTank'],gearOil:['gearbox']})
-  for(const [id,targets] of Object.entries({...solidInterfaces,...serviceInterfaces}))
-    assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),targets.slice().sort(),id+' solid interfaces')
+  const drift=[]
+  for(const [id,targets] of Object.entries({...solidInterfaces,...serviceInterfaces})){
+    const actual=hits[id].filter(k=>parts[k].file!=='electro')
+    const missing=targets.filter(k=>!actual.includes(k)),extra=actual.filter(k=>!targets.includes(k))
+    if(missing.length||extra.length)drift.push({id,missing,extra})
+  }
+  assert.deepEqual(drift,[],'Unexpected or missing solid contacts')
   // Witness the tube itself at each end. Contact elsewhere in a group
   // (for instance its clamp) must not mask a detached terminal.
   const tubeEnds={
+    servoVac:[['inlet','bmc']],parkCable:[['parkAdjust','parkCable'],['parkCable','caliperRR'],['parkCable','caliperRL']],
     pcv:[['pcv','inlet']],evapHose2:[['checkV','purge']],evapHose3:[['checkV','inlet']],filler:[['joinFuel','fillerCap'],['ventFuel','filler']],
     fuelLine:[['fuelpump','hpfp']],ventFuel:[['fuelTank','filler']],joinFuel:[['fuelTank','filler']],
     vapourLine:[['tankVapourSnap','purge']],airPipe:[['turbo','mafHose']],
@@ -383,7 +438,7 @@ async function scan() {
       }
     }
   }
-  assert.equal(out.tubeEnds.length,76)
+  assert.equal(out.tubeEnds.length,84)
   const routeReview=require('./bl-route-baseline.json')
   assert.equal(new Set(routeReview).size,43)
   out.routeReview=routeReview.map(pair=>{
@@ -415,7 +470,7 @@ async function scan() {
     assert.deepEqual(hits[piston].filter(k=>separations.includes(k)),[],piston+' crosses the valve or rotating assembly')
     assert(!hits['pin'+i].includes('rod'+i),'Wrist pin crosses rod '+i)
   }
-  out.staticChecks={hubPCD,rotors,carrierGapsMM,solidInterfaces,serviceInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
+  out.staticChecks={hubPCD,rotors,frontCalipers,rearCalipers,carrierGapsMM,solidInterfaces,serviceInterfaces,forbidden,pistonPairs:separations.length*cylinders.length,pinToRodPairs:cylinders.length,
     fittings:['battery','reflectorL','reflectorR','mirrorCab',...cylinders.map(i=>'rings'+i)].map(id=>[id,...required[id]])}
   for(const [k,ids] of Object.entries(required))for(const target of ids)assert(hits[k].includes(target),k+' no surface contact with '+target)
   for(const [k,ids] of Object.entries(forbidden))for(const target of ids)assert(!groups[k].some(f=>groups[target].some(g=>touches(f,g))),k+' intersects '+target)
@@ -431,6 +486,11 @@ async function scan() {
   assert.equal(clipMM,33.2,'Inboard drive shaft clip OD, am3zzw00008761')
   assert(axis.y-clip.min.y>clip.max.y-axis.y&&Math.abs((clip.min.z+clip.max.z)/2-axis.z)<.00001,'Clip opening faces upwards')
   out.staticChecks.shaftClipMM=clipMM
+  const jclip=bounds.jointClip,shaftAxis=box(originals.jointShaft[0]).getCenter(new T.Vector3())
+  const jointClipMM=+(100*(jclip.max.z-jclip.min.z)).toFixed(3)
+  assert(jointClipMM>0&&jointClipMM<=31.2,'RH end clip OD above am3uuw00006183 maximum')
+  assert(shaftAxis.y-jclip.min.y>jclip.max.y-shaftAxis.y&&Math.abs((jclip.min.z+jclip.max.z)/2-shaftAxis.z)<.00001,'Intermediate shaft clip opening must face up')
+  out.staticChecks.jointClipMM=jointClipMM
   // Identify the actual stop bead, cuffs and bands by primitive shape.
   // Both straight terminal sections are parallel to the X axis.
   const axial=g=>box(g).max.x-box(g).min.x
@@ -472,7 +532,7 @@ async function scan() {
   }
   for(const row of out.seats)assert(!row.portToHost&&!row.sleeveToPort,'Check port and host '+JSON.stringify(row))
   for(const row of out.links){
-    const allowed={waterFeed:['waterBolt'],shiftCable:['cableRubber'],selectCable:['cableRubber']}
+    const allowed={waterFeed:['waterBolt'],shiftCable:['cableRubber','cableClip','cableBoot'],selectCable:['cableRubber','cableClip','cableBoot']}
     assert.deepEqual(row.hostNoSurfaceHit,[],row.line+' missing an end connection')
     assert.deepEqual(row.additionalContacts,allowed[row.line]||[],row.line+' unexpected crossing or missing bracket')
   }

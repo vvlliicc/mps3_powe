@@ -29,7 +29,7 @@ function transfer(piece){
  tor(seal,[.717,3.887,-.872],.275,.014,'y')
  const note='One of two hoses in the transfer cooler removal drawing, item 1. Bend radii and end orientation are estimated.'
  branch(piece,'transferTurbo','Transfer cooler hose · turbo side','transfer','snail','transferCooler',[
-  [-.375,4.721,-1.623],[-.375,4.364,-1.618],[-.329,4.146,-1.419],[-.206,4.082,-1.284],[.34,4.062,-1.283],[.571,4.093,-1.261],[.653,4.125,-1.108]
+  [-.364,5.01,-1.955],[-.364,4.97,-2.174],[-.342,4.743,-2.26],[-.308,4.261,-2.264],[-.164,4.132,-2.096],[.227,4.028,-1.939],[.479,4.193,-1.59],[.576,4.237,-1.309],[.653,4.125,-1.108]
  ],note)
  branch(piece,'transferWater','Transfer cooler hose · water pipe side','transfer','transferCooler','transferPipe',[
   [.843,4.166,-.743],[.843,4.366,-.743],[.656,4.502,-.608],[.081,4.478,-.554],[-.481,4.463,-.596],[-.812,4.463,-.596]

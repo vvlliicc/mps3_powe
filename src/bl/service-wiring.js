@@ -1,4 +1,5 @@
 import {parts,part,line,rod,cyl,box,mat,steel,seal,V,T,black,plastic,alloy} from './kit.js'
+import {sillToGate} from './hatch-route.js'
 import {strands,circuits,colors} from './wiring.js'
 import {grounds} from './grounds.js'
 import {pdf,mazda} from './bodybook.js'
@@ -22,7 +23,7 @@ function branch(c,k,a,b,col,path,n,desc){
 circuits.ground.legs[0].path.at(-1).node='gndG07'
 circuits.ground.name='Grounds PCM · G07'
 parts.ground.name='Battery ground attachment'
-branch(circuits.neutral,'neutralGround','neutral','gndG06','B',[[3.858,5.436,-.18],[3.493,5.342,-.424],[2.715,5.614,-.695],[1.909,5.832,-.883],pin('gndG06')],155,'Neutral switch 0140-728 · G06')
+branch(circuits.neutral,'neutralGround','neutral','gndG06','B',[[3.858,5.436,-.18],[3.629,5.452,-.462],[3.477,5.457,-.732],[3.209,5.456,-.933],[2.943,5.454,-1.051],[2.697,5.577,-1.2405],[2.422,5.7,-1.43],[2.19,5.92,-1.018],[1.871,5.951,-.961],pin('gndG06')],155,'Neutral switch 0140-728 · G06')
 const relay=circuits.sys18
 relay.name='Compressor clutch A/C · 0740-301';relay.manual=pdf(221)
 relay.does='F4, 7.5 A → relay R10 → C-02 → clutch. Relay control by PCM 1I shown separately. '+caution
@@ -47,9 +48,8 @@ box(mat(0x1664b4),[6.593,5.246,-7.071],[.076,.064,.15],.011)
 let lamps=add('sysReverse','Reverse lights · 5HB','Lighting','F-02 METER 15 A → 0918-601 → BCM 0940-01A pin 1Q and lamps 0918-603/604. C-02, C-03, C-04 and C-20 are schematic transitions. C-20 C changes W to W/R for 5HB.',305)
 const sw=[4.144,5.482,.513],tee=[5.99,5.756,-6.782]
 branch(lamps,'sysBackupSwitch','fuseCabin','reverse','Y',[f50,[6.414,5.452,-6.397],[5.239,5.589,-5.713],[5.113,5.677,-4.75],[4.166,5.749,-3.008],[4.191,5.926,-1.728],[4.316,5.872,.063],sw],305,'F-02 METER → reverse switch · Y')
-const feed=[sw,[4.344,5.742,.214],[4.321,5.92,-1.211],[4.337,5.781,-3.408],[5.177,5.616,-4.767],[5.303,5.639,-5.698],tee]
+const feed=[sw,[4.107,5.591,.279],[3.84,5.601,.178],[3.687,5.613,.131],[3.633,5.622,-.088],[3.641,5.618,-.363],[3.723,5.604,-.588],[3.776,5.562,-.739],[3.862,5.517,-.871],[3.945,5.565,-.99],[4.033,5.576,-1.151],[4.093,5.577,-1.445],[4.103,5.577,-1.971],[4.282,5.637,-2.69],[4.388,5.858,-3.396],[4.683,5.726,-4.364],[4.979,5.613,-5.062],tee]
 branch(lamps,'sysReverseBcm','reverse','bcm','W',[...feed,[5.819,6.015,-6.924],[5.619,6.47,-7.019]],305,'Reverse switch → BCM 0940-01A · 1Q · W')
-const toGate=[[6.478,3.102,-8.732],[6.59,2.623,-18.245],[6.366,3.849,-21.472],[6.438,5.588,-25.066],[6.378,7.508,-28.88],[6.113,10.016,-30.829],[5.668,12.186,-30.981],[5.387,12.428,-31.136]]
 for(let s of [-1,1]){
  const side=s>0?'L':'R',lamp=s>0?'603':'604',end=[5.43*s,8.786,-33.216]
  part('tail'+side)
@@ -58,8 +58,9 @@ for(let s of [-1,1]){
  box(plastic,[5.43*s,8.786,-33.281],[.228,.188,.135],.023)
  // Both leads run through the liftgate gaiter. Keep the right branch
  // along the header rather than cutting diagonally across the glass.
- const sideLeg=s<0?[[2.61,12.567,-31.164],[-2.61,12.567,-31.164],[-5.387,12.428,-31.136]]:[]
- const gate=[...sideLeg,[5.869*s,11.81,-31.756],[6.149*s,10.118,-32.754],[6.032*s,9.433,-33.202],end]
+ const toGate=sillToGate(s<0?1:0)
+ const sideLeg=s<0?[[3.742,12.716,-30.101],[1.12,12.862,-30.087],[-1.12,12.862,-30.087],[-3.827,12.716,-30.101],[-4.598,12.691,-29.988]]:[]
+ const gate=[...sideLeg,[5.094*s,12.559,-30.364],[5.435*s,11.693,-31.13],[5.707*s,10.177,-32.131],[5.656*s,9.358,-32.739],[5.531*s,8.969,-32.943],end]
  const route=[...feed,...toGate,...gate]
  branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',route,307,'0918-'+lamp+' · reverse light '+side+' · W → W/R')
  // Red tracer on the hatch loom after C-20.
@@ -70,8 +71,8 @@ for(let s of [-1,1]){
  }
  line(mat(colors.emR[1]),tracer,.007,tracer.length-1,false,5)
  parts['wire_sysReverse'+side].colors.push('emR')
- const ground=[end,...gate.slice(0,-1).reverse(),...toGate.slice(-4).reverse()].map(([x,y,z],j)=>[x,y,z+(j?.09:0)])
- branch(lamps,'sysReGround'+side,'tail'+side,'gndG16','B',[...ground,[6.363,6.289,-29.729],pin('gndG16')],307,'0918-'+lamp+' · lamp '+side+' → G16 · B')
+ const ground=[end,...gate.slice(0,-1).reverse(),...toGate.slice(-4).reverse()].map(([x,y,z],j)=>[x,y,z+(j?.105:0)])
+ branch(lamps,'sysReGround'+side,'tail'+side,'gndG16','B',[...ground,[5.135,9.446,-29.917],[5.329,8.287,-30.672],[5.748,6.617,-30.862],pin('gndG16')],307,'0918-'+lamp+' · lamp '+side+' → G16 · B')
 }
 let g=add('sysGear','Ground straps on A26M-R','Ground','In figure Mazda shows two attachment points. The far ends are illustrative, links to G-codes are unconfirmed.',66)
 g.manual=mazda+'esicont/srvc/html/id0515l18006l4.html'

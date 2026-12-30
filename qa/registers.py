@@ -12,7 +12,8 @@ raw = subprocess.check_output(["node", "-e", script], cwd=here.parent, text=True
 models = dict(json.loads(raw.splitlines()[-1]))
 seen = set()
 cards = {}
-export = "--json" in sys.argv
+bundle = "--bundle" in sys.argv
+export = bundle or "--json" in sys.argv
 options = {"downpipe", "filter", "ref2010"}
 for car in ("bk", "bl", "gg"):
     bl = car == "bl"
@@ -42,5 +43,26 @@ for car in ("bk", "bl", "gg"):
 missing = sorted(models.keys() - seen)
 if missing:
     raise ValueError(f"Missing review records for {missing}")
+# A callout can refer to several groups, or have no model counterpart at all.
+# Keep the two source samples distinct and reject stale references on every build.
+drawings = []
+positions = set()
+for name in ("esi-rows", "esi-rear-brakes"):
+    with (here / f"{name}.csv").open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            key = (row["article"], row["figure"], row["number"])
+            status = row["status"]
+            ids = row["ids"].split("+") if row["ids"] else []
+            if key in positions or not all(key) or not key[0].isalnum():
+                raise ValueError(f"Invalid drawing position {key}")
+            positions.add(key)
+            if status not in {"direct", "group", "open", "excluded"}:
+                raise ValueError(f"Unknown status {status} for {key}")
+            if bool(ids) != (status in {"direct", "group"}) or any(models.get(k) != "bl" for k in ids):
+                raise ValueError(f"Invalid model link for {key}")
+            drawings.append([*key, row["topic"], row["label"], row["scope"], status, ids, name])
 if export:
-    print(json.dumps(cards, sort_keys=True, separators=(",", ":")))
+    payload = {"groups": cards, "drawings": drawings} if bundle else cards
+    print(json.dumps(payload, sort_keys=True, separators=(",", ":")))
+else:
+    print(len(drawings), "BL drawing positions checked for unique keys and valid model links")

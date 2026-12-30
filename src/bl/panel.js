@@ -1,4 +1,6 @@
+import {brakeUI} from '../mps/brake-view.js'
 import {familyControls} from '../mps/controls.js'
+import {assemblyFor,leftInspection} from './service-view.js'
 import {linkModel} from './model-picker.js'
 import {motionUI} from './motion.js'
 import {coolingUI} from './cool-view.js'
@@ -25,7 +27,8 @@ const anchors={
 const $=id=>document.getElementById(id)
 export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  let photo=true,factory=true,mode='car',distance=0,numbered=false,pinEls=[],lastMode='',active=[]
- const family=familyControls({parts,set,get,openPart})
+ const brakes=brakeUI({get,openPart,closePart})
+ const family=familyControls({parts,set,get,openPart,brakes})
  const motion=motionUI({get,set,closePart})
  $('refit').onclick=()=>{closePart(true);get().unhide('tmic');mark();draw()}
  const coolant=coolingUI({get,set,openPart,closePart})
@@ -51,6 +54,9 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    $('join').textContent=other?'Parts & manual':'Manual'
    const previous=document.body.dataset.preset
    if(!other&&(previous==='bk'||previous==='gg')&&location.hash.split('-')[0]==='#'+previous)linkModel('bl')
+   if(mode==='brakes')linkModel('bl-brakes')
+   else if(previous==='brakes'&&location.hash==='#bl-brakes')linkModel('bl')
+   if(leftInspection(previous,mode,location.hash))linkModel(other?mode:'bl')
    document.body.dataset.preset=mode;slot.scrollLeft=0
  }
  function addPins(){
@@ -112,19 +118,30 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  $('closeBay').onclick=()=>$('baySheet').close()
  $('baySheet').addEventListener('click',e=>{if(e.target===$('baySheet'))$('baySheet').close()})
  $('baySheet').addEventListener('keydown',e=>e.stopPropagation())
+ function leaveMode(){
+   if(mode==='bk'||mode==='gg')family.leave()
+   if(mode==='mechanism')motion.off()
+   if(mode==='cooling')coolant.off()
+   if(mode==='brakes')brakes.stop()
+ }
  function set(key,sub){
    if(!get())return
    closePart(true)
    const v=get()
    if(key===mode&&key!=='car'&&!sub)key='car'
-   if(mode==='bk'||mode==='gg')family.leave();if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off()
+   leaveMode()
    v.showAll();v.stripBody(false);v.raiseHood(false);mode=key
    if(closeups[mode]){distance=0;focus()}else if(mode==='car'){v.modeBL(null);v.overview({from:[36.7,12.88,36.85],at:[0,6.4,-12]})}
+   else if(mode==='brakes')brakes.start('bl')
    else if(mode==='cooling')coolant.start(sub)
    else if(mode==='mechanism')motion.start(sub)
    else if(mode==='bay'){factory=true;photo=true;showBay()}
    else if(mode==='bk'||mode==='gg'){
     family.show(mode,sub)
+   }
+   else if(mode==='assembly'){
+    const a=assemblyFor(sub,parts)
+    v.modeBL(a.ids,a.fit||a.ids,a.look,a.margin,a.trace||null,true,false,sub)
    }
    else if(mode==='record'){v.modeBL([sub],[sub],[.57,.39,1],.646,null,true)}
    else if(mode==='study'){
@@ -141,7 +158,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
  $('casing').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('shroud')){if(v.isHidden('tmic'))v.unhide('tmic');v.unhide('shroud')}else v.hide('shroud');mark();draw()}
  $('intercooler').onclick=()=>{let v=get();if(!v)return;closePart(true);if(v.isHidden('tmic'))v.unhide('tmic');else v.hide('tmic');mark();draw()}
  mark()
- return {draw,set,mark,manual:family.manual,clear(){if(mode!=='car'){if(mode==='bk'||mode==='gg')family.leave();if(mode==='mechanism')motion.off();if(mode==='cooling')coolant.off();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
+ return {draw,set,mark,manual:family.manual,clear(){if(mode!=='car'){leaveMode();mode='car';get()?.modeBL(null);get()?.stripBody(false);mark();return true}return false}}
 }
 export const sources=cat
 export function paintPicker(store,refresh){

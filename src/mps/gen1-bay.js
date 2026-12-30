@@ -1,8 +1,9 @@
-import {ggHVAC} from './gg-hvac.js'
+import {ggHVAC,ggFirewall} from './gg-hvac.js'
 import {ggBranches,ggEngineLoom} from './gg-lines.js'
 import {ggSupply} from './gg-bay.js'
 import {S,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
 import {hydraulics} from './gen1-hydraulics.js'
+import {wheelLines} from './wheel-lines.js'
 import {relief} from '../bl/relief.js'
 const iron=mat(0x4f555b,.63,.4),copper=mat(0x9d5429,.67,.38),lead=mat(0xa0a1a0,.71,.392)
 const ink=mat(0x101213,.02,.77),silver=mat(0xc9cbd0,.6,.38),warning=mat(0xe48b19,.07,.51)
@@ -32,7 +33,7 @@ function engineElectrics(g,duct){
   for(let j=0;j<6;j++)cyl(ink,[a-.79+j*.31,h,d+.109],.089,.021)
   decal(a+.62,h+.008,d-.287,.624,.413,yellow)
   decal(a-.406,h+.008,d-.421,.586,.271)
-  piece('batteryLid','Battery box cover','electrics','charge')
+  piece('batteryLid','Battery box cover','electrics','batteryService')
   box(black,[a,h+.35,d],[2.39,.162,1.719],.075)
   box(plastic,[a,h+.434,d],[2.234,.052,1.601],.025)
   box(seal,[a,h+.481,d-.175],[2.056,.066,1.118],.032)
@@ -123,22 +124,23 @@ function panels(g){
   }
  }
  piece('bulkhead','Bulkhead, cowl seal and engine loom','bay','wiring','Body boundary and main trunk only. Wire colours and pin locations are unverified.')
- box(iron,[0,6.91,rear],[14.289,2.604,.146],.069)
+ if(bk)box(iron,[0,6.91,rear],[14.289,2.604,.146],.069)
+ else ggFirewall(iron,ink,rear)
  box(seal,[0,8.196,rear+.039],[14.31,.239,.217],.114)
  // Acoustic shield, wiring saddles and ribbed scuttle return.
- grid(ink,72,17,(u,v)=>[(u-.5)*13.81,5.803+2.15*v,rear+.079+.045*sin(20*pi*u)**2])
+ if(bk)grid(ink,72,17,(u,v)=>[(u-.5)*13.81,5.803+2.15*v,rear+.079+.045*sin(20*pi*u)**2])
  grid(black,60,9,(u,v)=>[(u-.5)*14.2,7.953+.112*v+.09*cos(pi*u),rear+.022+.316*v])
  for(let i=0;i<108;i++){
   const x=i/108
   box(plastic,[(x-.5)*14,8.062+.09*cos(x*pi),rear+.278],[.037,.077,.161],.018)
  }
  for(let i=0;i<10;i++)box(ink,[i*1.413-6.33,7.391+.147*cos(tau*i/9),rear+.25],[.161,.447,.14],.061)
- for(const s of S){
+ if(bk)for(const s of S){
   grid(ink,26,14,(u,v)=>[s*mix(1.509,5.991,u),5.69+1.001*v-.307*u,rear+.117+.026*sin(23*u)])
  }
  line(black,sample(23,t=>[t*13.928-6.964,7.352+.167*cos(tau*t),rear+.119]),.129,48)
  for(let i=0;i<19;i++)tor(plastic,[-6.758+i*.746,7.352+.167*cos(tau*i/18),rear+.119],.127,.021,'x',18)
- piece('upperPanel','Upper radiator duct and bonnet latch','bay','bumper')
+ piece('upperPanel',bk?'Upper radiator duct and striker opening':'Upper radiator duct and bonnet latch','bay','bumper')
  grid(plastic,46,12,(u,v)=>{
   const x=2*u-1
   return [x*6.115,6.984+.066*cos(pi*v)+.039*x*x,z-.836+.99*v-.576*x**6]
@@ -153,7 +155,7 @@ function panels(g){
  }
  decal(-2.447,7.055,z-.623,.954,.253)
  decal(.992,7.055,z-.645,.369,.239,warning)
- piece('washer','Windscreen washer filler and reservoir','bay','spec')
+ piece('washer','Windscreen washer filler and reservoir','bay',bk?'washerTank':'spec',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'')
  const p=bk?[-6.395,6.769,z-1.582]:[-6.055,7.03,5.196]
  cyl(ivory,[p[0],bk?5.855:6.056,p[2]],.182,bk?1.81:1.964)
  box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
@@ -165,4 +167,5 @@ export function gen1Bay(g,duct){
  if(!g.bk){ggBranches(g);ggEngineLoom(g);ggHVAC(g)}
  panels(g)
  hydraulics(g,duct)
+ wheelLines(g)
 }

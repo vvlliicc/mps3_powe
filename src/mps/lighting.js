@@ -1,4 +1,4 @@
-import {S,pi,tau,cos,sin,mix,abs,sample,curve,mat,black,seal,piano,alloy,chrome,steel,amber,seam,grid,line,box,ball,tor,badge,cyl} from '../bl/kit.js'
+import {S,pi,tau,cos,sin,mix,smooth,abs,sample,curve,mat,black,seal,piano,alloy,chrome,steel,amber,seam,grid,line,box,ball,tor,badge,cyl} from '../bl/kit.js'
 import {relief} from '../bl/relief.js'
 const enamel=mat(0xc50c1b,.37,.18),ruby=mat(0x96000b,.34,.123),stop=mat(0xe91e24,.34,.16)
 const reflector=mat(0xc6cbd4,.739,.21),lens=mat(0x9eb8c9,.22,.068,{transparent:true,opacity:.124,depthWrite:false})
@@ -39,9 +39,13 @@ function optic(at,x,y,r,kind='beam',scale=1){
   grid(m[i%4],3,4,(u,v)=>point((i+u)/20,mix(.104,wall,v),.077+.059*v*v+.009*sin(pi*u)))
  }
  if(red){
-  ring(.151,.629,.13,.145,stopGlass)
-  ring(.334,.484,.143,.154,ruby)
-  ring(0,.356,.177,.142,enamel)
+  // Facets remain visible through the unlit red filter.
+  for(let j=0;j<26;j++){
+   grid([ruby,stopGlass,enamel,stopGlass][j%4],3,4,(u,v)=>
+    point((j+u)/26,mix(.209,.714,v),.17-.024*v+.009*sin(pi*u)))
+  }
+  ring(.339,.415,.175,.17,ruby)
+  ring(0,.219,.191,.165,enamel)
   // Curved reflection across the coloured insert.
   path(stop,t=>point(.059+.387*t,.596,.157),.027,26)
   path(quartz,t=>point(.102+.192*t,.636,.16),.013,19)
@@ -54,9 +58,33 @@ function optic(at,x,y,r,kind='beam',scale=1){
  }
  path(metalBright,t=>point(t,.901,.145),.012,40)
 }
+// Trace a single continuous joint from the wheel opening around the
+// corner to the actual lamp gasket. These are styling estimates, in dm.
+// The seam is tangent in side elevation where the two panels join.
+// Quadratic width along the return cancels the square root in end().
+function bumperJoint(g,dir,s,x,height){
+ const {bk,axFront,axRear,A,arch,side,end,piece}=g,front=dir===1
+ piece(front?'bumperF':'bumperR')
+ const z0=front?axFront:axRear,y0=front?(bk?5.81:5.63):(bk?6.434:6.564)
+ const y1=front?(bk?5.56:5.48):(bk?5.35:5.45)
+ const z1=(front?0:-A)+dir*Math.sqrt(arch**2-(y1-3.28)**2)
+ const flank=t=>side(s,mix(z1,z0,t),mix(y1,y0,front?smooth(t):t**5),.005+.004*smooth(5*t))
+ const wrap=(t,y)=>end(dir,s*(1-(1-x)*t*t),y,.009+.032*t**4)
+ const run=abs(wrap(.001,y0)[2]-z0)*1000,span=abs(z1-z0)
+ const slope=front?0:5*(y0-y1)*run/span
+ const corner=t=>wrap(t,mix(y0,height,t*t)+slope*t*(1-t))
+ // Keep the interpolating spline's control points equally spaced in Z
+ // through the join, including the short return by the GG tail lamp.
+ const n=Math.ceil(span/.04),m=Math.ceil(run/.04)
+ line(seam,[...sample(n,flank),...sample(m,corner).slice(1)],.017,2*(n+m))
+}
 function lamps(g,dir,s){
  const {bk,piece,end,color}=g,front=dir===1
- piece((front?'head':'tail')+(s>0?'L':'R'),(front?'Headlamp':'Rear combination lamp')+(s>0?' · left':' · right'))
+ piece((front?'head':'tail')+(s>0?'L':'R'),(front?'Headlamp':'Rear combination lamp')+(s>0?' · left':' · right'),
+  'skin',front?'frontLight':'rearLight',
+  front?(bk?'Mazdaspeed3 tab and bolt shown at the inner edge.':''):
+   'Two housings share this selection. See the separate inboard rear lamp procedure in the manual.',
+  {drawingRows:front?(bk?[4,8,9]:[4]):[3]})
  const at=(x,y,d)=>end(dir,x*s,y,d)
  // Upper/lower edges are measured in normalized half-widths in front elevation.
  const outline=front?bk?
@@ -65,24 +93,55 @@ function lamps(g,dir,s){
   bk?[[.438,6.954,7.072],[.472,6.958,7.876],[.555,6.998,8.72],[.731,7.072,8.849],[.893,7.19,8.884],[.971,7.525,8.78],[.996,8.212,8.583],[.999,8.471,8.488]]:
   [[.397,6.93,7.044],[.428,6.918,7.979],[.517,6.938,8.571],[.695,6.964,8.647],[.866,7.002,8.609],[.956,7.173,8.507],[.987,7.526,8.342],[.999,7.957,8.04]]
  const lower=curve(...outline.map(([x,y])=>[x,y])),upper=curve(...outline.map(([x,,y])=>[x,y]))
- const project=(u,v,d=.0)=>{
-  const x=mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
+ const span=u=>mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
+ const local=(x,v,d=.0)=>{
   return at(x,mix(lower(x),upper(x),v),d)
  }
+ const project=(u,v,d=.0)=>local(span(u),v,d)
  const housing=front?bk?bowl:smoke:bk?smoke:metalDark
- grid(housing,70,16,(u,v)=>project(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
- surround(absDark,project,.043,.041)
- for(const k of [0,1]){
-  grid(bowl,52,4,(u,v)=>project(u,k,.027+v*.078))
-  grid(bowl,14,4,(u,v)=>project(k,u,.027+v*.078))
+ // The rear lamp is serviced in two pieces. BK 1088218696 and
+ // 1088225127, GG 770757445 and 770786954. Keep one selectable side,
+ // but give each housing its own bezel, wall, lip and clear cover.
+ const split=v=>bk?.673+.015*v:.675+.044*v
+ for(const half of front?['front']:['inner','outer']){
+  const inner=half==='inner'
+  const face=(u,v,d)=>{
+   if(front)return project(u,v,d)
+   const x=inner?mix(span(0),split(v)-.004,u):
+    mix(split(v)+.004,span(1),1-(1-u)**1.68)
+   return local(x,v,d)
+  }
+  const steps=front?70:inner?32:52
+  grid(housing,steps,16,(u,v)=>face(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
+  if(front)surround(absDark,face,.043,.041)
+  else for(const k of [0,1]){
+   path(absDark,t=>face(t,k,.041),.043,steps)
+   const joint=k===(inner?1:0)
+   path(absDark,t=>face(k,t,.041),joint?.018:.043,18)
+   if(joint){
+    grid(smoke,18,4,(u,v)=>face(k,u,.044+.081*v))
+    path(seam,t=>face(k,t,.124),.016,22)
+   }
+  }
+  for(const k of [0,1]){
+   grid(bowl,52,4,(u,v)=>face(u,k,.027+v*.078))
+   grid(bowl,14,4,(u,v)=>face(k,u,.027+v*.078))
+  }
+  grid(front&&bk?chrome:steel,56,5,(u,v)=>face(u,.907+v*.077,.071+.045*v))
+  grid(front?metalDark:silver,56,4,(u,v)=>face(u,.026+.186*v,.119-.06*v))
+  path(front?black:chrome,u=>face(u,.04,.116),.018,50)
+  path(chrome,u=>face(u,.944,.097),.014,48)
+  grid(lens,front?64:steps,18,(u,v)=>face(u,v,.124+.141*sin(v*pi)**.66*sin(u*pi)**.4))
  }
- // Silvered eyebrow and curved lower shelf under the optics.
- grid(front&&bk?chrome:steel,56,5,(u,v)=>project(u,.907+v*.077,.071+.045*v))
- grid(front?metalDark:silver,56,4,(u,v)=>project(u,.026+.186*v,.119-.06*v))
- path(front?black:chrome,u=>project(u,.04,.116),.018,50)
- path(chrome,u=>project(u,.944,.097),.014,48)
  if(front){
   if(bk){
+   // Mazdaspeed3 front combination lamp, 1062146796 items 8 and 9.
+   // Folded inner tab with washer and bolt. Mounting dimensions estimated.
+   const [x,y,z]=local(.579,.947,.029)
+   box(smoke,[x,y,z-.113],[.211,.054,.289],.019)
+   box(smoke,[x,y-.069,z-.014],[.203,.169,.055],.019)
+   cyl(steel,[x,y+.031,z-.148],.087,.022,'y')
+   cyl(alloy,[x,y+.068,z-.148],.061,.062,'y',6)
    optic(at,.65,5.87,.51,'reflector',1.04)
    optic(at,.79,6.14,.587,'beam',.945)
    optic(at,.916,6.339,.442,'turn',.852)
@@ -97,23 +156,21 @@ function lamps(g,dir,s){
   if(bk){
    // Clear European hatch lights with one coloured rear fog insert.
    optic(at,.561,7.839,.622,s<0?'red':'clear',1.018)
-   optic(at,.751,7.771,.531,'clear',.978)
+   optic(at,.753,7.691,.497,'turn',.978)
    optic(at,.873,8.06,.649,'clear',.86)
    path(chrome,t=>project(.618+t*.211,.219+.153*t,.109),.029)
   }else{
    // Two lamps in the lid and a swept outboard combination lamp.
    optic(at,.506,7.789,.714,'red',.839)
-   optic(at,.618,7.704,.474,'clear',.834)
-   optic(at,.744,7.706,.492,'clear',.859)
-   optic(at,.871,7.818,.781,'red',1.003)
+   optic(at,.612,7.659,.487,'clear',.882)
+   optic(at,.762,7.642,.502,'turn',.859)
+   optic(at,.891,7.818,.755,'red',.952)
    grid(bowl,16,4,(u,v)=>project(.798+.19*u,.104+.325*v,.076))
   }
-  path(seam,t=>{
-   const x=bk?.673+.015*t:.675+.044*t
-   return at(x,mix(lower(x),upper(x),t),.204)
-  },.026)
  }
- grid(lens,64,18,(u,v)=>project(u,v,.124+.141*sin(v*pi)**.66*sin(u*pi)**.4))
+ // Body-side seam runs into the outboard lamp seal.
+ const jointX=span((front?(bk?24:25):(bk?26:27))/28)
+ bumperJoint(g,dir,s,jointX,lower(jointX))
 }
 function honeycomb(f,a,b){
  // Each hexagon shares three edges with its neighbors.
@@ -186,7 +243,8 @@ function nose(g){
  path(color,u=>inlet(u,0,.128),.063)
  plate(g,true,bk?3.871:4.197)
  for(const s of S){
-  piece('fog'+(s>0?'L':'R'),'Fog lamp and bezel · '+(s>0?'left':'right'),'skin','bumper')
+  piece('fog'+(s>0?'L':'R'),'Fog lamp and bezel · '+(s>0?'left':'right'),'skin','fogLight',
+   bk?'Mazdaspeed3, fourth illustration.':'',{drawingRows:bk?[]:[4]})
   const f=(u,v,d)=>{
    const t=abs(2*v-1)**6
    const x=mix((bk?.625:.524)+(bk?-.028:.058)*v+.018*t,(bk?.928:.953)+.025*v-.043*t,u)
@@ -206,12 +264,24 @@ function nose(g){
    for(let i=1;i<13;i++)path(i%2?chrome:steel,t=>slit(i/13,t,.185),.022,6)
    surround(black,slit,.032,.182)
   }else{
+   // The GG insert has a recessed screen inboard of the round lamp.
+   honeycomb((u,v)=>f(.057+.409*u,.095+.458*v,.114),9,4)
+   path(mesh,t=>f(.035+.427*t,.601,.127),.025)
    optic((x,y,d)=>end(1,s*x,y,d+.042),.811,3.032,.472,'fog',.906)
    path(piano,t=>end(1,s*(.811+.068*cos(t*tau)),3.032+.59*sin(t*tau),.136),.057)
   }
   piece('bumperF','Front bumper cover','skin','bumper')
-  path(seam,t=>end(1,s*(1-.011*(1-t)**2),mix(bk?6.041:6.05,bk?5.81:5.63,sin(pi*t/2)),.009),.016)
-  if(!bk){
+  if(bk){
+   // Flush washer cover beneath the European headlamp. Wrap the corners
+   // with the same surface as the bumper so the outer edge seats too.
+   const corner=a=>Math.sign(a)*abs(a)**.39
+   const cover=(t,v,d)=>{
+    const u=corner(cos(tau*t))*v
+    return end(1,s*(.773+.056*u),5.101+.125*corner(sin(tau*t))*v+.058*u,d)
+   }
+   path(seal,t=>cover(t,1,.01),.012,50)
+   grid(color,52,4,(t,v)=>cover(t,v,.03-.017*v**4))
+  }else{
    const side=(t,v,d)=>end(1,s*(.946+.035*v*cos(t*tau)),4.68+.167*v*sin(t*tau)+.049*v*cos(t*tau),d)
    grid(amber,36,6,(u,v)=>side(u,v,.083-.046*v*v))
    path(bowl,t=>side(t,1,.035),.014)
@@ -242,8 +312,6 @@ function stern(g){
    curve([start,.479],[6.05,.568],[6.968,.675],[8.645,.719],[top,g.seamU(false,1)])
   path(seam,t=>{const h=mix(start,top,t);return end(-1,s*lid(h),h,.017)},.021,54)
   path(seam,t=>end(-1,s*t*lid(start),start-.038*(1-t*t),.015),.023)
-  // The shoulder cut runs up from the bumper joint into the pointed lamp.
-  path(seam,t=>end(-1,s*(1-(bk?.008:.004)*t*t),mix(bk?6.453:6.583,bk?7.99:7.799,t),.021),.013)
   const mx=bk?.498:.478,my=bk?6.367:6.415
   const text=s>0?(bk?'MAZDA3':'MAZDA6'):'MPS'
   const span=s>0?1.768:1.207
@@ -266,9 +334,15 @@ function stern(g){
   const f=(u,v,d)=>exhaustRelief(g,(2*u-1)*(.774-.086*v-.032*v**9),mix(1.69,4.919-.047*(2*u-1)**2,v),d)
   intake(f,.056,bowl)
   grid(absDark,58,13,(u,v)=>f(u,.031+.961*v,.087+.061*sin(pi*v)))
-  for(let i=0;i<4;i++)path(mesh,t=>f(.177+t*.646,.081+i*.088,.16),.026)
-  path(piano,t=>f(t,.396,.153),.044)
-  box(black,[0,5.425,end(-1,0,5.425,.053)[2]],[1.364,.164,.142],.061)
+  // On the hatch, the dark insert is divided around the low plate.
+  // The driver's left opening stops at the single exhaust return.
+  for(const s of S){
+   const panel=(u,v,d)=>f(.5+s*mix(.224+.033*v,s>0?.293:.414,u),.067+.238*v,d)
+   honeycomb((u,v)=>panel(u,v,.192),s>0?4:11,4)
+   surround(mesh,panel,.024,.195)
+  }
+  path(piano,t=>f(.292+.416*t,.426,.166),.039)
+  grid(bowl,30,6,(u,v)=>end(-1,(u-.5)*(.092+.082*v),5.312+.245*v,.074-.043*v))
   plate(g,false,4.013)
  }
  for(const s of S){

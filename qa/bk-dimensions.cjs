@@ -106,7 +106,9 @@ function engine(car){
  for(const side of [-1,1]){
   const key=side<0?'exCam':'inCam',cam=part(key)
   for(let i=0;i<=4;i++)for(const s of [-1,1]){
-   ring(key+' journal '+i,plane(cam,journal(i)+s*8.65),694.9,z+side*37.4,24.96,24.98)
+   // Section layout coordinates only. GG allows room for full-length valves.
+   // The journal diameter interval is the workshop dimension.
+   ring(key+' journal '+i,plane(cam,journal(i)+s*8.65),car==='gg'?789:694.9,z+side*37.4,24.96,24.98)
   }
   for(let i=0;i<4;i++)for(const d of [-19.8,19.8]){
    const mid=plane(cam,station(i)+d)

@@ -13,23 +13,27 @@ export function initReleases(){
  const badge=by('release'),panel=by('updates'),check=by('checkRelease'),reload=by('reloadGarage'),message=by('versionState')
  const onServer=location.protocol==='https:' && location.pathname.endsWith('/garage/')
  const elt=(name,text)=>{const el=document.createElement(name);el.textContent=text;return el}
- for(const {version,date,title,changes} of releases){
+ for(const {version,date,title,changes,published=true} of releases){
   const item=elt('article',''),tag=elt('a','View v'+version+' on GitHub ↗')
   tag.href=repository+'/tree/v'+version;tag.rel='noreferrer';tag.target='_blank'
   const list=elt('ul','')
   for(const change of changes)list.append(elt('li',change))
   const stamp=elt('time',date);stamp.dateTime=date
   const heading=elt('div','');heading.className='releaseStamp'
-  heading.append(elt('b','v'+version),stamp)
-  item.append(heading,elt('h3',title),list,tag);by('releaseLog').append(item)
+  heading.append(elt('b','v'+version+(published?'':' · Local build')),stamp)
+  item.append(heading,elt('h3',title),list)
+  if(published&&(onServer||version!==current))item.append(tag)
+  by('releaseLog').append(item)
  }
  const label='v'+current
  const preview=releases[0].manualSignOff!=='accepted'
  if(preview){
-  const review=elt('a','Technical review · open ↗')
-  review.href=repository+'/tree/v'+current+'/qa'
-  review.rel='noopener noreferrer'
-  review.target='_blank'
+  const review=onServer?elt('a','Technical review · open ↗'):elt('span','Local preview · Technical review in progress')
+  if(onServer){
+   review.href=repository+'/tree/v'+current+'/qa'
+   review.rel='noopener noreferrer'
+   review.target='_blank'
+  }
   review.id='reviewLink'
   by('releaseLog').before(review)
  }

@@ -1,4 +1,4 @@
-import {S,sample,pi,tau,cos,sin,mix,grid,mat,tire,seam,rubber,steel,chrome,black,alloy,seal,tor,cyl,box} from '../bl/kit.js'
+import {S,sample,pi,tau,cos,sin,mix,grid,mat,tire,seam,rubber,steel,chrome,black,alloy,seal,tor,cyl,box,rod,line} from '../bl/kit.js'
 import {relief,wingMark} from '../bl/relief.js'
 const rim=mat(0xdde0e2,.64,.26),satin=mat(0x8b919b,.63,.31),iron=mat(0x7d7c79,.72,.383)
 const tyreProfile=[[-.927,2.26],[-1.014,2.443],[-1.064,2.632],[-1.075,2.8],[-1.04,2.981],[-.967,3.137],[-.862,3.205],[-.604,3.24],[-.217,3.2535],[.217,3.2535],[.604,3.24],[.862,3.205],[.967,3.137],[1.04,2.981],[1.075,2.8],[1.064,2.632],[1.014,2.443],[.927,2.26]]
@@ -28,9 +28,12 @@ export function wheels({bk,piece,A,spec,spokes}){
   }
   cyl(steel,at(.538,0,0),.819,.231,'x',44)
   for(const d of [.892,r-.084,r-.044])tor(steel,at(z?.438:.502,0,0),d,.009,'x',60,4)
-  piece('caliper'+post,'Caliper · '+corner,'brakes','brakes')
+  // Inboard swept face and machined lip around the hub.
+  const inboard=z?.324:.259
+  for(const d of [.803,.851,r-.033])tor(satin,at(inboard+.004,0,0),d,.007,'x',80,6)
+  piece('caliper'+post,'Caliper · '+corner,'brakes','brakes','Sliding caliper with carrier, guide pins, boots and bleed screw. Casting, pad shape and operating clearances are estimates.')
   // Leave a slot for the rotor and its raised lip. Keep the bridge outside the entire swept disc.
-  const angle=-1.42,pose=[angle+pi/2,0,0],half=z?.057:.122
+  const angle=bk&&z?-1.42:1.42,pose=[angle+pi/2,0,0],half=z?.057:.122
   for(const side of S){
    const pad=.381+side*(half+.054),cheek=.381+side*(half+.159)
    box(seal,at(pad,r-.203,angle),[.077,.954,.346],.036,pose)
@@ -41,6 +44,50 @@ export function wheels({bk,piece,A,spec,spokes}){
    const p=at(.381,r+.111,angle)
    p[1]+=d*cos(pose[0]);p[2]+=d*sin(pose[0])
    box(steel,p,[2*half+.423,.27,.152],.043,pose)
+  }
+  // The carrier bears on the upright, clear of the rotating drive shaft.
+  // Front and rear pad, pin and cap profiles are illustrative. The hose
+  // seat remains centred on the inboard piston boss.
+  const hand=angle>0?1:-1
+  const q=(d,h,u)=>[x+s*d,y+u*cos(angle)+hand*h*sin(angle),z+u*sin(angle)-hand*h*cos(angle)]
+  const axis=(m,d,h,u,radius,length,n=22)=>cyl(m,q(d,h,u),radius,length,'x',n)
+  const cheek=.381-half-.159,outer=.381+half+.159
+  const slide=bk?.487:.515
+  for(const k of S){
+   const h=k*slide,u=r-.121
+   // Guide sleeve, hex head and concentric folds in the rubber boot.
+   axis(satin,cheek-.029,h,u,.139,.218)
+   axis(steel,cheek-.182,h,u,.074,.178)
+   axis(rubber,cheek-.18,h,u,.089,.122)
+   for(let j=0;j<4;j++)tor(seal,q(cheek-.145-.024*j,h,u),.09,.012,'x',22,6)
+   axis(alloy,cheek-.252,h,u,.081,.052,6)
+   axis(black,cheek-.294,h,u,.087,.051)
+   axis(satin,outer+.037,h,u,.106,.096)
+   // The two fork arms run inboard to the fixed upright. Do not
+   // attach them to the disc or occupy the CV joint's swept envelope.
+   const fixed=bk&&z&&k>0?[s*7.016,3.648,z-.252]:[s*6.86,3.2535+k*.527,z+.145*hand]
+   const lug=q(cheek-.079,k*.428,r-.405)
+   rod(iron,fixed,lug,.081,14,.104)
+   rod(satin,lug,q(cheek-.029,h,u),.098,14,.111)
+   axis(steel,cheek-.114,k*.428,r-.405,.107,.14)
+   axis(alloy,cheek-.2,k*.428,r-.405,.075,.065,6)
+   axis(steel,cheek-.229,k*.428,r-.405,.034,.021,6)
+   // C-shaped ribs at the outer pad.
+   rod(satin,q(outer+.045,k*.371,r+.097),q(outer+.056,k*.369,r-.266),.065,12)
+  }
+  tor(satin,q(cheek-.164,0,r-.174),.241,.019,'x',40,7)
+  tor(iron,q(cheek-.196,0,r-.174),.169,.018,'x',40,7)
+  axis(satin,cheek-.122,.239,r-.05,.093,.153)
+  axis(alloy,cheek-.195,.239,r-.05,.065,.087,6)
+  axis(steel,cheek-.252,.239,r-.05,.036,.069)
+  axis(black,cheek-.293,.239,r-.05,.054,.075)
+  tor(seal,q(cheek-.269,.239,r-.05),.055,.008,'x',18,6)
+  if(!z||bk){
+   const flank=[[.061,slide,r-.135],[.121,.409,r-.201],[.128,.243,r-.185],[.124,.181,r-.06]]
+   const walk=(a,k)=>a.map(([d,h,t])=>q(outer+d,k*h,t))
+   line(alloy,[...walk(flank,-1),q(outer+.12,0,r-.071),...walk(flank,1).reverse()],.014,46,false,9)
+  }else{
+   for(const k of S)line(alloy,[q(outer+.057,k*slide,r-.139),q(outer+.131,k*.335,r-.111),q(outer+.12,0,r-.275)],.016,21,false,8)
   }
   piece('wheel'+post,'Alloy wheel · '+corner,'wheel','wheels','18 × 7J · 5 × 114.3 mm · '+spokes+' spokes. Offset and spoke shape estimated.')
   grid(satin,78,6,(u,v)=>at(mix(-.945,.971,v),2.208+.06*(2*v-1)**2,tau*u))

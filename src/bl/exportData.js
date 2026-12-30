@@ -1,11 +1,12 @@
 export {parts,models,circuits,jobs} from '../js/car.js'
 export {eu,datum,bareIds,doc} from './bodybook.js'
-export {control,mapColor,plug} from './ewd.js'
+export {control,mapColor,plug,pcmFace,pcmVariant} from './ewd.js'
 export {plates} from './plates.js'
 export {terminals} from './contacts.js'
 
 export {service,bayLayout,bayLook,bayFit} from './underhood.js'
 export {pose,groups,stroke,crankParts,valvetrain,sparkParts,internals} from './mechanism.js'
+export {callouts} from './esi-item.js'
 export {checked,catalog} from './verification.js'
 export {vehicles} from '../mps/vehicles.js'
 export {gen1Pose} from '../mps/gen1-section.js'

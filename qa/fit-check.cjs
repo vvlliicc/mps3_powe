@@ -14,7 +14,11 @@ function cut(a,z,t){
  const n=d.length()
  if(n===0)return false
  ray.set(a,d.multiplyScalar(1/n))
- const hit=ray.intersectTriangle(t.a,t.b,t.c,false,p)!==null && a.distanceToSquared(p)<=n*n+1e-12
+ // A ray nearly parallel to a triangle plane can produce a spurious
+ // t=0 hit even when the mirrored ferrule lies on the opposite wheel.
+ // Require the point to belong to the closed triangle in world space.
+ const hit=ray.intersectTriangle(t.a,t.b,t.c,false,p)!==null &&
+   a.distanceToSquared(p)<=n*n+1e-12 && t.closestPointToPoint(p,q).distanceToSquared(p)<=1e-16
  if(hit)witness=p.toArray().map(value=>Math.round(value*1000)/10)
  return hit
 }
@@ -48,6 +52,10 @@ function face(a,b){
 // Guard against an implementation that only sees vertices or bounding boxes.
 {
  const f=(...pts)=>new T.Triangle(...pts.map(x=>new T.Vector3(...x)))
+ const edgeX=7.580999851226807,lo=3.482372522354126,hi=3.4999783039093018
+ const z1=-25.304595947265625,z2=-25.312637329101562
+ const sleeve=f([-edgeX,lo,z1],[-7.39900016784668,lo,z1],[-edgeX,hi,z2])
+ assert(!cut(v().set(edgeX,lo,z1),v().set(edgeX,hi,z2),sleeve),'False intersection at mirrored brake unions')
  const a=f([0,0,0],[2,0,0],[0,2,0])
  for(const [test,dist] of [
   [f([1,0,-1],[1,0,1],[1,2,1]),0],
@@ -159,7 +167,7 @@ function investigate(k){
  return (has(/^(tyre|wheel|cv)[FR][LR]$/)&&has(/^(interior|trailing|strut|shock|spring|belt|rails|rack|sump|block|floor|tank|straps)/))
   ||(has(/^aprons$/)&&has(/^(tyre|wheel|belt|trans)/))
   ||(has(/^prop$/)&&has(/^(rack|stabilizer|floor|interior|tank|rails|straps)/))
-  ||has(/^(lowerHose|upperHose|ventHose|boost|cold|suction|tbFeed|tbReturn|tbBypass|pressureLine|batteryLead|recirc|vacuum|breather|wgSource|wgReturn|actuatorLine|psFeed|psPressure|psReturn|servoLine|brakePipe[12])$/)
+  ||has(/^(lowerHose|upperHose|ventHose|boost|cold|suction|tbFeed|tbReturn|tbBypass|pressureLine|batteryLead|recirc|vacuum|breather|wgSource|wgReturn|actuatorLine|psFeed|psPressure|psReturn|servoLine|brakePipe[12]|brakeLine[FR][LR])$/)
   ||(has(/^tb$/)&&has(/^(trans|airbox|belt|rack|rails|sump)/))
   ||(has(/^(rack|belt)$/)&&has(/^(rails|stabilizer|transfer|thermostat)/))
   ||(has(/^(spring|shock|lower)[RF][LR]$/)&&has(/^stabilizerR$/))
@@ -179,12 +187,18 @@ function rescan(c,current,groups){
  const records=new Map(baseline.map(([,pair,criterion,,previous,status=previous])=>[pair,{criterion,status}]))
  assert.equal(records.size,baseline.length)
  const flags=[],unknown=current.filter(key=>!records.has(key))
- const counts={priority:0,overlay:0,joint:0,uncertain:0,separated:0}
+ const counts={priority:0,overlay:0,joint:0,uncertain:0,separated:0,mounted:0}
  for(const [key,{criterion,status}] of records){
   const [a,b]=key.split('/')
   assert(groups.includes(a)&&groups.includes(b),'Missing reviewed part '+c+' '+key)
   const kind=review.criteria[criterion].category
   assert(Object.hasOwn(review.classes,kind))
+  if(status==='mounted'){
+   assert.equal(criterion,'washer-mount')
+   assert(require('./gen1-seats.json')[c].some(p=>p.split('/').sort().join('/')===key))
+   counts.mounted++
+   continue
+  }
   const hit=current.includes(key)
   if(hit&&(kind==='priority'||status==='separated'))flags.push(key)
   counts[hit?kind:'separated']++
@@ -409,15 +423,23 @@ for(const c of ['bk','gg']){
   if(mm>eps)gaps.push(key+' '+mm.toFixed(3))
   else contacts.push(key)
  }
+ // These joints must touch as well. A new missing seat is a regression.
+ for(const pair of require('./gen1-seats.json')[c])link(...pair.split('/'))
  const mandatory={
   lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion',c==='gg'?'fillerNeck':'rad'],
   tbFeed:['tb','neck'],tbReturn:['tb','tbBypass'],tbBypass:['thermostat','tbReturn'],
   boost:['snail','cooler'],cold:['cooler','tb'],suction:['airbox','snail'],
   pressureLine:['pumpHP','rail'],batteryLead:['battery','relay'],
   recirc:['bypass','suction'],vacuum:['bypass','manifold'],breather:['camCover','suction'],
-  wgSource:['snail','wgSolenoid'],wgReturn:['wgSolenoid','suction'],actuatorLine:['snail','wgSolenoid'],
+  wgSource:['snail','wgActuator'],wgReturn:['wgSolenoid','suction'],actuatorLine:['wgActuator','wgSolenoid'],
+  turboFeed:['block','snail'],turboReturn:['snail','block'],
   servoLine:['servo','manifold'],brakePipe1:['master','dsc'],brakePipe2:['master','dsc'],
   psPressure:['psPump','rack'],psReturn:['rack','psBottle'],...(c==='bk'?{psFeed:['psBottle','psPump']}:{})
+ }
+ for(const end of ['FL','FR','RL','RR']){
+  const id='brakeLine'+end
+  validate(id,'absHydraulic',2)
+  mandatory[id]=['dsc','caliper'+end]
  }
  const climate={
   heaterFeed:['heaterPorts','head'],heaterReturn:['heaterPorts','block'],
@@ -426,7 +448,8 @@ for(const c of ['bk','gg']){
  Object.assign(mandatory,climate,c==='bk'?{
   reservoirBleed:['expansion','neck'],reservoirReturn:['expansion','lowerHose'],
   oilCoolerWater:['oilCooler','thermostat'],oilCoolerPipe:['oilCooler','tbBypass'],
-  turboEgr:['snail','egr'],turboWater:['snail','turboPipe'],turboPipe:['turboWater','block']
+  // BK turbo installation 375026126 shows the rigid pipe at the turbo.
+  turboEgr:['snail','egr'],turboPipe:['snail','turboWater'],turboWater:['turboPipe','block']
  }:{
   transferTurbo:['snail','transferCooler'],transferWater:['transferCooler','transferPipe'],
   transferPipe:['transferWater','block'],oilThermo:['oilCooler','thermostat'],
@@ -459,7 +482,12 @@ for(const c of ['bk','gg']){
   for(const [i,m] of x.connects.entries()){
    link(x.key,m)
    const port=new T.Vector3(...x.ends[i])
-   const reach=/^brakePipe[12]$/.test(x.key)?.08:x.bayBranch||x.system==='hvac'?.15:x.system==='hydraulics'?.24:1.2
+   // At the caliper the union rim meets the cap 11.7 mm from its axis.
+   // The outlet uses a separate 8 mm sphere at the face of the HU/CM.
+   // The GG joint sleeve is 39.2 mm in diameter. Probe its outer seat
+   // locally, then restrict other new routes to their own fittings.
+   const reach=x.key==='fillJoint'?.25:x.system==='fuel'||x.section==='turboOil'||x.section==='turboMount'?.15:
+    x.wheelCircuit&&i===1?.12:/^brake(Pipe[12]|Line[FR][LR])$/.test(x.key)?.08:x.bayBranch||x.system==='hvac'?.15:x.system==='hydraulics'?.24:1.2
    const mm=measure(mesh(x.key),mesh(m),Infinity,port,reach)
    ports.push({from:x.key,to:m,port:i+1,gapMm:Number.isFinite(mm)?Number(mm.toFixed(4)):'no local face',open:mm>eps})
   }
@@ -521,7 +549,7 @@ for(const c of ['bk','gg']){
  for(const suffix of ['FL','FR','RL','RR']){
   const front=suffix.startsWith('F'),p=front?'F':'R'
   const joins=(a,...others)=>others.forEach(b=>link(a+suffix,b+suffix))
-  joins('hub','disc')
+  joins('hub','disc','caliper')
   joins('wheel','tyre','disc')
   link('endLink'+suffix,'stabilizer'+p)
   if(front){
@@ -559,6 +587,9 @@ for(const c of ['bk','gg']){
  const hydraulicClearances=[['brakePipe1','brakePipe2'],['psPressure','psReturn'],['psPressure','belt'],['psReturn','belt'],['servoLine','cold']]
  if(c==='bk')hydraulicClearances.push(['psFeed','belt'],['neck','trans'],['psReturn','reservoirReturn'])
  else hydraulicClearances.push(['oilFilter','brace'],['oilFilter','memberF'],['egrLead','suction'],['oilThermo','tbBypass'],['oilThermo','lowerHose'])
+ const turboCoolant=c==='bk'?'turboPipe':'transferTurbo'
+ hydraulicClearances.push(['turboFeed','turboReturn'],['turboReturn','rack'],['turboFeed','hotManifold'],
+  [turboCoolant,'rack'],['turboReturn',turboCoolant],['turboFeed',c==='bk'?'turboEgr':'egrWater'])
  for(const [a,b] of hydraulicClearances){
   const mm=measure(mesh(a),mesh(b))
   assert(Number.isFinite(mm)&&mm>eps,c+' '+a+'/'+b+' service line interference')
@@ -586,7 +617,7 @@ for(const c of ['bk','gg']){
    const mm=measure(...key.split('/').map(mesh))
    assert(Number.isFinite(mm)&&mm>=0,c+' '+key+' invalid gap')
    if(snapshot){
-    const state=mm<=eps?'open':'separated'
+    const state=mm<=eps?(status==='mounted'?'mounted':'open'):'separated'
     if(status!==state||!Number.isFinite(saved)||Math.abs(mm-saved)>.001){
      console.log('Ledger changed',c,key,status,saved,'now',state,mm.toFixed(3))
      failures++

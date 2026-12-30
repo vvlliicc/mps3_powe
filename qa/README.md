@@ -1,31 +1,38 @@
-# Technical review · v0.3.4
+# Technical review · v0.3.7
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
 | Reference vehicle | Model groups | With a workshop link | Fit review | Manual sign-off |
 | --- | ---: | ---: | --- | --- |
-| 2007 Mazdaspeed3 · BK | 211 | 192 | [82 route ends, 199 adjacent pairs](FIT.md) · 65 additional contacts open | Open |
-| 2013 Mazdaspeed3 · BL | 699 | 592 | [116 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
-| 2006 Mazdaspeed6 · GG | 249 | 230 | [120 route ends, 253 adjacent pairs](FIT.md) · 76 additional contacts open | Open |
+| 2007 Mazdaspeed3 · BK | 221 | 207 | [94 route ends, 222 adjacent pairs](FIT.md) · 65 additional contacts open | Open |
+| 2013 Mazdaspeed3 · BL | 818 | 718 | [124 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
+| 2006 Mazdaspeed6 · GG | 339 | 324 | [192 route ends, 389 adjacent pairs](FIT.md) · 76 additional contacts open | Open |
 
-One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,159 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
+One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,378 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
 
 ## Group records
 
 | Model | Inspection notes | Machine-readable register | Checks to follow up |
 | --- | --- | --- | --- |
-| BK | [Hatchback](bk-review.md) | [211 rows](bk-review.csv) | Wheel circuits, DSC connector and harness |
-| BL | [Hatchback](bl-review.md) | [699 rows](bl-review.csv) | 141 open illustration positions and market-specific PCM assignments |
-| GG | [AWD sedan](gg-review.md) | [249 rows](gg-review.csv) | EGR and oil cooler ports, transfer case and rear drive |
+| BK | [Hatchback](bk-review.md) | [221 rows](bk-review.csv) | Hose travel, DSC connector and harness |
+| BL | [Hatchback](bl-review.md) | [818 rows](bl-review.csv) | Assembly-only references, wiring routes and market-specific PCM assignments |
+| GG | [AWD sedan](gg-review.md) | [339 rows](gg-review.csv) | EGR and oil cooler ports, transfer case and rear drive |
 
 The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 260 gaps and offsets including the lower rear doors. A separate check covers 96 wheel arch joins. Parts of the hatch and the door opening arcs still require inspection.
 
 ## Review the evidence
 
-- [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 193 pairs now show separation. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 696 stock groups yield 241,860 pairs. The [contact inventory](bl-contacts.csv) lists 5,399 contacts, including 1,007 unclassified ones, 104 involving moving parts and 4,079 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
-- [BL installation and drawings](esi-review.md) · 188 gap and offset samples across 18 ranges, selected clutch surfaces and a [450-row source comparison](esi-rows.csv). The comparison has 224 direct mappings, 80 group mappings, 141 open entries and five excluded variants. Its scope overlaps the app drawings. Do not add these inventories together.
-- [BL hose and fuel review](bl-routes.md) · 76 additional ends on 38 paths supplement the original 40 ends. Revisit the 43 flagged pairs and the contacts retained at four interfaces.
+Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test](bl-position-links.cjs) follows all 130 model links, including five corrected rows. The [per-position ledger](bl-positions-036.csv) pairs each drawing hash with its group checks and inspection view. Open `#review` in the local viewer for a searchable register. The **BL drawings** filter combines the 450-row baseline and the 27-row rear supplement. The build rejects duplicate article / figure / position keys and missing or cross-model references. The separate 245-position app diagrams overlap these sources and are excluded from the combined count.
+
+- [BK and GG group comparison](gen1-manual.md) · 560 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 143 paths through the mesh.
+- [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 192 pairs now show separation. One further pair meets at the BK washer mounting tab. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
+- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,385 contacts, including 1,122 unclassified ones, 104 involving moving parts and 2,861 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
+- [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
+- [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 811 stock groups separately. All four see only their expected support. The 3,244 comparisons and selected distances are separate from the stock totals.
+- [BL installation and drawings](esi-review.md) · 188 gap and offset samples across 18 ranges, selected clutch surfaces and a [450-row source comparison](esi-rows.csv). The comparison has 346 direct mappings, 99 group mappings and five excluded variants. A [rear brake supplement](esi-rear-brakes.csv) covers 27 positions in four additional drawings. The two parking brake references share a cable with the lever drawing. Its scope overlaps the app drawings. Do not add these inventories together.
+- [BK and GG wheel circuits](gen1-wheel-lines.cjs) and [BL calipers](bl-caliper.cjs) · Each wheel was tested against its caliper and hose at 360 one-degree positions. Steering, suspension travel, hose flex and hydraulic operation remain open.
+- [BL hose and fuel review](bl-routes.md) · 84 additional ends on 42 paths supplement the original 40 ends. Revisit the 43 flagged pairs and the contacts retained at four interfaces.
 - [BL engine](ENGINE.md) · The tests compare 29 selected standard-size intervals to values from engine book A13. They measure the model at one-degree crank steps. The installed engine, valve timing, loaded fits and thermal expansion require independent evidence.
 - [Manual inventory](coverage.json) · The source index includes diagnostics and other configurations. The [BL review queue](esi.md) identifies 205 candidate service articles without a numbered drawing match in the selected sample. It also lists the priority illustration IDs and wiring sections. The [BK and GG index](../src/mps/workshop.json) identifies the workshop pages used by each model.
 

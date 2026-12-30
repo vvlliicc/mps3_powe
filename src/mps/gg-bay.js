@@ -41,8 +41,14 @@ export function ggSupply({piece}){
  cyl(steel,[3.06,6.788,z],.033,1.954)
  pin(3.067,7.697,z,.066,brass)
  pin(6.048,7.067,z,.073)
- piece('relay','Engine bay fuse and relay box','electrics','fuel','The outer cover sits between the apron and air cleaner. Internal fuses are not mapped.')
- box(black,[5.598,7.068,2.07],[1.494,.516,1.194],.088)
+ piece('relay','Engine bay fuse and relay box','electrics','fuel','Main fuse block F-01. Select the lid separately to expose the relay sockets and fuse positions. The underside busbars are omitted.')
+ box(black,[5.598,6.884,2.07],[1.494,.148,1.194],.033)
+ for(const s of S){
+  box(black,[5.598+s*.725,7.097,2.07],[.044,.351,1.16],.014)
+  box(black,[5.598,7.097,2.07+s*.575],[1.464,.351,.044],.014)
+ }
+ box(moulded,[5.598,7.268,2.618],[1.445,.04,.051],.01)
+ piece('relayLid','Main fuse block cover','electrics','fuel','Removable cover over the engine compartment fuse and relay box.')
  box(plastic,[5.595,7.365,2.07],[1.624,.174,1.282],.068)
  box(moulded,[5.428,7.486,2.07],[1.384,.144,1.283],.054,[.033,.016,-.06])
  for(const a of [5.123,6.032]){
@@ -53,7 +59,7 @@ export function ggSupply({piece}){
 export function ggDSC({piece}){
  const dx=-5.491,dy=6.193,dz=3.897
  piece('dsc','DSC hydraulic unit and control module','hydraulics','absHydraulic',
-  'Front right beside the washer neck. Four wheel circuits are exposed at the block only.',{drawingRows:[4]})
+  'Front right beside the washer neck. Four top outlets feed separate wheel lines. Pipe bends are estimated.',{drawingRows:[4]})
  box(zinc,[dx,dy,dz],[1.102,.868,.78],.052)
  box(black,[dx,dy,dz+.524],[1.16,.966,.308],.063)
  box(plastic,[dx,dy,dz+.695],[1.12,.808,.068],.031)

@@ -1,5 +1,49 @@
 [
   {
+    "version": "0.3.7",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Trace the GG fuel system and turbo oil lines",
+    "changes": [
+      "Open Fuel & EVAP on the GG to follow the low-pressure line, canister, two level senders and pump supply. In-tank pump removes the tank shell for inspection.",
+      "Open Turbo oil on BK or GG to trace the upper feed and lower drain. On BK the water pipe now sits beside the turbo and the drain uses the lower flange. On both Gen 1 cars, Boost control shows the open compressor inlet, the wheel and the two actuator connections. The wheel profile is illustrative.",
+      "Explore the GG heater core, expansion valve, blower, clutch hydraulics, rear seat and relay box. The GG cutaway now shows full-length stationary valves. Cam positions in the cutaway are illustrative.",
+      "BK has separate front and rear washer motors, a bonnet latch and battery cover clips. Five BL drawing entries now link to additional or shared assemblies. Choose a separate Part or Assembly at each location on drawings with multiple targets.",
+      "Inspect the BL throttle plug from the harness side. Its six leads follow 0140-7d, with a separate shield drain. Diagram positions and colours refer to the reviewed edition. The bends are illustrative. Open either half of the BL generator from its drawing entry.",
+      "Open PCM connectors on BL and select a cavity on 0140-701A or B. The panel shows shared branches and five variant positions. The optional crossmember bracket, key light, level switch and PCM bolts have separate fit checks.",
+      "Workshop review remains open. The US drawings establish selected relationships. Dimensions, routing and equipment can differ by market."
+    ]
+  },
+  {
+    "version": "0.3.6",
+    "published": false,
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Inside the BL assemblies",
+    "changes": [
+      "Explore 124 newly linked BL drawing positions. Use Workshop review to switch between each part and its assembly. Some positions share a component or refer to a complete assembly.",
+      "Follow both parking brake cables from the equalizer, inspect the booster vacuum hose or open the in-tank module. Each is based on the LHD service drawings. Routing and fit are approximate.",
+      "The BL crank sensor aligns with the twentieth tooth. Each of the 58 modeled teeth passes it at a 1.0 mm gap in the reference test.",
+      "Inspect the BL generator, starter, PCM guards, bumper hardware, hinged panels and lighting. Optional equipment is marked in the drawing index.",
+      "BK and GG have separate lamp covers at the rear, revised throttle coolant connections and refitted outlet clamps. The BK turbo now has a pipe and banjo fitting before the flexible hose."
+    ]
+  },
+  {
+    "version": "0.3.5",
+    "published": false,
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Brake circuits and body details",
+    "changes": [
+      "Open Workshop review to search model groups on all three cars and see the BL drawing positions still missing from the scene.",
+      "Choose Brakes on any car. Follow each coloured line from the DSC ports to the caliper. The BK and GG now have separate wheel circuits. Bends and mounts are estimates.",
+      "Inspect the front and rear BL calipers, carriers, guide pins and springs. The front DSC outlets now match their wheel circuits.",
+      "BL hatch wiring follows the left sill and header. Wiring colours now appear only in electrical views.",
+      "Use Views on smaller screens to jump between BK and GG camera angles.",
+      "Inspect the bumper seams and lighting on the two Gen 1 bodies. The BK also has a new rear wiper."
+    ]
+  },
+  {
     "version": "0.3.4",
     "manualSignOff": "open",
     "date": "2026-12-30",

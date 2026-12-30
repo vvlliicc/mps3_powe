@@ -1,9 +1,13 @@
 import './car.js'
 import {initModelPicker, modelChoices, linkModel, modelPreset} from '../bl/model-picker.js'
+import {assemblyFor} from '../bl/service-view.js'
+import {initWorkshopReview} from '../mps/workshop-review.js'
 import {initReleases} from '../bl/releases.js'
 import {checked,catalog} from '../bl/verification.js'
 const openUpdates=initReleases()
-import {openBook} from '../bl/atlas.js';import {doc,mazda,pdf} from '../bl/bodybook.js';import {pg} from '../bl/ewd.js';
+import {openBook} from '../bl/atlas.js';import {doc,mazda,pdf} from '../bl/bodybook.js';import {pg,mapColor,paintCodes} from '../bl/ewd.js'
+import {pcmPanel} from '../bl/pcm-panel.js'
+import {throttlePins} from '../bl/throttle-loom.js'
 import {grounds,distribution} from '../bl/grounds.js'
 let bookBL=null;
 import {initBL,paintPicker,sources,booklet,spec} from '../bl/panel.js';import {terminals} from '../bl/contacts.js';
@@ -344,11 +348,11 @@ function openManual(){
    const populate=()=>{if(!target.childElementCount)target.append(...brief(docs.map(docRow),12))}
    section.addEventListener('toggle',populate);if(section.open)populate();groups.append(section)
  }
- openList('cars','Manual BL',block('Interactive diagrams',rows([row('Manual checks','BL · Mazda ESI',openAudit),row('Bodyshop Manual','5HB · 86 items',()=>diagrams()),row('Engine','MZR 2.3 DISI Turbo',()=>diagrams('engine')),row('Wiring diagrams','0140-7',()=>diagrams('electric'))])),block('Mazda ESI · 08.2011 – 08.2013',reference(mazda+'index.html','Contents Mazda ESI'),reference(doc(4521),'Applicability by VIN'),reference(doc(4532),'Body structure · 5HB'),reference(doc(4583),'Underbody · datum points'),reference(doc(4586),'Front body'),reference(doc(4587),'Front · variants LHD and RHD'),reference(doc(4588),'Body side · 5HB'),reference(doc(4592),'Rear body · 5HB'),reference(doc(4597),'Panel gaps'),reference(doc(4602),'Technical data · 2.3 DISI Turbo')),fold('Mazda ELEC','Wiring diagrams 5866-1A-11H',pg.length,el('div',{},...pg.map(([p,k])=>reference(pdf(p),k+' · PDF '+p)))),block('2013 · Mazdaspeed3',reference(booklet,'Mazda USA · owner’s manual'),reference(spec,'Mazda Canada · specifications'),reference(sources.exact_manual,'Workshop manual 2.3 Turbo')),block('Engine diagrams',...sources.sheets.map((d,i)=>reference(d.url,d.id+' · '+['PCM, MAF, ECT, relay','Pedals, pump, dash','HPFP, pressure, CKP, CMP','Ignition, injectors, MAP'][i]))),el('p',{className:'advice',textContent:'The catalog includes shared sections for BL. Check year, market and equipment. Links require internet access.'}),groups)
+ openList('cars','Manual BL',block('Interactive diagrams',rows([row('New BL drawing positions','124 · v0.3.6',()=>reviewIndex('added')),row('Manual checks','BL · Mazda ESI',openAudit),row('Bodyshop Manual','5HB · 86 items',()=>diagrams()),row('Engine','MZR 2.3 DISI Turbo',()=>diagrams('engine')),row('Wiring diagrams','0140-7',()=>diagrams('electric'))])),block('Mazda ESI · 08.2011 – 08.2013',reference(mazda+'index.html','Contents Mazda ESI'),reference(doc(4521),'Applicability by VIN'),reference(doc(4532),'Body structure · 5HB'),reference(doc(4583),'Underbody · datum points'),reference(doc(4586),'Front body'),reference(doc(4587),'Front · variants LHD and RHD'),reference(doc(4588),'Body side · 5HB'),reference(doc(4592),'Rear body · 5HB'),reference(doc(4597),'Panel gaps'),reference(doc(4602),'Technical data · 2.3 DISI Turbo')),fold('Mazda ELEC','Wiring diagrams 5866-1A-11H',pg.length,el('div',{},...pg.map(([p,k])=>reference(pdf(p),k+' · PDF '+p)))),block('2013 · Mazdaspeed3',reference(booklet,'Mazda USA · owner’s manual'),reference(spec,'Mazda Canada · specifications'),reference(sources.exact_manual,'Workshop manual 2.3 Turbo')),block('Engine diagrams',...sources.sheets.map((d,i)=>reference(d.url,d.id+' · '+['PCM, MAF, ECT, relay','Pedals, pump, dash','HPFP, pressure, CKP, CMP','Ignition, injectors, MAP'][i]))),el('p',{className:'advice',textContent:'The catalog includes shared sections for BL. Check year, market and equipment. Links require internet access.'}),groups)
 }
 function openCars(){
  leave();screen=openCars
- openList('cars','Garage',block('Vehicle',rows([row(car.name,'Open',()=>chooseModel('bl')),row('Mazda 3 MPS · BK','FWD · A26M-R',()=>chooseModel('bk')),row('Mazda 6 MPS · GG','AWD · A26MX-R',()=>chooseModel('gg')),row("What's new",$('release').textContent,openUpdates),row('Manual checks','BL · Mazda ESI',openAudit),row('Body dimensions','6 measurements',()=>openJob('dimensions')),row('Manual BL',sources.items.length+' links',openManual)])),block('Body color',paints),block('About this model',el('p',{textContent:'Mazdaspeed3 2013, left-hand drive, 5 doors. Dimensions from Mazda USA and Mazda Canada. Panel shapes, component positions, wiring routes and mounts are approximate. Model numbers aid navigation.'}),el('p',{textContent:'Table PCM covers 92 terminals. Other circuits show functional links without full pinouts. Colors in 3D are approximate.'}),reference('https://github.com/iprotsiuk/garage','Garage · iprotsiuk and contributors · MIT')))
+ openList('cars','Garage',block('Vehicle',rows([row(car.name,'Open',()=>chooseModel('bl')),row('Mazda 3 MPS · BK','FWD · A26M-R',()=>chooseModel('bk')),row('Mazda 6 MPS · GG','AWD · A26MX-R',()=>chooseModel('gg')),row("What's new",$('release').textContent,openUpdates),row('Workshop review','BK · BL · GG',()=>reviewIndex()),row('Manual checks','BL · Mazda ESI',openAudit),row('Body dimensions','6 measurements',()=>openJob('dimensions')),row('Manual BL',sources.items.length+' links',openManual)])),block('Body color',paints),block('About this model',el('p',{textContent:'Mazdaspeed3 2013, left-hand drive, 5 doors. Dimensions from Mazda USA and Mazda Canada. Panel shapes, component positions, wiring routes and mounts are approximate. Model numbers aid navigation.'}),el('p',{textContent:'Table PCM covers 92 terminals. Other circuits show functional links without full pinouts. Colors in 3D are approximate.'}),reference('https://github.com/iprotsiuk/garage','Garage · iprotsiuk and contributors · MIT')))
 }
 // clears every job, after asking once
 function resetAll() {
@@ -500,7 +504,7 @@ function openPart(id, point, tapped) {
     near.length > 0 && block('Related parts', ...brief(near.map(n => { const li = row(parts[n.id].name, n.how, () => openPart(n.id), n.unsure); li.firstChild.dataset.peek = n.id; return li; }))),
     runs.length > 0 && block('Wiring', ...brief(runs.map(circuitRow), 4))].filter(Boolean));
   sheet.hidden = false; sheet.scrollTop = 0; inset(); settle(sheet);
-   view?.select(id, point, apart); peel();
+   view?.select(id, point, apart,['assembly','record'].includes(document.body.dataset.preset)); peel();
 }
 // ---- a connected part shows itself on the car while its row is under the pointer or has keyboard focus
 let peeked = null, peekIn = 0, mouse = null, rolled = false;
@@ -682,7 +686,7 @@ $('keys').onclick = () => showKeys($('keyList').hidden);
 $('search').oninput = e => find(e.target.value); $('search').onkeydown = e => { if (e.key === 'Enter') $('sheet').querySelector('.row')?.click(); };
 $('brand').textContent = car.name; $('sections').querySelector('[data-section=wiring]').hidden = !Object.keys(circuits).length; $('brand').onclick = home;
 function chooseModel(code,angle) {
-  const preset=modelPreset(code)
+  const preset=code==='bl'&&angle==='brakes'?'brakes':modelPreset(code)
   home()
   linkModel(code)
   when(first,car.name,()=>extrasBL.set(preset,angle))
@@ -730,6 +734,37 @@ connect(changed => {
   if (changed) { view?.refresh(); if (view && browsing()) rest(); }
   if (screen === openFitted || changed && !open && (screen === home || screen === openJobs)) screen();
 });
+function inspectBL(id,mode='record'){
+ const show=(mode==='assembly'&&assemblyFor(id,parts))?'assembly':'record'
+ extrasBL.set(show,id)
+ linkModel((show==='assembly'?'assembly':'part')+'-'+id)
+ openPart(id)
+}
+import {inspectionView} from '../mps/controls.js'
+const reviewIndex=initWorkshopReview({
+  parts,groups:GARAGE_REVIEWS,drawings:GARAGE_FIGURES,mazda,
+  inspect(id,mode){
+    const p=parts[id],code=p.vehicle||'bl'
+    home()
+    linkModel(code)
+    when(first,p.name,()=>{
+      if(code==='bl'){
+        if(p.groundPoint){openWiring(id);return}
+        // A long loom fills the viewport with a single strand when inspected
+        // as an isolated part. Keep the terminals and car in the circuit view.
+        if(p.file==='electro'&&id.startsWith('wire_')){
+          const run=Object.keys(circuits).find(k=>stopsOf(circuits[k]).some(s=>partAt(s.node)===id))
+          if(run){openCircuit(run);return}
+        }
+        return inspectBL(id,mode)
+      }else{
+        const angle=inspectionView(p)
+        extrasBL.set(code,angle)
+      }
+      openPart(id)
+    })
+  }
+})
 try {
   store.set('version', null); // left over from when there were two sets of parts
   const paths={},inside=null;
@@ -742,6 +777,20 @@ try {
     const [hash,angle]=location.hash.split('-')
     const model=modelChoices.find(c=>'#'+c.code===hash)
     if(model){chooseModel(model.code,angle);return}
+    if(['#assembly','#part'].includes(hash)&&Object.hasOwn(parts,angle)&&!parts[angle].vehicle){
+      home()
+      when(first,'BL',()=>inspectBL(angle,hash==='#assembly'?'assembly':'record'))
+      return
+    }
+    if(['#review','#review-new','#review-missing'].includes(location.hash)){
+      reviewIndex(location.hash==='#review-new'?'added':location.hash==='#review-missing'?'fig':null)
+      return
+    }
+    if(location.hash==='#reverse'){
+      home()
+      when(first,'BL',()=>openCircuit('sysReverse'))
+      return
+    }
     if(location.hash==='#audit'){when(first,'BL',openAudit);return}
     const g=grounds.find(g=>g.code.toLowerCase()===location.hash.slice(1).toLowerCase())
     if(g||['#grounds','#wiring'].includes(location.hash)){when(first,'Wiring',()=>openWiring(g?.id||(location.hash==='#grounds'?'grounds':'all')));return}
@@ -791,17 +840,34 @@ function portReference(id,p){
    el('div',{className:'pinFace'},...rows),
    small('Drawing view. Check connector orientation and vehicle wiring before tracing a circuit.'))
  }
- if(p.key==='dsc'||/^brakePipe[12]$/.test(p.key)){
+ if(p.key==='dsc'||p.wheelCircuit||/^brakePipe[12]$/.test(p.key)){
   const bk=p.vehicle==='bk'
-  const rows=bk?[['Upper pair by controller','Front wheels'],['Upper pair by motor','Master cylinder'],['Motor face','Rear wheels']]:
-   [['Top row of four','Wheel circuits'],['Both sides of motor','Master cylinder']]
+  const rows=bk?[['Upper pair by controller','LF · RF'],['Upper pair by motor','Master cylinder'],['Motor face','RR · LR']]:
+   [['Top row of four','LF · RR · LR · RF'],['Both sides of motor','Master cylinder']]
   return el('div',{className:'portMap'},
    el('strong',{textContent:'DSC · '+p.vehicle.toUpperCase()+' port layout'}),
    small('HU/CM · '+(bk?'629776309':'189602507')),
    ...rows.map(([a,b])=>el('div',{className:'portPair'},el('span',{textContent:a}),el('b',{textContent:b}))),
-   small('The four wheel lines are missing. Verify the master-cylinder ends against the vehicle.'))
+   small('Outlet order follows the drawing. Line bends, routing clips and hose travel are estimated.'))
  }
  return null
+}
+function throttleFace(){
+ const pins=throttlePins.map(pin=>{
+  const code=mapColor[pin], [name,color]=paintCodes[code]
+  const title='PCM '+pin+' · '+terminals[pin]+' · '+name
+  const cell=el('span',{title},el('b',{textContent:code}),el('small',{textContent:pin}))
+  cell.style.setProperty('--lead',color)
+  cell.setAttribute('aria-label',title)
+  return cell
+ })
+ return el('div',{className:'portMap'},
+  el('strong',{textContent:'Throttle connector · 0140-712'}),
+  el('small',{textContent:'Harness side, latch up. Wire colours over PCM terminal IDs.'}),
+  el('div',{className:'pinFace throttleFace'},...pins),
+  el('small',{textContent:'2X is the common shield drain. The plug has six contacts. Check the harness edition on the car.'}),
+  reference(pdf(147),'Mazda EWD · 0140-7d'),
+  el('button',{className:'inspectWater',textContent:'Trace to PCM',on:()=>{home();openCircuit('throttle')}}))
 }
 function partRecord(id,p){
  if(p.vehicle){
@@ -811,12 +877,20 @@ function partRecord(id,p){
  }
  if(p.study||id==='ref2010')return null
  const words=(p.esi||[]).map(r=>reference(r.url,r.title+' · '+r.fig+' / '+r.n+(r.group?' · grouped':'')))
+ if(id==='ckp'||id==='crankPulley')words.push(reference(mazda+'esicont/srvc/html/id0140e5800500.html','CKP gap · am3zzw00011777'))
  const sku=p.oem
- const info=sku?'US 2013 Mazdaspeed3 · factory reference. Check fit by VIN before ordering.':
+ const info=p.consumable?'Fluid volume · no component number.':sku?'US 2013 Mazdaspeed3 · factory reference. Check fit by VIN before ordering.':
  p.esi?'OEM number pending catalog confirmation.':p.pins||p.groundPoint||p.file==='electro'?'Electrical reference only. No order number assigned.':'No individual OEM match in the reviewed drawings.'
- return el('div',{className:'partRef'},sku&&el('strong',{textContent:'OEM '+sku.code}),el('small',{textContent:info}),
+ const mode=document.body.dataset.preset,assembly=assemblyFor(id,parts)
+ return el('div',{className:'partRef'},
+ assembly&&el('button',{className:'inspectWater',textContent:mode==='assembly'?'Part only':'Show assembly',on:()=>{home();when(first,'BL',()=>inspectBL(id,mode==='assembly'?'record':'assembly'))}}),
+ id==='throttle'&&throttleFace(),
+ id==='pcm'&&pcmPanel(el,circuits,reference,k=>{home();openCircuit(k)}),
+ (id==='throttle'||id.startsWith('pcmBL')||id.startsWith('wire_')&&p.ends?.includes('pcm'))&&el('button',{className:'inspectWater',textContent:'PCM connectors',on:()=>{home();when(first,'BL',()=>inspectBL('pcm','assembly'))}}),
+ p.alternative&&el('strong',{textContent:'Optional equipment · check vehicle specification'}),
+ sku&&el('strong',{textContent:'OEM '+sku.code}),el('small',{textContent:info}),
  ...words,...(sku?.urls||[]).map(url=>reference(url,new URL(url).hostname.replace('www.',''))),
- document.body.dataset.preset==='record'&&el('button',{className:'inspectWater',textContent:'Back to manual checks',on:openAudit}))
+ ['assembly','record'].includes(mode)&&el('button',{className:'inspectWater',textContent:'Browse manual checks',on:()=>reviewIndex('resume')}))
 }
 function openAudit(){
  leave();screen=openAudit

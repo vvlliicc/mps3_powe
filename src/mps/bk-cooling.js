@@ -200,12 +200,81 @@ function oilAndTurbo(piece){
  branch(piece,'turboEgr','Turbocharger to EGR water hose','egr',1,'snail','egr',[
   [-.361,4.864,-1.368],[-.361,4.737,-1.024],[-.129,4.502,-.773],[.521,4.462,-.79],[.992,4.763,-.957],[ex,5.067,-1.198],[ex,5.293,-.948]
  ],.063,routing)
- branch(piece,'turboWater','Turbocharger to water pipe hose','turboMount',null,'snail','turboPipe',[
-  [-.362,4.729,-1.683],[-.362,4.475,-1.683],[-.425,4.129,-1.391],[-.575,4.097,-1.022],[-.813,4.105,-.631]
- ],.067,routing)
- branch(piece,'turboPipe','Turbocharger water pipe','turboMount',null,'turboWater','block',[
-  [-.813,4.105,-.631],[-1.075,4.126,-.466],[-1.941,4.167,-.446],[-2.36,4.277,-.386],[-2.36,4.352,-.08]
- ],.056,'Hard line between the turbo water hose and an estimated block return. Port assignment is provisional.',true)
+ // Turbo installation 375026126. The rigid line has an eye at the
+ // turbo and a stop at the hose. Two sealing washers flank the eye.
+ // The drawing does not establish the remote engine port or flow.
+ bkTurboOil(piece)
+ // The water eye belongs on a lateral boss. Keep the underside free
+ // for the gasket, two bolts and corrugated return in 375011056.
+ const port=[-.362,5.035,-1.992],joint=[-.813,4.105,-.631]
+ const path=[[-.362,4.982,-2.092],[-.362,4.66,-2.092],[-.398,4.299,-2.013],[-.548,4.224,-1.86],[-.577,4.205,-1.537],[-.665,4.188,-1.22],[-.696,4.113,-.949],joint]
+ piece('snail')
+ cyl(zinc,[-.362,5.035,-1.964],.109,.126,'z',16)
+ cyl(zinc,[-.361,4.872,-1.349],.1,.128,'z',16)
+ piece('turboPipe','Turbocharger water pipe and banjo','cooling','turboMount',
+  'Rigid pipe at the side of the turbo. The two sealing washers and hose stop follow 375026126. Bends and clocking are estimates.',
+  {connects:['snail','turboWater'],ends:[port,joint]})
+ const copper=mat(0xaa6945,.8,.37)
+ const eye=(m,z,h,r)=>{
+  const pt=(u,v,d)=>[port[0]+d*cos(tau*u),port[1]+d*sin(tau*u),z+(v-.5)*h]
+  for(const d of [.055,r])grid(m,32,1,(u,v)=>pt(u,v,d))
+  for(const v of [0,1])grid(m,32,1,(u,t)=>pt(u,v,.055+t*(r-.055)))
+ }
+ eye(tube,-2.092,.188,.118)
+ for(const s of S)eye(copper,-2.092+s*.102,.019,.111)
+ cyl(zinc,[-.362,5.035,-2.079],.056,.287,'z',24)
+ cyl(steel,[-.362,5.035,-2.233],.104,.083,'z',6)
+ line(tube,path,.056,48,false,20)
+ const axis=V(joint).sub(V(path.at(-2))).normalize()
+ const at=d=>V(joint).addScaledVector(axis,d).toArray()
+ rod(tube,at(-.073),at(.104),.059,24)
+ rod(zinc,at(-.048),at(.014),.084,24)
+ branch(piece,'turboWater','Turbocharger coolant hose · engine side','turboMount',null,'turboPipe','block',[
+  joint,[-1.075,4.126,-.466],[-1.941,4.167,-.446],[-2.36,4.277,-.386],[-2.36,4.352,-.08]
+ ],.067,'Hose seated at the pipe stop. The engine connection is provisional.')
+}
+
+// BK drawings 375011056 and 375026126 show the lower oil line, its
+// gasket and two bolts. The upper feed is supported by the 2007 parts
+// catalogue only. Engine ports and line bends remain approximations.
+function bkTurboOil(piece){
+ const x=-.362,z=-1.623
+ const gasket=mat(0x33383a,.48,.48),copper=mat(0xb66d44,.77,.37)
+ piece('snail')
+ cyl(zinc,[x,5.409,z],.111,.123,'y',24)
+ box(zinc,[x,4.711,z],[.232,.14,.46],.035)
+ for(const s of S)tor(steel,[x+s*.156,5.052,z],.36,.015,'x',34)
+ const inlet=[-1.41,4.818,-.102],supply=[x,5.452,z]
+ piece('turboFeed','Turbo oil supply and banjo bolts','engine','turboMount',
+  'Upper supply tube in the 2007 parts catalogue. Exact union locations, clamp and installed bends are provisional.',
+  {connects:['block','snail'],ends:[inlet,supply]})
+ const feed=[[-1.41,4.818,-.237],[-1.236,4.824,-.278],[-1.037,4.845,-.31],[-.658,4.966,-.415],[-.51,5.014,-.669],[-.498,5.085,-.949],[-.342,5.315,-1.149],[x,5.491,-1.314],[x,5.551,z]]
+ line(tube,feed,.034,70,false,16)
+ const c=new T.CatmullRomCurve3(feed.map(V),false,'catmullrom',.43)
+ for(const p of [.126,.304])rod(steel,c.getPointAt(p).toArray(),c.getPointAt(p+.037).toArray(),.046,20)
+ cyl(tube,feed[0],.099,.161,'z',28)
+ cyl(steel,[-1.41,4.818,-.222],.057,.27,'z')
+ for(const seat of [-.329,-.144])cyl(copper,[-1.41,4.818,seat],.09,.029,'z')
+ cyl(zinc,[-1.41,4.818,-.375],.09,.063,'z',6)
+ cyl(tube,feed.at(-1),.097,.137,'y',28)
+ for(const y of [5.473,5.629])cyl(copper,[x,y,z],.096,.025)
+ cyl(steel,[x,5.553,z],.059,.234)
+ cyl(zinc,[x,5.671,z],.086,.061,'y',6)
+ const upper=[x,4.656,z],lower=[-.376,4.212,-.094]
+ piece('turboReturn','Turbo oil drain, bellows and gasket','engine','turboMount',
+  '375011056 and 375026126. Two-bolt flange below the turbo with a separate gasket and corrugated section. The block end is estimated.',
+  {connects:['snail','block'],ends:[upper,lower]})
+ box(gasket,[x,4.64,z],[.221,.026,.436],.012)
+ box(tube,[x,4.609,z],[.219,.052,.423],.025)
+ for(const s of S){
+  cyl(steel,[x,4.566,z+s*.153],.054,.045,'y',6)
+  cyl(zinc,[x,4.606,z+s*.153],.035,.102)
+ }
+ const path=[upper,[x,4.359,z],[x,4.297,-1.55],[-.354,4.261,-1.308],[-.364,4.242,-.771],[-.376,4.212,-.347],lower]
+ line(tube,path,.078,52,false,20)
+ for(let i=0;i<6;i++)tor(steel,[x,4.36+.034*i,z],.078,.013,'y',28)
+ cyl(zinc,[-.376,4.212,-.152],.113,.123,'z',28)
+ tor(gasket,[-.376,4.212,-.124],.111,.012,'z',26)
 }
 
 // L3 with TC, lower view of the steering location index. The rack return

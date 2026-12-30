@@ -101,8 +101,9 @@ for(const s of S){
  for(const d of S)bolt(4.732*s,2.335,-2.718+d*.438)
 }
 add('jointShaft','Intermediate drive shaft')
-cyl(steel,[-.362,3.015,-1.27],.178,5.002,'x')
-for(const x of [-2.737,-2.411,1.657])cyl(alloy,[x,3.015,-1.27],.268,.222,'x')
+cyl(steel,[-.24,3.015,-1.27],.178,4.758,'x')
+cyl(steel,[-2.68,3.015,-1.27],.144,.329,'x',32)
+for(const x of [-2.458,1.657])cyl(alloy,[x,3.015,-1.27],.268,x<0?.15:.222,'x')
 add('batteryBracket','Battery tray support bracket')
 // The two controls pass below the tray. Underside relief is estimated.
 box(steel,[3.877,5.407,-1.698],[1.979,.135,.739],.053)

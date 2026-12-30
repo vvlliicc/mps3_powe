@@ -45,14 +45,14 @@ module.exports=function report(x){
         return '| '+code(pair)+' | '+(observed?'Contact':gapMM.toFixed(2))+' | '+ref+' | '+note+' |'
       }),'']
   }
-  const {clampDimensions,pilotRecessMM,shaftClipMM,serviceInterfaces}=x.staticChecks
+  const {clampDimensions,pilotRecessMM,shaftClipMM,jointClipMM,serviceInterfaces}=x.staticChecks
   const terminals=x.tubeEnds.filter(e=>!e.end).map(first=>{
     const last=x.tubeEnds.find(e=>e.id===first.id&&e.run===first.run&&e.end)
     assert(last&&last.gapMM===0&&first.gapMM===0)
     const host=e=>e.target===e.id?'Same assembly, separate primitive':code(e.target)
     return '| '+code(first.id)+' · '+first.run+' | '+host(first)+' | '+host(last)+' | '+(first.cuff?'Inner lips':first.segments+' / '+first.of)+' |'
   })
-  assert.equal(terminals.length,38)
+  assert.equal(terminals.length,42)
   return [
     '# BL fuel and intake follow-up','',
     '**Review remains open.** The previous stock scan flagged 20 fuel pairs and 23 intake pairs. The same [43 pairs](bl-route-baseline.json) now show 39 static separations and four retained contacts. The full [inventory](bl-contacts.csv) also includes electrical overlays, connected parts and unrelated contacts.','',
@@ -71,7 +71,8 @@ module.exports=function report(x){
     '| Figure | Measured feature | Model (mm) | Drawing (mm) |','| --- | --- | ---: | ---: |',
     ...clampDimensions.map(({figure,label,mm,min,max})=>'| '+code(figure)+' | '+label+' | '+mm+' | '+(min===max?min:'≤ '+max)+' |'),
     '| '+code('am3zzw00007712')+' | Pilot bearing recess from crankshaft end | '+pilotRecessMM+' | 4.0–5.0 |',
-    '| '+code('am3zzw00008761')+' | Left drive shaft clip outside diameter, opening up | '+shaftClipMM+' | 33.2 |','',
+    '| '+code('am3zzw00008761')+' | Left drive shaft clip outside diameter, opening up | '+shaftClipMM+' | 33.2 |',
+    '| '+code('am3uuw00006183')+' | Joint shaft clip outside diameter, opening up | '+jointClipMM+' | ≤ 31.2 |','',
     'The 8–12 mm detail and 30° orientation marks in view A of '+code('am3zzw00012204')+' have not been validated. Clamp ears, torque, hose stiffness, pressure integrity and insertion under load remain open.','',
     '## Other regression checks','',
     'The test requires exactly these solid contacts in the assembled pose. A listed contact checks the modeled connection. It does not measure bearing load, oil level, steering travel, spring travel, actual belt wrap or hydraulic pressure.','',

@@ -10,12 +10,12 @@ const ids=Object.keys(inventory).filter(id=>inventory[id].stock).sort()
 assert.equal(x.groups,Object.keys(inventory).length)
 assert.equal(x.pairs,ids.length*(ids.length-1)/2)
 const names={
- 'Fuel and EVAP':'evapHose2 evapHose3 checkV fuelLine tankFeedSnap tankVapourSnap tankStraps neckProtector neckDust fillerShield pumpSeal pumpRing vapourLine fuelTank fuelpump fuelrail hpfp rail fuelQuick fuelR fuelCouple refuel ventFuel joinFuel filler fillerCap rollValve evapSnap canisterBL evapFilter tank purge inj1 inj2 inj3 inj4',
+ 'Fuel and EVAP':'injSeat1 injSeat2 injSeat3 injSeat4 pumpPressureFilter pumpRegulator pumpStrainer pumpSender purgeStay canisterMount evapHose2 evapHose3 checkV fuelLine tankFeedSnap tankVapourSnap tankStraps neckProtector neckDust fillerShield pumpSeal pumpRing vapourLine fuelTank fuelpump fuelrail hpfp rail fuelQuick fuelR fuelCouple refuel ventFuel joinFuel filler fillerCap rollValve evapSnap canisterBL evapFilter tank purge inj1 inj2 inj3 inj4',
  'Air and boost':'turbo tmic shroud boostPipe coldPipe airPipe maf filter airbox boxLid mafHose bpv bpvHose actuator fresh1 fresh2 fresh3 element breather tmicStay chamber vacHose vAct vacSwirl pcv wgHose wgReturn tpSensor throttle inlet map wastegate swirl swirlSwitch egr turboStay',
- 'Oil and cooling':'dip oilCap coolant coolCap radiator hoses fan oilReturn oilFeed waterFeed waterBack waterBolt coolPump thermo oilHX oilP oilF oilS oilPump waterNeck waterRail hoseLower tbWaterA tbWaterB bottleVent bottleReturn bottleLower oilThermo oilPipe heaterA heaterB oilSealHX radMount',
+ 'Oil and cooling':'sealBolts ocvBolt pumpOSeal thermoSeal dipSeal pcvSeparator pcvRing dip oilCap coolant coolCap radiator hoses fan oilReturn oilFeed waterFeed waterBack waterBolt coolPump thermo oilHX oilP oilF oilS oilPump waterNeck waterRail hoseLower tbWaterA tbWaterB bottleVent bottleReturn bottleLower oilThermo oilPipe heaterA heaterB oilSealHX radMount',
  'Exhaust':'manifold heatshield downpipe exhaust muffler preCat mainCat gasketA gasketB catShield catStay outerShield manLower manSeal manUpper af o2 shield1 shield2 shield3 shield4 shield5 shield6',
- 'HVAC':'acComp condenser heaterCore evaporator txv drier acLines acLow acLiquid blower modeDoor rearHeat filterCabin',
- 'Transmission':'gearbox gearOil diffSealL diffSealR pressurePlate releaseBearing flywheel pilotBearing clutchFork clutchBoot clutchDisc clutch clutchPlug clutchPedal neutralPlug reversePlug shaftClipFL shiftCable selectCable gearBracket reverse gearBond1 gearBond2 clutchMaster slave clutchPipe clutchSupply interlock pedalNut neutral slaveBolt cableRubber gearboxBoltTop gearboxBoltBase jointShaft shaftFL shaftFR shifter',
+ 'HVAC':'ductRivets cabinDoor cabinScrew acComp condenser heaterCore evaporator txv drier acLines acLow acLiquid blower modeDoor rearHeat filterCabin',
+ 'Transmission':'jointClip jointBearing jointCarrier jointDustR jointDustL interlockPlug cableBoot cableClip shaftLockFL shaftLockFR gearbox gearOil diffSealL diffSealR pressurePlate releaseBearing flywheel pilotBearing clutchFork clutchBoot clutchDisc clutch clutchPlug clutchPedal neutralPlug reversePlug shaftClipFL shiftCable selectCable gearBracket reverse gearBond1 gearBond2 clutchMaster slave clutchPipe clutchSupply interlock pedalNut neutral slaveBolt cableRubber gearboxBoltTop gearboxBoltBase jointShaft shaftFL shaftFR shifter',
  'Electrical devices':'alternator starterMotor battery batteryLid fusebox fuseCabin pcm starter pumpRelay ac app cruise pumpSpeed brake can cv mainRelay ignition ground ocv cmp knock ckp ect1 ect2 ectGround injectorRelay horn bcm lamp audio loomBracket batteryBracket',
  'Chassis':'ps psPressure psReturn masterPrimary masterSecondary bmc abs rack column wheelSteer subBracket mount1 mount3 mount4 mount4stay',
  'Structure':'upperTie underTie pan cargo firewall tieFront aprons strutTower bulk frontBeam rearBody panRails',
@@ -28,6 +28,8 @@ for(const [system,text] of Object.entries(names))for(const id of text.split(' ')
 }
 function classify(id){
   if(classOf[id])return classOf[id]
+  if(/^(genBL|startBL|pcmBL)/.test(id))return 'Electrical devices'
+  if(/^(park|servo|brakeFluid|ehpasStay|dsc)/.test(id))return 'Chassis'
   if(/^bl\d+$/.test(id))return 'Structure'
   const layer=inventory[id].layer
   const result={body:'Exterior',cabin:'Cabin',base:'Engine',chassis:'Chassis',electro:'Wiring'}[layer]
@@ -42,6 +44,7 @@ for(const [a,others] of Object.entries(x.staticChecks.serviceInterfaces))for(con
 for(const [a,others] of Object.entries(x.staticChecks.solidInterfaces))for(const b of others)expected.add(pair(a,b))
 for(const {line,ends} of x.links)for(const end of ends)expected.add(pair(line,end))
 for(const [a,b] of x.staticChecks.fittings)expected.add(pair(a,b))
+for(const [a,others] of Object.entries(x.serviceReview.seats))for(const b of others.split(' '))expected.add(pair(a,b))
 const interfaces={
  exhaust:'muffler',spare:'cargo',waterFeed:'waterBolt',shiftCable:'cableRubber',selectCable:'cableRubber',
  fuelLine:'hpfp fuelpump fuelCouple fuelQuick',joinFuel:'fuelTank filler',ventFuel:'filler fuelTank',
@@ -92,7 +95,7 @@ const open='<!-- BEGIN BL CONTACTS -->',close='<!-- END BL CONTACTS -->'
 const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')
 const generated=[
   open,'## Static contact inventory','',
-  'The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes '+ids.length+' of '+x.groups+' groups. It excludes the comparison body, cone filter and modified downpipe. Bounds overlapped for '+num(x.candidates)+' of '+num(x.pairs)+' pairs. Triangle tests found '+num(x.contacts)+' contacts, including intentional joints and schematic wiring.','',
+  'The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes '+ids.length+' of '+x.groups+' groups. Excluded IDs are '+x.stockExcluded.join(', ')+'. Bounds overlapped for '+num(x.candidates)+' of '+num(x.pairs)+' pairs. Triangle tests found '+num(x.contacts)+' contacts, including intentional joints and schematic wiring.','',
   '| System | Groups | Within system | Other systems | No surface contact |',
   '| --- | ---: | ---: | ---: | ---: |',
   ...Object.keys(stats).sort().map(s=>[s,...Object.values(stats[s])]).map(row=>'| '+row.join(' | ')+' |'),

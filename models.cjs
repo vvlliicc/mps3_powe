@@ -1,4 +1,4 @@
-const {parts,models,gen1Pose,circuits,eu,datum,bareIds,plates,doc,control,mapColor,terminals,coolingLinks,grounds,strands,checked,catalog}=require('./check.cjs')
+const {parts,models,gen1Pose,circuits,eu,datum,bareIds,plates,doc,control,mapColor,pcmFace,pcmVariant,terminals,coolingLinks,grounds,strands,checked,catalog}=require('./check.cjs')
 const fs=require('fs'),path=require('path'),validator=require('gltf-validator')
 const dir='dist/Models'
 fs.mkdirSync(dir,{recursive:true})
@@ -102,7 +102,7 @@ async function exportModel(filename,accept){
  await exportModel('Mazda3_BL_5HB_Frame',id=>bareIds.includes(id))
  await exportModel('Mazda3_MPS_2013',(k,p)=>p.file!=='electro'&&!p.spare)
  await exportModel('Mazda3_MPS_Wiring',(k,p)=>p.file==='electro')
- await exportModel('Mazda3_MPS_Factory_Engine',(k,p)=>p.file==='base'&&!['filter','downpipe','filler','fuelCouple','refuel','ventFuel','joinFuel','underTie','app','can','brake','clutch','cruise','ignition','tank','cv'].includes(k))
+ await exportModel('Mazda3_MPS_Factory_Engine',(k,p)=>p.file==='base'&&!p.alternative&&!['filter','downpipe','filler','fuelCouple','refuel','ventFuel','joinFuel','underTie','app','can','brake','clutch','cruise','ignition','tank','cv'].includes(k))
 })().catch(e=>{console.error(e);process.exitCode=1})
 
 
@@ -111,7 +111,16 @@ const data=(file,value)=>{
  fs.writeFileSync('dist/Data/'+file+'.json',JSON.stringify(value,null,2)+'\n')
 }
 const {version}=require('./package.json')
-data('Connections',{version,description:'Scene units are 100 mm. Routes and seat positions are illustrative.',service:coolingLinks,grounds,strands,circuits,terminals,mapColor})
+const pcmConnectors={
+ source:'5866-1A-11H · 0140-7i · printed page 132 · harness side',
+ indexing:'Rows and columns start at 1. Model branches include alternatives. Verify equipment before use.',
+ positions:Object.entries(pcmFace).map(([pin,[bank,r,c]])=>({
+  pin,connector:bank?'0140-701B':'0140-701A',row:r+1,column:c+1,
+  drawingColor:mapColor[pin]||null,usedInDrawing:!!mapColor[pin]&&!pcmVariant(pin),
+  modelVariant:pcmVariant(pin),branches:Object.keys(circuits).filter(k=>circuits[k].pins?.includes(pin))
+ }))
+}
+data('Connections',{version,description:'Scene units are 100 mm. Routes and seat positions are illustrative.',service:coolingLinks,grounds,strands,circuits,terminals,mapColor,pcmConnectors})
 data('Parts',{version,description:'Stock catalog matches require a VIN and market check. 3D placement is approximate.',parts:Object.entries(parts).map(([id,p])=>({
  id,name:p.name,description:p.does,vehicle:p.vehicle,section:p.section,system:p.system,drawingRows:p.drawingRows,connects:p.connects,ends:p.ends,group:p.file,manual:p.doc||p.manual,drawings:p.esi,sku:p.oem,
  status:p.vehicle?(p.drawingRows?'Grouped drawing reference':p.section==='spec'?'Specification reference':'Workshop section reference'):p.study?'Exterior study':p.oem?'Drawing and US catalog match':p.esi?.some(r=>!r.group)?'Drawing reference':p.esi?'Grouped position':p.groundPoint||p.pins?'Wiring reference':p.doc||p.manual?'Section reference':'Pending review'

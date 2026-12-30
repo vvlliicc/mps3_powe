@@ -139,7 +139,13 @@ for(const circuit of Object.values(circuits))for(const leg of circuit.legs)for(c
  assert(parts[id],id);stops++
 }
 for(const [id,pts] of Object.entries(strands))assert(pts.length>=2&&pts.every(p=>p.length===3&&p.every(Number.isFinite)),id)
-assert.equal(stops,327)
+// BL 0117-1 and 0119-2a add two F-04 to B terminal branches.
+for(const [key,lead,host] of [['alternator','genBLOutput','genBLRectifier'],['sys2','startBLFeed','starterMotor']]){
+ const route=circuits[key].legs.at(-1).path.map(s=>typeof s==='string'?s:s.node)
+ assert.deepEqual(route,['battery',lead,host])
+ assert.deepEqual(parts[lead].ends,[host,'battery'])
+}
+assert.equal(stops,333)
 // Mazda 5866-1A-11H, 0918-6a/b and 0740-3. US five-door, manual transaxle.
 assert.deepEqual(parts.wire_sysBackupSwitch.ends,['fuseCabin','reverse'])
 assert.deepEqual(parts.wire_sysReverseBcm.ends,['reverse','bcm'])

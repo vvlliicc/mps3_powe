@@ -76,7 +76,10 @@ export function coolingCircuit({piece,F,bk}){
    const [a,b]=i?route.slice(-2).reverse():route
    const l=Math.hypot(...b.map((n,j)=>n-a[j]))
    const at=d=>a.map((n,j)=>n+(b[j]-n)*d/l)
-   rod(alloy,at(-.022),at(.131),.052,16)
+   // Seat the rigid bypass in its end sleeves. A straight Ø10.4 mm
+   // spigot otherwise floats inside the Ø10.8 mm pipe at the return.
+   // The flare is illustrative, not a measured pipe specification.
+   rod(alloy,at(-.022),at(.131),.052,16,material===alloy?.059:.052)
    if(material===seal){
     rod(steel,at(.079),at(.118),.069,20)
     rod(steel,at(.092),[at(.092)[0]+.025,at(.092)[1]+.079,at(.092)[2]+.061],.014,6)

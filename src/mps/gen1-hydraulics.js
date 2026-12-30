@@ -6,7 +6,7 @@ function lid(x,y,z,r,oil=false){
  cyl(black,[x,y,z],r,.122,'y',34)
  for(let j=0;j<24;j++)cyl(seal,[x+r*cos(tau*j/24),y,z+r*sin(tau*j/24)],.017,.104,'y',6)
  tor(oil?zinc:yellow,[x,y+.062,z],r*.584,.01,'y',24)
- box(oil?plastic:yellow,[x,y+.068,z],[.118,.012,.018])
+ box(oil?plastic:yellow,[x,y+.067,z],[.118,.016,.018])
 }
 function bolt(p,r=.057){
  cyl(steel,p,r*1.371,.047)
@@ -37,10 +37,10 @@ export function hydraulics({piece,bk,code},duct){
  box(ivory,[sx+.062,sy+.633,sz+.876],[.685,.06,.844],.029)
  cyl(ivory,[sx+.062,sy+.909,sz+.912],.221,.155)
  lid(sx+.062,sy+1.009,sz+.912,.261)
- box(black,[sx+.427,sy+.561,sz+.897],[.141,.211,.295],.027)
+ if(bk)box(black,[sx+.427,sy+.561,sz+.897],[.141,.211,.295],.027)
  if(!bk)ggDSC({piece})
  else{
-  part('dsc','DSC hydraulic unit and control module','absHydraulic',[1,3,4,5,6],'BK drawing 629776309. Both master feeds and the two front outlets face up. The rear outlets face the pump end. Wheel lines and electrical terminals remain open.')
+  part('dsc','DSC hydraulic unit and control module','absHydraulic',[1,3,4,5,6],'BK drawing 629776309. Both master feeds and the two front outlets face up. The rear outlets face the pump end. Select each wheel line to trace its path. Electrical terminals remain unverified.')
   const dx=-4.576,dz=-2.574,dy=6.445
   box(zinc,[dx,dy,dz],[1.144,.806,.74],.069)
   box(black,[dx,dy,dz-.464],[1.243,.976,.305],.069)

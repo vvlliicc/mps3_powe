@@ -4,11 +4,26 @@
 
 [![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-**Preview v0.3.4** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+**[Preview v0.3.7](https://github.com/vvlliicc/mps3_powe/tree/v0.3.7)** includes the changes from local builds v0.3.5 and v0.3.6. [Technical review](https://api.mps.powe.pro/garage/#review) is open for all three cars. Some gallery images show earlier builds. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+
+## Explore v0.3.7
+
+Choose a view below to open it in the garage. Use **Model** to switch cars. The **Garage** menu includes workshop records and unresolved checks.
+
+| Car | View | What to inspect |
+| --- | --- | --- |
+| BK | [Boost control](https://api.mps.powe.pro/garage/#bk-boost), [Turbo oil](https://api.mps.powe.pro/garage/#bk-oil) and [Engine bay](https://api.mps.powe.pro/garage/#bk-bay) | Compressor pressure, actuator, solenoid, intake return and turbo oil lines. The bay also shows two washer motors, the bonnet latch and battery cover. |
+| BL | [PCM connectors](https://api.mps.powe.pro/garage/#assembly-pcm) | Select one of the two 60-position PCM connectors and a cavity to trace its branches. Amber identifies variant positions. |
+| BL | [Throttle](https://api.mps.powe.pro/garage/#assembly-throttle) | Inspect the six throttle leads, both heating hoses, harness-side colours and shield drain. Use **Trace to PCM** to see the whole branch. |
+| BL | [Rotor](https://api.mps.powe.pro/garage/#assembly-genBLRotor), [Stator](https://api.mps.powe.pro/garage/#assembly-genBLStator) | Inspect the drive and stator groups separately, as shown in drawing am3uuw00006094. |
+| BL | [BL drawings](https://api.mps.powe.pro/garage/#review-new) | The 124 drawing positions from v0.3.6. The source and part controls now include all 130 model targets. |
+| GG | [Turbo oil](https://api.mps.powe.pro/garage/#gg-oil) and [Boost control](https://api.mps.powe.pro/garage/#gg-boost) | Trace the upper oil feed and the return under the turbo. Inspect the pressure hoses separately. |
+| GG | [Fuel & EVAP](https://api.mps.powe.pro/garage/#gg-fuel) and [In-tank pump](https://api.mps.powe.pro/garage/#gg-pump) | Follow fuel and vapour lines or look inside the saddle tank at both level senders. |
+| GG | [Cabin](https://api.mps.powe.pro/garage/#gg-cabin), [Heater & A/C](https://api.mps.powe.pro/garage/#gg-hvac) and [Wiring](https://api.mps.powe.pro/garage/#gg-wiring) | See the clutch line, heater and refrigerant connections, cabin unit and relay box. |
 
 ## Pick a chassis
 
-Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a component to inspect it. Copy the address to share a view. The version badge links to the build history and the corresponding Git tag.
+Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a component to inspect it. Copy the address to share a view. The version badge opens the build history. Published versions link to their Git tags.
 
 | [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#bl) | [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) |
 | --- | --- | --- |
@@ -18,7 +33,9 @@ Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a compone
 
 The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
 
-Open **Workshop review** in a selected part’s panel. Each of the 1,159 group records shows what was compared and where the available evidence stops. See the registers for [BK](qa/bk-review.csv), [BL](qa/bl-review.csv) and [GG](qa/gg-review.csv). One group may represent several components.
+Choose **Garage → Workshop review** to search 1,378 group records across the three cars. Each record lists the evidence and limits for that part. **BL drawings** combines 477 positions from the baseline and rear brake supplement.
+
+Open `#review-new` for the [124 positions added in v0.3.6](qa/bl-positions-036.csv). Expand a position to open the source, examine a part or see the pieces around it. Try `#assembly-pumpSender`, `#assembly-parkCable`, `#assembly-genBLRotor` or `#assembly-ckp`. Use **Part only** to remove adjacent pieces. Alternative equipment stays out of the stock view.
 
 ### Gen 1 · two engine bays
 
@@ -36,7 +53,7 @@ In the [GG engine bay](https://api.mps.powe.pro/garage/#gg-bay), look for the pr
 - [Bay wiring](https://api.mps.powe.pro/garage/#gg-wiring) highlights the modeled branches. Choose one to see both endpoints. The colours are a visual guide. Connector pins remain unconfirmed.
 - [A/C & heater](https://api.mps.powe.pro/garage/#gg-hvac) shows the compressor, condenser, refrigerant lines and heater hoses up to the bulkhead. The cabin unit is represented by its connections only.
 
-The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. In **Hydraulics**, choose a line from the menu to highlight its two connections. Compare the inlet layout on the BK and GG at the DSC block. The four wheel lines are missing on both models. The [GG wiring view](https://api.mps.powe.pro/garage/#gg-wiring) includes six EGR connector contacts. Select the branch and open **Inspect** for the US connector face.
+The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. In **Hydraulics**, choose a line from the menu to highlight its two connections. Compare the inlet layout on the BK and GG at the DSC block. Open **Brakes** and choose a wheel to trace the line. Select **DSC ports** or **Caliper** for close-ups. Local view hashes are `#bk-brakes`, `#bl-brakes` and `#gg-brakes`. The [GG wiring view](https://api.mps.powe.pro/garage/#gg-wiring) includes six EGR connector contacts. Select the branch and open **Inspect** for the US connector face.
 
 Compare Mazda’s press photography of the [BK Mazdaspeed Axela](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 BL](https://news.mazdausa.com/vehicles-2013-mazdapeed3), [GG Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html) and [GG engine bay](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg). The photos guide styling and equipment placement. Market trim varies.
 
@@ -76,12 +93,14 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 
 | Scope | Evidence for this preview |
 | --- | --- |
-| BK and GG | [Static fit](qa/FIT.md) covers 202 modeled route ends and 452 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 193 are separated and 141 remain open. |
+| BK and GG | [Static fit](qa/FIT.md) covers 286 modeled route ends and 611 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 192 have positive separation, one meets at the BK washer mount and 141 remain open. |
+| Gen 1 manuals | [Per-group comparison](qa/gen1-manual.md) of the BK and GG against 165 service pages and six Mazda PDFs. All 143 declared routes were tested for continuity through the mesh between their endpoints. |
 | BK and GG geometry | [260 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
+| Brakes | All 12 wheel meshes rotate past their calipers and hoses in 360 sampled positions per wheel. Suspension travel and hose flex still need testing. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
-| BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 141 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
-| BL installation | [Static fit](qa/BL.md) covers 116 ends of 58 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
-| BL electrical | The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
+| BL drawings | The [450-row review](qa/esi-review.md) and [27-row rear brake supplement](qa/esi-rear-brakes.csv) contain 357 direct mappings, 115 assembly references and five other variants. The [245-position illustrated index](qa/esi.md) overlaps these lists. Ten US catalog numbers link to 16 groups. |
+| BL installation | [Static fit](qa/BL.md) covers 124 ends of 62 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
+| BL electrical | View the five-door reverse lamps with `#reverse`. The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
 | Exports | Seven GLB files. The exporter validates each file with Khronos glTF Validator. A scene unit represents 100 mm. |
 
 The BL scene assumes a US left-hand-drive five-door car. The workshop material spans multiple markets, and wiring book 5866-1A-11H includes right-hand-drive diagrams. BK and GG combine European specifications with separately indexed US service illustrations. Confirm year, market, equipment and VIN for the actual vehicle. A VIN identifies the car. Only parts with catalog evidence display a confirmed stock reference.

@@ -5,6 +5,32 @@ const fastener=(x,y,z)=>{
  cyl(steel,[x,y,z],.119,.055,'y',16)
  cyl(alloy,[x,y-.047,z],.084,.104,'y',6)
 }
+// GG saddle tank. Form the perimeter around each service opening so the
+// pump and float hardware sit in a cavity rather than a solid slab.
+function cell(x,z,w,d){
+ const p=(u,y,r,t=1)=>{
+  const a=tau*u,c=cos(a),s=sin(a),k=Math.pow((Math.abs(c)/(w-r))**6+(Math.abs(s)/(d-r))**6,-1/6)
+  return [x+c*(.574+(k-.574)*t),y,z+s*(.574+(k-.574)*t)+.491*(1-t)]
+ }
+ // An opening on the inboard shoulder joins each cell to the raised
+ // bridge. The inner line can pass through without piercing the tank skin.
+ const mid=x<0?0:.5
+ const top=(u,v)=>p(u,3.829-.093*v*v,.179,v)
+ grid(black,64,7,(u,v)=>top(mid+(4+64*u)/72,v))
+ grid(black,8,3,(u,v)=>top(mid+(u-.5)/9,v*.31))
+ grid(black,8,2,(u,v)=>top(mid+(u-.5)/9,.81+v*.19))
+ for(const [s,radial] of [[1,true],[-1,true],[-1,false]])grid(black,8,2,(u,v)=>{
+  const q=top(mid+(radial?s*.5:u-.5)/9,radial?.31+.5*u:.56+s*.25)
+  return [q[0],q[1]+v*(4.128-q[1]),q[2]]
+ })
+ for(const [y,a,Y,b] of [[3.736,.179,3.599,.046],[3.599,.046,3.381,0],[3.381,0,2.759,0],[2.759,0,2.501,.072],[2.501,.072,2.328,.318]])
+  grid(black,72,1,(u,v)=>p(u,y+(Y-y)*v,a+(b-a)*v))
+ grid(black,72,6,(u,v)=>p(u,2.328,.318,v),true)
+ cyl(black,[x,2.33,z+.491],.578,.018,'y',72)
+ grid(plastic,72,2,(u,v)=>p(u,2.963+.16*v,-.077))
+ for(const y of [2.963,3.123])grid(plastic,72,1,(u,v)=>p(u,y,-.077*v))
+ tor(plastic,[x,3.826,z+.491],.581,.044,'y',60)
+}
 function underfloor({bk,piece,R,A}){
  // Provisional pressed panels. Keep these distinct from the BL bodyshop datums.
  const width=curve([R+.47,6.447],[R+2.01,6.806],[-A-3.52,6.138],[-A,6.102],[-A+3.65,6.136],[-A+4.993,7.939],[-10,8.05],[-6.407,7.967],[-4.187,6.707])
@@ -18,12 +44,44 @@ function underfloor({bk,piece,R,A}){
  }
  piece('floor','Floor pan and centre tunnel','structure','spec','Illustrative sheet metal. No bodyshop datum match.')
  for(const s of S){
-  grid(painted,45,90,(u,v)=>{
+  const panel=(u,v)=>{
    const rear=R+.62+.742*smooth((u-.513)/.452)
    const z=rear+(-4.187-rear)*v,x=s*u*(width(z)-.411*smooth((1.31-Math.abs(z+A+1.084))/.708))
    const dome=smooth((Math.abs(x)-4.017)/.811)*smooth((3.536-Math.abs(z+A+1.082))/2.173)
    return [x,Y(x,z)+.859*dome,z]
-  })
+  }
+  if(bk)grid(painted,45,90,panel)
+  else if(s<0){
+   // Toe board opening. Keep the surrounding grid stations fixed.
+   grid(painted,45,86,(u,v)=>panel(u,86*v/90))
+   grid(painted,6,4,(u,v)=>panel(6*u/45,(86+4*v)/90))
+   grid(painted,35,4,(u,v)=>panel((10+35*u)/45,(86+4*v)/90))
+   const rim=t=>{
+    const a=tau*t,k=2/Math.max(Math.abs(cos(a)),Math.abs(sin(a)))
+    return panel((8+k*cos(a))/45,(88+k*sin(a))/90)
+   }
+   grid(painted,48,5,(u,v)=>{
+    const [x,,d]=rim(u),r=.155,a=tau*u
+    const i=x*v+(-1.291-r*cos(a))*(1-v),j=d*v+(-4.943+r*sin(a))*(1-v)
+    return [i,Y(i,j),j]
+   })
+  }
+  else{
+   // Form the pump service opening under the left rear seat. Boundaries
+   // share the vertex stations of the adjoining floor patches.
+   const z=(i,j)=>panel(i/45,j/90)[2]
+   const edge=(x,t)=>[x,Y(x,t),t]
+   grid(painted,16,90,(u,v)=>panel(u*16/45,v))
+   grid(painted,23,90,(u,v)=>panel((22+23*u)/45,v))
+   grid(painted,6,45,(u,v)=>panel((16+6*u)/45,45*v/90))
+   grid(painted,6,42,(u,v)=>panel((16+6*u)/45,(48+42*v)/90))
+   // Close the narrow return around the service cover with its own lip.
+   for(const i of [16,22])grid(painted,1,3,(u,v)=>{
+    const t=45+3*v,pt=panel(i/45,t/90)
+    const x=pt[0]+u*(3.36+(i===16?-.52:.52)-pt[0])
+    return edge(x,z(i,t))
+   })
+  }
   // The sheet turns up inboard of the damper and meets its upper mount.
   const top=bk?7.653:7.028
   box(painted,[s*5.603,(top+5.725)/2,-A-1.043],[.171,top-5.725,.749],.063)
@@ -54,13 +112,23 @@ function underfloor({bk,piece,R,A}){
  for(const s of S){
   const x1=s>0?(bk?.798:1.123):inner
   const cx=s*(x1+5.596)/2
+  if(!bk){
+   cell(cx,z,(5.596-x1)/2,span/2)
+   for(const q of S)box(plastic,[cx+q*.576,2.34,z],[.416,.13,span-1.257],.058)
+   continue
+  }
   box(black,[cx,3.078,z],[5.596-x1,1.501,span],.469)
   box(plastic,[cx,3.035,z],[5.793-x1,.167,span+.153],.072)
   for(const q of S)box(plastic,[cx+q*.576,2.34,z],[.416,.13,span-1.257],.058)
   cyl(steel,[cx,3.876,z+.491],.661,.202)
   tor(seal,[cx,4.006,z+.491],.519,.065,'y')
  }
- box(black,[-.213,3.981,z],[5.498,.409,span-.2],.141)
+ if(bk)box(black,[-.213,3.981,z],[5.498,.409,span-.2],.141)
+ else{
+  box(black,[-.356,4.125,z],[6.342,.121,span-.2],.052)
+  box(black,[-.63,3.831,z],[3.588,.062,span-.2],.033)
+  for(const s of S)box(black,[-.45,3.909,z+s*(span/2-.189)],[4.84,.362,.179],.078)
+ }
  piece('straps','Tank retaining straps','fuel','tank')
  for(const s of S){
   const x=s*(bk?3.286:3.828)

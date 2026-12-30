@@ -144,6 +144,89 @@ export function chargeCooler({piece,bk},cx,cz){
  groove(lip,[cx+2.811,8.007,cz+1.044],1.238,2.882,.161,.039,-.066)
 }
 
+// Mazda 3 (BK) control diagram 555509635 and Mazda 6 (GG) 465643780.
+// The compressor reference goes to the diaphragm canister. Its other port
+// feeds the bleed solenoid. There are only two air ports on the solenoid.
+// No clocking angle or hose length is inferred from these projections.
+function wastegate({piece,bk}){
+ const B=[-.506,6.231,-2.484],A=[.985,6.217,-1.879],inlet=[1.207,6.217,-1.879]
+ const pressure=[-.506,5.717,-2.491],tap=[.369,5.357,-2.405]
+ function nipple([x,y,z],sign=1){
+  cyl(zinc,[x,y-sign*.047,z],.03,.216,'y',18)
+  cyl(brass,[x,y+sign*.029,z],.037,.029,'y',18)
+  cyl(steel,[x,y-sign*.019,z],.048,.028,'y',6)
+ }
+ piece('snail','Turbocharger','air','intake')
+ rod(zinc,[.282,5.303,-2.267],tap,.043,18)
+ tor(brass,tap,.035,.011,'z',24)
+
+ // Actuator inspection figures 476482216 (BK) and 452119908 (GG)
+ // isolate one connection and temporarily plug the second for the test.
+ piece('wgActuator','Wastegate actuator and linkage','air','wgActuatorCheck',
+  'Two pressure connections on the diaphragm housing. The service test plug is removed in the installed view. Static linkage only.',
+  {pressurePorts:[pressure,B]})
+ const y=5.972,z=-2.463
+ cyl(alloy,[-.699,y,z],.222,.615,'x',36)
+ cyl(zinc,[-.436,y,z],.197,.132,'x',36,.224)
+ cyl(zinc,[-.986,y,z],.217,.123,'x',36,.144)
+ for(const x of [-.861,-.824])tor(steel,[x,y,z],.224,.015,'x',36)
+ cyl(steel,[-1.051,y,z],.082,.124,'x',18)
+ rod(steel,[-1.062,y,z],[-1.388,5.523,-1.894],.032,14)
+ rod(zinc,[-1.213,5.764,-2.199],[-1.304,5.639,-2.041],.06,6)
+ rod(steel,[-1.388,5.523,-1.894],[-1.103,5.413,-1.887],.055,14)
+ cyl(zinc,[-1.383,5.524,-1.894],.076,.12,'x',20)
+ fasten([-1.434,5.524,-1.894],steel,'x',.046)
+ box(steel,[-.74,5.748,-2.317],[.221,.108,.292],.015)
+ rod(steel,[-.74,5.738,-2.263],[-.74,5.602,-2.227],.066,8)
+ nipple(B)
+ nipple(pressure,-1)
+
+ piece('wgSolenoid','Wastegate control solenoid','air','intake',
+  'Two-port bleed valve between the actuator and the compressor inlet. Port orientation is estimated.',
+  {drawingRows:[bk?17:9],airPorts:[A,inlet]})
+ cyl(black,[1.094,6.008,-1.945],.134,.438,'x',28)
+ for(const s of S)tor(plastic,[1.094+s*.177,6.008,-1.945],.133,.017,'x',24)
+ box(seal,[1.081,6.15,-2.036],[.275,.176,.301],.053)
+ box(plastic,[1.094,6.089,-1.879],[.367,.108,.129],.025)
+ nipple(A)
+ nipple(inlet)
+ // Bent support from the valve to the compressor side.
+ box(steel,[1.059,5.868,-1.947],[.233,.042,.164],.011)
+ rod(steel,[1.095,5.868,-1.947],[.464,5.511,-1.958],.052,8)
+ cyl(zinc,[.459,5.515,-1.954],.071,.115,'x',6)
+
+ // The spring clip wraps around the hose. Its nearest edge is measured
+ // from the hose end, not the nipple shoulder or the clip centre.
+ function clip([x,y,z],sign,offset,angle){
+  const h=y+sign*(offset+.022)
+  cyl(zinc,[x,h,z],.045,.044,'y',24)
+  for(const s of S){
+   const a=angle+s*.199
+   box(steel,[x+.058*cos(a),h+s*.009,z+.058*sin(a)],[.038,.022,.011],.002,[0,-a,0])
+  }
+ }
+ function hose(key,title,section,info,connects,points){
+  piece(key,title,'air',section,info,{connects,ends:[points[0],points.at(-1)]})
+  line(seal,points,.035,points.length*11,false,16)
+ }
+ hose('wgSource','Compressor to wastegate actuator','boostLayout',
+  'Pressure reference to the actuator. The bleed-control hose is separate.',
+  ['snail','wgActuator'],[tap,[.406,5.362,-2.557],[.191,5.428,-2.711],[-.316,5.453,-2.645],[-.499,5.463,-2.576],[-.506,5.563,-2.491],pressure])
+ clip(pressure,-1,.029,.434)
+ tor(steel,[.383,5.359,-2.464],.036,.009,'z',22)
+ hose('wgReturn','Solenoid to inlet hose','boostLayout',
+  'Bleed hose to the suction duct upstream of the compressor.',
+  ['wgSolenoid','suction'],[inlet,[1.207,6.346,-1.879],[1.362,6.405,-1.784],[1.587,6.344,-1.701],[1.764,6.229,-1.638]])
+ clip(inlet,1,.031,.25)
+ rod(steel,[1.665,6.299,-1.675],[1.695,6.279,-1.664],.046,18)
+ rod(plastic,[1.706,6.265,-1.659],[1.796,6.208,-1.626],.059,20)
+ hose('actuatorLine','Wastegate actuator to control valve',bk?'turboMount':'intake',
+  (bk?'375031176':'334971277')+' detail A at the solenoid and B at the actuator. Model clip setbacks 2.0 and 2.5 mm. Rotation remains illustrative.',
+  ['wgActuator','wgSolenoid'],[B,[-.506,6.365,-2.484],[-.314,6.417,-2.507],[.246,6.476,-2.469],[.662,6.541,-2.382],[.957,6.551,-2.133],[.985,6.436,-1.879],A])
+ clip(A,1,.02,2.41)
+ clip(B,1,.025,-.28)
+}
+
 export function recirculation({piece,bk},duct,cx,cz){
  piece('bypass','Air bypass valve','air','intake','Outlet branch returns air to the pre-compressor duct.',{drawingRows:[bk?10:5]})
  const h=cz+1.162
@@ -154,13 +237,7 @@ export function recirculation({piece,bk},duct,cx,cz){
  rod(zinc,[1.973,7.261,h],[1.973,7.461,h],.188)
  duct(piece,'recirc','Bypass return hose','intake',[[1.974,6.957,h-.19],[2.055,6.913,h-.415],[2.761,6.85,h-.707],[3.079,6.843,.282],[3.128,6.57,-.475]],.128,'bypass','suction')
  duct(piece,'vacuum','Bypass valve reference hose','intake',[[2.051,6.789,h+.068],[2.178,6.561,h+.423],[2.046,6.262,h+.985],[2.079,6.032,h+1.623],[1.682,5.765,h+2.033],[1.28,5.311,h+2.193],[1.23,4.774,h+2.017],[1.165,4.511,h+1.837]],.037,'bypass','manifold')
- piece('wgSolenoid','Wastegate control solenoid','air','intake','',{drawingRows:[bk?17:9]})
- cyl(black,[1.094,6.008,-1.945],.134,.438,'x')
- box(seal,[1.081,6.15,-2.036],[.275,.176,.301],.053)
- for(const s of S)cyl(zinc,[1.094+.13*s,5.983,-1.812],.051,.19,'z')
- duct(piece,'wgSource','Compressor pressure reference','turbo',[[.386,5.719,-1.501],[.649,5.855,-1.418],[.765,5.912,-1.528],[.961,5.99,-1.784]],.033,'snail','wgSolenoid')
- duct(piece,'wgReturn','Solenoid to inlet hose','turbo',[[1.229,5.981,-1.799],[1.312,6.052,-1.628],[1.608,5.899,-1.622],[1.911,5.967,-1.504]],.032,'wgSolenoid','suction')
- duct(piece,'actuatorLine','Wastegate actuator hose','turbo',[[-.447,5.93,-2.263],[-.271,6.098,-2.34],[.466,6.145,-2.284],[.791,6.054,-2.192],[.913,6.027,-2.008]],.034,'snail','wgSolenoid')
+ wastegate({piece,bk})
  duct(piece,'breather','Cam cover to inlet breather','intake',[[1.346,6.778,-.278],[1.538,6.912,-.324],[2.052,6.997,-.437],[2.52,6.693,-.78],[2.783,6.398,-.864]],.068,'camCover','suction')
 }
 

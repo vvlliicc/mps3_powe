@@ -18,15 +18,18 @@ function clash(a,b){
    }
  }
 }
-let contact=0
+// The two shifter cables both pass through the bulkhead seal and
+// retainer (ESI am3zzw00005940). Require all four seats plus the water bolt.
+const contact=new Set()
+const expected=new Set(['waterFeed/waterBolt','shiftCable/cableClip','selectCable/cableClip','shiftCable/cableBoot','selectCable/cableBoot'])
 for(let {id,points} of coolingLinks){
  for(const k of new Set(bayLayout)){
  if(id===k||points.some(o=>o.part===k))continue
- const data=clash(id,k);if(data){if(id==='waterFeed'&&k==='waterBolt')contact++
+ const data=clash(id,k);if(data){if(expected.has(id+'/'+k))contact.add(id+'/'+k)
  else throw Error('Unexpected contact '+id+' '+k+' '+data)}
  }
 }
-require('node:assert/strict').equal(contact,1)
+require('node:assert/strict').deepEqual(contact,expected)
 console.log('Bay clearance checks passed')
 
 require('./check-family.cjs')

@@ -2,7 +2,7 @@ import {openDrawing} from './manual.js'
 import {bayPoints} from '../bl/underhood.js'
 import {plates} from './plates.js'
 import {doc,datum,markPt,eu} from './bodybook.js'
-import {control,plug,wirelabel,paintCodes,mapColor} from './ewd.js'
+import {control,plug,wirelabel,paintCodes,mapColor,pcmVariant} from './ewd.js'
 import {parts,circuits} from '../js/car.js'
 import {terminals} from './contacts.js'
 const $=id=>document.getElementById(id)
@@ -136,7 +136,7 @@ export function openBook(v,root,kind,goTo,exit,openCircuit){
     for(let p of cm.pins.filter(p=>p!=='2X')){
      let item=elem('div','blWire'),a=elem('b','',p),b=elem('span','',mapColor[p]||'—')
      if(mapColor[p])b.style.borderLeftColor=paintCodes[mapColor[p]][1]
-     item.append(a,b,elem('span','',terminals[p]));detail.append(item)
+     item.append(a,b,elem('span','',terminals[p]+(pcmVariant(p)?' · variant, unused on 0140-7i':'')));detail.append(item)
     }
     if(cm.pins.includes('2X'))detail.append(elem('p','','2X — shared wire shield. Separate from sensor terminals.'))
    }else detail.append(elem('p','',page.info))

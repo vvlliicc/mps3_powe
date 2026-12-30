@@ -8,8 +8,10 @@ node_modules/
 *.pdf
 *.csv
 !qa/bl-contacts.csv
+!qa/bl-positions-036.csv
 !qa/*-review.csv
 !qa/esi-rows.csv
+!qa/esi-rear-brakes.csv
 !qa/esi-standards.csv
 !qa/esi-articles.csv
 *.bak

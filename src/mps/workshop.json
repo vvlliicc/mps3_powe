@@ -61,7 +61,38 @@
    "frontDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
    "rearDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
    "oilFilter": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
-   "egrWiring": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3g%20%28Control%20System%29/"
+   "egrWiring": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3g%20%28Control%20System%29/",
+   "frontLight": "Lighting%20and%20Horns/Headlamp/Service%20and%20Repair/",
+   "rearLight": "Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
+   "innerLight": "Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Inboard%20Combination%20Light/",
+   "fogLight": "Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/",
+   "fuelCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200114-2%20%28Fuel%20System%29/",
+   "startCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200119-1%20%28Starting%20System%29/",
+   "chargeCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200117%20%28Charging%20System%29/",
+   "oxygenCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3c%20%28Control%20System%29/",
+   "neutralCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3j%20%28Control%20System%29/",
+   "wgCircuit": "Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200140-3k%20%28Control%20System%29/",
+   "rearSeat": "Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seat/Removal%20and%20Installation/MAZDASPEED6/",
+   "rearFrame": "Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seat/Disassembly%20and%20Assembly/Sport%20Sedan%2C%20MAZDASPEED6/",
+   "acUnit": "Heating%20and%20Air%20Conditioning/Housing%20Assembly%20HVAC/Service%20and%20Repair/Disassembly%20and%20Assembly/",
+   "acValve": "Heating%20and%20Air%20Conditioning/Expansion%20Valve/Service%20and%20Repair/",
+   "blower": "Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/Blower%20Unit/Disassembly%2FAssembly/",
+   "clutchMaster": "Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Master%20Cylinder/Service%20and%20Repair/Clutch%20Master%20Cylinder%20Removal%2FInstallation%20%5BA26MX-R%5D/",
+   "clutchSlave": "Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Slave%20Cylinder/Service%20and%20Repair/Clutch%20Release%20Cylinder%20Removal%2FInstallation%20%5BA26MX-R%5D/",
+   "fluidLevel": "Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Fluid%20Level%20Sensor%2FSwitch/Testing%20and%20Inspection/",
+   "fuseMap": "Power%20and%20Ground%20Distribution/Fuse%20Block/Application%20and%20ID/",
+   "turboOil": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Service%20and%20Repair/Intake-Air%20System%20Removal%2FInstallation/",
+   "fuelModule": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Fuel%20Pump%20Unit%20Removal%20and%20Installation/",
+   "pumpParts": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Fuel%20Pump%20Unit%20Disassembly%20and%20Assembly/",
+   "evapCircuit": "Powertrain%20Management/Emission%20Control%20Systems/Evaporative%20Emissions%20System/Diagrams/",
+   "evapService": "Powertrain%20Management/Emission%20Control%20Systems/Evaporative%20Emissions%20System/Service%20and%20Repair/",
+   "senderCircuit": "Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Fuel%20Gauge%20Sender/",
+   "bcmLoc": "Body%20and%20Frame/Body%20Control%20Systems/Locations/",
+   "valveFit": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Valve%2C%20Valve%20Guide%20Inspection/",
+   "tappetFit": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Tappet%20Inspection/",
+   "wgActuatorCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Actuator/Testing%20and%20Inspection/",
+   "wgSolenoidCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Solenoid/Testing%20and%20Inspection/",
+   "boostLayout": "Diagrams/Vacuum%20and%20Vapor%20Hose%20Diagrams/Powertrain%20Management/System%20Diagram/"
   },
   "bk": {
    "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
@@ -112,7 +143,19 @@
    "lidGap": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Trunk%20%2F%20Liftgate/Adjustments/Liftgate%20Adjustment/",
    "wheels": "Maintenance/Wheels%20and%20Tires/Specifications/Wheel%20and%20Tire%20Specification/",
    "frontDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Adjustments/",
-   "rearDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/"
+   "rearDoor": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Rear%20Door/Adjustments/",
+   "frontLight": "Lighting%20and%20Horns/Headlamp/Service%20and%20Repair/Front%20Combination%20Light/",
+   "rearLight": "Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
+   "innerLight": "Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Inboard%20Light/",
+   "fogLight": "Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/",
+   "wgActuatorCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Actuator/Testing%20and%20Inspection/",
+   "wgSolenoidCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Solenoid/Testing%20and%20Inspection/",
+   "boostLayout": "Diagrams/Vacuum%20and%20Vapor%20Hose%20Diagrams/Powertrain%20Management/System%20Diagram/",
+   "washerTank": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Reservoir/Service%20and%20Repair/",
+   "hoodLatch": "Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Hood%20Latch/Testing%20and%20Inspection/",
+   "batteryService": "Starting%20and%20Charging/Battery/Service%20and%20Repair/Removal%20and%20Replacement/",
+   "washerFrontMotor": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Motor/Service%20and%20Repair/Windshield%20Washer%20Motor/",
+   "washerRearMotor": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Motor/Service%20and%20Repair/Rear%20Washer%20Motor/"
   }
  },
  "figures": {
@@ -364,6 +407,153 @@
    ],
    "egrWiring": [
     "463750615"
+   ],
+   "frontLight": [
+    "766610261"
+   ],
+   "rearLight": [
+    "770757445"
+   ],
+   "innerLight": [
+    "770786954",
+    "770792905",
+    "770796051"
+   ],
+   "fogLight": [
+    "763674576"
+   ],
+   "fuelCircuit": [
+    "223107358"
+   ],
+   "startCircuit": [
+    "567443727"
+   ],
+   "chargeCircuit": [
+    "565232632"
+   ],
+   "oxygenCircuit": [
+    "463411284"
+   ],
+   "neutralCircuit": [
+    "463831403"
+   ],
+   "wgCircuit": [
+    "463858330"
+   ],
+   "rearSeat": [
+    "735349931",
+    "735353954",
+    "735365480",
+    "735366691"
+   ],
+   "rearFrame": [
+    "735401486"
+   ],
+   "acUnit": [
+    "608014645",
+    "608042581",
+    "608046499",
+    "608048823",
+    "608051563",
+    "608053946"
+   ],
+   "acValve": [
+    "607599738"
+   ],
+   "blower": [
+    "593315853"
+   ],
+   "clutchMaster": [
+    "526668287"
+   ],
+   "clutchSlave": [
+    "526932896"
+   ],
+   "fluidLevel": [
+    "213989385",
+    "213990134"
+   ],
+   "fuseMap": [
+    "188172229"
+   ],
+   "turboOil": [
+    "334911165",
+    "334935595",
+    "334937933",
+    "334944936",
+    "334949831",
+    "334956425",
+    "334959436",
+    "334962471",
+    "334966325",
+    "334971277",
+    "334980135",
+    "334985048",
+    "334992270",
+    "334994586"
+   ],
+   "fuelModule": [
+    "449688324",
+    "449693310",
+    "449698373",
+    "449702035",
+    "449703313",
+    "449712221",
+    "449714797",
+    "449719365",
+    "449723319",
+    "449728110",
+    "449733876",
+    "449737415",
+    "449740479",
+    "449742949",
+    "449746545"
+   ],
+   "pumpParts": [
+    "449760052"
+   ],
+   "evapCircuit": [
+    "445272079",
+    "445283204",
+    "445295651"
+   ],
+   "evapService": [
+    "445110975",
+    "445119630",
+    "445121187",
+    "445122588"
+   ],
+   "senderCircuit": [
+    "223107358",
+    "205882064"
+   ],
+   "bcmLoc": [
+    "667106024"
+   ],
+   "valveFit": [
+    "363943483",
+    "363944586",
+    "363944964",
+    "363946708",
+    "363948562",
+    "363949303"
+   ],
+   "tappetFit": [
+    "363966088",
+    "363968329"
+   ],
+   "wgActuatorCheck": [
+    "452119908",
+    "452123648"
+   ],
+   "wgSolenoidCheck": [
+    "452158529",
+    "452159913",
+    "452161932",
+    "452164778"
+   ],
+   "boostLayout": [
+    "465643780"
    ]
   },
   "bk": {
@@ -603,6 +793,63 @@
    ],
    "rearDoor": [
     "898539223"
+   ],
+   "frontLight": [
+    "1062146796",
+    "1062156081"
+   ],
+   "rearLight": [
+    "1088218696"
+   ],
+   "innerLight": [
+    "1088225127",
+    "1088230131",
+    "1088232932"
+   ],
+   "fogLight": [
+    "1049693168",
+    "1049698272",
+    "1049704462",
+    "1049708874"
+   ],
+   "wgActuatorCheck": [
+    "476482216",
+    "476485972"
+   ],
+   "wgSolenoidCheck": [
+    "476527500",
+    "476529023",
+    "476530850",
+    "476532911",
+    "476534294"
+   ],
+   "boostLayout": [
+    "555509635"
+   ],
+   "washerTank": [
+    "1109244176",
+    "1109252114"
+   ],
+   "hoodLatch": [
+    "902918592",
+    "902920391",
+    "902921893"
+   ],
+   "batteryService": [
+    "652032714",
+    "652042562",
+    "652044807",
+    "652047786",
+    "652050167",
+    "652053254",
+    "652056441",
+    "652059193"
+   ],
+   "washerFrontMotor": [
+    "1109139633"
+   ],
+   "washerRearMotor": [
+    "1109145680"
    ]
   }
  }

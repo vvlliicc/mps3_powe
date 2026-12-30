@@ -42,13 +42,13 @@ PLATES = """
 0116f3096400 12221 turbo Evaporation|~rollValve evapSnap canisterBL -|Vapour hose;Coupling;Carbon canister;Mount
 0116f3801000 12143 turbo EGR|~waterBack egr|Coolant branch;Recirculation valve
 0116f3804300 12147 turbo Purge|~wire_purge_2AB ~vapourLine evapHose2 purge - evapHose3 checkV|Valve plug;Vapour line 1;Vapour line 2;Purge valve;Solenoid bracket;Vapour line 3;One-way valve
-0116f3819800 12149 turbo Ventilation|~pcv - - pcv|Vent hose;Separator;Keeper;PCV valve
+0116f3819800 12149 turbo Ventilation|~pcv - - pcv|Vent hose;Oil separator;PCV retainer;PCV valve
 0116f3832300 08601 turbo Vent filter|~evapFilter evapFilter|Filter hose;Canister filter
 011709800200 06092 turbo Charging|- - - ~wire_alternator_1AW+wire_alternator_1AX alternator|Cooling duct;Harness mount;B lead;Control plug;Alternator
-011709800400 06094 turbo Generator internals|- - ~belt - - - - - - - -|Rotor group;Stator group;Drive pulley;Rotor;Front bearing;Front housing;Insulation;Stator;Rectifier;Regulator;Rear housing
-011709800500 12318 turbo Power supply|batteryLid ~wire_sys1 ~wire_sys0 ~battery ~battery battery - - ~pcm - ~battery+pcm|Battery lid;Negative lead;Positive lead;Enclosure;Hold-down;Battery;Tie bolt;PCM guard 1;PCM plugs;Loom support;Tray and PCM
+011709800400 06094 turbo Generator internals|- - alternator - - - - - - - -|Rotor group;Stator group;Drive pulley;Rotor;Front bearing;Front housing;Insulation;Stator;Rectifier;Regulator;Rear housing
+011709800500 12318 turbo Power supply|batteryLid ~wire_sys1 ~wire_sys0 ~battery ~battery battery - - ~pcm - ~battery+pcm|Battery lid;Negative lead;Positive lead;Enclosure;Hold-down;Battery;PCM set bolts;PCM guard 1;PCM plugs;Loom support;Tray and PCM
 011806800200 06104 turbo Ignition|~wire_coil1_2BA+wire_coil2_2AW+wire_coil3_2AX+wire_coil4_2AT coil1+coil2+coil3+coil4|Coil plugs;Four coils
-011910104500 15598 turbo Starter breakdown|~starterMotor - - - - - - - - - - -|Solenoid;Shim;Rear housing;Brush assembly;Armature;Yoke;Planet set;Nose housing;Lever;Pinion;Ring gear;Shaft
+011910104500 15598 turbo Starter breakdown|starterMotor - - - - - - - - - - -|Solenoid;Shim;Rear housing;Brush assembly;Armature;Yoke;Planet set;Nose housing;Lever;Pinion;Ring gear;Shaft
 011910800200 06108 turbo Starting|- ~waterRail - ~wire_sys2 starterMotor|Loom and support;Heater pipe;B lead;S plug;Starter motor
 0140e5802400 11789 non-UK PCM|- pcm -|PCM guard 2;Controller;Controller mount
 0213008004d8 05740 turbo Roll control|linkFL+linkFR ~swayF ~swayF swayF|Links;Brackets;Bushes;Front bar
@@ -60,10 +60,10 @@ PLATES = """
 031300801900 08416 shared Half-shafts|speedFL+speedFR - tieEndFL+tieEndFR ~linkFL+linkFR - brakeClipFL+brakeClipFR ballJointFL+ballJointFR shaftFL+shaftFR shaftClipFL -|Wheel sensors;Hub nut;Rod end;Link nut;Damper;Brake hose clip;Arm joint;Half-shafts;Shaft clip;Intermediate clip
 0411001903p3 05749 turbo Front brake hose|brakePipeFL+brakePipeFR brakeClipFL+brakeClipFR brakeHoseFL+brakeHoseFR|Fixed brake line;Retainer;Flexible hose
 041100800100 10298 LHD Hydraulic brakes|- - ~bmc ~bmc ~brake brake ~brakeRL+brakeRR+caliperRL+caliperRR ~brakeFL+brakeFR+caliperFL+caliperFR ! ! !|Vacuum line;Brake fluid;Master cylinder;Servo;Brake pedal;Stop switch;Rear brakes;Turbo front brakes;Other front brakes;Diesel pump;Stop-start sensor
-0411008007p3 05750 turbo Front pad service|brakeClipFL+brakeClipFR - - - caliperFL+caliperFR ~caliperFL+caliperFR|Hose clip;Spring clip;Cap;Bolt;Calipers;Pads
-0411008009p3 05751 turbo Front calipers|brakeHoseFL+brakeHoseFR - - - caliperFL+caliperFR ~caliperFL+caliperFR - - - brakeFL+brakeFR|Flex hose;Spring clip;Cap;Slider bolt;Calipers;Pads;Boot;Carrier bolt;Carrier;Front rotors
-0411008010p3 05672 turbo Caliper internals|- - - - - ~caliperFL+caliperFR|Bleeder cap;Bleeder;Piston;Dust boot;Hydraulic seal;Body
-0411008013p3 05754 LHD-turbo Master cylinder|- - - ~clutchSupply ~masterPrimary+masterSecondary - - ~bmc ~bmc ~bmc ~bmc|Outer nut;Insulator;Fluid switch plug;Reservoir hose;Brake lines;Flange nut;Insulator mount;Master assembly;Cap;Reservoir;Hydraulic cylinder
+0411008007p3 05750 turbo Front pad service|brakeClipFL+brakeClipFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR caliperFL+caliperFR ~caliperFL+caliperFR|Hose clip;Spring clip;Cap;Bolt;Calipers;Pads
+0411008009p3 05751 turbo Front calipers|brakeHoseFL+brakeHoseFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR brakeFL+brakeFR|Flex hose;Spring clip;Cap;Slider bolt;Calipers;Pads;Boot;Carrier bolt;Carrier;Front rotors
+0411008010p3 05672 turbo Caliper internals|~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR ~caliperFL+caliperFR|Bleeder cap;Bleeder;Piston;Dust boot;Hydraulic seal;Body
+0411008013p3 05754 LHD-turbo Master cylinder|~bmc ~bmc ~bmc ~clutchSupply ~masterPrimary+masterSecondary ~bmc ~bmc ~bmc ~bmc ~bmc ~bmc|Outer nut;Insulator;Fluid switch plug;Reservoir hose;Brake lines;Flange nut;Insulator mount;Master assembly;Cap;Reservoir;Hydraulic cylinder
 0411008037p3 08587 LHD-turbo Brake booster|- - - ~bmc -|Vacuum hose;Pushrod pin;Nut;Servo;Gasket
 0412008017f4 05759 turbo Parking brake|- - - - - -|Switch plug;Adjuster;Bolt;Handbrake lever;Nut;Control cable
 041500801000 07239 shared DSC unit|~wire_sys8 ~masterPrimary+masterSecondary+brakePipeFL+brakePipeFR+brakePipeRL+brakePipeRR - ~abs - abs|DSC plug;Hard lines;Bolt;Unit and mount;Bracket;Hydraulic controller
@@ -107,9 +107,19 @@ def record(k, fig, n, scope, title, label, key, name, ids):
     return ['id'+k, fig, n, scope, title, label, state, keys, digest(name)]
 
 
-def positions(z, pages, ids):
+# Separate audit: these shared rear brake pages are outside the frozen
+# set of 209 articles. Do not merge their repeated callouts into the baseline.
+REAR_BRAKES = """
+0411001904h5 07511 16-inch Rear hose|brakePipeRL+brakePipeRR brakeClipRL+brakeClipRR brakeHoseRL+brakeHoseRR|Pipe;Wheelhouse clip;Flexible hose
+041100800300 07512 shared Rear pad service|- ~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR caliperRL+caliperRR ~caliperRL+caliperRR|Parking brake cable;Spring clip;Guide cap;Slider bolt;Caliper;Pad pair
+041100800500 03135 shared Rear brake mounting|- brakePipeRL+brakePipeRR brakeClipRL+brakeClipRR ~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR+brakeHoseRL+brakeHoseRR ~caliperRL+caliperRR brakeHoseRL+brakeHoseRR caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR brakeRL+brakeRR|Parking brake cable;Pipe;Wheelhouse clip;Spring clip;Guide cap;Slider bolt;Caliper and attached hose;Guide boot;Flexible hose;Caliper;Pad pair;Carrier bolt;Fixed carrier;Rotor
+041100800600 03136 shared Rear caliper housing|~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR ~caliperRL+caliperRR|Piston dust seal;Bleeder cap;Bleeder;Casting
+"""
+
+
+def positions(z, pages, ids, plates=PLATES):
     result = []
-    for spec in PLATES.strip().splitlines():
+    for spec in plates.strip().splitlines():
         head, keys, labels = spec.split('|')
         k, code, scope, topic = head.split(' ',3)
         raw = pages[k]
@@ -123,6 +133,8 @@ def positions(z, pages, ids):
             require('A26M-R' in before and ('B76M-R' not in before or before.rfind('B76M-R') < before.rfind('A26M-R')), k)
         if scope.startswith('LHD') and first!='07962':
             require('L.H.D.' in before and before.rfind('L.H.D.') > before.rfind('R.H.D.'), k)
+        if scope == '16-inch':
+            require('16-inch brakes (rear disc plate outer diameter is 280 mm' in before, k)
         if scope == 'MPS':
             require('MPS Type' in before, k)
         if scope == 'non-UK':
@@ -252,8 +264,8 @@ CONTEXT = """
 0120e2800100 cruise Cruise contacts
 0140e5800300 pcm Control architecture
 0140e5800400 pcm PCM circuit sheet
-0140e5800500 ckp Crank sensor check
-0140e5800600 ckp Crank sensor fit
+0140e5800500 ckp+crankPulley Pulse wheel to CKP air gap
+0140e5800600 ckp+crankPulley Crank sensor fit and index tooth
 0140e5800700 maf Airflow check
 0140e5800800 neutral Neutral contacts
 0140e5800900 map MAP check
@@ -283,8 +295,8 @@ CONTEXT = """
 0140e5900200 map Boost air temperature
 0140e5992000 pcm Barometric reading
 0150d7800100 block Engine limits
-0411008015q8 bmc Booster vacuum line missing
-0411008016p3 bmc Booster vacuum clamp and hose missing
+0411008015q8 bmc+servoVac Booster vacuum line
+0411008016p3 bmc+servoVac Booster vacuum clamp and hose
 041500800100 speedRL+speedRR Rear speed sensor fit
 041500800300 speedFL+speedFR Front speed sensor fit
 0510008001c4 flywheel Flywheel inspection
@@ -409,6 +421,7 @@ LIMITS = """
 0150d7800100+011806800500|Service spark gap|0.60—0.80 mm
 0150d7800100+011806800500|New plug spark gap reference|0.60—0.70 mm
 0150d7800100|Spark plug at 25 °C|3.0—7.5 kilohms
+0140e5800500|CKP sensor to pulse wheel|0.5—1.5 mm
 0150d7800100|Starter pinion clearance|0.5—2.0 mm
 0150d7800100|Maximum armature runout|0.1 mm
 0150d7800100|Commutator diameter|29.4 mm
@@ -516,24 +529,50 @@ def run(z,check):
       }).outputFiles[0].text
       const mod={}
       Function('module',js)(mod)
-      const {parts,models}=mod.exports
-      console.log(JSON.stringify(Object.keys(parts).filter(k=>{
+      const {parts,models,callouts}=mod.exports
+      console.log(JSON.stringify({callouts,ids:Object.keys(parts).filter(k=>{
         const p=parts[k]
         if(p.vehicle)return false
         const o=models[p.file].getObjectByName(k)
         return o?.children.some(child=>child.geometry?.index?.count>=3)
-      })))
+      })}))
     """
-    ids = set(json.loads(subprocess.check_output(['node','-e',extract],cwd=ROOT)))
+    scene = json.loads(subprocess.check_output(['node','-e',extract],cwd=ROOT))
+    ids=set(scene['ids'])
+    # Re-read the original legends before applying specific, mesh-backed additions.
+    # A reused shaft or cable can appear in several assembly procedures.
+    mapped=set()
+    def apply_links(rows):
+        for row in rows:
+            ref=row[1]+':'+str(row[2])
+            link=scene["callouts"].get(ref)
+            if not link:
+                continue
+            require(ref not in mapped and row[6]=='open',('Not an original open position',ref))
+            require((link['article'],link['digest'])==(row[0],row[8]),('Changed legend',ref))
+            keys=link['ids']
+            require(keys and len(set(keys))==len(keys) and set(keys)<=ids,('Missing BL geometry',ref,keys))
+            row[6:8]=['group' if link['group'] else 'direct','+'.join(keys)]
+            mapped.add(ref)
+
     print('BL ESI body intervals:',body_ranges(z))
+    rear_ids={line.split()[0] for line in REAR_BRAKES.strip().splitlines()}
+    require(len(rear_ids)==4 and not rear_ids.intersection(keys),'Rear brake pages overlap the baseline')
+    rear_pages={k:z.read(SRVC+'id'+k+'.html').decode() for k in sorted(rear_ids)}
+    rear=positions(z,rear_pages,ids,REAR_BRAKES)
+    apply_links(rear)
+    require(len(rear)==27,'Unexpected rear brake legend')
+    print('BL additional rear brake positions',len(rear),dict(Counter(row[6] for row in rear)))
     base = positions(z,pages,ids)
+    apply_links(base)
+    require(len(mapped)==124 and mapped==set(scene['callouts']),'Unmatched service callouts')
     rows = base + panels(z,pages,ids)
     require(len(set(tuple(row[:3]) for row in rows))==len(rows),'Duplicate position')
     classify_tables(pages,rows)
     existing(rows)
     for items in (base,rows):
         print('BL ESI',len(set(row[0] for row in items)),'articles,',len(set(row[1] for row in items)),'figures,',len(items),'positions',dict(Counter(row[6] for row in items)))
-    for filename,data in [('esi-rows.csv',csv_text(rows)), ('esi-standards.csv',standards(pages)), ('esi-articles.csv', articles(z,pages,rows,context,ids))]:
+    for filename,data in [('esi-rear-brakes.csv',csv_text(rear)), ('esi-rows.csv',csv_text(rows)), ('esi-standards.csv',standards(pages)), ('esi-articles.csv', articles(z,pages,rows,context,ids))]:
         path=Path(__file__).with_name(filename)
         if check:
             require(path.read_text(encoding='utf8')==data,'Review changed evidence in '+filename)

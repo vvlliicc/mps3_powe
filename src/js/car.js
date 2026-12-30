@@ -16,7 +16,11 @@ import '../bl/labels.js'
 import '../bl/mechanism.js'
 import '../bl/service-wiring.js'
 import '../bl/verification.js'
+import '../bl/esi-body.js'
+import '../bl/esi-electric.js'
+import '../bl/esi-service.js'
 import '../bl/family.js'
+for(const p of Object.values(parts))if(p.serviceDetail&&(p.alternative||p.spare===true))p.alternative=p.spare=true
 finish()
 export {parts,models,jobs,menu,procedures,places,circuits,colors}
 export const shown={id:'ms3bl',name:'2013 Mazda 3 MPS BL',at:'mazda/'},cars=[shown],prefix='ms3bl~',show=()=>{},car={...shown,saveCar:true,driver:'left'}

@@ -1,9 +1,10 @@
-import {S,parts,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow} from '../bl/kit.js'
+import {S,V,parts,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow} from '../bl/kit.js'
 import {ggInduction,ggTrim,ggMount} from './gg-bay.js'
 import {gen1Bay} from './gen1-bay.js'
 import {ggDrive} from './gg-drive.js'
 import {firstHead,chargeCooler,recirculation} from './gen1.js'
 import {gen1Section} from './gen1-section.js'
+import {ggBlock,ggHead,ggPump,ggSwirl,ggAirbox,ggResonator,ggInsulator} from './gg-engine-detail.js'
 
 // The L3 turbo installation is transverse in both cars. These are estimated
 // centre lines between component ports, not shop dimensions or hose lengths.
@@ -12,9 +13,65 @@ function stud(p,a='y',r=.069){
  cyl(steel,p,r*1.295,.057,a)
  cyl(chrome,p,r,.104,a,6)
 }
+// Revolve a radial section around the transverse shaft. Adjacent points
+// describe the inner wall, lip or rolled edge. No end cap spans the bore.
+function inletRing(material,profile){
+ for(let i=1;i<profile.length;i++){
+  const [x,r]=profile[i-1],[x1,r1]=profile[i]
+  grid(material,56,1,(u,v)=>{
+   const a=tau*u,d=mix(r,r1,v)
+   return [mix(x,x1,v),5.052+d*cos(a),-1.623+d*sin(a)]
+  })
+ }
+}
+const impeller=mat(0xb2bbc4,.69,.305),scrollWall=mat(0x37393e,.48,.57)
+function compressorMouth(){
+ // K0422-881/-882 component catalogue, wheel 202-05-0007. The six
+ // splitters and six full blades share a contoured backplate. Blade
+ // sweep, housing dimensions and lip treatment are display geometry.
+ const centre=x=>[x,5.052,-1.623]
+ inletRing(cast,[[.434,.416],[.516,.418],[.552,.389],[.687,.365],[.711,.377],[.739,.377],[.745,.363],[.808,.363],[.82,.38],[.841,.38],[.856,.358]])
+ inletRing(alloy,[[.856,.358],[.862,.347],[.862,.302],[.854,.291],[.789,.273]])
+ inletRing(scrollWall,[[.789,.273],[.682,.238],[.63,.234],[.555,.254],[.493,.305],[.478,.334]])
+ tor(steel,centre(.752),.363,.007,'x',56)
+ tor(alloy,centre(.524),.404,.013,'x',56)
+ cyl(scrollWall,centre(.49),.342,.021,'x',56)
+ cyl(steel,centre(.503),.282,.014,'x',56)
+ grid(impeller,48,12,(u,v)=>{
+  const d=.061+.138*(1-v)**3
+  return [.506+.166*v,5.052+d*cos(tau*u),-1.623+d*sin(tau*u)]
+ })
+ for(let i=0;i<12;i++){
+  const split=i%2===1
+  const blade=(u,v,bias)=>{
+   const t=u*(split?.68:1),x=.509+.154*t
+   const root=.061+.135*(1-t)**3,tip=.225+.055*(1-t)**2.3
+   const d=mix(root-.003,tip,v)
+   const a=i*tau/12+.64*t-.48*v*(1-.62*t)+bias/d
+   return [x,5.052+d*cos(a),-1.623+d*sin(a)]
+  }
+  for(const side of S)grid(impeller,12,6,(u,v)=>blade(u,v,.004*side),side<0)
+  grid(alloy,12,1,(u,v)=>blade(u,1,(v-.5)*.008))
+  grid(alloy,6,1,(u,v)=>blade(1,u,(v-.5)*.008))
+ }
+ cyl(steel,centre(.675),.067,.022,'x',30)
+ cyl(chrome,centre(.706),.054,.049,'x',6)
+ cyl(steel,centre(.735),.029,.016,'x',24)
+ // Ribs die into the casting before the rubber sleeve starts.
+ for(let i=0;i<6;i++){
+  const a=i*tau/6+.25
+  rod(cast,[.52,5.052+.401*cos(a),-1.623+.401*sin(a)],
+   [.684,5.052+.36*cos(a),-1.623+.36*sin(a)],.017,9,.008)
+ }
+}
 function band(a,b,r){
  rod(alloy,a,b,r+.023,22)
- const top=p=>[p[0],p[1]+r,p[2]]
+ // Project the screw seat onto the band. A global height offset
+ // puts it inside the nearly vertical compressor discharge hose.
+ const axis=V(b).sub(V(a)).normalize()
+ const radial=V(Math.abs(axis.y)>.94?[1,0,0]:[0,1,0])
+ radial.addScaledVector(axis,-radial.dot(axis)).setLength(r)
+ const top=p=>V(p).add(radial).toArray()
  rod(chrome,top(a),top(b),.04,6)
 }
 export function duct(piece,key,label,section,pts,r,from,to,m=seal,sys='air'){
@@ -23,6 +80,14 @@ export function duct(piece,key,label,section,pts,r,from,to,m=seal,sys='air'){
  for(const seg of [pts,pts.slice().reverse()]){
   const [a,b]=seg,step=Math.hypot(...a.map((x,i)=>b[i]-x))
   const at=d=>a.map((x,i)=>mix(x,b[i],d/step))
+  if(key==='suction'&&a===pts.at(-1)){
+   // Hose and clamp at the compressor. Cylinders here used to seal
+   // off the entire opening when the surrounding pipe was ghosted.
+   inletRing(m,[[.835,r-.016],[.835,r+.006],[.852,r+.011],[.997,r+.011],[1.015,r-.011]])
+   inletRing(alloy,[[.925,r+.008],[.925,r+.031],[.99,r+.031],[.99,r+.008]])
+   rod(chrome,[.915,5.052+r+.023,-1.623],[1,5.052+r+.023,-1.623],.039,6)
+   continue
+  }
   rod(m,at(.015),at(.184),r+.009,24)
   band(at(.091),at(.153),r+.009)
  }
@@ -31,10 +96,13 @@ function motor(g){
  const {piece,bk}=g
  const x=-.876,z=bk?1.238:1.061
  piece('block','Gen 1 · L3 DISI Turbo cylinder block','engine','engine','2,261 cc · transverse direct-injection four.',{generation:1,drawingRows:[3]})
+ if(!bk)ggBlock(cast)
+ else{
  box(cast,[x,4.884,z],[4.967,1.914,2.716],.323)
  for(let i=0;i<4;i++){
   cyl(cast,[x+(i-1.5)*1.019,4.141,z+.687],.664,2.749)
   for(const s of S)box(alloy,[x+(i-1.5)*1.083,4.716,z+(s>0?1.217:.363)],[.117,1.769,.276],.047)
+ }
  }
  piece('sump','Oil pan and lower housing','engine','lower')
  box(alloy,[x,2.838,z+.543],[5.016,.368,1.875],.153)
@@ -43,8 +111,10 @@ function motor(g){
  for(const s of S)for(let j=0;j<9;j++)stud([x-2.26+.569*j,2.635,z+.543+.812*s])
  stud([x+.995,1.751,z+1.021],'y',.131)
  piece('head','Cylinder head','engine','head')
- box(alloy,[x,5.993,z],[5.047,1.258,3.241],.224)
+ if(bk)box(alloy,[x,5.993,z],[5.047,1.258,3.241],.224)
+ else ggHead()
  firstHead(g,duct,x,z)
+ if(!bk)ggPump(g)
  gen1Section(g)
  gen1Bay(g,duct)
  if(!bk)ggDrive(g)
@@ -57,6 +127,7 @@ function motor(g){
  }
  cyl(alloy,[x+.236,4.311,z+2.52],.612,4.285,'x')
  for(const s of S)cyl(cast,[x+.236+2.116*s,4.311,z+2.52],.688,.139,'x')
+ if(!bk)ggSwirl(g)
  piece('tb','Electronic throttle body','air','intake','',{drawingRows:[bk?13:6]})
  const tb=[2.414,4.311,z+2.52]
  cyl(cast,[1.933,tb[1],tb[2]],.494,1.045,'x',32)
@@ -68,7 +139,7 @@ function motor(g){
   const u=x+(j-1.5)*1.04
   line(hot,[[u,5.945,z-1.479],[u,5.88,-.891],[mix(u,-.873,.703),5.698,-1.038],[-.873,5.257,-1.361]],.239,26,false,12)
  }
- piece('snail','Turbocharger and wastegate actuator','air','intake','',{drawingRows:[bk?18:10]})
+ piece('snail','Turbocharger','air','intake','',{drawingRows:[bk?18:10]})
  const p=[-.879,5.052,-1.623],q=[.158,5.052,-1.623]
  for(const [a,m] of [[p,hot],[q,alloy]]){
   tor(m,a,.602,.293,'x')
@@ -88,19 +159,21 @@ function motor(g){
   tor(steel,[a[0]+.327,...a.slice(1)],.442,.059,'x')
  }
  cyl(steel,[-.371,5.052,-1.623],.363,.918,'x')
- cyl(cast,[.624,5.052,-1.623],.381,.465,'x')
- cyl(alloy,[-.699,5.892,-2.191],.222,.634,'x')
- rod(steel,[-.961,5.893,-2.191],[-1.413,5.457,-1.804],.045)
+ compressorMouth()
  const cx=bk?-.703:-.83,cz=bk?.925:.692
  chargeCooler(g,cx,cz)
  duct(piece,'boost','Compressor outlet hose','turbo',[[.149,5.63,-1.945],[.139,6.453,-1.95],[.394,7.269,-1.666],[.909,7.491,-1.432],[cx+1.781,7.496,cz-1.694]],.277,'snail','cooler')
  duct(piece,'cold','Charge pipe to throttle','intake',[[cx+2.042,7.423,cz+1.172],[1.985,7.474,cz+1.172],[2.739,7.017,cz+1.331],[2.802,6.155,cz+1.941],[2.91,4.888,tb[2]],[2.841,4.35,tb[2]],tb],.352,'cooler','tb')
  const u=bk?4.732:4.864,w=bk?3.674:3.978
- piece('airbox','Filter housing and intake snorkel','air','turbo')
+ piece('airbox','Filter housing and intake snorkel','air',bk?'turbo':'intake','',bk?{}:{drawingRows:[1]})
+ if(!bk)ggAirbox(u,w)
+ else{
  box(plastic,[u,5.311,w],[2.475,1.966,2.152],.215)
  box(black,[u,6.166,w],[2.592,.217,2.237],.094)
+ }
  if(!bk){
   ggInduction(g,duct,u,w)
+  ggResonator(g)
   ggTrim(g);ggMount(g)
  }else{
   // The BK lid has a peaked crown.
@@ -190,6 +263,7 @@ export function powertrain(g){
  const turbo=motor(g)
  exhaust(g,turbo)
  emissions(g)
+ if(!g.bk)ggInsulator(g)
 }
 
 function emissions({piece,bk}){

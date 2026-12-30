@@ -1,6 +1,7 @@
 """Per-group static review from bl-check.cjs --json and the BL ESI archive."""
 import csv
 import html
+import hashlib
 import io
 import json
 from collections import defaultdict, Counter
@@ -39,6 +40,13 @@ for code,groups in context.items():
 for row in csv.DictReader((here / 'esi-rows.csv').open()):
     for k in filter(None,row["ids"].split("+")):
         link(k, article(row["article"][2:]), " " + row["figure"] + "/" + row["number"] + " " + row["status"])
+rear_rows=list(csv.DictReader((here/'esi-rear-brakes.csv').open()))
+for row in rear_rows:
+    for k in filter(None,row["ids"].split("+")):
+        link(k,article(row["article"][2:])," "+row["figure"]+"/"+row["number"]+" "+row["status"])
+rear_totals=Counter(r["status"] for r in rear_rows)
+assert len(rear_rows)==27 and not rear_totals["open"]
+assert {r["figure"] for r in rear_rows if r["ids"]=="parkCable" and r["status"]=="direct" and r["number"]=="1"}=={"am3zzw00007512","am3uuw00003135"}
 for row in csv.DictReader((here / 'esi-articles.csv').open()):
     for k in filter(None,row["context_only_ids"].split("+")):
         link(k, article(row["article"][2:]), " (context)")
@@ -105,6 +113,30 @@ for k, ends in terminals.items():
     elif not refs[k]:
         for end in ends:
             refs[k].update(r+" (host only)" for r in refs[end["host"]] if r.startswith("id") and "host only" not in r)
+# 5866-1A-11H printed p.122, diagram 0140-7d. Read the terminal
+# view from the harness side per section 00R, printed p.7.
+ewd="esicont/srvc/pdf/elwiring.pdf"
+if hashlib.sha256(archive.read(ewd)).hexdigest()!="3419bbccb3521ba37eff76ec889525f07ef1f008ffe0abd3607b56a86159224b":
+    raise ValueError("Recheck BL 0140-712 against the changed EWD edition")
+throttle_pins=[("2A","V"),("2B","L"),("2AJ","SB"),("2AL","P"),("2AO","BR"),("2AK","LG")]
+for pin,color in throttle_pins+[("2X","B")]:
+    k="wire_throttle_"+pin
+    assert [e["host"] for e in terminals[k]]==["pcm","wire_throttle_2AK" if pin=="2X" else "throttle"]
+    link(k,ewd+"#page=147"," 0140-7d")
+    if pin!="2X":
+        tested[k].add("0140-712 harness side · "+color+" to PCM "+pin)
+    else:
+        tested[k].add("0140-7d common screen · B, no cavity on 0140-712")
+link("pcm",ewd+"#page=157"," 0140-7i / 0140-701A and B")
+link("gndG09",ewd+"#page=71"," 00G-6 instrument panel harness")
+tested["gndG09"].add("00G-6 B and GY at the panel loom. Check keyless equipment and side. The visible loom is a routing reference only.")
+assert "Variable swirl shutter valve monitor" in pcm_rows["2AE"]
+tested["pcm"].add("0140-7i · 2 × 60 cavities. Four marked unused and one starred cavity have model variants. Check vehicle equipment.")
+for k in ("wire_swirlSwitch_2AE","swirlSwitch"):
+    tested[k].add("Variant check · 2AE in the terminal table, unused on the 0140-701B face in 0140-7i")
+    link(k,ewd+"#page=157"," 0140-7i / 0140-701B variant")
+link("throttle",ewd+"#page=147"," 0140-7d / 0140-712")
+tested["throttle"].add("Harness side, latch up · V L SB P BR LG. Check the installed market and harness before use.")
 for k in ("ground", "cv","ignition","ectGround","injectorRelay","mainRelay","pumpSpeed","swirlSwitch","pumpRelay","can"):
     link(k,article("0140e5802500")," (circuit)")
 for k in ("ac","wire_sys18","wire_sysAcF4","acComp"):
@@ -176,6 +208,40 @@ checks=report["staticChecks"]
 for k,row in checks["rotors"].items():
     refs[k].add("CAMS 3-11-002 p6 g4/g5")
     tested[k].add(f"disc {row['diameterMM']} × {row['thicknessMM']} mm")
+check_figures("041500801000","am3zzw00007239","am3uuw00002730")
+assert metrics["abs"]["source"].endswith(article("041500801000"))
+for key in ("abs","masterPrimary","masterSecondary","brakePipeFL","brakePipeFR","brakePipeRL","brakePipeRR"):
+    link(key,article("041500801000")," am3uuw00002730 pump face")
+    tested[key].add("DSC union and continuous tube seated on the indicated face. Six-port order checked.")
+technical=check_figures("045000800100")
+assert "Minimum front disc pad thickness 2.0 mm" in technical
+for code,fig in [("0411008007p3","am3uuw00005750"),("0411008009p3","am3uuw00005751"),
+                 ("0411008010p3","am3uuw00005672"),("0411008013p3","am3uuw00005754")]:
+    assert "MZR 2.3 DISI Turbo" in check_figures(code,fig)
+rear_hose=check_figures("0411001904h5","am3zzw00007511")
+assert "16-inch brakes (rear disc plate outer diameter is 280 mm" in rear_hose
+assert "MZR 2.3 DISI Turbo" in check_figures("041100800300","am3zzw00007512")
+assert "13 Mounting support 14 Disc plate" in check_figures("041100800500","am3uuw00003135","am3uuw00004722")
+assert "2 Bleeder cap 3 Bleeder screw 4 Caliper body" in check_figures("041100800600","am3uuw00003136")
+assert "Minimum rear disc pat thickness 2.0 mm" in check_figures("041100800400","am3uuw00001767")
+assert set(checks["rearCalipers"])=={"caliperRL","caliperRR"}
+assert set(checks["frontCalipers"])=={"caliperFL","caliperFR"}
+for k,row in {**checks["rearCalipers"],**checks["frontCalipers"]}.items():
+    assert row["carrierArms"]==2 and row["hoseSeats"]==2 and row["wheelSamples"]==360
+    assert len(row["padThicknessMM"])==2 and min(row["padThicknessMM"])>2
+    tested[k].add("Two carrier arms touch the upright. Hose meets the spigot and fitting only. Wheel checked at 360 angles.")
+    if k.startswith("caliperR"):
+        link(k,article("041100800400")," lining wear limit")
+        link(k,article("041100800500")," am3uuw00004722 retaining clip")
+        assert metrics[k]["source"].endswith(article("041100800500"))
+        tested[k].add("Trailing caliper, return spring and dust seal. Parking brake cable meets the actuator.")
+for k,row in checks["frontCalipers"].items():
+    link(k,article("045000800100")," lining wear limit")
+    link(k,article("041100800100")," am3zzw00010298/8")
+    refs[k].add("Budweg 343842 and Japanparts CAL1191RJM, replacement data")
+    assert row["pistonMM"]==57
+    tested[k].add("Leading caliper, 57 mm replacement piston reference, both pads and seals grouped.")
+tested["bmc"].add("Two reservoir necks meet separate grommets and seats on the cylinder. Fluid level connector has no circuit.")
 for k,pcd in checks["hubPCD"].items():
     link(k,article("0212008001d1")," MZR 2.3 DISI Turbo")
     tested[k].add(f"{len(pcd)} studs on {pcd[0]} mm PCD")
@@ -212,10 +278,43 @@ for d in checks["clampDimensions"]:
 for i,v in enumerate(report["sparkGapMM"],1):
     tested["plug"+str(i)].add(f"electrode gap {v:g} mm (0.60–0.70)")
 tested["pilotBearing"].add(f"recess {checks['pilotRecessMM']} mm (4–5)")
+source=check_figures("0313008009l1","am3zzw00011421","am3uuw00006183")
+assert '31.2 mm' in source and 'clip opening facing upward' in source
+tested["jointClip"].add(f"OD {checks['jointClipMM']} mm, opening up, maximum 31.2 mm")
 tested["shaftClipFL"].add(f"OD {checks['shaftClipMM']} mm, opening up")
 for table in ("solidInterfaces","serviceInterfaces"):
     for k,hosts in checks[table].items():
         tested[k].add("tested contact set " + " ".join(hosts))
+
+detail=report["serviceReview"]
+assert (detail["positions"],detail["figures"],detail["groups"])==(124,39,119)
+assert detail["assemblies"]==["am3uuw00006094:1","am3uuw00006094:2"]
+assert detail["equalizerLegs"]==3
+for k,neighbors in detail["seats"].items():
+    tested[k].add("seated against " + neighbors)
+# A missing entry in the stock sweep says nothing about an optional
+# assembly. Each is installed separately for comparison with every host.
+assert set(detail["optionTests"])==set(detail["options"])
+for k,result in detail["optionTests"].items():
+    assert not items[k]["stock"] and not items[k]["contacts"]
+    assert result["pairs"]==sum(m["stock"] for m in items.values())
+    host=result["host"]
+    assert items[host]["stock"]
+    tested[k].add(f"Optional fit check · only {host} touches in {result['pairs']} comparisons")
+    for name,mm in result["gaps"].items():
+        assert mm>0
+        tested[k].add(f"{name} model gap {mm:g} mm")
+tested["parkCable"].add("all three cable ends reach the equalizer")
+tested["dscPressure"].add("bounds inside DSC unit")
+ckp=check_figures("0140e5800600","am3zzw00011801","am3zzw00011803","am3zzw00011804")
+assert "twentieth tooth" in ckp and "counterclockwise from the empty space" in ckp
+gap_source=check_figures("0140e5800500","am3zzw00011777")
+assert 'Air gap 0.5—1.5 mm' in gap_source
+assert detail['ckpToothCount']==58 and all(.5<=v<=1.5 for v in detail['ckpToothRangeMM'])
+for k in ("ckp","crankPulley"):
+    link(k,article("0140e5800500")," am3zzw00011777 air gap")
+    link(k,article("0140e5800600")," am3zzw00011803 CKP reference")
+    tested[k].add(f"static separation {detail['ckpGapMM']:g} mm between pulley and sensor, 0.5–1.5 mm ESI")
 
 # Run actual measured A13 ranges, rather than duplicating the model constants.
 engine = subprocess.check_output(["node","qa/engine-check.cjs","--values"],cwd=root,text=True)
@@ -241,7 +340,8 @@ for k in sorted(items):
     assert geom["triangles"]>0 and all(v>0 for v in geom["sizeMM"])
     if not meta["stock"]:
         status="option or reference"
-        limit="Outside stock pair sweep. No factory approval."
+        limit=("Static optional geometry only. Verify equipment, clearance and movement on the vehicle."
+               if k in detail["options"] else "Outside stock pair sweep. No factory approval.")
     elif k in terminals:
         status="branch contact"
         limit="Check pin cavities, splices and exact loom path on vehicle."
@@ -264,7 +364,7 @@ for k in sorted(items):
     neighbors=meta["contacts"]
     # Keep a concise list here. bl-contacts.csv contains every detected pair.
     sample=sorted(neighbors,key=lambda n:(n.startswith("wire_"),n))[:5]
-    note=" | ".join(sorted(tested[k])) or ("Touches "+", ".join(sample) if sample else "No surface hit")
+    note=" | ".join(sorted(tested[k])) or ("Touches "+", ".join(sample) if sample else "No surface hit" if meta["stock"] else "Excluded from stock scan")
     # Prefer precise figure citations over a repeated bare article ID.
     for citation in tuple(refs[k]):
         code=citation.split(" ",1)[0]
@@ -280,11 +380,57 @@ def save(name,s):
     else:
         path.write_text(s)
 save("bl-review.csv",output.getvalue())
+# One row per *source position*, including repetitions. Reuse the actual
+# group ledger rather than inferring engineering verification from a URL.
+cards={r["id"]:r for r in csv.DictReader(io.StringIO(output.getvalue()))}
+targets=json.loads((root/'src/bl/esi-targets.json').read_text())
+positions=io.StringIO()
+position_writer=csv.writer(positions,lineterminator="\n")
+position_writer.writerow(["article","figure","number","label","scope","link_type","groups","viewer_fragment","other_viewer_fragments",
+                          "check","limits","legend_digest","figure_sha256"])
+seen=set()
+images={}
+for row in [*csv.DictReader((here/'esi-rows.csv').open()),*rear_rows]:
+    figure=row["figure"]
+    key=figure+":"+row["number"]
+    if key not in targets:
+        continue
+    assert key not in seen and targets[key]==[row["article"],row["topic"],row["digest"]]
+    seen.add(key)
+    if figure not in images:
+        png=archive.read("esicont/srvc/html/images/"+figure+".png")
+        assert png.startswith(bytes.fromhex("89504e470d0a1a0a"))
+        images[figure]=hashlib.sha256(png).hexdigest()
+    ids=row["ids"].split("+")
+    assert all(cards[k]["triangles"] and int(cards[k]["triangles"])>0 for k in ids)
+    # Use the two open faces defined by the generator drawing's dashed outlines.
+    # Give each direct host its own URL, including the opposite wheel.
+    if row["status"]=="group":
+        assert key in {"am3uuw00006094:1","am3uuw00006094:2"}
+        target={"am3uuw00006094:1":"genBLRotor","am3uuw00006094:2":"genBLStator"}[key]
+        assert target in ids
+        fragments=["#assembly-"+target]
+    else:
+        assert row["status"]=="direct"
+        fragments=["#assembly-"+name for name in ids]
+    extra="Equipment alternative. " if any(k in detail["options"] for k in ids) else ""
+    limits=" ".join(dict.fromkeys(cards[k]["open_review"] for k in ids))
+    observations=" / ".join(k+" · "+cards[k]["measured_or_observed"] for k in ids)
+    position_writer.writerow([row["article"],figure,row["number"],row["label"],row["scope"],row["status"],
+                              row["ids"],fragments[0]," ".join(fragments[1:]),observations,extra+limits,row["digest"],images[figure]])
+assert seen==set(targets) and len(images)==detail['figures']
+save("bl-positions-036.csv",positions.getvalue())
 print(dict(buckets))
 print("Models without a source reference", [k for k in items if not refs[k]])
 
 legend=Counter(row['status'] for row in csv.DictReader((here/'esi-rows.csv').open()))
 gaps=checks["surfaceGapsMM"]
+dsc_pairs=[f"wire_sys{n}/{line}" for n in (8,25,26,33,34)
+           for line in ("masterPrimary","masterSecondary","brakePipeFL","brakePipeFR","brakePipeRL","brakePipeRR")]
+dsc_min=min(dsc_pairs,key=gaps.__getitem__)
+assert min(gaps[pair] for pair in dsc_pairs)>0
+rear_feeds=[f"wire_sysReverse{side}/{part}" for side in 'LR' for part in ('battery','backWindow','strutRL','filler','brakePipeRR')]
+assert min(gaps[k] for k in rear_feeds)>0
 skin=checks["carrierGapsMM"]
 pending=", ".join(sorted(k for k,v in refs.items() if any("No isolated" in x for x in v)))
 actual=len(items)-len(report["stockExcluded"])
@@ -304,7 +450,17 @@ The modeled car is a left-hand-drive five-door with the 2.3 DISI Turbo, A26M-R m
 
 All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers {report['contacts']:,} surface contacts found among {report['pairs']:,} possible pairs of {actual} stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
 
-The only unmatched display item in the stock sweep is {pending}, the decorative front “3 MPS” plaque. It cannot stand in for a rear plate lamp or registration bracket. The separate 2010 comparison shell, optional cone filter and custom downpipe are outside the stock sweep. The [engine report](ENGINE.md) explains how the A13 measurement ranges apply across families of cylinders, bearings and valves. The [body review](esi-review.md) covers {sum(a[0] for a in sections.values())} sampled gap and offset measurements over {len(sections)} specifications. The [static fit report](BL.md) records {len(gaps)} other selected separations. None of these establishes full suspension travel, thermal clearance or load performance.
+The only unmatched display item in the stock sweep is {pending}, the decorative front “3 MPS” plaque. It cannot stand in for a rear plate lamp or registration bracket. The 2010 comparison shell, cone filter, custom downpipe and four equipment alternatives are outside the stock sweep. The [engine report](ENGINE.md) explains how the A13 measurement ranges apply across families of cylinders, bearings and valves. The [body review](esi-review.md) covers {sum(a[0] for a in sections.values())} sampled gap and offset measurements over {len(sections)} specifications. The [static fit report](BL.md) records {len(gaps)} other selected separations. None of these establishes full suspension travel, thermal clearance or load performance.
+
+## Newly linked positions in v0.3.6
+
+The [per-position review](bl-positions-036.csv) includes the source article, drawing hash, inspection view and unresolved limits for each row. The [frozen list](../src/bl/esi-targets.json) accounts for {detail['positions']} positions on {detail['figures']} drawings and {detail['groups']} new selectable groups. The two grouped rows, am3uuw00006094 positions 1 and 2, open the rotor group (3–6) and stator group (7–11) respectively. The other 122 link to named groups. A position can cover several pieces and the same item can recur in several procedures. Four selections are shown only when requested. Vehicle equipment is unresolved.
+
+The [detail checks](esi-detail.cjs) require {detail['seatCount']} mounting or connection contacts in addition to verifying the legend links. The parking brake cable uses three continuous runs to the equalizer and two separate caliper ends. The checks also reject the earlier CKP pair crossing at the first injector fork, the wire crossing at the fuel filter rim and a brake switch plug touching the clevis pin.
+
+The four equipment alternatives were checked independently against {actual} stock groups each. Each only met its own support. The bracket under the front crossmember (am3zzw00010887 #13) clears the return tube and pressure pipe. The ring at the ignition switch clears the stalk, and the manual level wheel meets the dash (am3zzw00010320 #8 and #1). All three optional PCM set bolts meet cover No. 1 (am3zzw00012318 #7–8) without crossing the wires. The [position ledger](bl-positions-036.csv) reports mesh distances for this fit study. These measurements do not establish Mazda tolerances or vehicle equipment.
+
+The CKP illustration follows the twentieth tooth reference in am3zzw00011803. The sensor and pulley are {detail['ckpGapMM']:g} mm apart in this pose. ESI id0140e5800500 specifies 0.5–1.5 mm. Each of the {detail['ckpToothCount']} modeled teeth was brought to the pickup individually. The sampled range is {detail['ckpToothRangeMM'][0]:.3f}–{detail['ckpToothRangeMM'][1]:.3f} mm. Installed runout, vehicle timing and harness routing are unverified. The joint shaft clip measures {checks['jointClipMM']:g} mm OD with its split facing up (am3uuw00006183, maximum 31.2 mm). The LH drive shaft uses its own clip and specification.
 
 ## Additional drawing checks
 
@@ -318,10 +474,26 @@ The only unmatched display item in the stock sweep is {pending}, the decorative 
 
 - The previous battery tray reinforcement crossed both transmission switches. The replacement uses folded 2.00 mm stock from the 5HB body schedule, item 8. The measured clearances are {gaps['bl8/neutral']:.2f} mm at the neutral switch and {gaps['bl8/reverse']:.2f} mm at the reverse switch. The fold profile remains an estimate.
 - The rack and stabilizer now meet their respective mounts. The stabilizer clears the rack by {gaps['rack/swayF']:.2f} mm and the rack clears engine mount No. 1 by {gaps['rack/mount1']:.2f} mm. The left pinion and paired lines follow the layout of figures am3uuw00002291, am3uuw00005740 and am3uuw00004825. The pressure and return runs are {gaps['psPressure/psReturn']:.2f} mm apart at their closest surfaces.
-- The DSC block has two master-cylinder feeds, two front outlets and two rear outlets following am3uuw00002730. The 280 mm rear disc selects id0411001904h5. Its figure am3zzw00007511 identifies the fixed pipe, clip and flexible hose. Both rear calipers now have hose connections. The modeled right rear pipe clears the firewall by {gaps['brakePipeRR/firewall']:.2f} mm and the fuel feed by {gaps['brakePipeRR/fuelLine']:.2f} mm. Tube paths, clip seating angles, port coordinates and bracket profiles are estimates.
+- Each of the six pipes runs to the DSC block with its own union, following am3uuw00002730. Viewed from the pump end, the four upper ports are secondary, LF, RF and primary from left to right. The motor face carries RR and LR. The connector sits on the inboard edge (am3zzw00007239). The block and connector group clears the strut tower by {gaps['abs/strutTower']:.2f} mm. Connector pin assignments and internal hydraulic passages are outside these checks.
+- The five schematic DSC branches clear all six rigid pipes in the stock pose. Of the 30 pairs, the closest is `{dsc_min}` at {gaps[dsc_min]:.2f} mm. The front sensor branches use the liner openings and meet just the controller, their own sensor and upright among solid groups. Inner loom contacts, rear harness conflicts and suspension movement remain open.
+- The 280 mm rear disc selects id0411001904h5. Its figure am3zzw00007511 identifies the fixed pipe, clip and flexible hose. Both rear calipers now have hose connections. The modeled right rear pipe clears the firewall by {gaps['brakePipeRR/firewall']:.2f} mm and the fuel feed by {gaps['brakePipeRR/fuelLine']:.2f} mm. Tube paths, clip seating angles, port coordinates and bracket profiles are estimates.
 - The [line review](bl-routes.md) checks {len(report['tubeEnds'])} end sections of distinct tube meshes in addition to {len(report['seats'])} separate connector tests on {len(report['links'])} tagged service runs. The end checks use actual model surfaces. They do not establish pressure integrity, flow direction, bend radius, seal fit or factory clip placement.
 - The MZR 2.3 DISI Turbo tables in id0212008001d1 and id0212008001b2 specify 114.3 mm PCD, 52.5 mm inset, 18 × 7½J and 225/40R18. The test measures five studs on each of four hubs at the specified PCD. The actual inset and tire carcass remain unverified.
 - Front rotor surfaces measure 320 × 25 mm and rear surfaces 280 × 11 mm. The [Mazda Canada specification, page 5](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf#page=5) identifies the diameters and ventilated or solid type. The [CAMS 3-11-002 BL homologation, page 6](https://motorsport.org.au/wpblob0fe832abcb/wp-content/uploads/docs/default-source/sporting-technical/group-3e/3-11-002-mazda-3-mps-bl.pdf#page=6) supplies nominal new thickness. Mazda ESI id045000800100 lists separate wear limits.
+
+### Front brakes and master cylinder
+
+- The turbo detail at position 8 in am3zzw00010298 and the half-shaft illustration am3uuw00008416 put each front caliper ahead of its axle. The two front hoses now reach the inboard fittings there. In the assembled pose the left and right hoses each clear the wheel by {min(gaps['brakeHoseFL/wheelFL'],gaps['brakeHoseFR/wheelFR']):.2f} mm or more. Steering lock, suspension travel and hose twist are untested.
+- The caliper follows am3uuw00005750, am3uuw00005751 and am3uuw00005672. Both assemblies include a single cup piston, an inner seal, a dust boot, two pad backings and linings, a carrier, guide hardware, a spring and a capped bleeder. The 57 mm piston diameter comes from the replacement catalogues [Budweg 343842](https://budweg-catalog.com/product/?article=343842&car=27764&product-tab=compatible-applications) and [Japanparts CAL1191RJM](https://japanparts.it/en/app/src-cod/?src=CAL1191RJM). Original equipment identity, seal fit and hydraulic performance remain open.
+- The [brake check](bl-caliper.cjs) turns each complete front wheel in one-degree steps through a full revolution and tests its triangles against the caliper and hose. In the static pose both front calipers clear the spokes by at least {min(gaps['caliperFL/wheelFL'],gaps['caliperFR/wheelFR']):.2f} mm. The projected pad-to-disc gap of {checks["frontCalipers"]["caliperFL"]["releasedGapsMM"][0]:.2f} mm per face is a display choice. Each modelled front lining measures {checks["frontCalipers"]["caliperFL"]["padThicknessMM"][0]:.1f} mm. The 2.0 mm figure in id045000800100 is a wear limit. These comparisons do not establish new pad thickness or in-service clearance.
+- For the LHD master cylinder (am3uuw00005754), two tank necks now meet independent grommets and seats. The model includes the bracket, heat shield, mounting nuts and external level switch connector. Recessing the cowl lip and moving the adjacent outer loom gives {gaps["bmc/bulk"]:.2f} mm between the two groups. Reservoir dimensions, level wiring, booster vacuum line and bracket fit still need confirmation.
+
+### Rear brake supports and hoses
+
+- The [supplementary rear brake ledger](esi-rear-brakes.csv) covers 27 callouts across four drawings outside the 450-row baseline. It has {rear_totals["direct"]} direct mappings, {rear_totals["group"]} grouped mappings and {rear_totals["open"]} open references. Both cable callouts share the lever drawing’s control cable. The equalizer and both branches meet their endpoints in this pose. Clip spacing and wheel travel remain open.
+- The 280 mm hose layout in am3zzw00007511 uses the 16-inch brake procedure, independent of the 18-inch road wheel. The two fixed supports now meet their own uprights at two points each. The minimum static separation from the rotating hubs is {min(gaps['caliperRL/hubRL'],gaps['caliperRR/hubRR']):.2f} mm. Support shapes and bolt locations follow the layout in am3uuw00003135 without factory coordinates.
+- The guides, clip, boots, backings, piston, dust seal and capped bleeder are grouped with each rear caliper. The modelled rear linings measure {checks['rearCalipers']['caliperRL']['padThicknessMM'][0]:.1f} mm. The 2 mm value in id041100800400 is a wear limit. Pad thickness, piston diameter and the released pose are estimates.
+- Each rear wheel cleared its caliper and hose at 360 sampled angles. The smaller static distance to the rim is {min(gaps['caliperRL/wheelRL'],gaps['caliperRR/wheelRR']):.2f} mm for the caliper and {min(gaps['brakeHoseRL/wheelRL'],gaps['brakeHoseRR/wheelRR']):.2f} mm for the hose. At all four corners, the hose starts where the rigid pipe ends and reaches its own inlet. The spigot and fitting are the only caliper surfaces touching that hose group. These checks exclude suspension travel and hydraulic performance.
 
 ## Wiring and carriers
 
@@ -329,8 +501,24 @@ The {len(seen)} numbered body and chassis branches have individual references in
 
 The audit checks {len(terminals)} modeled branches at both ends, including five common-screen paths. A terminal must intersect its declared host within 60 mm of its displayed anchor. This test radius accommodates components drawn as solid enclosures. It is a software check and has no status as a connector tolerance. The route anchor distances in the CSV can include depth inside a housing. The five 2X screens meet their paired cable jackets. No spare sensor pin is implied.
 
+- For the BL turbo throttle, compare 5866-1A-11H printed page 122, 0140-7d, with the harness-side convention on printed page 7. The [electrical check](electric-positions.cjs) compares the six terminal positions against the indexed meshes and tests the shield drain separately. It screens each lead against solid parts, including the stock airbox, its alternative, hoses, controller guards, generator output and fan. Overlaps with other displayed wire bundles at the PCM remain open. Geometry alone cannot confirm calibration, insulation, vehicle pinout or electrical continuity.
+
+| 0140-712, harness side from left with latch up | PCM | Diagram colour |
+| --- | --- | --- |
+| Motor positive | 2A | V |
+| Motor negative | 2B | L |
+| Sensor ground | 2AJ | SB |
+| Position 2 | 2AL | P |
+| Reference | 2AO | BR |
+| Position 1 | 2AK | LG |
+
+The two grey PCM connectors 0140-701A and 0140-701B follow 0140-7i (printed p. 132). Each shows four rows of 15 on the harness side. The figure gives 87 terminals with a colour and no exclusion mark. It marks 1N, 1AG, 1AS and 2AP unused despite the printed colours. The table id0140e5802500 lists 2AE for the swirl switch, whereas the connector drawing stars it as unused. The model retains those five positions as alternatives and uses a single terminal per shared number. It does not establish market fitment or the physical location of any splice.
+
+The black 2X lead represents the common screen. The six positions above describe the view, without assigning new terminal numbers. Use the installed harness diagram for vehicle work.
+
 - The washer, cluster, blower, body module, power steering and ABS branches now end near their connector surfaces. The left-hand-drive wiper linkage, window regulator drives and latch follow figures am3zzw00009752, am3uuw00005136, am3uuw00005137 and am3uuw00002984.
 - EWD 5866-1A-11H page 221, 0740-3, gives F4 A/C MAG 7.5 A to relay R10 in light green. Pages 305 and 307, 0918-6a/b, give the non-SKYACTIV manual reverse circuit. The left cabin block F-02 uses METER 15 A, EWD F50 and [US owner manual slot 11](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2013/mazda3/2013-mazda3-owners-manual.pdf#page=528). The signal reaches BCM 0940-01A pin 1Q and both 5HB lamps. The hatch feed changes to W/R after C-20. The return reaches G16.
+- On the five-door car, the two reverse lamp feeds, G16 returns, BCM branch, latch and rear window heater have separate solid contact checks. The feeds follow the left sill and liftgate header. Their smallest modelled distances to the rear glass and battery are {min(gaps['wire_sysReverse'+s+'/backWindow'] for s in 'LR'):.2f} mm and {min(gaps['wire_sysReverse'+s+'/battery'] for s in 'LR'):.2f} mm respectively. The battery gap needs physical comparison. The dashboard envelope surrounds the BCM. Clip locations, loom wrap, gaiter flex, abrasion and continuity remain open.
 - **Market conflict remains open.** The AU PCM table id0140e5802500 leaves 1N, 1AG, 1AS and 2AP unused. The model retains and flags these four US-layout entries. The US connector drawing and equipment-specific vehicle data are needed before accepting the pinout. No continuity, wire gauge, ground resistance or connector keying has been certified.
 
 The hardware was separated from the painted or lamp surface for these tests. All measurements refer to a closed car in its static pose.
