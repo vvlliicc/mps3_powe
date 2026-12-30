@@ -42,7 +42,7 @@ export const grounds=rows.map(([num,location,seat,page])=>{
  }
  const mount=V(seat),bolt=mount.clone().add(new T.Vector3(0,.095,0))
  // Join to a point on the visible bundle, not an arbitrary end in space.
- const bend=code==='G06'?V([1.929,6.291,-.683]):code==='G12'?V([-.347,3.797,-7.523]):code==='G14'?V([5.841,2.818,-12.031]):code==='G15'?V([-6.346,6.407,-27.78]):null
+ const bend=code==='G06'?V([1.929,6.291,-.683]):code==='G12'?V([-.347,3.797,-7.523]):code==='G14'?V([5.841,2.818,-12.031]):code==='G15'?V([-5.846,8.157,-30.462]):null
  let best=Infinity,near,loom
  for(const [key,pts] of curves)for(let i=0;i<pts.length;i++){
   // Keep G09 on the body loom passing under the dash. A denser sample
@@ -51,24 +51,31 @@ export const grounds=rows.map(([num,location,seat,page])=>{
   const p=pts[i],d=p.distanceTo(bend||mount)
   if(d<best&&p.distanceTo(mount)>.719){best=d;near=p;loom=key}
  }
+ // The reverse leads in service-wiring.js run directly to the G16 stud.
+ // A nearest-loom guess here used to add a spurious outer lamp jumper.
+ if(code==='G16'){near=mount.clone();loom='wire_sysReGroundL'}
+ // The other branch reaches the back of the right outer lamp (0918-3).
+ if(code==='G15'){near=V([-7.801,8.376,-32.094]);loom='tailR'}
  const aim=(bend||near).clone().sub(bolt);aim.y=0
  if(aim.length()<.3)aim.x=mount.x>0?-1:1
  aim.normalize()
  const at=d=>bolt.clone().addScaledVector(aim,d).toArray()
  const tip=at(.474),mid=V(tip).lerp(bend||near,.47);mid.y+=.084
  const pts=[near.toArray(),...(bend?[bend.toArray()]:[]),...(code==='G12'?[[-.456,3.406,-8.539]]:[]),mid.toArray(),tip,at(.331)]
- if(code==='G09'){
-  for(const side of [-1,1]){
-   const path=pts.map(([x,y,z],i)=>[x,y,z+(i===0?.012:.019)*side])
-   line(side<0?jacket:hex,path,.018,36,false,10)
-  }
- }else line(jacket,pts,.052,36,false,12)
- const lead=near.clone().lerp(V(pts[1]),.2)
- rod(sheath,near.toArray(),near.clone().addScaledVector(lead.sub(near).normalize(),.118).toArray(),.079,16)
- rod(jacket,at(.247),at(.489),.073,18)
- rod(brass,at(.139),at(.295),.079,18)
- rod(plate,at(.102),at(.198),.083,14)
- rod(sheath,at(.317),at(.342),.078,18)
+ if(code!=='G16'){
+  if(code==='G09'){
+   for(const side of [-1,1]){
+    const path=pts.map(([x,y,z],i)=>[x,y,z+(i===0?.012:.019)*side])
+    line(side<0?jacket:hex,path,.018,36,false,10)
+   }
+  }else line(jacket,pts,.052,36,false,12)
+  const lead=near.clone().lerp(V(pts[1]),.2)
+  rod(sheath,near.toArray(),near.clone().addScaledVector(lead.sub(near).normalize(),.118).toArray(),.079,16)
+  rod(jacket,at(.247),at(.489),.073,18)
+  rod(brass,at(.139),at(.295),.079,18)
+  rod(plate,at(.102),at(.198),.083,14)
+  rod(sheath,at(.317),at(.342),.078,18)
+ }
  const [x,y,z]=seat
  box(sheath,[x,y-.011,z],[.376,.069,.336],.034)
  cyl(plate,[x,y+.047,z],.154,.058,'y',26)

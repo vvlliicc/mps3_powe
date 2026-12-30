@@ -15,7 +15,7 @@ The modeled car is a left-hand-drive five-door with the 2.3 DISI Turbo, A26M-R m
 | Static scan and reference | 278 |
 | Wire host contact | 57 |
 
-All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,312 surface contacts found among 328,455 possible pairs of 811 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
+All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,295 surface contacts found among 328,455 possible pairs of 811 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
 
 The only unmatched display item in the stock sweep is displayPlate, the decorative front “3 MPS” plaque. It cannot stand in for a rear plate lamp or registration bracket. The 2010 comparison shell, cone filter, custom downpipe and four equipment alternatives are outside the stock sweep. The [engine report](ENGINE.md) explains how the A13 measurement ranges apply across families of cylinders, bearings and valves. The [body review](esi-review.md) covers 1952 sampled gap and offset measurements over 18 specifications. The [static fit report](BL.md) records 203 other selected separations. None of these establishes full suspension travel, thermal clearance or load performance.
 
@@ -100,11 +100,11 @@ The hardware was separated from the painted or lamp surface for these tests. All
 | tailL/bumperR | 24.54 |
 | tailL/hatch | 11.03 |
 | tailL/quarterL | 12.00 |
-| tailL/tailL | 11.04 |
+| tailL/tailL | 11.14 |
 | tailR/bumperR | 24.54 |
 | tailR/hatch | 11.03 |
 | tailR/quarterR | 12.00 |
-| tailR/tailR | 11.04 |
+| tailR/tailR | 11.14 |
 
 ## Reproduce
 

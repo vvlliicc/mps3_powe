@@ -33,7 +33,11 @@ const instrument = {
         return {contents: `export const ports={}, originals={};let active
           export function tagPort(value){active=value}
           ` + source.replace('const materials=pending.get(g)',
-            'if(active)(ports[active]??=[]).push(geo);else (originals[g.name]??=[]).push(geo);const materials=pending.get(g)')}
+            `const rearSleeve=m.name==='BL quarter lamp sleeve'||m.name==='BL liftgate lamp sleeve'
+             const port=rearSleeve?m.name+'-'+g.name:active
+             if(port)(ports[port]??=[]).push(geo)
+             else (originals[g.name]??=[]).push(geo)
+             const materials=pending.get(g)`)}
       }
       assert.equal(source.split('part(e.id)').length, 2)
       return {contents: "import {tagPort} from './kit.js'\n" +
@@ -107,6 +111,21 @@ async function scan() {
   for(const id of ['hatch','frontDoorL','frontDoorR','rearDoorL','rearDoorR','tailL','tailR']){
     const hardware=ports['carrier-'+id]
     assert(hardware?.length,id+' carrier missing')
+    // The socket must stay behind the exterior. Each joining collar is a
+    // separate mounting surface that must reach both the socket and bed.
+    if(id.startsWith('tail')){
+      const node=models.body.getObjectByName(id)
+      const layer=name=>node.children.find(m=>m.material.name===name).geometry
+      for(const name of ['BL quarter lamp sleeve','BL liftgate lamp sleeve']){
+        const key=name+'-'+id,collar=ports[key]
+        assert.equal(collar?.length,name.includes('liftgate')?2:1,key)
+        assert.equal(distance([collar[0]],hardware),0,key+' detached from socket')
+        if(collar.length===2)assert(touches(...collar),key+' open elbow')
+        assert.equal(distance([collar.at(-1)],[layer('Rear lamp bed')]),0,key+' detached from bed')
+        for(const material of ['Rear lamp cover','Rear lamp flange'])
+          assert(distance(collar,[layer(material)])>.1,key+' reaches '+material)
+      }
+    }
     const surfaces=id.startsWith('tail')?[id,'quarter'+id.at(-1),'hatch','bumperR']:[id]
     for(const a of surfaces)carrierGapsMM[id+'/'+a]=distance(hardware,originals[a])
   }
@@ -275,12 +294,16 @@ async function scan() {
   // The BCM is inside the dashboard envelope. Only the heater reaches the glass.
   const liftgate={
     12:['bcm','dash','hatch'],13:['backWindow','bcm','dash'],
+    21:['bcm','dash','tailR'],29:['bcm','dash','tailL'],
     ReverseBcm:['bcm','dash','reverse'],ReverseL:['reverse','tailL'],ReverseR:['reverse','tailR'],
     ReGroundL:['tailL'],ReGroundR:['tailR']}
   for(const [route,solids] of Object.entries(liftgate)){
     const id='wire_sys'+route
     assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),solids.slice().sort(),id+' liftgate solid contacts')
   }
+  // A close tail-light bundle must not create a synthetic ground jumper.
+  assert.deepEqual([...hits.gndG15].sort(),['bl49','tailR'])
+  assert.deepEqual([...hits.gndG16].sort(),['bl54','wire_sysReGroundL','wire_sysReGroundR'])
   const clearancePairs={
     spare:['exhaust','muffler','shield1','shield2','swayR','subR','bl77'],
     cargo:['exhaust','muffler','swayR','fuelTank','springRL','springRR','armRL','armRR','canisterBL','tankVapourSnap','evapFilter','rollValve','rearSeats'],

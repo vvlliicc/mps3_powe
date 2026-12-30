@@ -1,5 +1,5 @@
 {
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -644,7 +644,7 @@
     {
       "id": "tailR",
       "name": "Tail lamp · right",
-      "description": "",
+      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.",
       "group": "body",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
       "drawings": [
@@ -684,7 +684,7 @@
     {
       "id": "tailL",
       "name": "Tail lamp · left",
-      "description": "",
+      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.",
       "group": "body",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
       "drawings": [
@@ -14529,7 +14529,7 @@
     {
       "id": "bk_tailR",
       "name": "Rear combination lamp · right · BK",
-      "description": "Two housings share this selection. See the separate inboard rear lamp procedure in the manual. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "Two housings. The outer clear LED array sits above the turn signal. The red left fog insert follows continental European photos. Check the market before using the US inboard procedure. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
@@ -14543,7 +14543,7 @@
     {
       "id": "bk_tailL",
       "name": "Rear combination lamp · left · BK",
-      "description": "Two housings share this selection. See the separate inboard rear lamp procedure in the manual. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "Two housings. The outer clear LED array sits above the turn signal. The red left fog insert follows continental European photos. Check the market before using the US inboard procedure. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
@@ -18119,7 +18119,7 @@
     {
       "id": "gg_tailR",
       "name": "Rear combination lamp · right · GG",
-      "description": "Two housings share this selection. See the separate inboard rear lamp procedure in the manual. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "Two housings. The quarter carries the stop and turn lamps. The lid carries the position and reverse lamps. Each small reflector sits forward of its adjacent red optic. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",
@@ -18133,7 +18133,7 @@
     {
       "id": "gg_tailL",
       "name": "Rear combination lamp · left · GG",
-      "description": "Two housings share this selection. See the separate inboard rear lamp procedure in the manual. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "Two housings. The quarter carries the stop and turn lamps. The lid carries the position and reverse lamps. Each small reflector sits forward of its adjacent red optic. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",

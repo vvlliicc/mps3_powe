@@ -1,4 +1,5 @@
 import {wingMark,relief} from './relief.js'
+import {enclosure,blRear} from './rear-optics.js'
 import {headlampPlug} from './headlamp.js'
 import {T,S,pi,tau,sin,cos,abs,sq,mix,clamp,smooth,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge} from './kit.js'
 const lerp=(a,b,k)=>a.map((q,i)=>mix(q,b[i],k)),up=(p,x=0,y=0,z=0)=>[p[0]+x,p[1]+y,p[2]+z]
@@ -617,6 +618,8 @@ shell('cowl','Cowl')
 belt(seal,t=>cap(t*2-1,A),t=>hoodAt(t*2-1,1),66)
 for(let s of S)belt(paint,t=>edge(s,A),t=>lerp(hoodAt(s,1),cap(s,A),t),12)
 // Five-door tail with a separate upper wing, twin tailpipes and split clear lenses.
+const outSleeve=mat(0x24272a,.17,.44,{name:'BL quarter lamp sleeve'})
+const inSleeve=mat(0x1d2024,.23,.36,{name:'BL liftgate lamp sleeve'})
 const U2=10.28
 const rx=curve([0,0],[5,5],[6.3,6.244],[7.6,7.381],[8.68,8.037],[9.66,8.316],[U2,8.39])
 const rz=curve([0,-35.4],[2.5,-35.346],[4.8,-35.14],[6.2,-34.903],[7.33,-34.559],[8.759,-33.684],[9.67,-32.46],[U2,rear])
@@ -747,7 +750,8 @@ for(let s of S){
  for(let i=0;i<44;i++)grid(i%2?red:rearPrism,2,4,(u,v)=>ref(.054+.899*(i+u)/44,.193+.613*v,.354+.031*sin(pi*v)+.009*sin(pi*u)))
  outline(chrome,u=>ref(u,.107,.326),.049,.961,.014,30)
 
- shell('tail'+label,'Tail lamp · '+label)
+ shell('tail'+label,'Tail lamp · '+label,
+  'Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.')
  // Clear, split BL tail lights. The inboard reverse lamp sits in the hatch
  // and the brake / indicator optics wrap around the quarter panel.
  const low=curve([0,7.421],[.073,7.466],[.29,7.54],[.447,7.656],[.652,7.86],[.822,8.082],[.941,8.412],[1,9.042])
@@ -755,76 +759,30 @@ for(let s of S){
  const border=.315
  function ta(u,v,d=.149){
   const y=mix(low(u),high(u),v)
-  const a=3.73+8.38*u+.474*v*bell(u-border,.238)+.147*v*(1-u)**4+.46*rise(.61,1,u)
+  const a=3.73+8.38*u+rise(0,.112,u)*(.474*v*bell(u-border,.238)+.147*v*(1-u)**4)+.46*rise(.61,1,u)
   const q=a>U2?side(s,D+a-U2,y):R(s*a,y)
   const theta=pi*.5*rise(6.048,10.046,a)
   // Taper the lens, seal and reflector together as they wrap onto the wing.
-  const depth=d*(.854-.367*rise(6.74,10.61,a))
+  const depth=d*(.724-.265*rise(6.74,10.61,a))
   return up(q,s*depth*sin(theta),0,-depth*cos(theta))
  }
- const frame=(a,b,j,k,m,d)=>{
-  grid(m,65,18,(u,v)=>ta(mix(a,b,u),mix(j,k,v),d+.039*sin(pi*u)*sin(pi*v)))
+ for(const [a,b] of [[0,border-.0045],[border+.0045,1]]){
+  const face=(u,v,d)=>ta(mix(a,b,u),v,d)
+  enclosure(face,72,28)
+  for(const v of [0,1]){
+   outline(seam,u=>face(u,v,.044),0,1,.026,64)
+   belt(seal,u=>face(u,v,-.009),u=>face(u,v,.041),72)
+  }
+  for(const u of [0,1])outline(seam,v=>face(u,v,.045),0,1,.02,21)
  }
- const brightWhite=mat(0xc8d1da,.51,.245),chromeGrey=mat(0x666e79,.701,.24),ruby=mat(0xb20815,.332,.186,{emissive:0x3f0002,emissiveIntensity:.35}),spark=mat(0xff5150,.27,.158),deep=mat(0x51060b,.33,.2),ice=mat(0x9ab2c9,.177,.073,{transparent:true,opacity:.176,depthWrite:false})
- for(let [out,a,b] of [[0,0,border-.0045],[1,border+.0045,1]]){
-  frame(a,b,0,1,seal,.052)
-  frame(a+.004,b-.004,.042,.958,chromeGrey,.089)
-  frame(a+.011,b-.012,.081,.919,brightWhite,.103)
-  for(let v of [0,1]){
-    outline(seam,u=>ta(u,v,.066),a,b,.032,61)
-    outline(polished,u=>ta(u,mix(.081,.919,v),.128),a+.006,b-.009,.018,55)
-    belt(seal,u=>ta(mix(a,b,u),v,-.009),u=>ta(mix(a,b,u),v,.056),52)
-  }
-  for(let t of [a,b]){
-    outline(seam,v=>ta(t,v,.077),0,1,.023,19)
-    belt(ringDark,v=>ta(t,v,.071),v=>ta(t,v,.162),16)
-  }
-  // pressed prismatic cells beneath the cover
-  const count=out?52:26
-  for(let n=0;n<count;n++){
-    const start=mix(a+.014,b-.013,n/count),end=mix(a+.014,b-.013,(n+1)/count)
-    grid(n%6===0?polished:brightWhite,2,8,(u,v)=>ta(mix(start,end,u),.114+.773*v,.144+.011*sin(u*pi)+.016*sin(v*pi)))
-  }
-  grid(ice,64,22,(u,v)=>ta(mix(a,b,u),v,.142+.166*(sin(pi*u)*sin(pi*v))**.657))
- }
- // The clear BL hatch lamp has an elongated inboard insert and a red
- // return around the outside of the wing. Keep the hatch split visible.
- const sideRed=(u,v)=>ta(mix(.813-.075*v,.987,u),.063+.872*v,.171+.032*sin(pi*v))
- grid(ruby,24,14,sideRed)
- for(let k=0;k<14;k++)grid(k%3?red:deep,2,6,(u,v)=>sideRed(.034+.914*(k+u)/14,.083+.822*v))
- outline(polished,t=>sideRed(0,t),.02,.99,.021)
- grid(ringDark,44,6,(u,v)=>ta(.019+.28*u,.041+.113*v,.168))
- // Fluted inboard reverse insert and a narrow red lower reflector.
- for(let j=0;j<24;j++)grid([beam,brightWhite,reflector,chromeGrey][j%4],3,7,(u,v)=>
-  ta(.034+.01076*(j+u)+.018*(1-v),.173+.641*v,.188+.013*sin(u*pi)+.026*sin(pi*v)))
- grid(ruby,29,8,(u,v)=>ta(.025+.154*u+.026*v,.148+.164*v,.221))
- for(let k=0;k<3;k++)outline(k%2?red:chrome,u=>ta(u,.183+.051*k,.239),.05,.164,.008,18)
- const dish=(t,v,radius,isRed,led=false)=>{
-  // Fit circular reflectors in a rear elevation while following the lens depth.
-  const [xc,yc]=ta(t,v,.211)
-  const ring=(a,r,d)=>{
-   const x=s*xc+radius*r*cos(a),y=yc+radius*r*sin(a)
-   let left=t>border?border+.011:.035,right=t>border?.708:border-.013,p
-   for(let i=0;i<13;i++){
-    const q=(left+right)/2,w=clamp((y-low(q))/(high(q)-low(q)))
-    p=ta(q,w,d)
-    if(s*p[0]<x)left=q;else right=q
-   }
-   return p
-  }
-  grid(ringDark,52,4,(u,w)=>ring(tau*u,w,.18))
-  for(let j=0;j<36;j++)grid(isRed?j%2?deep:ruby:j%3?reflector:brightWhite,2,4,(u,w)=>ring(tau*(j+u)/36,.035+.879*w,.183+.049*w*w+.012*sin(u*pi)))
-  for(let [r,d,m,w] of [[.979,.203,steel,.028],[.89,.231,brightWhite,.022],[.763,.237,isRed?ruby:polished,.038],[.435,.231,chrome,.021]])outline(m,a=>ring(a,r,d),0,tau,w,46)
-  grid(isRed?ruby:polished,40,6,(u,w)=>ring(tau*u,.412*w,.235+.041*(1-w*w)))
-  for(let j=0;j<(led?16:8);j++){
-   let a=tau*j/(led?16:8)
-   ball(brightWhite,ring(a,.59,.24),led?[.043,.041,.041]:[.028,.028,.026],undefined,8)
-  }
- }
- dish(.249,.571,.167,false)
- dish(.456,.521,.673,false,true)
-  
- outline(seam,v=>ta(border,v,.19),0,1,.039,29)
+ blRear(ta,border,low,high)
+ // Rear socket collars. These follow the local normal to each lamp bed
+ // and bridge the trim envelope. The sheet-metal holes are not surveyed.
+ rod(outSleeve,[7.938*s,8.395,-32.19],[8.1379*s,8.4624,-32.2125],.094,24,.079)
+ // Keep the inboard collar below the upper weatherstrip.
+ rod(inSleeve,[5.43*s,8.751,-33.493],[5.435*s,8.674,-33.703],.094,24,.081)
+ rod(inSleeve,[5.43*s,8.696,-33.675],[5.4595*s,8.829,-33.8089],.08,24,.072)
+ outline(seam,v=>ta(border,v,.092),0,1,.028,29)
  shell('quarter'+label)
  groove(s,[[D,7.988],[-30.93,7.387],[-30.355,6.652],[-29.672,6.011],[-28.618,5.846]],.016)
  const sidePoint=(u,z)=>gateFace(s*mix(gateSide(z,1),1,u),z)

@@ -70,6 +70,13 @@ section('lightStalk columnSwitch anglePickup keyLamp','column ignition',[-.47,.4
 section('vanityLights consoleAccent roofDome','lamp bl65 bl67',[.42,-1,.51])
 section('cargoLight','bl54')
 export function assemblyFor(id,parts){
+ if(id==='tailL'||id==='tailR'){
+  const left=id==='tailL',side=id.at(-1)
+  const leads=[left?'wire_sys29':'wire_sys21','wire_sysReverse'+side,'wire_sysReGround'+side]
+  if(!leads.every(lead=>parts[lead]?.ends?.includes(id)))throw Error('Missing rear lamp feed '+id)
+  const ids=[id,...leads,'gndG16',...(left?[]:['gndG15'])]
+  return {ids,trace:ids,fit:[id],look:[left?.52:-.52,.073,-1],margin:.74}
+ }
  if(id==='lightL'||id==='lightR'){
   const left=id==='lightL',lead=left?'wire_sys27':'wire_sys19'
   if(!parts[lead]?.ends?.includes(id))throw Error('Missing BL headlamp feed '+id)

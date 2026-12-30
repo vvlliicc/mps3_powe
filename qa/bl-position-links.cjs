@@ -35,6 +35,13 @@ for(const [lamp,lead] of [['lightL','wire_sys27'],['lightR','wire_sys19']]){
  assert(parts[lamp].doc.endsWith('/id091800800700.html')&&parts[lamp].does)
  assert.deepEqual(assemblyFor(lamp,parts).ids,[lamp,lead,'fusebox'])
 }
+for(const [lamp,lead] of [['tailL','wire_sys29'],['tailR','wire_sys21']]){
+ const {ids,look,fit}=assemblyFor(lamp,parts)
+ assert(parts[lamp].doc.endsWith('/id091800801000.html')&&parts[lamp].does)
+ assert.deepEqual(fit,[lamp])
+ assert(look[2]<0&&Math.sign(look[0])===(lamp==='tailL'?1:-1))
+ for(const id of [lead,'wire_sysReverse'+lamp.at(-1),'wire_sysReGround'+lamp.at(-1),'gndG16'])assert(ids.includes(id),id)
+}
 const cards=reviewData({...registers,parts,mazda:'https://example.invalid/'}).fig
 const actions=new Map(cards.filter(r=>r.added).map(r=>[r.drawingKey,assemblyTargets(r)]))
 assert.equal(actions.size,124)

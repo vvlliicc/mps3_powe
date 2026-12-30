@@ -740,6 +740,7 @@ function inspectBL(id,mode='record'){
  linkModel((show==='assembly'?'assembly':'part')+'-'+id)
  openPart(id)
 }
+import {source as workshopSource} from '../mps/vehicles.js'
 import {inspectionView} from '../mps/controls.js'
 linkBLDrawings(parts,GARAGE_FIGURES,mazda)
 const reviewIndex=initWorkshopReview({
@@ -801,6 +802,7 @@ try {
      '#wing':[['lightL','wheelFL','fenderL','fogL'],[1,.17,.42],.777],
      '#side':[['bumperF','roof','bumperR','tyreFL','tyreRL'],[1,.07,.005],.922],
      '#back':[['bumperR','backWindow','spoiler','tyreRR','tyreRL','tailL','tailR'],[.0001,.068,-1],.718],
+     '#lamps':[['tailL'],[.52,.073,-1],.78],
      '#tail':[['tailL','bumperR','backWindow','spoiler'],[.45,.21,-1],.815],
      '#rear':[['bumperR','roof','bumperF','tyreFL','tyreRR','spoiler'],[.934,.252,-1],.748]
     }[location.hash]
@@ -875,11 +877,17 @@ function partRecord(id,p){
  if(p.vehicle){
   const basis=p.drawingRows?.length?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'
   return el('div',{className:'partRef'},portReference(id,p),el('strong',{textContent:basis}),
+   p.section==='rearLight'&&reference(workshopSource(p.vehicle,'innerLight'),'Inboard lamp procedure'),
    el('small',{textContent:'Technical review open. Exact geometry, routing and OEM fitment are unconfirmed.'}))
  }
  if(p.study||id==='ref2010')return null
  let words=(p.esi||[]).map(r=>reference(r.url,r.title+' · '+r.fig+' / '+r.n+(r.group?' · grouped':'')))
  if(words.length>3)words=[el('details',{className:'reviewCard'},el('summary',{},el('span',{textContent:'Workshop drawings'}),el('small',{textContent:String(words.length)})),...words)]
+ if(id==='tailL'||id==='tailR')words.push(
+  reference(mazda+'esicont/srvc/html/id091800806100.html','Liftgate lamp · housing and brackets'),
+  reference(mazda+'esicont/srvc/html/id091800806000.html','Inboard bulb · equipment variants'),
+  reference(pdf(307),'Reverse lamp · 0918-6b'),
+  reference(pdf(297),'Tail lamp · 0918-3'))
  if(id==='ckp'||id==='crankPulley')words.push(reference(mazda+'esicont/srvc/html/id0140e5800500.html','CKP gap · am3zzw00011777'))
  const sku=p.oem
  const info=p.consumable?'Fluid volume · no component number.':sku?'US 2013 Mazdaspeed3 · factory reference. Check fit by VIN before ordering.':

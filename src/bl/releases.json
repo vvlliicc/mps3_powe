@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.14",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Rear lamps on all three cars",
+    "changes": [
+      "BK has a clear LED cluster and a red left insert. GG has separate red and clear reflectors at two depths. Both lid seams follow the edges of the new cases.",
+      "BL has a new liftgate lens, LED array and side reflector. The outer harness clears the rear dampers and the reverse leads terminate at G16. Select a BL tail lamp and choose Show assembly to see the connections.",
+      "All 12 covers are checked for folded faces, unsupported edges and optical clearance. Shapes follow photographs. Market fit, sheet-metal openings and individual pins remain under review."
+    ]
+  },
+  {
     "version": "0.3.13",
     "manualSignOff": "open",
     "date": "2026-12-30",

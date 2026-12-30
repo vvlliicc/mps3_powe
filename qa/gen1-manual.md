@@ -11,7 +11,7 @@
 | Manufacturer PDFs | 3 | 3 |
 | Declared routes with a continuous static surface path | 47 of 47 | 96 of 96 |
 | Declared endpoints | 94 | 192 |
-| Minimum distance between the two rear lamp covers per side | 7.12 mm | 7.16 mm |
+| Minimum distance between the two rear lamp covers per side | 6.89 mm | 7.09 mm |
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
 

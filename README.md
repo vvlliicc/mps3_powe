@@ -2,7 +2,7 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.13** · [Compare the three roof profiles and headlamps with v0.3.10](docs/roof-lamps.md). The front, side and three-quarter images show the exported geometry. Rear views come from v0.3.9. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.14** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Rear views show this release. [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
 [Headlamp close-ups and fit checks](docs/roof-lamps.md#headlamps-up-close) · [Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
 
@@ -15,7 +15,8 @@ Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a compone
 | [![BK bonnet, front grille and wing](docs/images/roof/bk.jpg)](https://api.mps.powe.pro/garage/#bk) | [![BL bonnet scoop and swept headlamps](docs/images/roof/bl.jpg)](https://api.mps.powe.pro/garage/#bl) | [![GG raised bonnet and front bumper](docs/images/roof/gg.jpg)](https://api.mps.powe.pro/garage/#gg) |
 | [![BK upper grille and fog bezels](docs/images/roof/bk-front.jpg)](https://api.mps.powe.pro/garage/#bk-front) | [![BL scoop and lower grille](docs/images/roof/bl-front.jpg)](https://api.mps.powe.pro/garage/#head-on) | [![GG bonnet and lower intake](docs/images/roof/gg-front.jpg)](https://api.mps.powe.pro/garage/#gg-front) |
 | [![BK profile and rear quarter window](docs/images/roof/bk-side.jpg)](https://api.mps.powe.pro/garage/#bk-side) | [![BL profile and flared arches](docs/images/roof/bl-side.jpg)](https://api.mps.powe.pro/garage/#side) | [![GG roof and boot profile](docs/images/roof/gg-side.jpg)](https://api.mps.powe.pro/garage/#gg-side) |
-| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL hatch, revised light clusters and exhaust finishers](docs/images/rear.jpg)](https://api.mps.powe.pro/garage/#rear) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
+| [![Red five-door BK from the rear](docs/images/taillights/bk-quarter-14.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL hatch, revised light clusters and exhaust finishers](docs/images/taillights/bl-quarter-14.jpg)](https://api.mps.powe.pro/garage/#rear) | [![Silver GG sedan from the rear](docs/images/taillights/gg-quarter-14.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
+| [![BK LED ring and left insert](docs/images/taillights/bk-lamp-14.jpg)](https://api.mps.powe.pro/garage/#bk-lamps) | [![BL liftgate and wing](docs/images/taillights/bl-lamp-14.jpg)](https://api.mps.powe.pro/garage/#lamps) | [![GG paired reflectors](docs/images/taillights/gg-lamp-14.jpg)](https://api.mps.powe.pro/garage/#gg-lamps) |
 | 2007 · Hatchback · FWD | 2013 · Hatchback · FWD | 2006 · Sedan · AWD |
 | [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
 
@@ -143,7 +144,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.13 -m "Garage v0.3.13"`. Push the branch and that tag together with `git push --atomic origin main v0.3.13`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.14 -m "Garage v0.3.14"`. Push the branch and that tag together with `git push --atomic origin main v0.3.14`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

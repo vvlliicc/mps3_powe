@@ -154,6 +154,23 @@ function clusterNode(node,below=Infinity,pose=null){
  return {box,children:children.filter(Boolean)}
 }
 
+// Weld coincident vertices at 0.01 mm for edge matching only. The
+// setback test below uses the original unrounded triangle coordinates.
+const edgeVertex=(pos,i)=>[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>Math.round(x*10000)).join(',')
+function lampEdges({pos,index},boundary){
+ const found=new Map()
+ const points=Array.from({length:pos.count},(_,i)=>edgeVertex(pos,i))
+ for(let i=0;i<index.length;i+=3){
+  const tri=[points[index[i]],points[index[i+1]],points[index[i+2]]]
+  if(new Set(tri).size<3)continue
+  for(let k=0;k<3;k++){
+   const a=tri[k],b=tri[(k+1)%3],key=a<b?a+'/'+b:b+'/'+a
+   found.set(key,(found.get(key)||0)+1)
+  }
+ }
+ return new Set([...found].filter(([,n])=>!boundary||n===1).map(([k])=>k))
+}
+
 // Split the merged assembly at material boundaries. Pairwise tests
 // between part IDs cannot see an optic breaking through its own lens.
 function checkHeadlamp(id){
@@ -164,27 +181,11 @@ function checkHeadlamp(id){
  assert.equal(byName('Headlamp flange').length,1,id+' flange')
  const rest=groups.filter(g=>g!==lens&&g!==seat)
  assert(rest.length>=12,id+' missing optics')
- // Weld coincident vertices at 0.01 mm for edge matching only. The
- // setback test below uses the original unrounded triangle coordinates.
- const vertex=(pos,i)=>[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>Math.round(x*10000)).join(',')
- function edges({pos,index},boundary){
-  const found=new Map()
-  const points=Array.from({length:pos.count},(_,i)=>vertex(pos,i))
-  for(let i=0;i<index.length;i+=3){
-   const tri=[points[index[i]],points[index[i+1]],points[index[i+2]]]
-   if(new Set(tri).size<3)continue
-   for(let k=0;k<3;k++){
-    const a=tri[k],b=tri[(k+1)%3],key=a<b?a+'/'+b:b+'/'+a
-    found.set(key,(found.get(key)||0)+1)
-   }
-  }
-  return new Set([...found].filter(([,n])=>!boundary||n===1).map(([k])=>k))
- }
- const rim=edges(lens,true),flange=edges(seat,true)
+ const rim=lampEdges(lens,true),flange=lampEdges(seat,true)
  assert(rim.size>100,id+' incomplete lens perimeter')
  for(const e of rim)assert(flange.delete(e),id+' unsupported cover edge '+e)
  assert.equal(flange.size,rim.size,id+' open flange')
- for(const g of rest)for(const e of edges(g,false))flange.delete(e)
+ for(const g of rest)for(const e of lampEdges(g,false))flange.delete(e)
  assert.equal(flange.size,0,id+' flange detached from case')
  let closest=Infinity
  for(const g of rest)closest=Math.min(closest,measure(lens,g,closest))
@@ -224,6 +225,60 @@ function checkHeadlamp(id){
  }
 }
 for(const lamp of ['light','bk_head','gg_head'])for(const side of ['L','R'])checkHeadlamp(lamp+side)
+
+function checkRearLamp(id){
+ const groups=clusterNode(models.body.getObjectByName(id)).children
+ const one=name=>{
+  const found=groups.filter(g=>g.material===name)
+  assert.equal(found.length,1,id+' '+name)
+  return found[0]
+ }
+ const lens=one('Rear lamp cover'),seat=one('Rear lamp flange'),bed=one('Rear lamp bed')
+ const rim=lampEdges(lens,true),flange=lampEdges(seat,true)
+ assert(rim.size>200,id+' incomplete case')
+ for(const e of rim)assert(flange.delete(e),id+' unsupported edge '+e)
+ for(const e of lampEdges(bed,true))assert(flange.delete(e),id+' missing bed '+e)
+ assert.equal(flange.size,0,id+' detached return')
+ // Two independent covers per side. Validate the orientation of each
+ // triangle in the local rear-to-side quadrant, including the hatch tips.
+ const {index,pos}=lens,sign=id.endsWith('L')?1:-1
+ const a=v(),b=v(),c=v(),normal=v()
+ const parent=Array.from({length:pos.count},(_,i)=>i)
+ const root=i=>{while(i!==parent[i])i=parent[i];return i}
+ for(let i=0;i<index.length;i+=3){
+  a.fromBufferAttribute(pos,index[i])
+  b.fromBufferAttribute(pos,index[i+1])
+  c.fromBufferAttribute(pos,index[i+2])
+  T.Triangle.getNormal(a,b,c,normal)
+  assert(normal.x-sign*normal.z<0,id+' folded or degenerate triangle '+i/3)
+  const base=root(index[i])
+  parent[root(index[i+1])]=base
+  parent[root(index[i+2])]=base
+ }
+ assert.equal(new Set(parent.map((_,i)=>root(i))).size,2,id+' separate inner and outer covers')
+ const rest=groups.filter(g=>g!==lens&&g!==seat)
+ let nearest=Infinity
+ for(const g of rest)nearest=Math.min(nearest,measure(lens,g,nearest))
+ assert(nearest>.1,id+' internal component cuts into the cover')
+ const primary=groups.filter(g=>g.material.startsWith('Rear primary '))
+ const secondary=groups.filter(g=>g.material.startsWith('Rear secondary '))
+ assert(secondary.length>6,id+' missing forward reflectors')
+ if(!id.startsWith('tail')){
+  assert(primary.length>6,id+' missing recessed reflectors')
+  let separation=Infinity
+  for(const front of secondary)for(const back of primary)
+   separation=Math.min(separation,measure(front,back,separation))
+  assert(separation>.1,id+' small reflector cuts across main optic')
+  console.log(id,'minimum separation between reflector layers mm',separation.toFixed(3))
+ }else{
+  // Each independent cup should be in front of the complete fluted panel.
+  const other=rest.filter(g=>!secondary.includes(g))
+  for(const front of secondary)for(const back of other)
+   assert(measure(front,back,1)>.1,id+' BL reflector crosses its backing')
+ }
+ console.log(id,'seated edges',rim.size,'triangles',index.length/3,'minimum cover clearance mm',nearest.toFixed(3))
+}
+for(const lamp of ['tail','bk_tail','gg_tail'])for(const side of ['L','R'])checkRearLamp(lamp+side)
 
 // These are drawing row-to-group checks, independent of the dynamic row count.
 const rows={

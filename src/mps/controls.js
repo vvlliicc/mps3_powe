@@ -18,6 +18,7 @@ const views={
  front:['Front',[.001,.071,1],.63],
  side:['Side',[1,.055,.001],.843],
  rear:['Rear',[.001,.061,-1],.686],
+ lamps:['Rear lamps',[.52,.073,-1],.78],
  back:['Rear ¾',[.948,.225,-1],.769],
  under:['Underbody',[.001,-1,.016],.762],
  brakes:['Brakes'],
@@ -76,7 +77,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  }
  const jump=$('vehicleView')
  const viewGroups={
-  'Body':['overview','front','side','rear','back','under'],
+  'Body':['overview','front','side','rear','lamps','back','under'],
   'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac'],
   'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','cabin']
  }
@@ -267,7 +268,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
   syncViews()
   const hash='#'+car+(active==='overview'?'':'-'+active)
   if(location.hash!==hash)try{history.replaceState(history.state,'',hash)}catch{}
-  const focus=active==='bay'?['aprons','upperPanel','bulkhead','icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
+  const focus=active==='lamps'?['tailL']:active==='bay'?['aprons','upperPanel','bulkhead','icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
   const photo=active==='bay'
   if(active==='brakes')brakes.start(car)
   else if(routeViews.has(active))routes(ids)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedBuild": "0.3.13",
+  "reviewedBuild": "0.3.14",
   "scope": "BK and GG static group pairs in millimetres. Original contacts retain v0.3.0 status. The gen1 array records additional contacts first seen in v0.3.1. Null v0.3.0 means the pair was absent. Scene distances rounded to 0.001 mm are not service tolerances.",
   "classes": {
     "priority": "A specific geometry defect. A repeat contact fails strict checks.",
@@ -244,7 +244,7 @@
     ["gg","glassright/mirrorright","mirror-pedestal",[-807.6,902.4,-872],"open","separated",17.094],
     ["gg","glassleft/mirrorleft","mirror-pedestal",[807.6,902.4,-872],"open","separated",17.094],
     ["gg","bumperR/spoiler","spoiler-trim",[-731.4,934,-3539.2],"open","separated",8.605],
-    ["gg","spoiler/trunkTrim","spoiler-trim",[-470.8,940.7,-3645.5],"open","separated",23.255],
+    ["gg","spoiler/trunkTrim","spoiler-trim",[-470.8,940.7,-3645.5],"open","separated",24.007],
     ["gg","clutchBranch/interior","harness-seat",[184.9,470.7,-2370.1],"separated","separated",44.75],
     ["gg","interior/tempBranch","harness-seat",[188.8,556.6,-2528.8],"separated","separated",19.95],
     ["gg","floor/interior","cabin-base",[-743.4,427.3,-2207.7],"open","separated",8.142],

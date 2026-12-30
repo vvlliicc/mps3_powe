@@ -131,6 +131,7 @@ for(let n=0;n<23;n++)box(ivory,[-2.471,4.654+.076*n,-7.18],[.109,.048,1.767],.01
 // Separate workshop procedures from the numbered location index.
 // am3zzw00017068 locates the rear connector. The discharge lamp
 // breakdown is am3zzw00017071, not the adjacent halogen drawing.
+for(const id of ['tailL','tailR'])parts[id].doc=mazda+'esicont/srvc/html/id091800801000.html'
 for(const id of ['lightL','lightR'])parts[id].doc=mazda+'esicont/srvc/html/id091800800700.html'
 parts.roof.doc=mazda+'esicont/srvc/html/id098007739700.html'
 for(const page of checked){

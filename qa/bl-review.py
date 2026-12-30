@@ -145,6 +145,18 @@ for k in ("fuseCabin","wire_sysReverseBcm","wire_sysBackupSwitch","reverse","bcm
     link(k,"esicont/srvc/pdf/elwiring.pdf#page=305"," 0918-6a")
 for k in ("tailR","tailL","gndG16","wire_sysReverseR","wire_sysReverseL","wire_sysReGroundR","wire_sysReGroundL"):
     link(k,"esicont/srvc/pdf/elwiring.pdf#page=307"," 0918-6b 5HB")
+for k in ('tailL','tailR'):
+    for code,figures in [('091800801000',('am3uuw00007120','am3uuw00007121')),
+                         ('091800806100',('am3zzw00013495','am3uuw00007850'))]:
+        path=article(code)
+        body=archive.read(path).decode('utf-8','ignore')
+        for fig in figures:
+            assert fig+'.png' in body
+            link(k,path,' '+fig+' 5HB housing')
+    link(k,article('091800806000'),' inboard bulb variants')
+    for page,section in [(297,'0918-3'),(303,'0918-5b'),(309,'0918-7')]:
+        link(k,ewd+'#page='+str(page),' '+section+' system')
+    tested[k].add('5HB without rear fog. Reverse and ground paths separate. Outer loom grouped. Lamp contours and collar depths estimated.')
 # One-based PDF pages checked against 5866-1A-11H bookmarks and alphabetical
 # component index. A page anchor locates a system, not an end-to-end circuit.
 systems = [

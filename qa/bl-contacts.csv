@@ -741,9 +741,7 @@ bl78,bl82,Structure,Structure,other-contact
 bl78,fuelTank,Structure,Fuel and EVAP,other-contact
 bl78,tankStraps,Structure,Fuel and EVAP,other-contact
 bl78,wire_cv_1AS,Structure,Wiring,wiring-route
-bl78,wire_sys21,Structure,Wiring,wiring-route
 bl78,wire_sys26,Structure,Wiring,wiring-route
-bl78,wire_sys29,Structure,Wiring,wiring-route
 bl78,wire_sys34,Structure,Wiring,wiring-route
 bl78,wire_tank_1AG,Structure,Wiring,wiring-route
 bl78,wire_tank_1AR,Structure,Wiring,wiring-route
@@ -751,9 +749,7 @@ bl78,wire_tank_1N,Structure,Wiring,wiring-route
 bl79,bl82,Structure,Structure,other-contact
 bl79,fuelTank,Structure,Fuel and EVAP,other-contact
 bl79,wire_cv_1AS,Structure,Wiring,wiring-route
-bl79,wire_sys21,Structure,Wiring,wiring-route
 bl79,wire_sys26,Structure,Wiring,wiring-route
-bl79,wire_sys29,Structure,Wiring,wiring-route
 bl79,wire_sys34,Structure,Wiring,wiring-route
 bl79,wire_tank_1AG,Structure,Wiring,wiring-route
 bl79,wire_tank_1AR,Structure,Wiring,wiring-route
@@ -764,9 +760,7 @@ bl80,bl83,Structure,Structure,other-contact
 bl80,fuelTank,Structure,Fuel and EVAP,other-contact
 bl81,bl83,Structure,Structure,other-contact
 bl82,fuelTank,Structure,Fuel and EVAP,other-contact
-bl82,wire_sys21,Structure,Wiring,wiring-route
 bl82,wire_sys26,Structure,Wiring,wiring-route
-bl82,wire_sys29,Structure,Wiring,wiring-route
 bl82,wire_sys34,Structure,Wiring,wiring-route
 bl83,bl84,Structure,Structure,other-contact
 bl83,bl85,Structure,Structure,other-contact
@@ -1563,7 +1557,6 @@ fuelrail,wire_rail_2K,Fuel and EVAP,Wiring,wiring-route
 fuelrail,wire_rail_2P,Fuel and EVAP,Wiring,wiring-route
 fuelrail,wire_rail_2R,Fuel and EVAP,Wiring,wiring-route
 fuseCabin,gndG08,Electrical devices,Wiring,wiring-route
-fuseCabin,wire_sys29,Electrical devices,Wiring,wiring-route
 fuseCabin,wire_sys32,Electrical devices,Wiring,wiring-route
 fuseCabin,wire_sys34,Electrical devices,Wiring,wiring-route
 fuseCabin,wire_sysBackupSwitch,Electrical devices,Wiring,wiring-route
@@ -1682,10 +1675,7 @@ gndG14,seatL,Wiring,Cabin,wiring-route
 gndG14,wire_tank_1AG,Wiring,Wiring,loom-overlap
 gndG14,wire_tank_1AR,Wiring,Wiring,loom-overlap
 gndG14,wire_tank_1N,Wiring,Wiring,loom-overlap
-gndG15,rearBody,Wiring,Structure,wiring-route
-gndG15,rearLinerR,Wiring,Exterior,wiring-route
-gndG15,wire_sys21,Wiring,Wiring,loom-overlap
-gndG16,wire_sys29,Wiring,Wiring,loom-overlap
+gndG15,tailR,Wiring,Exterior,wiring-route
 gndG16,wire_sysReGroundL,Wiring,Wiring,loom-overlap
 gndG16,wire_sysReGroundR,Wiring,Wiring,loom-overlap
 gndG21,head,Wiring,Engine,wiring-route
@@ -1970,9 +1960,7 @@ pan,wire_cv_1AS,Structure,Wiring,wiring-route
 pan,wire_o2_2D,Structure,Wiring,wiring-route
 pan,wire_o2_2I,Structure,Wiring,wiring-route
 pan,wire_o2_2Q,Structure,Wiring,wiring-route
-pan,wire_sys21,Structure,Wiring,wiring-route
 pan,wire_sys26,Structure,Wiring,wiring-route
-pan,wire_sys29,Structure,Wiring,wiring-route
 pan,wire_sys3,Structure,Wiring,wiring-route
 pan,wire_sys34,Structure,Wiring,wiring-route
 pan,wire_tank_1AG,Structure,Wiring,wiring-route
@@ -2170,9 +2158,7 @@ rearBody,springRL,Structure,Chassis,other-contact
 rearBody,springRR,Structure,Chassis,other-contact
 rearBody,strutRL,Structure,Chassis,other-contact
 rearBody,strutRR,Structure,Chassis,other-contact
-rearBody,wire_sys21,Structure,Wiring,wiring-route
 rearBody,wire_sys26,Structure,Wiring,wiring-route
-rearBody,wire_sys29,Structure,Wiring,wiring-route
 rearBody,wire_sys34,Structure,Wiring,wiring-route
 rearCheck,rearDoorCarrier,Exterior,Exterior,other-contact
 rearCornerBracket,rearCornerClipA,Exterior,Exterior,other-contact
@@ -2190,12 +2176,10 @@ rearLevelLink,subR,Exterior,Chassis,other-contact
 rearLinerL,rearSeats,Exterior,Cabin,other-contact
 rearLinerL,strutRL,Exterior,Chassis,other-contact
 rearLinerL,swayR,Exterior,Chassis,other-contact
-rearLinerL,wire_sys29,Exterior,Wiring,wiring-route
 rearLinerL,wire_sys34,Exterior,Wiring,wiring-route
 rearLinerR,rearSeats,Exterior,Cabin,other-contact
 rearLinerR,strutRR,Exterior,Chassis,other-contact
 rearLinerR,swayR,Exterior,Chassis,other-contact
-rearLinerR,wire_sys21,Exterior,Wiring,wiring-route
 rearLinerR,wire_sys26,Exterior,Wiring,wiring-route
 rearMeshScrewE,smile,Exterior,Exterior,other-contact
 rearSeal,sealBolts,Engine,Oil and cooling,listed-interface
@@ -2284,7 +2268,6 @@ strutFR,strutTower,Chassis,Structure,other-contact
 strutRL,swayR,Chassis,Chassis,other-contact
 strutRL,wire_sys34,Chassis,Wiring,wiring-route
 strutRR,swayR,Chassis,Chassis,other-contact
-strutRR,wire_sys21,Chassis,Wiring,wiring-route
 strutRR,wire_sys26,Chassis,Wiring,wiring-route
 strutTower,tyreFL,Structure,Chassis,other-contact
 strutTower,tyreFR,Structure,Chassis,other-contact
