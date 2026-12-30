@@ -4,7 +4,7 @@
 
 [![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
 
-**Preview v0.3.3** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+**Preview v0.3.4** · Technical review is open for all three cars. These are interactive reconstructions. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
 
 ## Pick a chassis
 
@@ -36,7 +36,7 @@ In the [GG engine bay](https://api.mps.powe.pro/garage/#gg-bay), look for the pr
 - [Bay wiring](https://api.mps.powe.pro/garage/#gg-wiring) highlights the modeled branches. Choose one to see both endpoints. The colours are a visual guide. Connector pins remain unconfirmed.
 - [A/C & heater](https://api.mps.powe.pro/garage/#gg-hvac) shows the compressor, condenser, refrigerant lines and heater hoses up to the bulkhead. The cabin unit is represented by its connections only.
 
-The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. **Hydraulics** follows both master cylinder feeds to the DSC unit. The remaining wheel circuits and routing details are under review.
+The steering pump has a separate feed hose on the BK. The GG reservoir fits against the pump. In **Hydraulics**, choose a line from the menu to highlight its two connections. Compare the inlet layout on the BK and GG at the DSC block. The four wheel lines are missing on both models. The [GG wiring view](https://api.mps.powe.pro/garage/#gg-wiring) includes six EGR connector contacts. Select the branch and open **Inspect** for the US connector face.
 
 Compare Mazda’s press photography of the [BK Mazdaspeed Axela](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 BL](https://news.mazdausa.com/vehicles-2013-mazdapeed3), [GG Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html) and [GG engine bay](https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg). The photos guide styling and equipment placement. Market trim varies.
 
@@ -77,7 +77,7 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 | Scope | Evidence for this preview |
 | --- | --- |
 | BK and GG | [Static fit](qa/FIT.md) covers 202 modeled route ends and 452 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 193 are separated and 141 remain open. |
-| BK and GG geometry | [228 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
+| BK and GG geometry | [260 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
 | BL drawings | [Workshop coverage](qa/esi.md) includes 245 numbered positions across 29 drawings. The [wider review](qa/esi-review.md) lists 141 open positions in a separate 450-row sample. Ten US catalog numbers link to 16 groups. |
 | BL installation | [Static fit](qa/BL.md) covers 116 ends of 58 routes. The [body review](qa/esi-review.md) includes 188 samples across 18 ranges for panel gaps and offsets. |
@@ -118,9 +118,9 @@ python3 verify-esi.py /path/to/mazdabl-esi.zip --check
 
 Use one semantic version for the package, in-app history, Git tag and website. Each tagged build has a matching [version.json](version.json) containing the version, release date, tag and SHA-256 of index.html. The live page checks this small file every three minutes while visible and on returning to the tab. Users decide when to reload. The **Check for updates** button checks immediately.
 
-1. Run `npm run release:prepare -- 0.3.3 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
+1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.3 -m "Garage v0.3.3"`. Push the branch and that tag together with `git push --atomic origin main v0.3.3`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.4 -m "Garage v0.3.4"`. Push the branch and that tag together with `git push --atomic origin main v0.3.4`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

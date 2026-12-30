@@ -72,25 +72,26 @@ export function ggDSC({piece}){
   pin(-6.243,6.12,dz+s*.33,.073)
  }
  piece('dsc','DSC hydraulic unit and control module','hydraulics','absHydraulic')
- // DSC HU/CM replacement drawing 189586970. Four pipe unions on
- // the upper face, two on the inboard face. The drawing does not label
- // individual wheel circuits or distinguish primary from secondary feed.
+ // Port key 189602507 is a plan with the pump to the right. Rotate
+ // the illustrated unit so its pump faces -Z in this installation.
+ // The four outlets are on top. Both master unions flank the motor.
  for(let i=0;i<4;i++){
-  const a=dx+.375-i*.25,d=dz+.213
+  const a=dx+[-.425,-.177,.177,.425][i],d=dz+.213
   cyl(oxide,[a,6.667,d],.074,.109,'y',6)
   cyl(black,[a,6.725,d],.038,.014)
+  tor(zinc,[a,6.724,d],.05,.008,'y',16)
  }
  for(const j of [0,1]){
-  const a=dx+.607,d=dz-.161+j*.302,h=6.779+j*.127,t=-3.401+j*.112
+  const a=dx+(j?.434:-.434),d=dz-.454,h=6.779+j*.127,t=-3.401+j*.112
   const X=-4.34-j*.084,Y=7.391+j*.103
-  const inlet=dy+.124
+  const inlet=dy+.278
   piece('dsc','DSC hydraulic unit and control module','hydraulics','absHydraulic')
-  cyl(oxide,[a,inlet,d],.084,.138,'x',6)
-  const path=[[1.93,6.626,-2.805+j*.28],[1.719,6.626,-2.805+j*.28],[1.188,6.553,-2.805+j*.28],[.835,h,t],[.188,h,t],[-2.845,h,t],[X+.244,h,t],[X,h+.111,-2.825],[X,Y,-1.66],[X,Y,.46],[X-.017,7.554+j*.08,1.651],[X-.11,7.522+j*.1,2.506],[-4.63-j*.093,7.061+j*.07,d-.505],[-4.646-j*.039,6.581,d-.058],[-4.681,inlet,d],[a,inlet,d]]
+  cyl(oxide,[a,inlet,d],.084,.138,'z',6)
+  const path=[[1.93,6.626,-2.805+j*.28],[1.719,6.626,-2.805+j*.28],[1.188,6.553,-2.805+j*.28],[.835,h,t],[.188,h,t],[-2.845,h,t],[X+.244,h,t],[X,h+.111,-2.825],[X,Y,-1.66],[X,Y,.46],[X-.017,7.554+j*.08,1.651],[X-.11,7.522+j*.1,2.506],[-4.668-j*.047,7.139+j*.151,2.643+j*.199],[a+.143,6.965+j*.147,2.651+j*.303],[a,6.769,2.802+j*.205],[a,inlet,3.106+j*.097],[a,inlet,d]]
   piece('brakePipe'+(j+1),'Master cylinder to DSC · '+(j+1),'hydraulics','absHydraulic',
-   'Modeled feed to the hydraulic unit. Pipe bends and individual port assignments require confirmation.',{drawingRows:[2],connects:['master','dsc'],ends:[path[0],path.at(-1)]})
+   'DSC end at the '+(j?'secondary':'primary')+' inlet in 189602507. Master-end port identity and bends are illustrative.',{drawingRows:[2],connects:['master','dsc'],ends:[path[0],path.at(-1)]})
   line(oxide,path,.024,148,false,12)
-  cyl(zinc,[a+.08,inlet,d],.054,.075,'x',6)
+  cyl(zinc,[a,inlet,d-.083],.1/Math.sqrt(3),.075,'z',6)
  }
 }
 export function ggBottle({piece}){

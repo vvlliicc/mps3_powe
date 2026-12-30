@@ -1,4 +1,4 @@
-import {T,put,grid,clamp,mix,pi,sin,seam} from '../bl/kit.js'
+import {T,put,grid,clamp,curve,mix,pi,sin,seam} from '../bl/kit.js'
 
 // Cut the continuous flank at each shut line. Interpolate the existing vertex
 // normals at cut points so the highlights still flow across adjacent panels.
@@ -8,11 +8,20 @@ export function doorSkins(g,s){
  const half=bk?.0185:.0175
  const edges=g.door.map((z,i)=>{
   const start=belt(z)
-  const bottom=i<2?sill+.48:3.28+Math.sqrt(arch**2-(arch-.48)**2)
-  const end=[z+.471,z+.099,-A+arch-.48][i]
+  const bottom=sill+.48
+  // Leave the wheel opening and stamped return in the quarter. The
+  // trailing cut follows the reference silhouette down to the rocker.
+  // Only the panel gap and flushness bands are from Door Adjustment.
+  const foot=-A+arch+(bk?.846:.741)
+  const rear=bk?
+   curve([bottom,foot+.29],[bottom+.27,foot+.072],[3.28,foot],[4.67,foot-.324],
+    [6.25,-23.36],[7.53,-24.39],[8.96,z+.046],[start-.36,z-.041],[start,z]):
+   curve([bottom,foot+.275],[bottom+.25,foot+.091],[3.28,foot],[4.58,foot-.226],
+    [5.76,-23.19],[6.80,-24.013],[7.993,-25.341],[start-.59,z-.158],[start,z])
   function at(y){
+   if(i===2)return rear(y)
    const t=clamp((start-y)/(start-bottom))
-   return mix(z,end,i===2?t**1.46:t)+(.198-i*.17)*sin(pi*t)
+   return z+(i?.099:.471)*t+(.198-i*.17)*sin(pi*t)
   }
   // Pale highlights on the returned lip stop above the recessed channel.
   grid(seam,96,4,(u,v)=>{

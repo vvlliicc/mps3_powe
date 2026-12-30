@@ -11,10 +11,10 @@ export function bodywork(g){
  const at=(s,z,v,d)=>greenhouse(s,z,v,d)
  const topGlass=bk?
   curve([w.far,.557],[-28.55,.784],[-25.16,.918],[w.b,.955],[header,.925],[header+2.6,.881],[w.front-1.31,.595],[w.front,0]):
-  curve([w.far,.055],[-27.83,.415],[-26.48,.717],[-24.26,.882],[w.apex,.92],[w.b,.957],[header,.93],[header+2.6,.87],[w.front-1.31,.575],[w.front,0])
+  curve([w.far,.005],[-25.908,.407],[-25.367,.704],[-24.26,.882],[w.apex,.92],[w.b,.957],[header,.93],[header+2.6,.87],[w.front-1.31,.575],[w.front,0])
  const lowGlass=z=>.037+(bk?.496*smooth((w.split-.456-z)/5.7):.102*smooth((w.split-z)/4.2))
- const endWindow=bk?w.far+.139:w.far+.24
- const split=bk?w.split:w.split+.67
+ const endWindow=bk?w.far+.139:w.far+.119
+ const split=w.split
  piece('MPS',spec.title+' · Body','skin','spec',spec.type+' · '+spec.drive+' · '+spec.dimensions.slice(0,3).join(' × ')+' mm. Wheelbase '+spec.dimensions[3]+' mm.',{dimensions:spec.dimensions})
  for(const s of S){
   const outer=(z,y,d)=>side(s,z,y,d)
@@ -23,8 +23,12 @@ export function bodywork(g){
   for(let i=0;i<5;i++){
    const a=stations[i],b=stations[i+1],arc=i%2
    const zAt=t=>mix(a,b,arc?.5-.5*cos(pi*t):t)
-   const edge=t=>arc?3.28+arch*sin(t*pi):sill
-   panels.patch(arc?84:Math.ceil((b-a)*7),48,(u,v)=>{
+   const edge=t=>arc?3.28+arch*sin(t*pi):3.28
+   // Share all 49 height stations across each wheel-arch tangent.
+   // The straight skirt continues below the spring line on its own grid.
+   const steps=arc?84:Math.ceil((b-a)*7)
+   if(!arc)panels.patch(steps,14,(u,v)=>outer(zAt(u),mix(sill,3.28,v)))
+   panels.patch(steps,48,(u,v)=>{
     const z=zAt(u)
     return outer(z,mix(edge(u),belt(z),1-(1-v)**1.47))
    })
@@ -72,14 +76,14 @@ export function bodywork(g){
   }
   // End the two rub strips at the door cuts.
   const railY=z=>(bk?4.64:3.05)-z*.018
-  const cuts=panels.edges.slice(0,2).map(zAt=>{
+  const cuts=panels.edges.map(zAt=>{
    let z=zAt(4)
    for(let k=0;k<4;k++)z=zAt(railY(z))
    return z
   })
   for(const n of [1,2]){
    panels.choose(n)
-   const z0=n===1?cuts[1]+.048:-A+arch+.22,z1=cuts[n-1]-.048
+   const z0=n===1?cuts[1]+.048:cuts[2]+(bk?.245:.062),z1=cuts[n-1]-.048
    seamPath(t=>{const z=mix(z0,z1,t);return outer(z,railY(z),.014)},bk?.047:.026,color)
   }
   panels.choose(0)
@@ -157,7 +161,7 @@ export function bodywork(g){
   for(const [j,z0] of [w.b,split,w.front-1.008].entries()){
    const width=[.357,bk?.226:.109,1.012][j]
    const bar=(u,v,d=0)=>{
-    const z=Math.min(w.front,z0+(u*2-1)*width+(j===1?(bk?-.437:.04):j===2?-.216:-.193)*v)
+    const z=Math.min(w.front,z0+(u*2-1)*width+(j===1?(bk?.42:-.063):j===2?-.216:-.193)*v)
     return at(s,z,mix(edge(z),topGlass(z),v),d)
    }
    grid(piano,9,18,(u,v)=>bar(u,v,.043))

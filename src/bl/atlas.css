@@ -266,6 +266,15 @@ body[data-part] #familyName{display:none!important}
  body:has(#bayRoutes:not([hidden])) #familyName{display:none!important}
 }
 
+#detail .portMap{padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#detail .portMap strong{display:block;margin-bottom:3px}
+#detail .portPair{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.2;padding:6px 0}
+#detail .portPair b{text-align:right;color:#abdacc}
+#detail .portMap small{font-size:13px;line-height:1.4}
+#detail .pinFace{position:relative;margin:19px auto 10px;padding:6px;border:2px solid #9da8ae;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:284px}
+#detail .pinFace:before{content:"";position:absolute;top:-10px;left:38%;width:24%;height:8px;border:2px solid #9da8ae;border-bottom:0;border-radius:5px 5px 0 0}
+#detail .pinFace span{background:#141c20;padding:6px 2px;border-radius:4px;text-align:center}
+#detail .pinFace b{color:#ffcf39;display:block}
 #detail .reviewCard{font-size:15px;line-height:1.38;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #detail .reviewCard summary{display:flex;align-items:center;gap:9px;justify-content:space-between;cursor:pointer;padding:12px 0;list-style:none}
 #detail .reviewCard summary::-webkit-details-marker{display:none}

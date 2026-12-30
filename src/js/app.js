@@ -779,10 +779,34 @@ function reviewCard(id,p){
  ]
  return el('details',{className:'reviewCard'},...content.filter(Boolean))
 }
+function portReference(id,p){
+ const small=textContent=>el('small',{textContent})
+ if(p.connector==='0140-316'&&p.cavityRows&&p.controlRows){
+  const rows=p.cavityRows.flatMap((r,j)=>r.map((wire,i)=>{
+   const end=p.controlRows[j][i]
+   return el('span',{},el('b',{textContent:wire}),small(end==='supply'?'Supply':'PCM '+end))
+  }))
+  return el('div',{className:'portMap'},
+   el('strong',{textContent:'EGR · '+p.connector}),small('US control diagram 0140-3g · clip above'),
+   el('div',{className:'pinFace'},...rows),
+   small('Drawing view. Check connector orientation and vehicle wiring before tracing a circuit.'))
+ }
+ if(p.key==='dsc'||/^brakePipe[12]$/.test(p.key)){
+  const bk=p.vehicle==='bk'
+  const rows=bk?[['Upper pair by controller','Front wheels'],['Upper pair by motor','Master cylinder'],['Motor face','Rear wheels']]:
+   [['Top row of four','Wheel circuits'],['Both sides of motor','Master cylinder']]
+  return el('div',{className:'portMap'},
+   el('strong',{textContent:'DSC · '+p.vehicle.toUpperCase()+' port layout'}),
+   small('HU/CM · '+(bk?'629776309':'189602507')),
+   ...rows.map(([a,b])=>el('div',{className:'portPair'},el('span',{textContent:a}),el('b',{textContent:b}))),
+   small('The four wheel lines are missing. Verify the master-cylinder ends against the vehicle.'))
+ }
+ return null
+}
 function partRecord(id,p){
  if(p.vehicle){
   const basis=p.drawingRows?.length?'Drawing position '+p.drawingRows.join(' / '):p.section==='spec'?'Specification and form study':'Workshop section'
-  return el('div',{className:'partRef'},el('strong',{textContent:basis}),
+  return el('div',{className:'partRef'},portReference(id,p),el('strong',{textContent:basis}),
    el('small',{textContent:'Technical review open. Exact geometry, routing and OEM fitment are unconfirmed.'}))
  }
  if(p.study||id==='ref2010')return null

@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.4",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Rear door fit and brake lines",
+    "changes": [
+      "On the BK and GG, follow the rear door seam to the sill. The wheel arch now stays with the quarter panel. Both cars have revised quarter windows and trim.",
+      "Choose Hydraulics to trace each master-cylinder pipe to the correct face of its DSC block. Wheel circuits are still missing.",
+      "Inspect the GG EGR connector in Bay wiring. Compare six modelled contacts with the two rows on the US wiring sheet. Terminal dimensions and continuity remain unverified."
+    ]
+  },
+  {
     "version": "0.3.3",
     "date": "2026-12-30",
     "title": "Bodywork, cooling and Gen 1 engines",

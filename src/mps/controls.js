@@ -20,9 +20,15 @@ const views={
  hydraulics:['Hydraulics',[.344,1,.956],.739],
  suspension:['Suspension',[.673,.439,1],.737]
 }
-const routeViews=new Set(['wiring','hvac'])
+const routeViews=new Set(['wiring','hvac','hydraulics'])
+const routeHeadings={wiring:'All bay branches',hvac:'All A/C and heater lines',hydraulics:'All hydraulic lines'}
+const routeNotes={
+ wiring:'Display colours only · Pin assignments unverified',
+ hvac:'Estimated line paths · Cabin internals omitted',
+ hydraulics:'Illustrative routes · Wheel circuits omitted'
+}
 export const validFamilyView=(key,car)=>Object.hasOwn(views,key)&&(key!=='wiring'||car==='gg')
-const routeView=(key,p)=>key==='wiring'?p.bayBranch||p.key==='coilLoom':p.system==='hvac'
+const routeView=(key,p)=>key==='wiring'?p.bayBranch||p.key==='coilLoom':p.system===key
 const bayAngle=[.001,1,.556]
 
 export function familyControls({parts,set,get,openPart}){
@@ -40,8 +46,11 @@ export function familyControls({parts,set,get,openPart}){
   const id=choice.value,p=parts[id],selected=id?[id,...(p.connects||[]).map(k=>car+'_'+k)]:ids.filter(k=>routeView(active,parts[k]))
   const [,angle,zoom]=views[active]
   inspect.hidden=!id
-  $('routeNote').textContent=id?p.connects.map(k=>parts[car+'_'+k].name.replace(' · '+car.toUpperCase(),'')).join(' ↔ ')+' · Illustrative':
-   active==='wiring'?'Display colours only · Pin assignments unverified':'Estimated line paths · Cabin internals omitted'
+  $('routeNote').textContent=id?p.connects.map(k=>parts[car+'_'+k].name.replace(' · '+car.toUpperCase(),'')).join(' ↔ ')+' · Illustrative':routeNotes[active]
+  if(active==='hydraulics'&&!id){
+   get().modeBL(ids,ids,angle,zoom,null,true)
+   return
+  }
   const focus=id?[id]:selected
   get().modeBL(ids,focus,angle,id ? .665 : zoom,selected,true)
  }
@@ -49,7 +58,7 @@ export function familyControls({parts,set,get,openPart}){
  inspect.onclick=()=>{if(choice.value)openPart(choice.value)}
  function routes(ids){
   const keys=ids.filter(k=>routeView(active,parts[k])&&parts[k].connects)
-  choice.replaceChildren(new Option(active==='wiring'?'All bay branches':'All A/C and heater lines',''))
+  choice.replaceChildren(new Option(routeHeadings[active],''))
   for(const k of keys)choice.add(new Option(parts[k].name.replace(' · '+car.toUpperCase(),''),k))
   routeBox.hidden=false
   traceRoute()
@@ -150,7 +159,7 @@ export function familyControls({parts,set,get,openPart}){
  function visible(code,view){
   return familyIds(parts,code,p=>view==='internals'?p.sectionOnly:
    p.sectionOnly?false:
-   (view==='bay'||routeViews.has(view))?p.key!=='hood':
+   (view==='bay'||view==='wiring'||view==='hvac')?p.key!=='hood':
    view==='engine'?powerUnit(p)||['acCompressor'].includes(p.key)||['psPump','psBottle','psFeed'].includes(p.key):
    view==='core'?powerUnit(p)&&!removed.has(p.key):
    view==='cooling'?p.system==='cooling'||['head','tb','block','transferCooler','snail','oilAdapter','oilFilter','egr'].includes(p.key):

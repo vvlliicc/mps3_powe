@@ -1,6 +1,6 @@
 import {bkSteeringReturn} from './bk-cooling.js'
 import {ggDSC} from './gg-bay.js'
-import {parts,S,tau,sin,cos,box,cyl,rod,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
+import {parts,S,tau,sin,cos,box,cyl,line,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
 const zinc=mat(0x8d9293,.65,.327),lineMetal=mat(0x686963,.624,.344),poly=mat(0xddd8b1,.01,.398)
 function lid(x,y,z,r,oil=false){
  cyl(black,[x,y,z],r,.122,'y',34)
@@ -40,7 +40,7 @@ export function hydraulics({piece,bk,code},duct){
  box(black,[sx+.427,sy+.561,sz+.897],[.141,.211,.295],.027)
  if(!bk)ggDSC({piece})
  else{
-  part('dsc','DSC hydraulic unit and control module','absHydraulic',[3],'Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete.')
+  part('dsc','DSC hydraulic unit and control module','absHydraulic',[1,3,4,5,6],'BK drawing 629776309. Both master feeds and the two front outlets face up. The rear outlets face the pump end. Wheel lines and electrical terminals remain open.')
   const dx=-4.576,dz=-2.574,dy=6.445
   box(zinc,[dx,dy,dz],[1.144,.806,.74],.069)
   box(black,[dx,dy,dz-.464],[1.243,.976,.305],.069)
@@ -57,15 +57,40 @@ export function hydraulics({piece,bk,code},duct){
    box(steel,[x,h+.071,rear+.145],[.266,.373,.131],.046)
    cyl(alloy,[x,h+.14,rear+.207],.083,.089,'z',6)
   }
-  for(let n=0;n<6;n++){
-   const x=dx+.438-n*.175
-   cyl(steel,[x,dy+.442,dz],.071,.128,'y',6)
-   cyl(black,[x,dy+.506,dz],.031,.006)
+  // HU/CM 629769873 and 629776309, viewed with the pump towards +Z.
+  // The connector shell and lock are included. No inferred wire colours.
+  const cx=dx-.749
+  box(black,[cx,dy,dz-.417],[.36,.954,.397],.055)
+  box(seal,[cx,dy,dz-.157],[.321,.842,.196],.047)
+  box(plastic,[cx,dy,dz-.051],[.257,.745,.047],.022)
+  for(const s of S){
+   box(steel,[cx+s*.162,dy+.047,dz-.128],[.038,.737,.205],.017)
+   cyl(zinc,[cx+s*.174,dy-.234,dz-.129],.055,.055,'x')
+   cyl(steel,[dx+s*.384,dy+.27,dz+.421],.067,.118,'z',6)
+   cyl(black,[dx+s*.384,dy+.27,dz+.485],.033,.014,'z')
   }
+  box(steel,[cx,dy+.407,dz-.153],[.356,.062,.222],.019)
+  for(let i=0;i<4;i++)box(seal,[cx,dy+.016+.074*i,dz-.021],[.177,.027,.016],.007)
+  // Two front-wheel ports on the controller side of the top face.
+  for(const s of S){
+   const x=dx+s*.163
+   cyl(steel,[x,dy+.433,dz-.182],.072,.092,'y',6)
+   cyl(black,[x,dy+.481,dz-.182],.036,.01)
+   tor(zinc,[x,dy+.479,dz-.182],.046,.009,'y',18)
+   cyl(zinc,[dx+s*.409,dy+.448,dz+.185],.083,.127,'y',6)
+  }
+  const flare=.1/Math.sqrt(3) // 10 mm across flats in 629757814
   for(let j=0;j<2;j++){
-   const x=dx+.438-j*.175,y=6.779+j*.127,z=sz+.719+j*.28,d=rear+.429+j*.112
-   hose('brakePipe'+(j+1),'Master cylinder to DSC · '+(j+1),'absHydraulic',
-     [[sx-.143,sy,z],[sx-.354,sy,z],[1.188,sy-.073,z],[.835,y,d],[.188,y,d],[-2.845,y,d],[x,y+.274,d],[x,y+.279,dz],[x,dy+.451,dz]],.021,'master','dsc',[2],lineMetal)
+   const x=dx+(j?-.409:.409),y=6.779+j*.127,z=sz+.719+j*.28,d=rear+.429+j*.112
+   const h=7.211+j*.142
+   const path=[[sx-.143,sy,z],[sx-.354,sy,z],[1.188,sy-.073,z],[.835,y,d],[.188,y,d],[-2.845,y,d],[-3.332,h,d],
+     [x+.484,h,d],[x+.091,h,d+.092],[x,h,d+.305],[x,h,dz+.033],[x,h-.072,dz+.185],[x,dy+.471,dz+.185]]
+   piece('brakePipe'+(j+1),'Master cylinder to DSC · '+(j+1),'hydraulics','absHydraulic',
+    'DSC end at the '+(j?'secondary':'primary')+' inlet on drawing 629776309. Master-end port identity and pipe bends are illustrative.',
+    {drawingRows:[2],connects:['master','dsc'],ends:[path[0],path.at(-1)]})
+   line(lineMetal,path,.024,152,false,12)
+   cyl(zinc,[path[0][0]-.051,sy,z],flare,.112,'x',6)
+   cyl(steel,[x,dy+.524,dz+.185],flare,.082,'y',6)
   }
  }
  const mz=(bk?1.238:1.061)+2.52

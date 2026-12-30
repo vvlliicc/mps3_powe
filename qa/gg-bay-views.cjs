@@ -23,13 +23,16 @@ global.history={replaceState(a,b,url){location.hash=url}}
 let call,opened
 const viewer={modeBL(...args){call=args},moveCrank(){}}
 const app=library.exports.familyControls({parts,get:()=>viewer,set:(...a)=>app.show(...a),openPart:id=>opened=id})
-for(const [car,k,count] of [['gg','wiring',14],['gg','hvac',5],['bk','hvac',5]]){
+for(const [car,k,count] of [['gg','wiring',14],['gg','hvac',5],['bk','hvac',5],['bk','hydraulics',6],['gg','hydraulics',5]]){
  app.show(car,k)
  assert.equal(location.hash,'#'+car+'-'+k)
  const {routeChoice,routeInspect,bayRoutes}=nodes
  assert(!bayRoutes.hidden&&routeInspect.hidden)
  assert(!call[0].includes(car+'_hood')&&call[0].every(id=>parts[id].vehicle===car&&!parts[id].sectionOnly))
- assert(call[4].length>=count)
+ if(k==='hydraulics'){
+  assert.equal(call[4],null)
+  for(const id of ['brakePipe1','brakePipe2','psReturn','servoLine'])assert(routeChoice.children.some(o=>o.value===car+'_'+id))
+ }else assert(call[4].length>=count)
  assert.equal(routeChoice.children.length,count+1)
  for(const {value} of routeChoice.children.slice(1)){
   assert(parts[value].connects.length===2)
@@ -60,4 +63,4 @@ assert.equal(call[6],'gg')
 for(const id of ['dsc','washer','expansion','fillerNeck','rhMount','batteryBar','maf','acLow','injectorSpine','throttleLead'])assert(call[0].includes('gg_'+id))
 app.show('gg','core')
 assert(!call[0].includes('gg_maf')&&!call[0].includes('gg_icCover'))
-console.log('Gen 1 controls · GG bay wiring, 5 HVAC lines per model, cooling circuits and vehicle isolation')
+console.log('Gen 1 controls · GG bay wiring, 5 HVAC lines per model, hydraulics, cooling circuits and vehicle isolation')

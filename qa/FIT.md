@@ -20,7 +20,7 @@ The reviewed scene had no separated expected pairs or open route ends in the sta
 
 ## Exterior measurements
 
-The [side skin test](gen1-gaps.cjs) cuts the mesh after merging. Each door has its own outer panel, handle and rub strip. Both cars have seven paired sections at the front and centre and three at the upper rear edge. Total door measurements are 68 widths and 68 offsets. Another 56 widths sample both bonnets. The GG boot adds 18 widths and 18 offsets. See [BK](bk-review.md) and [GG](gg-review.md) for drawing links, measured ranges and missing sections.
+The [side skin test](gen1-gaps.cjs) cuts the mesh after merging. Each door has its own outer panel, handle and rub strip. Both cars have seven paired sections at the front and centre and three at the upper rear edge. Another four cuts per side on each chassis sample the fixed strip between the rear door and the arch. That brings the door total to 84 widths and 84 offsets. A separate regression samples both ends of every wheel arch at six heights, 96 positions in all. The two grids must agree within 0.001 mm at each join. This is a mesh continuity test. Another 56 widths sample both bonnets. The GG boot adds 18 widths and 18 offsets. See [BK](bk-review.md) and [GG](gg-review.md) for drawing links, measured ranges and missing sections.
 
 ## Fender crowns and scuttle
 
@@ -32,7 +32,7 @@ The [Mazda US overview, page 8-11](https://www.mazdausa.com/siteassets/pdf/owner
 
 [HVAC drawing 593118482](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Locations/) identifies the unit, compressor, condenser, heater hoses and refrigerant lines at positions 3, 5, 6, 7 and 8. The two bulkhead connections represent the cabin side. Bends and engine-side junctions are estimates. The route tests cover five HVAC runs and thirteen additional wiring runs, with four separate injector legs. The loom is an installation study. Display colours distinguish branches only. They cannot establish a wire colour, pin or electrical continuity.
 
-## Follow-up measurements · v0.3.3
+## Follow-up measurements · v0.3.4
 
 The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. The 97 priority crossings and 96 other pairs now have a positive static distance. The 141 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
 
@@ -47,7 +47,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.3 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.4 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -66,7 +66,7 @@ The ledger retains the 0.3.0 observation and records the 0.3.3 status and minimu
 | Front apron to front tyre, each side | 46.791 | 48.898 |
 | Relay enclosure to apron | 14.456 | 22.074 |
 | Battery group to bulkhead | 1.300 | 12.400 |
-| Brake pipe 1 to brake pipe 2 | 4.003 | 6.707 |
+| Brake pipe 1 to brake pipe 2 | 9.420 | 6.700 |
 | Steering pressure line to return | 2.036 | 2.045 |
 | Steering pressure line to accessory drive | 19.782 | 18.814 |
 | Steering return to accessory drive | 50.731 | 36.065 |
@@ -81,6 +81,7 @@ The brake booster, master cylinder, DSC bracket and steering pulley must contact
 
 - BK figures 650940073, 650366650 and 629757814 with table 629768277 identify the booster at row 5, master and tank at 7–8, DSC assembly at 3 and its pipes at 2. Figure 651053310 associates the vacuum connection with the intake manifold. The L3 turbo procedure calls for a hose clip at the booster. The master cylinder reserve connection is separate.
 - GG figures 558478826, 557614319 and 189586970 locate the booster at row 6, vacuum hose at 1, master at 5 and DSC at 4. The alternative non-DSC pipe in the master cylinder table is excluded. The manual-transmission reserve hose remains unmodeled.
+- Drawings 629776309 and 189602507 show different port layouts. The mesh test reads both metal feed ends, checks two hexes per car at 10 mm across flats and probes all four wheel outlets at the DSC. Only the inlets have pipes. Exact pipe bends, production mounting positions and master-cylinder port identities remain open.
 - BK figure 681712452 distinguishes a belt-driven pump at 5, separate tank at 6 and suction hose and bands at 4 and 3. The tank bracket must meet the inner panel. GG 573170842 shows the reservoir at 8 clipped to the pump with a seal. The test checks tank-to-pump contact on GG and rejects an extra BK-style suction hose.
 - Wheel-end brake plumbing, steering cooler or intermediate pipe detail, check valves, sensor wiring and pressure-switch continuity remain open. The pressure and return paths to the rack are schematic. Check the narrow 1.300 mm BK battery gap and approximately 2 mm steering-line spacing against physical brackets, movement and thermal expansion. Hose seating does not certify hydraulic function.
 

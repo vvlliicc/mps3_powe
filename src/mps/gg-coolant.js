@@ -100,7 +100,12 @@ function egr(piece){
  cyl(black,[x,6.554,z],.187,.211,'y',32)
  cyl(plastic,[x,6.669,z],.167,.031,'y',32)
  for(const s of S)cyl(alloy,[x+s*.139,6.482,z-.129],.034,.071,'y',6)
- box(black,[2.142,6.562,z],[.271,.142,.212],.028)
+ // Valve-side terminal carrier mates with the six crimp sockets.
+ box(black,[2.093,6.562,z],[.197,.142,.212],.028)
+ box(black,[2.158,6.569,-.354],[.078,.141,.154],.022)
+ box(plastic,[2.292,6.578,-.301],[.197,.168,.06],.013)
+ for(const dx of [-.049,0,.049])for(const s of S)
+  box(alloy,[2.292+dx,6.578+s*.026,-.383],[.013,.011,.135],.002)
  branch(piece,'egrWater','Turbocharger to EGR coolant hose','egr','snail','egr',[
   [-.364,5.014,-1.291],[-.364,4.954,-1.038],[-.259,4.812,-.746],[.107,4.832,-.542],[.739,4.881,-.543],[1.147,5.047,-.77],[1.326,5.581,-.966],[1.409,5.909,-.944],[1.625,6.124,-.855],[1.862,6.202,-.832],[1.931,6.228,-.609]
  ],'Coolant hose 1 in the valve removal figure. The turbocharger end follows the parts catalogue. Confirm heat shielding and clip positions.')

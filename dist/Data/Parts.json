@@ -1,5 +1,5 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -10565,12 +10565,16 @@
     {
       "id": "bk_dsc",
       "name": "DSC hydraulic unit and control module · BK",
-      "description": "Hydraulic block with the two master-cylinder feeds. Downstream wheel circuits are incomplete. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "BK drawing 629776309. Both master feeds and the two front outlets face up. The rear outlets face the pump end. Wheel lines and electrical terminals remain open. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "absHydraulic",
       "system": "hydraulics",
       "drawingRows": [
-        3
+        1,
+        3,
+        4,
+        5,
+        6
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Hydraulic%20Control%20Assembly%20-%20Antilock%20Brakes/Service%20and%20Repair/DSC%20HU%2FCM%20Removal%2FInstallation/",
@@ -10579,7 +10583,7 @@
     {
       "id": "bk_brakePipe1",
       "name": "Master cylinder to DSC · 1 · BK",
-      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "DSC end at the primary inlet on drawing 629776309. Master-end port identity and pipe bends are illustrative. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -10597,9 +10601,9 @@
           -2.599
         ],
         [
-          -4.138,
-          6.896,
-          -2.574
+          -4.167,
+          6.916,
+          -2.389
         ]
       ],
       "group": "body",
@@ -10609,7 +10613,7 @@
     {
       "id": "bk_brakePipe2",
       "name": "Master cylinder to DSC · 2 · BK",
-      "description": "Approximate path between the two assemblies. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "DSC end at the secondary inlet on drawing 629776309. Master-end port identity and pipe bends are illustrative. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -10627,9 +10631,9 @@
           -2.319
         ],
         [
-          -4.313,
-          6.896,
-          -2.574
+          -4.984999999999999,
+          6.916,
+          -2.389
         ]
       ],
       "group": "body",
@@ -15070,7 +15074,7 @@
     {
       "id": "gg_brakePipe1",
       "name": "Master cylinder to DSC · 1 · GG",
-      "description": "Modeled feed to the hydraulic unit. Pipe bends and individual port assignments require confirmation. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "DSC end at the primary inlet in 189602507. Master-end port identity and bends are illustrative. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -15088,9 +15092,9 @@
           -2.805
         ],
         [
-          -4.8839999999999995,
-          6.316999999999999,
-          3.7359999999999998
+          -5.925,
+          6.471,
+          3.4429999999999996
         ]
       ],
       "group": "body",
@@ -15100,7 +15104,7 @@
     {
       "id": "gg_brakePipe2",
       "name": "Master cylinder to DSC · 2 · GG",
-      "description": "Modeled feed to the hydraulic unit. Pipe bends and individual port assignments require confirmation. DSC hydraulic unit. Shape and location are estimates.",
+      "description": "DSC end at the secondary inlet in 189602507. Master-end port identity and bends are illustrative. DSC hydraulic unit. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "absHydraulic",
       "system": "hydraulics",
@@ -15118,9 +15122,9 @@
           -2.5250000000000004
         ],
         [
-          -4.8839999999999995,
-          6.316999999999999,
-          4.037999999999999
+          -5.0569999999999995,
+          6.471,
+          3.4429999999999996
         ]
       ],
       "group": "body",

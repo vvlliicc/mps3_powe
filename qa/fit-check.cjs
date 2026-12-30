@@ -254,6 +254,82 @@ function sectionCheck(c,internal,mesh,validate){
   }
  }
 }
+// Probe the indexed geometry, not just the metadata. These local stations
+// are regression references in the model. The workshop plates specify
+// port topology and nut width, not installed coordinates.
+function checkConnections(c,mesh){
+ const bk=c==='bk'
+ const vertices=key=>{
+  const obj=models.body.getObjectByName(c+'_'+key)
+  return obj.children.flatMap(({geometry:g})=>Array.from(new Set(g.index.array),i=>
+    v().fromBufferAttribute(g.attributes.position,i).toArray()))
+ }
+ const ports=vertices('dsc')
+ const rim=(ps,axis,center,radius,count)=>{
+  const ring=ps.map(p=>p.map((x,i)=>x-center[i])).filter(p=>Math.abs(p[axis])<1e-5)
+    .map(p=>p.filter((x,i)=>i!==axis)).filter(([x,y])=>Math.abs(Math.hypot(x,y)-radius)<1e-5)
+  const points=[]
+  for(const [x,y] of ring)if(!points.some(([a,b])=>Math.hypot(a-x,b-y)<1e-5))points.push([x,y])
+  assert.equal(points.length,count,c+' incomplete ring at '+center.join(','))
+  return points
+ }
+ assert(figures[c].absHydraulic.includes(bk?'629776309':'189602507'))
+ for(const j of [0,1]){
+  const id='brakePipe'+(j+1),end=parts[c+'_'+id].ends[1],ps=vertices(id)
+  const s=j?1:-1
+  const p=bk?[-4.576-s*.409,6.916,-2.389]:[-5.491+s*.434,6.471,3.443]
+  assert(v().fromArray(end).distanceTo(v().fromArray(p))<1e-5,c+' '+id+' inlet changed')
+  const top=bk?[p[0],7.010,p[2]]:[p[0],p[1],3.3225]
+  const hex=rim(ps,bk?1:2,top,.1/Math.sqrt(3),6)
+  // Project onto normals to all three pairs of opposing flats.
+  for(const angle of [0,Math.PI/3,2*Math.PI/3]){
+   const d=hex.map(([a,b])=>a*Math.cos(angle)+b*Math.sin(angle))
+   assert(Math.abs(100*(Math.max(...d)-Math.min(...d))-10)<.001,c+' flare nut')
+  }
+  if(bk){
+   rim(ports,1,[-4.576+s*.163,6.924,-2.756],.072,6)
+   rim(ports,2,[-4.576+s*.384,6.715,-2.094],.067,6)
+  }else{
+   for(const dx of [.425,.177])rim(ports,1,[-5.491+s*dx,6.7215,4.11],.074,6)
+  }
+ }
+ if(!bk){
+  const lead=models.body.getObjectByName('gg_egrLead'),wires=[]
+  const colors=[0xb7252d,0xecdfd4,0xf297ad,0xefc536,0xecdfd4,0x96999b]
+  for(const m of lead.children){
+   const rgb=m.material.color.getHex(),stripe=rgb===0x248750
+   if(!stripe&&!colors.includes(rgb))continue
+   const g=m.geometry,ps=g.attributes.position
+   const tree=cluster(ps,g.index.array,Array.from({length:g.index.count/3},(_,i)=>i))
+   if(stripe){
+    assert.equal(wires.length,1)
+    wires[0].children.push(tree)
+    wires[0].box.union(tree.box)
+    continue
+   }
+   const i=wires.length
+   assert.equal(rgb,colors[i],'EGR cavity colour order')
+   const tip=new T.Vector3(2.292+(1-i%3)*.049,6.578+(i<3?.026:-.026),-.615)
+   assert(tree.box.distanceToPoint(tip)<.001,'EGR wire ends outside its cavity')
+   wires.push({box:tree.box.clone(),children:[tree]})
+  }
+  assert.equal(wires.length,6)
+  assert.equal(wires[0].children.length,2)
+  let separation=Infinity
+  for(const [i,a] of wires.entries())for(const b of wires.slice(i+1))
+   separation=Math.min(separation,measure(a,b))
+  assert(Number.isFinite(separation)&&separation>eps,'GG EGR wire tails touch')
+  console.log('GG EGR · 15 wire pairs, smallest modeled separation in mm',separation.toFixed(3))
+  // Separate 1 mm test regions in the six female contacts. A common
+  // shell touching the actuator cannot satisfy these checks.
+  for(const dx of [-.049,0,.049])for(const dy of [-.026,.026]){
+   const point=new T.Vector3(2.292+dx,6.578+dy,-.397)
+   const d=measure(mesh('egrLead'),mesh('egr'),Infinity,point,.01)
+   assert(d<=eps,'GG EGR contact at '+point.toArray()+' separated by '+d+' mm')
+  }
+ }
+ console.log(c,'DSC · two inlet positions, two 10 mm nuts and four outlets'+(bk?'':' · six local EGR contacts'))
+}
 let failures=0
 for(const c of ['bk','gg']){
  const cache=new Map()
@@ -274,6 +350,7 @@ for(const c of ['bk','gg']){
   assert(p?.section===section&&p.drawingRows?.includes(row),c+' '+k+' '+section+' row '+row)
  }
  sectionCheck(c,internal,mesh,validate)
+ checkConnections(c,mesh)
  for(const [k,i] of Object.entries({cooler:0,bypass:1,tb:2,manifold:3,wgSolenoid:4,snail:5})){
   validate(k,'intake',(c==='bk'?[9,10,13,16,17,18]:[4,5,6,8,9,10])[i])
  }

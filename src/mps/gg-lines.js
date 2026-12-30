@@ -62,16 +62,31 @@ export function ggEngineLoom({piece}){
  cyl(tape,[1.115,7.227,-3.64],.151,.174,'z')
  wire('egrLead','EGR valve connector and loom','egrWiring','engineFeed','egr',
   [[2.194,7.284,-1.136],[2.239,7.123,-1.058],[2.226,6.929,-.814],[2.204,6.817,-.747],[2.243,6.577,-.601],[2.245,6.558,-.476]],.037,[.093,.779])
- plug(2.292,6.583,-.472,.188)
+ // Ribbed connector shell around two insulated rows. Use a hollow
+ // barrel for each contact rather than terminating inside a solid box.
+ for(const s of S){
+  box(black,[2.292+s*.087,6.578,-.472],[.014,.162,.296],.006)
+  box(plastic,[2.292,6.578+s*.072,-.472],[.168,.018,.296],.007)
+  box(tape,[2.292+s*.0245,6.578,-.47],[.008,.123,.272],.003)
+ }
+ box(tape,[2.292,6.578,-.468],[.16,.007,.277],.003)
+ box(plastic,[2.292,6.67,-.475],[.105,.032,.176],.013)
+ box(nickel,[2.292,6.689,-.439],[.087,.015,.041],.004)
  // Connector detail, viewed from its harness side. Cavity pitch is estimated.
  const colors=[0xb7252d,0xecdfd4,0xf297ad,0xefc536,0xecdfd4,0x96999b]
  colors.forEach((hex,i)=>{
   const c=i%3-1,h=i<3?1:-1
-  const x=2.292+c*.049,y=6.578+h*.026
-  const run=[[2.204+c*.013,6.817+h*.011,-.747],[2.222+c*.026,6.734+h*.015,-.714],[x,y+.031,-.688],[x,y,-.615]]
+  const x=2.292-c*.049,y=6.578+h*.026
+  // Start the two rows across the sleeve, then fan out around the bend.
+  const run=[[2.209-c*.022,6.841+h*.004,-.761+h*.01],[2.204-c*.022,6.817+h*.004,-.747+h*.011],[2.222-c*.032,6.734+h*.005,-.714+h*.017],
+   [x,6.647+h*.009,-.699+h*.022],[x,y,-.66],[x,y,-.615]]
   line(mat(hex,.02,.55),run,.009,16)
   if(!i)line(mat(0x248750),run.map(([a,b,d])=>[a-.007,b,d]),.003,14)
   cyl(tape,[x,y,-.627],.018,.034,'z',12)
+  tor(tape,[x,y,-.636],.017,.003,'z',16)
+  cyl(copper,[x,y,-.581],.012,.082,'z',16)
+  for(const side of S)box(copper,[x+side*.009,y,-.448],[.005,.018,.187],.002)
+  box(copper,[x,y-.008,-.448],[.021,.005,.187],.002)
  })
  wire('injectorSpine','Injector harness across the fuel rail','fuel','engineFeed','fuelSensor',
   [[2.466,7.276,.253],[2.669,7.472,.418],[2.823,7.638,1.135],[2.927,7.677,1.85],[2.633,7.447,2.591],[1.757,6.852,2.865],[1.214,6.863,3.217],[-.491,6.863,3.218],[-2.435,6.863,3.226],[-2.787,6.842,3.442],[-3.154,6.675,3.361],[-3.143,6.432,3.013]],.058)

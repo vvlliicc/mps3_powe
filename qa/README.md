@@ -1,4 +1,4 @@
-# Technical review · v0.3.3
+# Technical review · v0.3.4
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -14,11 +14,11 @@ One selectable group can contain multiple physical pieces. Some groups show alte
 
 | Model | Inspection notes | Machine-readable register | Checks to follow up |
 | --- | --- | --- | --- |
-| BK | [Hatchback](bk-review.md) | [211 rows](bk-review.csv) | DSC outlets, wheel circuits and harness |
+| BK | [Hatchback](bk-review.md) | [211 rows](bk-review.csv) | Wheel circuits, DSC connector and harness |
 | BL | [Hatchback](bl-review.md) | [699 rows](bl-review.csv) | 141 open illustration positions and market-specific PCM assignments |
 | GG | [AWD sedan](gg-review.md) | [249 rows](gg-review.csv) | EGR and oil cooler ports, transfer case and rear drive |
 
-The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 228 gaps and offsets. Lower rear door sections and parts of the hatch are outside that sample.
+The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 260 gaps and offsets including the lower rear doors. A separate check covers 96 wheel arch joins. Parts of the hatch and the door opening arcs still require inspection.
 
 ## Review the evidence
 
