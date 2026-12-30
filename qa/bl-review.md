@@ -15,7 +15,7 @@ The modeled car is a left-hand-drive five-door with the 2.3 DISI Turbo, A26M-R m
 | Static scan and reference | 278 |
 | Wire host contact | 57 |
 
-All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,385 surface contacts found among 328,455 possible pairs of 811 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
+All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,377 surface contacts found among 328,455 possible pairs of 811 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
 
 The only unmatched display item in the stock sweep is displayPlate, the decorative front “3 MPS” plaque. It cannot stand in for a rear plate lamp or registration bracket. The 2010 comparison shell, cone filter, custom downpipe and four equipment alternatives are outside the stock sweep. The [engine report](ENGINE.md) explains how the A13 measurement ranges apply across families of cylinders, bearings and valves. The [body review](esi-review.md) covers 188 sampled gap and offset measurements over 18 specifications. The [static fit report](BL.md) records 203 other selected separations. None of these establishes full suspension travel, thermal clearance or load performance.
 
@@ -33,7 +33,7 @@ The CKP illustration follows the twentieth tooth reference in am3zzw00011803. Th
 
 - MPS bonnet figure am3uuw00005967 places the visible scoop cover at 9 and the bonnet at 11. The separate underside duct at 5, grommet, seals and fasteners still need a fit check. This MPS legend is outside the original 450 rows.
 - Figures am3zzb00000055 and am3zzb00000057 show two different rear floor pressings. The duplicate cylinders were replaced by one floor aperture, a ribbed shallow well and a bracket. Depth, vehicle-specific floor variant and weld pattern remain unresolved. The `spare` group represents the pressing only. Its sole surface contact in the stock pose is the cargo deck. It clears the muffler by 48.85 mm, centre pipe by 110.00 mm and nearer heat shield by 15.20 mm.
-- The centre pipe passes beneath the relieved rear crossmembers and anti-roll bar. The raised floor clears the springs, tank, canister and vapour fitting. The two exhaust outlets now pass through openings in the insert. The smallest measured muffler-to-insert separation is 7.46 mm. Crossmember bends, heat-shield offsets, tank channel and bracket locations are estimates. No workshop minimum or evidence of hot or moving clearance was found for those interfaces.
+- The centre pipe passes beneath the relieved rear crossmembers and anti-roll bar. The raised floor clears the springs, tank, canister and vapour fitting. The two exhaust outlets now pass through openings in the insert. The smallest measured muffler-to-insert separation is 5.97 mm. Crossmember bends, heat-shield offsets, tank channel and bracket locations are estimates. No workshop minimum or evidence of hot or moving clearance was found for those interfaces.
 - The canister line represents the upstream connection at position 2 of am3zzw00012147 at assembly level. EVAP hose No. 2 at position 3 joins the solenoid to the check valve. No. 3 at position 6 joins the check valve to the intake. The test witnesses both ends of each of the two separate tube meshes and checks that the valve itself clears the solenoid and manifold. Hose bores, clamps, valve flow direction and sealing are unverified.
 - The mirror strips and front lamp housings correspond to positions 2 and 4 of am3zzw00011637. Halogen versus discharge remains unresolved. The front roof light and its branch are labeled as the map light, position 6 in am3zzw00010320. Its internal switches remain unmodeled. A separate central dome light at 3 remains open.
 
@@ -52,7 +52,7 @@ The CKP illustration follows the twentieth tooth reference in am3zzw00011803. Th
 
 - The turbo detail at position 8 in am3zzw00010298 and the half-shaft illustration am3uuw00008416 put each front caliper ahead of its axle. The two front hoses now reach the inboard fittings there. In the assembled pose the left and right hoses each clear the wheel by 30.50 mm or more. Steering lock, suspension travel and hose twist are untested.
 - The caliper follows am3uuw00005750, am3uuw00005751 and am3uuw00005672. Both assemblies include a single cup piston, an inner seal, a dust boot, two pad backings and linings, a carrier, guide hardware, a spring and a capped bleeder. The 57 mm piston diameter comes from the replacement catalogues [Budweg 343842](https://budweg-catalog.com/product/?article=343842&car=27764&product-tab=compatible-applications) and [Japanparts CAL1191RJM](https://japanparts.it/en/app/src-cod/?src=CAL1191RJM). Original equipment identity, seal fit and hydraulic performance remain open.
-- The [brake check](bl-caliper.cjs) turns each complete front wheel in one-degree steps through a full revolution and tests its triangles against the caliper and hose. In the static pose both front calipers clear the spokes by at least 6.09 mm. The projected pad-to-disc gap of 0.30 mm per face is a display choice. Each modelled front lining measures 9.6 mm. The 2.0 mm figure in id045000800100 is a wear limit. These comparisons do not establish new pad thickness or in-service clearance.
+- The [brake check](bl-caliper.cjs) turns each complete front wheel in one-degree steps through a full revolution and tests its triangles against the caliper and hose. In the static pose both front calipers clear the spokes by at least 6.12 mm. The projected pad-to-disc gap of 0.30 mm per face is a display choice. Each modelled front lining measures 9.6 mm. The 2.0 mm figure in id045000800100 is a wear limit. These comparisons do not establish new pad thickness or in-service clearance.
 - For the LHD master cylinder (am3uuw00005754), two tank necks now meet independent grommets and seats. The model includes the bracket, heat shield, mounting nuts and external level switch connector. Recessing the cowl lip and moving the adjacent outer loom gives 13.15 mm between the two groups. Reservoir dimensions, level wiring, booster vacuum line and bracket fit still need confirmation.
 
 ### Rear brake supports and hoses
@@ -60,7 +60,7 @@ The CKP illustration follows the twentieth tooth reference in am3zzw00011803. Th
 - The [supplementary rear brake ledger](esi-rear-brakes.csv) covers 27 callouts across four drawings outside the 450-row baseline. It has 11 direct mappings, 16 grouped mappings and 0 open references. Both cable callouts share the lever drawing’s control cable. The equalizer and both branches meet their endpoints in this pose. Clip spacing and wheel travel remain open.
 - The 280 mm hose layout in am3zzw00007511 uses the 16-inch brake procedure, independent of the 18-inch road wheel. The two fixed supports now meet their own uprights at two points each. The minimum static separation from the rotating hubs is 1.55 mm. Support shapes and bolt locations follow the layout in am3uuw00003135 without factory coordinates.
 - The guides, clip, boots, backings, piston, dust seal and capped bleeder are grouped with each rear caliper. The modelled rear linings measure 8.5 mm. The 2 mm value in id041100800400 is a wear limit. Pad thickness, piston diameter and the released pose are estimates.
-- Each rear wheel cleared its caliper and hose at 360 sampled angles. The smaller static distance to the rim is 7.88 mm for the caliper and 11.97 mm for the hose. At all four corners, the hose starts where the rigid pipe ends and reaches its own inlet. The spigot and fitting are the only caliper surfaces touching that hose group. These checks exclude suspension travel and hydraulic performance.
+- Each rear wheel cleared its caliper and hose at 360 sampled angles. The smaller static distance to the rim is 7.87 mm for the caliper and 11.97 mm for the hose. At all four corners, the hose starts where the rigid pipe ends and reaches its own inlet. The spigot and fitting are the only caliper surfaces touching that hose group. These checks exclude suspension travel and hydraulic performance.
 
 ## Wiring and carriers
 
@@ -94,17 +94,17 @@ The hardware was separated from the painted or lamp surface for these tests. All
 | --- | ---: |
 | frontDoorL/frontDoorL | 6.89 |
 | frontDoorR/frontDoorR | 6.89 |
-| hatch/hatch | 11.71 |
-| rearDoorL/rearDoorL | 18.83 |
-| rearDoorR/rearDoorR | 18.83 |
+| hatch/hatch | 9.34 |
+| rearDoorL/rearDoorL | 20.11 |
+| rearDoorR/rearDoorR | 20.11 |
 | tailL/bumperR | 24.54 |
-| tailL/hatch | 10.03 |
+| tailL/hatch | 11.03 |
 | tailL/quarterL | 12.00 |
-| tailL/tailL | 9.38 |
+| tailL/tailL | 10.94 |
 | tailR/bumperR | 24.54 |
-| tailR/hatch | 10.03 |
+| tailR/hatch | 11.03 |
 | tailR/quarterR | 12.00 |
-| tailR/tailR | 9.38 |
+| tailR/tailR | 10.94 |
 
 ## Reproduce
 

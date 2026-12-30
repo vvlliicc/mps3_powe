@@ -249,7 +249,7 @@ const systems=[
 for(let s of S){
  let k=s>0?'L':'R',suffix=s>0?' · left':' · right'
  for(let [id,p,n,idx,from] of [
-  ['light',[6.78*s,6.816,6.41],'Headlight',21,'fusebox'],['fog',[6.418*s,2.659,8.126],'Fog light',8,'fusebox'],['tail',[7.921*s,8.107,-32.279],'Tail lamp',8,'bcm'],['mirror',[7.74*s,9.29,-7.1],'Mirror',14,'bcm'],['frontDoor',[7.937*s,6.114,-10.271],'Front power window',17,'bcm'],['rearDoor',[7.883*s,6.316,-19.698],'Rear power window',17,'bcm']
+  ['light',[6.78*s,6.816,6.41],'Headlight',21,'fusebox'],['fog',[6.995*s,3.058,7.006],'Fog light',8,'fusebox'],['tail',[7.921*s,8.107,-32.279],'Tail lamp',8,'bcm'],['mirror',[7.74*s,9.29,-7.1],'Mirror',14,'bcm'],['frontDoor',[7.937*s,6.114,-10.271],'Front power window',17,'bcm'],['rearDoor',[7.883*s,6.316,-19.698],'Rear power window',17,'bcm']
  ]){dots[id+k]=p;systems.push([from,id+k,n+suffix,idx])}
  for(let z of [0,-26.4]){
   let q='speed'+(z?'R':'F')+k,p=z?[6.35*s,3.52,z-.09]:[6.814*s,3.844,-.184]
@@ -309,12 +309,14 @@ function bodyRoute(i,a,b,p,q){
  const foot=[...cross,[side,6.762,-6.523],[side+.172*sign,5.257,-6.834],[side,3.22,-7.307]]
  const scuff=[...foot,[side,h,-8.895],[side,h,-13.087],[side,h,-16.338]]
  const wheel=[[side,h+.261,-19.033],[side,3.88,-22.22],[side*.942,5.975,-24.499],[side*.923,6.505,-26.399],[side*.97,5.974,-28.126]]
- const front=[[5.83,6.61+k,2.672],[5.984,6.34+k,4.381],[5.729,6.187+k,5.759]]
+ // Keep the right fog feed outboard of the compressor branch as
+ // both leave the fuse box. The path follows the visible trunk.
+ const front=[[b==='fogR'?5.883:5.83,6.61+k,2.672],[5.984,6.34+k,4.381],[5.729,6.187+k,5.759]]
  const feed=a==='bcm'?[...dash,[5.18,6.31,-4.331],[5.656,6.114,-1.208],[5.642,6.202,1.169]]:[]
  const support=sign<0?[[4.049,6.409+k,6.431],[1.093,6.475+k,6.614],[-2.781,6.522+k,6.617],[-5.462,6.358+k,6.159]]:[]
  let u
  if(/^(light|fog)/.test(b)){
-   u=[...front,...support,[sign*6.281,6.14+k,5.652],...(b.startsWith('fog')?[[sign*6.529,5.485,6.253],[sign*6.34,4.162,6.94],[sign*6.308,2.966,7.383]]:[])]
+   u=[...front,...support,[sign*6.281,6.14+k,5.652],...(b.startsWith('fog')?[[sign*6.529,5.485,6.253],[sign*6.935,4.162,6.406],[sign*7.022,3.318,6.414],[sign*6.995,3.058,6.643]]:[])]
  }else if(b==='ps'||b==='washer'||b==='horn'){
    u=[...feed,...front,...(b==='horn'?[...support.slice(0,3),[-3.239,6.198,6.704]]:[...support,[-5.824,5.783,5.274],[-5.676,4.778,4.918]])]
  }else if(b==='fan')u=[...front,[4.767,6.038,5.498],[3.74,6.095,5.249]]

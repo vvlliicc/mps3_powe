@@ -2,7 +2,7 @@ import {rearCaliper} from './rear-caliper.js'
 import {frontCaliper} from './front-caliper.js'
 import {wingMark,relief} from './relief.js'
 import {T,S,pi,tau,sin,cos,mix,clamp,V,sample,curve,mat,paint,black,seal,tire,plastic,seam,piano,alloy,chrome,steel,rubber,glass,smoke,red,amber,ivory,yellow,blue,part,shell,box,ball,cyl,rod,tor,line,grid,belt,badge,put} from './kit.js'
-const wheelMetal=mat(0x676973,.67,.273),rimFace=mat(0x959aa5,.7,.211),rub=mat(0x191a1d,.025,.72),rotor=mat(0x999896,.85,.32),y=3.186
+const wheelMetal=mat(0x80848a,.56,.31),rimFace=mat(0xb3b7ba,.54,.235),rub=mat(0x191a1d,.025,.72),rotor=mat(0x999896,.85,.32),y=3.186
 const tireSection=[[-.93,2.26],[-1.027,2.39],[-1.105,2.57],[-1.125,2.76],[-1.08,2.94],[-1.015,3.055],[-.906,3.13],[-.714,3.172],[-.23,3.186],[.23,3.186],[.714,3.172],[.906,3.13],[1.015,3.055],[1.08,2.94],[1.125,2.76],[1.105,2.57],[1.027,2.39],[.93,2.26]]
 for(let s of S)for(let z of [0,-26.4]){
  let x=s*(z?7.625:7.675),code=(z?'R':'F')+(s>0?'L':'R'),name=(z?'rear':'front')+' '+(s>0?'left':'right'),r=z?1.4:1.6
@@ -61,8 +61,8 @@ for(let s of S)for(let z of [0,-26.4]){
    // Broad Y root, a milled face and two bevels. Use an actual cross-section for
    // the painted wheel rather than a cylinder with a reflected stripe.
    const spoke=(u,v)=>{
-    const rad=mix(.493,2.287,u),w=.157+.135*(1-u)**4+.092*u**9
-    const t=a+d*(.3-.172*(1-u)**2+.018*u*u)
+    const rad=mix(.493,2.287,u),w=.139+.179*(1-u)**4+.137*u**9
+    const t=a+d*(.097+.216*(1-(1-u)**2.72))
     const shoulder=.954+.217*sin((u-.16)*2.996)-.079*u*u
     const lateral=w*v[0],p=P(shoulder+v[1],rad,t)
     p[1]-=lateral*sin(t);p[2]+=lateral*cos(t);return p
@@ -70,7 +70,7 @@ for(let s of S)for(let z of [0,-26.4]){
    const shape=[[-.697,-.202],[-1,-.11],[-.97,-.044],[-.771,-.007],[.244,.009],[.774,-.012],[1,-.083],[.784,-.202],[-.697,-.202]]
    for(let j=0;j<shape.length-1;j++){
     const m=j===3||j===4?rimFace:j===2?alloy:wheelMetal
-    grid(m,17,1,(u,v)=>spoke(u,shape[j+v]))
+    grid(m,26,1,(u,v)=>spoke(u,shape[j+v]))
    }
   }
   const bolt=(l,r)=>P(l,.5715,a+pi/5)

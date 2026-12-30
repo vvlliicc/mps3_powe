@@ -745,7 +745,6 @@ bl70,hatchHinge,Structure,Exterior,other-contact
 bl70,hatchStay,Structure,Exterior,other-contact
 bl70,quarterL,Structure,Exterior,other-contact
 bl70,quarterR,Structure,Exterior,other-contact
-bl70,spoiler,Structure,Exterior,other-contact
 bl72,bl76,Structure,Structure,other-contact
 bl72,bl81,Structure,Structure,other-contact
 bl72,fuelTank,Structure,Fuel and EVAP,other-contact
@@ -995,15 +994,12 @@ bumperF,fenderR,Exterior,Exterior,other-contact
 bumperF,fogL,Exterior,Exterior,other-contact
 bumperF,fogR,Exterior,Exterior,other-contact
 bumperF,frontBadge,Exterior,Exterior,other-contact
-bumperF,frontBeam,Exterior,Structure,other-contact
 bumperF,frontMeshClipG,Exterior,Exterior,other-contact
 bumperF,hood,Exterior,Exterior,other-contact
 bumperF,lightL,Exterior,Exterior,other-contact
 bumperF,lightR,Exterior,Exterior,other-contact
 bumperF,rearMeshScrewE,Exterior,Exterior,other-contact
 bumperF,smile,Exterior,Exterior,other-contact
-bumperF,wire_sys20,Exterior,Wiring,wiring-route
-bumperF,wire_sys28,Exterior,Wiring,wiring-route
 bumperGuard,guardScrewA,Exterior,Exterior,other-contact
 bumperR,hatch,Exterior,Exterior,other-contact
 bumperR,numberPlateLights,Exterior,Exterior,other-contact
@@ -1488,9 +1484,7 @@ firewall,wire_sys7,Structure,Wiring,wiring-route
 firewall,wire_sys8,Structure,Wiring,wiring-route
 firewall,wire_sys9,Structure,Wiring,wiring-route
 flywheel,pressurePlate,Transmission,Transmission,listed-interface
-fogL,frontBeam,Exterior,Structure,other-contact
 fogL,wire_sys28,Exterior,Wiring,wiring-route
-fogR,frontBeam,Exterior,Structure,other-contact
 fogR,wire_sys20,Exterior,Wiring,wiring-route
 frameRL,quarterGlassL,Exterior,Exterior,other-contact
 frameRL,rearDoorL,Exterior,Exterior,other-contact
@@ -1502,8 +1496,6 @@ fresh1,fresh2,Air and boost,Air and boost,listed-interface
 fresh1,upperTie,Air and boost,Structure,listed-interface
 fresh2,fresh3,Air and boost,Air and boost,listed-interface
 frontBeam,tieFront,Structure,Structure,other-contact
-frontBeam,wire_sys20,Structure,Wiring,wiring-route
-frontBeam,wire_sys28,Structure,Wiring,wiring-route
 frontCheck,frontDoorCarrier,Exterior,Exterior,other-contact
 frontDoorCarrier,frontDoorL,Exterior,Exterior,other-contact
 frontDoorCarrier,frontDoorPad,Exterior,Exterior,other-contact

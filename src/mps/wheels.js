@@ -1,6 +1,7 @@
 import {S,sample,pi,tau,cos,sin,mix,grid,mat,tire,seam,rubber,steel,chrome,black,alloy,seal,tor,cyl,box,rod,line} from '../bl/kit.js'
 import {relief,wingMark} from '../bl/relief.js'
 const rim=mat(0xdde0e2,.64,.26),satin=mat(0x8b919b,.63,.31),iron=mat(0x7d7c79,.72,.383)
+const cast=mat(0xe2e4e6,.384,.292),bevel=mat(0xb9bcc1,.65,.247)
 const tyreProfile=[[-.927,2.26],[-1.014,2.443],[-1.064,2.632],[-1.075,2.8],[-1.04,2.981],[-.967,3.137],[-.862,3.205],[-.604,3.24],[-.217,3.2535],[.217,3.2535],[.604,3.24],[.862,3.205],[.967,3.137],[1.04,2.981],[1.075,2.8],[1.064,2.632],[1.014,2.443],[.927,2.26]]
 export function wheels({bk,piece,A,spec,spokes}){
  for(const s of S)for(const z of [0,-A]){
@@ -101,9 +102,28 @@ export function wheels({bk,piece,A,spec,spokes}){
   const section=[[-1,-.18],[-1,-.04],[-.764,.004],[0,.02],[.71,.0],[1,-.047],[.84,-.2],[-1,-.18]]
   for(let i=0;i<spokes;i++){
    const a=tau*i/spokes
+   if(bk){
+    // Broad cast face sweeping from the centre pad into the barrel.
+    // Round over both edges before returning to the back of the spoke.
+    const blade=(u,t,d)=>{
+     const r=mix(.587,2.269,u)
+     const width=.186+.082*(1-u)**3+.101*u+.104*u**11
+     const offset=.928+.074*u+.079*sin(pi*u)-.011*u**8
+     const p=at(offset+d,r,a)
+     p[1]-=t*width*sin(a)
+     p[2]+=t*width*cos(a)
+     return p
+    }
+    const edge=[[-1,-.162],[-.984,-.046],[-.798,-.001],[-.705,.011],[0,.024],[.705,.011],[.798,-.001],[.984,-.046],[1,-.162],[-1,-.162]]
+    for(let k=0;k<edge.length-1;k++){
+     const [t,d]=edge[k],[t1,d1]=edge[k+1]
+     grid([satin,bevel,chrome,cast,cast,chrome,bevel,satin,satin][k],14,1,(u,v)=>blade(u,mix(t,t1,v),mix(d,d1,v)))
+    }
+    continue
+   }
    const blade=(u,[t,d])=>{
-    const radius=mix(.555,2.259,u),w=(bk?.208:.129)+(bk?.052:.032)*(1-u)**4+(bk?.122:.054)*u**6
-    const base=.947+(bk?.111:.074)*sin(u*pi*.951)+.066*u-.035*u**8
+    const radius=mix(.555,2.259,u),w=.129+.032*(1-u)**4+.054*u**6
+    const base=.947+.074*sin(u*pi*.951)+.066*u-.035*u**8
     const pt=at(base+d,radius,a)
     pt[1]-=t*w*sin(a);pt[2]+=t*w*cos(a);return pt
    }
@@ -111,8 +131,14 @@ export function wheels({bk,piece,A,spec,spokes}){
   }
   for(let i=0;i<5;i++){
    const a=tau*i/5+pi/spokes
+   if(bk)tor(bevel,at(.984,.5715,a),.141,.022,'x',26,6)
    cyl(seam,at(.961,.5715,a),.128,.061,'x',12)
    cyl(chrome,at(1.012,.5715,a),.091,.092,'x',6)
+  }
+  if(bk){
+   tor(cast,at(1.009,0,0),2.213,.053,'x',96)
+   tor(bevel,at(1.022,0,0),2.317,.023,'x',96)
+   cyl(rubber,at(.936,2.046,pi/10),.046,.184,'x',10)
   }
  }
 }

@@ -106,6 +106,32 @@ c(13,'columnSwitch','column')
 c(15,'cargoLight','bl54')
 
 assert.equal(refs.size,39)
+// An attachment can touch its host and still break through the outer
+// face. Look along the visible normals from outside the closed car.
+let viewChecks=0
+function behind(face,fastener,from,dir){
+ const ray=new T.Raycaster(new T.Vector3(...from),new T.Vector3(...dir),0,7)
+ const first=id=>ray.intersectObject(models[parts[id].file].getObjectByName(id),true)[0]
+ const outer=first(face),hardware=first(fastener)
+ assert(outer&&hardware,fastener+' inspection line missed at '+from)
+ assert(outer.distance<hardware.distance,fastener+' breaks through '+face+' at '+from)
+ viewChecks++
+}
+for(const s of [-1,1]){
+ for(const t of [.215,.819]){
+  const from=[s*12,6.822+.136*t,-31.489-1.438*t]
+  for(const part of ['rearCornerBracket','rearCornerClipA'])behind('bumperR',part,from,[-s,0,0])
+ }
+ behind('bumperF','bumperClipB',[s*3.42,7.314,12],[0,0,-1])
+ for(const x of [6.35,6.43,6.57])for(const y of [3.18,3.36,3.68,3.85])
+  behind('bumperF','frontBeam',[s*x,y,12],[0,0,-1])
+ for(const end of ['front','rear'])for(const y of [3.36,3.65,3.94,7.36,7.65,7.94]){
+  const z=end==='front'?(y>5?-5.132:-5.075):(y>5?-15.328:-15.161)
+  for(const d of [.103,.334,.565])
+   behind(end+'Door'+(s>0?'L':'R'),end+'Hinge',[s*12,y,z-d],[-s,0,0])
+ }
+}
+console.log('BL exterior inspection lines clear:',viewChecks)
 for(const id of ['bumperF','frontBadge'])assert(!contact('bumperAirGuide',id),'Air guide breaks through '+id)
 assert.equal(items.size,40)
 assert(!callouts['am3zzw00010320:14'],'Sedan luggage lamp on the hatchback')
@@ -113,6 +139,26 @@ assert(parts.levelWheel.alternative&&parts.keyLamp.alternative)
 assert(bounds.lightStalk.min.x>bounds.column.max.x,'LHD light switch must be on the left')
 for(const ref of refs)for(const id of callouts[ref].ids)assert(items.has(id),ref+' unexpected part '+id)
 let screened=0
+// Check each fog socket on its own side. A harness must still be seated
+// after the end plate moves behind the trim. Keep the beam mounted.
+for(const id of ['bl2','tieFront'])assert(contact('frontBeam',id),'Beam misses '+id)
+for(const [lamp,wire,s] of [['fogL','wire_sys28',1],['fogR','wire_sys20',-1]]){
+ assert(contact(lamp,wire,s),wire+' missing fog socket')
+ assert(contact(lamp,'bumperF',s),lamp+' missing bumper seat')
+}
+// The door swage is next to the opposite door's lower hinge. At the
+// hatch, the wing supports must stay outside the closed liftgate stays
+// and the three roof reinforcements, even when the hatch itself seats.
+for(const [skin,hidden] of [
+ ['spoiler',['bl33','bl46','bl50','hatchStay']],
+ ['frontBeam',['fogL','fogR','bumperF','wire_sys20','wire_sys28']],
+ ['bumperF',['wire_sys20','wire_sys28']],
+ ['wire_sys20',['wire_sys18']],
+ ['rearHinge',['frontDoorL','frontDoorR']]
+])for(const id of hidden){
+ assert(!contact(skin,id),skin+' crosses '+id)
+ screened++
+}
 for(const id of items)for(const other of Object.keys(mesh)){
  if(!other.startsWith('wire_')&&!['wheelSteer','filterCabin','blower','evaporator','backWindow','hood','tyreRL','tyreRR'].includes(other))continue
  if(!bounds[id].intersectsBox(bounds[other]))continue

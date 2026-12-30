@@ -1,5 +1,5 @@
 {
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -13601,7 +13601,7 @@
         [
           5.017,
           2.321,
-          -34.25563792275636
+          -33.9967141434524
         ]
       ],
       "group": "body",
@@ -14616,7 +14616,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14693,7 +14693,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14704,7 +14704,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14715,7 +14715,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14726,7 +14726,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14737,7 +14737,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14748,7 +14748,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14759,7 +14759,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14770,7 +14770,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14781,7 +14781,7 @@
       "section": "spec",
       "system": "skin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -14792,7 +14792,7 @@
       "section": "spec",
       "system": "cabin",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -17771,7 +17771,7 @@
       "section": "spec",
       "system": "bay",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -17804,7 +17804,7 @@
       "section": "spec",
       "system": "bay",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -18801,7 +18801,7 @@
         [
           -5.191,
           2.17,
-          -36.855185616950706
+          -36.928368179755815
         ]
       ],
       "group": "body",
@@ -18869,7 +18869,7 @@
         [
           5.191,
           2.17,
-          -36.855185616950706
+          -36.928368179755815
         ]
       ],
       "group": "body",
@@ -18954,7 +18954,7 @@
       "section": "spec",
       "system": "structure",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {
@@ -18965,7 +18965,7 @@
       "section": "spec",
       "system": "structure",
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17",
+      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
       "status": "Specification reference"
     },
     {

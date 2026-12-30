@@ -24,9 +24,18 @@ The [per-group comparison](gen1-manual.md) now checks that each of the 47 BK and
 
 The [side skin test](gen1-gaps.cjs) cuts the mesh after merging. Each door has its own outer panel, handle and rub strip. Both cars have seven paired sections at the front and centre and three at the upper rear edge. Another four cuts per side on each chassis sample the fixed strip between the rear door and the arch. That brings the door total to 84 widths and 84 offsets. A separate regression samples both ends of every wheel arch at six heights, 96 positions in all. The two grids must agree within 0.001 mm at each join. This is a mesh continuity test. Another 56 widths sample both bonnets. The GG boot adds 18 widths and 18 offsets. See [BK](bk-review.md) and [GG](gg-review.md) for drawing links, measured ranges and missing sections.
 
+The rear wheel housings have an inboard wall on both sides. The GG left return curves around the filler hose. The strict test checks the following distances from the body surface in the displayed pose. Suspension travel, tyre deflection and movement of the filler hose are outside this test.
+
+| Static separation in the model (mm) | BK | GG |
+| --- | ---: | ---: |
+| Rear damper, left / right | 6.305 / 6.305 | 11.452 / 11.452 |
+| Rear tyre, left / right | 7.215 / 7.215 | 12.566 / 14.715 |
+| Filler pipe | — | 9.373 |
+| Filler joint hose | — | 8.843 |
+
 ## Fender crowns and scuttle
 
-The wing crowns now belong to the body. Lifting the bonnet leaves both sides of the engine opening in place. The minimum measured separation from the screen and wiper group is 3.790 mm on BK and 4.003 mm on GG. These are static mesh distances. The 30 mm search window in the regression test is a software bound. Neither value is a factory gap. The BK hood-to-cabin and body-to-bulkhead samples were measured again after the split.
+The wing crowns now belong to the body. Lifting the bonnet leaves both sides of the engine opening in place. The minimum measured separation from the screen and wiper group is 3.240 mm on BK and 7.068 mm on GG. These are static mesh distances. The 30 mm search window in the regression test is a software bound. Neither value is a factory gap. The BK hood-to-cabin and body-to-bulkhead samples were measured again after the split.
 
 ## GG engine compartment · v0.3.2
 
@@ -50,7 +59,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.7 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.8 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -105,7 +114,7 @@ At eight sampled crank positions the mesh test checks the expected contacts betw
 
 ## Engine and route evidence
 
-- [Mazda3 MPS UK specification](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda6 MPS Dutch press information](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17) identify a four-cylinder direct-injection turbo engine. Both give 87.5 mm bore, 94.0 mm stroke, 9.5 to 1 compression, 260 PS at 5,500 rpm and 380 Nm at 3,000 rpm. The GG table also records four valves per cylinder, a hydraulically tensioned chain and a coil per plug. The BK links its engine to a front-drive limited-slip transaxle. The GG uses a transfer and rear coupling.
+- [Mazda3 MPS UK specification](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda6 MPS Dutch press information](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18) identify a four-cylinder direct-injection turbo engine. Both give 87.5 mm bore, 94.0 mm stroke, 9.5 to 1 compression, 260 PS at 5,500 rpm and 380 Nm at 3,000 rpm. The GG table also records four valves per cylinder, a hydraulically tensioned chain and a coil per plug. The BK links its engine to a front-drive limited-slip transaxle. The GG uses a transfer and rear coupling.
 - BK 345362680 and GG 353058768 locate the belt, tappet, engine, timing chain, head gasket, two oil seals, oil control valve and cam timing actuator in rows 1 through 9. Location indexes alone cannot establish bore fit, crank journal diameters or valve clearance.
 - BK intake 374734827 and its table 374762280 place the charge cooler, bypass, throttle, inlet manifold, wastegate control and turbo in rows 9, 10, 13, 16, 17 and 18. GG 334911165 and 334935595 use rows 4, 5, 6, 8, 9 and 10. Check the model-specific connections independently. The BK procedure mentions a ventilation hose and purge and swirl controls. The GG procedure also identifies the intake air hose. Neither procedure alone establishes the length or bends.
 - Cylinder block I, BK 386271209 and GG 364097396, identifies the crank at row 3, rods and their bearing or cap at rows 6, 11, 13 and 14, and piston assemblies at rows 7–10. Oil jets, main bearing detail, balancer and pilot bearing remain outside this test. Ignition, charge, fuel and starter index row checks distinguish four coil, plug and injector positions, the rail, pressure sensor, battery, generator and starter. The starter interlock is a separate entry.

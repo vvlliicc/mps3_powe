@@ -6,6 +6,35 @@ const {models,T}=require('../check.cjs')
 const xyz=()=>new T.Vector3()
 const node=id=>models.body.getObjectByName(id)
 
+// The nominal seams can pass even when the bumper beam breaks through
+// the lamp or the inner rail shows through a door. Check the visible order
+// on both sides, including the quarter where the rocker turns upwards.
+function checkCover(cover,inside,from,dir){
+ const ray=new T.Raycaster(new T.Vector3(...from),new T.Vector3(...dir),0,8)
+ const face=ray.intersectObject(node(cover),true)[0]
+ const inner=ray.intersectObject(node(inside),true)[0]
+ const station=cover+' over '+inside+' at '+from.join(',')
+ assert(face,station+' missing outer surface')
+ assert(inner,station+' misses inner part')
+ assert(face.distance<inner.distance,station+' exposes internal geometry')
+}
+for(const code of ['bk','gg'])for(const s of [-1,1]){
+ const side=s>0?'L':'R'
+ for(const x of [5.54,5.7,5.9,6.03])for(const y of [2.98,3.34,3.61])
+  checkCover(code+'_fog'+side,code+'_carrier',[s*x,y,12],[0,0,-1])
+ for(const z of [-8,-11,-14,-19,-21])for(const y of [2.44,2.56,2.69])
+  checkCover(code+'_door'+(z<-17?'R':'F')+side,code+'_rails',[s*12,y,z],[-s,0,0])
+ // A missing liner shows the opposite painted quarter through the gap
+ // above the tyre. Test a slight rearward viewing angle on both sides.
+ for(const dz of [0,-.78,-1.44,-2]){
+  const axle=code==='bk'?-26.4:-26.75
+  const start=new T.Vector3(9*s,3.28+Math.sqrt(3.39**2-dz**2),axle+dz)
+  const ray=new T.Raycaster(start,new T.Vector3(-s,-.055,-.219).normalize(),0,4)
+  const hit=ray.intersectObject(node(code+'MPS'),true)[0]
+  assert(hit&&hit.object.material.color.getHex()===0x06080b,code+' missing wheel housing at '+start.toArray())
+ }
+}
+
 // The exporter batches tubes by material. Each independent tube restarts
 // its UVs at (0,0). Average each ring, omitting its repeated last vertex.
 function traces(id,colour){

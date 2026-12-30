@@ -1,4 +1,4 @@
-# Technical review · v0.3.7
+# Technical review · v0.3.8
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -20,13 +20,20 @@ One selectable group can contain multiple physical pieces. Some groups show alte
 
 The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 260 gaps and offsets including the lower rear doors. A separate check covers 96 wheel arch joins. Parts of the hatch and the door opening arcs still require inspection.
 
+## Exterior checks
+
+The 260 Gen 1 and 188 BL measurements give **448 sampled gaps and offsets**. They cover the sections identified in each report. They do not describe a complete perimeter.
+
+- [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
+- [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
 ## Review the evidence
 
 Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test](bl-position-links.cjs) follows all 130 model links, including five corrected rows. The [per-position ledger](bl-positions-036.csv) pairs each drawing hash with its group checks and inspection view. Open `#review` in the local viewer for a searchable register. The **BL drawings** filter combines the 450-row baseline and the 27-row rear supplement. The build rejects duplicate article / figure / position keys and missing or cross-model references. The separate 245-position app diagrams overlap these sources and are excluded from the combined count.
 
 - [BK and GG group comparison](gen1-manual.md) · 560 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 143 paths through the mesh.
 - [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 192 pairs now show separation. One further pair meets at the BK washer mounting tab. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,385 contacts, including 1,122 unclassified ones, 104 involving moving parts and 2,861 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,377 contacts, including 1,118 unclassified ones, 104 involving moving parts and 2,857 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 811 stock groups separately. All four see only their expected support. The 3,244 comparisons and selected distances are separate from the stock totals.

@@ -10,7 +10,7 @@ export const vehicles={
   notes:{tank:'Tank · fourth drawing',wiring:'00G-a and 00G-b · connectors and routing',bumper:'Mazdaspeed3 · fourth drawing',backBumper:'Mazdaspeed3 · third drawing',trans:'A26M-R',cooling:'L3 with TC',exhaust:'L3 with TC',front:'Front suspension · rows 1–6',rear:'Rear suspension · rows 1–9'}},
  gg:{year:2006,title:'Mazda 6 MPS · GG',type:'4-door sedan',drive:'AWD',gear:'A26MX-R',
   dimensions:[4765,1780,1430,2675],track:[1540,1540],brakes:[320,314],tyre:'215/45 R18',
-  specification:'https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17',
+  specification:'https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18',
   suspension:'Double wishbones',outlets:2,
   notes:{wiring:'00G-a to 00G-c · routing views',bumper:'L3 with TC',backBumper:'L3 with TC',trans:'A26MX-R · third drawing',rear:'AWD · skip the 2WD drawing',front:'Upper arm and separate lower links',exhaust:'L3 with TC',diff:'Rear differential and seals',awd:'AWD coupling and oil temperature sensor',cooling:'Water pump · L3 with TC',transfer:'Transfer unit · oil seal, cooler and case'}}
 }

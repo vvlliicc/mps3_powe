@@ -48,7 +48,9 @@ for(let x of [-4.45,-3.984,-2.889,-1.816,1.788,2.687,3.243,4.059])cyl(black,[x,7
 line(rub,sample(32,t=>[(t-.5)*14,8.321-.289*(2*t-1)**2,-4.328-.617*(2*t-1)**2]),.158,34)
 for(let i=0;i<15;i++){let u=i/7-1;tor(plastic,[6.881*u,8.32-.289*u*u,-4.328-.617*u*u],.162,.032,'x',16)}
 frame('frontBeam','Front impact beam')
-const bpos=t=>[t*6.619,3.561,8.354-.738*t*t]
+// The ends return behind the fog lamp pockets. Bend only outside
+// the two rail attachments, keeping the centre span and mounts fixed.
+const bpos=t=>[t*6.619,3.561,8.354-.738*t*t-.769*Math.max(0,(Math.abs(t)-.784)/.216)**2]
 for(let j=0;j<4;j++){
  let corners=[[-.423,.249],[.423,.249],[.423,-.249],[-.423,-.249]],a=corners[j],b=corners[(j+1)%4]
  grid(pressing,44,2,(u,v)=>{let [x,y,z]=bpos(u*2-1);return[x,y+mix(a[0],b[0],v),z+mix(a[1],b[1],v)]})
@@ -57,8 +59,8 @@ for(let i=-7;i<=7;i++){
  let [x,y,z]=bpos(i/8);cyl(black,[x,y,z+.251],i%2?.067:.12,.026,'z',16)
 }
 for(let s of S){
- box(pressing,[s*6.46,3.563,7.742],[.513,1.188,.864],.107)
- head(s*6.43,3.849,8.184,.116,steel,'z');head(s*6.43,3.266,8.184,.116,steel,'z')
+ box(pressing,[s*6.46,3.563,6.939],[.513,1.188,.571],.107)
+ head(s*6.43,3.849,7.231,.116,steel,'z');head(s*6.43,3.266,7.231,.116,steel,'z')
  box(grey,[s*5.441,3.496,7.29],[.965,1.133,1.21],.131)
  for(let i=0;i<4;i++)box(steel,[s*5.413,3.498,6.746+i*.206],[1.019,1.17,.072],.031)
 }

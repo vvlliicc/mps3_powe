@@ -583,6 +583,15 @@ for(const c of ['bk','gg']){
  }
  // Independent check for separation of service lines. The measured values
  // describe this static routing only. No clearance standard is inferred.
+ // The new inboard wheelhouse returns belong to the outer body group.
+ // Check the dampers and tyres on both sides, plus the asymmetric GG filler.
+ const returns=['shockRL','shockRR','tyreRL','tyreRR']
+ if(c==='gg')returns.push('fillPipe','fillJoint')
+ for(const key of returns){
+  const mm=measure(mesh('MPS'),mesh(key))
+  assert(Number.isFinite(mm)&&mm>eps,c+' rear wheel housing intersects '+key)
+  if(all||snapshot)console.log(c,'rear housing to',key,'mm',mm.toFixed(3))
+ }
  for(const s of ['L','R'])assert(measure(mesh('fog'+s),mesh('bumperF'),5)<=eps,c+' fog bezel seat '+s)
  const hydraulicClearances=[['brakePipe1','brakePipe2'],['psPressure','psReturn'],['psPressure','belt'],['psReturn','belt'],['servoLine','cold']]
  if(c==='bk')hydraulicClearances.push(['psFeed','belt'],['neck','trans'],['psReturn','reservoirReturn'])

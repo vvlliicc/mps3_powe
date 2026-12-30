@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.8",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Three MPS body profiles",
+    "changes": [
+      "BK has a new bonnet, swept lamps, a deeper lower intake and ten-spoke wheels. Follow the shoulder up to the quarter window and roof spoiler.",
+      "BL has longer headlamps, a reshaped scoop, revised wheel openings and a new rear valance with curved reflectors. The tail lamps and roof wing have changed too.",
+      "GG has a new bonnet bulge, front grille, window line and rear quarters. View the sedan from behind to see the low boot lip and paired lamps.",
+      "The BL fog lamp plugs now sit behind the bumper. Both Gen 1 cars have deeper rear wheel housings, with space for the GG fuel filler hose.",
+      "Workshop review remains open. The outer panels are modelled from photographs and selected dimensions. The sampled gaps cover specific sections only."
+    ]
+  },
+  {
     "version": "0.3.7",
     "manualSignOff": "open",
     "date": "2026-12-30",

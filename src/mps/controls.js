@@ -258,6 +258,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
   car=code
   active=validFamilyView(key,car)?key:'overview'
   const f=vehicles[code],ids=visible(code,active),[,angle,zoom]=views[active]
+  const direction=active==='overview'?(car==='bk'?[.793,.159,1]:[.924,.158,1]):angle
   $('familyName').textContent=f.year+'  /  Gen 1   ·   '+f.drive+'  ·  '+f.gear+'   ›'
   for(const b of nav.children){
    b.hidden=!validFamilyView(b.dataset.angle,car)
@@ -270,7 +271,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
   const photo=active==='bay'
   if(active==='brakes')brakes.start(car)
   else if(routeViews.has(active))routes(ids)
-  else get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:angle,zoom,null,true,photo&&car)
+  else get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:direction,zoom,null,true,photo&&car)
   centerView()
   if(active==='internals'){section.hidden=false;position(26)}
  }

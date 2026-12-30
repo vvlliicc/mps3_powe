@@ -1,4 +1,4 @@
-import {T,put,grid,clamp,curve,mix,pi,sin,seam} from '../bl/kit.js'
+import {T,put,grid,clamp,curve,mix,pi,sin,seam,line,sample} from '../bl/kit.js'
 
 // Cut the continuous flank at each shut line. Interpolate the existing vertex
 // normals at cut points so the highlights still flow across adjacent panels.
@@ -32,6 +32,12 @@ export function doorSkins(g,s){
    const y=mix(start,bottom,u)
    return side(s,at(y)+k*(half+.005*v),y,-.005-(.057-.045*clamp(3.2-y))*v)
   })
+  // Rolled dark channel at the lip. The door skins stay separate, with
+  // the physical cut below. This also shades the return at grazing angles.
+  line(seam,sample(96,t=>{
+   const y=mix(start,bottom,t)
+   return side(s,at(y),y,-.004)
+  }),bk?.022:.021,128)
   return at
  })
  function choose(which){

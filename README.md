@@ -2,13 +2,29 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-[![MPS UA Garage · BK, BL and GG, with engine bay, crankshaft and all-wheel drive views](docs/images/showcase.webp)](https://api.mps.powe.pro/garage/)
+**[Preview v0.3.8](https://github.com/vvlliicc/mps3_powe/tree/v0.3.8)** · Open any of the nine views below to rotate that car in the garage. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
-**[Preview v0.3.7](https://github.com/vvlliicc/mps3_powe/tree/v0.3.7)** includes the changes from local builds v0.3.5 and v0.3.6. [Technical review](https://api.mps.powe.pro/garage/#review) is open for all three cars. Some gallery images show earlier builds. Check the applicable service manual and parts catalog before planning repairs, measuring clearances or ordering components.
+## Pick a chassis
 
-## Explore v0.3.7
+Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a component to inspect it. Copy the address to share a view. The version badge opens the build history. Published versions link to their Git tags.
 
-Choose a view below to open it in the garage. Use **Model** to switch cars. The **Garage** menu includes workshop records and unresolved checks.
+| [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#bl) | [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) |
+| --- | --- | --- |
+| [![BK bonnet, front grille and wing](docs/images/bk.jpg)](https://api.mps.powe.pro/garage/#bk) | [![BL bonnet scoop and swept headlamps](docs/images/bl.jpg)](https://api.mps.powe.pro/garage/#bl) | [![GG raised bonnet and front bumper](docs/images/gg.jpg)](https://api.mps.powe.pro/garage/#gg) |
+| [![BK profile and rear quarter window](docs/images/bk-side.jpg)](https://api.mps.powe.pro/garage/#bk-side) | [![BL profile and flared arches](docs/images/side.jpg)](https://api.mps.powe.pro/garage/#side) | [![GG roof and boot profile](docs/images/gg-side.jpg)](https://api.mps.powe.pro/garage/#gg-side) |
+| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL hatch, revised light clusters and exhaust finishers](docs/images/rear.jpg)](https://api.mps.powe.pro/garage/#rear) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
+| 2007 · Hatchback · FWD | 2013 · Hatchback · FWD | 2006 · Sedan · AWD |
+| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
+
+The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
+
+Choose **Garage → Workshop review** to search 1,378 group records across the three cars. Each record lists the evidence and limits for that part. **BL drawings** combines 477 positions from the baseline and rear brake supplement.
+
+Open `#review-new` for the [124 positions added in v0.3.6](qa/bl-positions-036.csv). Expand a position to open the source, examine a part or see the pieces around it. Try `#assembly-pumpSender`, `#assembly-parkCable`, `#assembly-genBLRotor` or `#assembly-ckp`. Use **Part only** to remove adjacent pieces. Alternative equipment stays out of the stock view.
+
+## Workshop views
+
+The engine, wiring and chassis views below open directly in the garage. Some workshop images show earlier builds.
 
 | Car | View | What to inspect |
 | --- | --- | --- |
@@ -20,22 +36,6 @@ Choose a view below to open it in the garage. Use **Model** to switch cars. The 
 | GG | [Turbo oil](https://api.mps.powe.pro/garage/#gg-oil) and [Boost control](https://api.mps.powe.pro/garage/#gg-boost) | Trace the upper oil feed and the return under the turbo. Inspect the pressure hoses separately. |
 | GG | [Fuel & EVAP](https://api.mps.powe.pro/garage/#gg-fuel) and [In-tank pump](https://api.mps.powe.pro/garage/#gg-pump) | Follow fuel and vapour lines or look inside the saddle tank at both level senders. |
 | GG | [Cabin](https://api.mps.powe.pro/garage/#gg-cabin), [Heater & A/C](https://api.mps.powe.pro/garage/#gg-hvac) and [Wiring](https://api.mps.powe.pro/garage/#gg-wiring) | See the clutch line, heater and refrigerant connections, cabin unit and relay box. |
-
-## Pick a chassis
-
-Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a component to inspect it. Copy the address to share a view. The version badge opens the build history. Published versions link to their Git tags.
-
-| [Mazda 3 MPS · BK](https://api.mps.powe.pro/garage/#bk) | [Mazda 3 MPS · BL](https://api.mps.powe.pro/garage/#bl) | [Mazda 6 MPS · GG](https://api.mps.powe.pro/garage/#gg) |
-| --- | --- | --- |
-| [![Red five-door BK from the rear](docs/images/bk-back.jpg)](https://api.mps.powe.pro/garage/#bk-back) | [![BL hatch, revised light clusters and exhaust finishers](docs/images/rear.jpg)](https://api.mps.powe.pro/garage/#rear) | [![Silver GG sedan from the rear](docs/images/gg-back.jpg)](https://api.mps.powe.pro/garage/#gg-back) |
-| 2007 · Hatchback · FWD | 2013 · Hatchback · FWD | 2006 · Sedan · AWD |
-| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [MacPherson struts](https://api.mps.powe.pro/garage/#bk-suspension) · [Front drive](https://api.mps.powe.pro/garage/#bk-drive) | [Turbo](https://api.mps.powe.pro/garage/#turbo) · [Throttle](https://api.mps.powe.pro/garage/#throttle) · [Gearbox](https://api.mps.powe.pro/garage/#gearbox) · [Body](https://api.mps.powe.pro/garage/#wing) | [Underbody](https://api.mps.powe.pro/garage/#gg-under) · [Double wishbones](https://api.mps.powe.pro/garage/#gg-suspension) · [AWD](https://api.mps.powe.pro/garage/#gg-drive) |
-
-The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
-
-Choose **Garage → Workshop review** to search 1,378 group records across the three cars. Each record lists the evidence and limits for that part. **BL drawings** combines 477 positions from the baseline and rear brake supplement.
-
-Open `#review-new` for the [124 positions added in v0.3.6](qa/bl-positions-036.csv). Expand a position to open the source, examine a part or see the pieces around it. Try `#assembly-pumpSender`, `#assembly-parkCable`, `#assembly-genBLRotor` or `#assembly-ckp`. Use **Part only** to remove adjacent pieces. Alternative equipment stays out of the stock view.
 
 ### Gen 1 · two engine bays
 
@@ -77,13 +77,12 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 | [![BK engine and intake](docs/images/bk-engine.jpg)](https://api.mps.powe.pro/garage/#bk-engine) | [![GG all-wheel drive layout](docs/images/gg-drive.jpg)](https://api.mps.powe.pro/garage/#gg-drive) |
 | [BK engine](https://api.mps.powe.pro/garage/#bk-engine) | [GG driveline](https://api.mps.powe.pro/garage/#gg-drive) |
 
-| [BK · outer door skins](https://api.mps.powe.pro/garage/#bk-side) | [GG · outer door skins](https://api.mps.powe.pro/garage/#gg-side) |
+| BK climate control and GG wiring | GG climate control and cooling |
 | --- | --- |
-| [![BK profile](docs/images/bk-side.jpg)](https://api.mps.powe.pro/garage/#bk-side) | [![GG profile](docs/images/gg-side.jpg)](https://api.mps.powe.pro/garage/#gg-side) |
 | [![BK climate connections](docs/images/bk-hvac.jpg)](https://api.mps.powe.pro/garage/#bk-hvac) | [![GG climate connections](docs/images/gg-hvac.jpg)](https://api.mps.powe.pro/garage/#gg-hvac) |
 | [![GG wiring](docs/images/gg-wiring.jpg)](https://api.mps.powe.pro/garage/#gg-wiring) | [![GG cooling circuit](docs/images/gg-cooling.jpg)](https://api.mps.powe.pro/garage/#gg-cooling) |
 
-[All 30 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
+[All 31 screenshots](docs/images) · [BK](docs/images/bk.jpg) · [BL](docs/images/bl.jpg) · [GG](docs/images/gg.jpg) · [BL spark plug](docs/images/plug.jpg) · [GG underbody](docs/images/gg-under.jpg) · [GG exhaust](docs/images/gg-exhaust.jpg)
 
 </details>
 
@@ -139,7 +138,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.4 -m "Garage v0.3.4"`. Push the branch and that tag together with `git push --atomic origin main v0.3.4`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.8 -m "Garage v0.3.8"`. Push the branch and that tag together with `git push --atomic origin main v0.3.8`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 
@@ -151,4 +150,4 @@ The interface adapts [Garage by iprotsiuk and contributors](https://github.com/i
 
 Mazda published vehicle references for the [2006 Axela / Mazda3](https://newsroom.mazda.com/en/publicity/release/2006/200606/060606.html), [2013 Mazdaspeed3](https://news.mazdausa.com/vehicles-2013-mazdapeed3) and [Mazda6 MPS](https://newsroom.mazda.com/en/publicity/release/2004/200409/0923e.html). The gallery pairs captures of the WebGL viewer with an offline render of the updated GG engine bay. Lighting in the browser will differ.
 
-The BL references include the [2013 Mazda owner's manual](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf), [Mazda Canada specifications](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf) and a [Mazda ESI mirror](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). BK and GG use the [Mazda 3 MPS UK brochure](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda 6 MPS specifications](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=17).
+The BL references include the [2013 Mazda owner's manual](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf), [Mazda Canada specifications](https://filecache.mediaroom.com/mr5mr_mazdaca/177329/download/2013%20MAZDASPEED3%20Specs%2C%20Features.pdf) and a [Mazda ESI mirror](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). BK and GG use the [Mazda 3 MPS UK brochure](https://autocatalogarchive.com/wp-content/uploads/2023/01/Mazda-3-MPS-2007-UK.pdf#page=11) and [Mazda 6 MPS specifications](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18).

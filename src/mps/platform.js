@@ -45,8 +45,8 @@ function underfloor({bk,piece,R,A}){
  piece('floor','Floor pan and centre tunnel','structure','spec','Illustrative sheet metal. No bodyshop datum match.')
  for(const s of S){
   const panel=(u,v)=>{
-   const rear=R+.62+.742*smooth((u-.513)/.452)
-   const z=rear+(-4.187-rear)*v,x=s*u*(width(z)-.411*smooth((1.31-Math.abs(z+A+1.084))/.708))
+   const rear=R+.62+.742*smooth((u-.513)/.452)+(bk?.784:.669)*smooth((u-.681)/.319)
+   const z=rear+(-4.187-rear)*v,x=s*u*((bk?Math.min(8.066,width(z)):width(z))-.411*smooth((1.31-Math.abs(z+A+1.084))/.708))
    const dome=smooth((Math.abs(x)-4.017)/.811)*smooth((3.536-Math.abs(z+A+1.082))/2.173)
    return [x,Y(x,z)+.859*dome,z]
   }
@@ -95,8 +95,9 @@ function underfloor({bk,piece,R,A}){
  }
  piece('rails','Longitudinal reinforcements and sills','structure','spec','Rail paths are estimates.')
  for(const s of S){
-  box(zinc,[s*7.826,2.496,-A/2],[.749,.87,A-8.13],.107)
-  box(painted,[s*7.974,2.118,-A/2],[.115,.712,A-8.13],.053)
+  // Keep the BK sill reinforcement inside the tapered outer rocker.
+  box(zinc,[s*(bk?7.726:7.826),2.496,-A/2],[.749,.87,A-8.13],.107)
+  box(painted,[s*(bk?7.905:7.974),2.118,-A/2],[.115,.712,A-8.13],.053)
   box(zinc,[s*5.026,2.556,-11.251],[.885,.698,10.59],.152)
   for(const z of [-16.218,-13.576,-9.536,-6.513])fastener(s*5.026,2.204,z)
   const p=[ ...(bk?[[s*5.957,3.096,7.672],[s*5.949,3.163,6.355]]:[[s*4.46,3.096,6.467]]),[s*5.088,3.731,4.787],[s*5.213,3.782,2.404],[s*5.263,4.292,1.418],[s*5.264,4.614,-2.498],[s*5.026,2.542,-6.277],[s*5.026,2.544,-16.257],[s*6.13,2.862,-17.553],[s*5.939,3.524,-21.625],[s*5.884,3.774,-23.423],[s*4.416,4.761,-A+2.49],[s*3.592,4.696,-A],[s*(bk?2.798:3.042),4.174,R+2.161],[s*(bk?2.798:3.042),4.172,R+.763] ]
@@ -163,6 +164,7 @@ function support({bk,piece,F}){
  box(painted,[0,6.816,z+.046],[12.644,.355,.77],.122)
  box(zinc,[0,2.077,z+.226],[11.973,.367,.606],.115)
  for(let j=0;j<10;j++)fastener(-5.412+j*1.2,1.888,z+.226)
- grid(zinc,37,14,(u,v)=>[(u-.5)*12.16,3.223+.593*cos(v*tau),F-.829-(u-.5)**2*2.128+.314*sin(v*tau)])
+ // The ends of the BK beam turn inboard of the fog lamp recesses.
+ grid(zinc,37,14,(u,v)=>[(u-.5)*12.16,3.223+.593*cos(v*tau),F-.829-(u-.5)**2*2.128+.314*sin(v*tau)-(bk?.438*(2*u-1)**6:.663*(2*u-1)**4)])
 }
 export function platform(g){underfloor(g);support(g)}

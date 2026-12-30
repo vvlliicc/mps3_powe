@@ -63,7 +63,7 @@ for(const s of S)fixing([s*.755,7.302,7.125],[0,0,1],.213)
 front(3,'bumperClipB','Fascia fasteners B · MPS','Vertical push pins on the top return beneath the leading edge of the hood.')
 for(const s of S){
  const p=guide(s*3.42,.96,.064)
- box(black,offset(p,0,-.028,.075),[.247,.054,.228],.023,[0,s*.169,0])
+ box(black,offset(p,0,-.028,.014),[.247,.054,.19],.023,[0,s*.169,0])
  fixing(p,[0,-1,0],.176,true)
 }
 front(4,'guideScrewC','Air guide screws C · MPS','Underside screw pair at the upper guide bosses.')
@@ -101,7 +101,7 @@ for(const s of S){
 
 // id091000800800. Screw B enters the reflector from behind the
 // valance. The second locator on the existing reflector stays a stud.
-const cheek=(s,t)=>[s*(8.369-.056*t-.076*t*t),6.822+.136*t,-31.489-1.438*t]
+const cheek=(s,t)=>[s*(8.277-.056*t-.076*t*t),6.822+.136*t,-31.489-1.438*t]
 rear(2,'rearCornerBracket','Rear bumper side brackets','Curved side retainers on the inner faces of the rear bumper, with molded returns.')
 for(const s of S){
  const lip=t=>offset(cheek(s,t),-s*.221,.181)
@@ -161,7 +161,7 @@ for(const back of [false,true]){
  for(const s of S)for(const high of [false,true]){
   const y=high?7.65:3.65,z=back?(high?-15.328:-15.161):(high?-5.132:-5.075)
   const mount=back?(high?8.082:7.987):(high?7.856:7.892)
-  const outer=back?(high?8.467:8.318):(high?8.596:8.483)
+  const outer=back?(high?8.312:8.17):(high?8.336:8.308)
   const x=mix(mount,outer,.483),mid=[s*x,y,z]
   box(paint,[s*mount,y,z+.117],[.088,.688,.441],.028)
   box(paint,[s*outer,y,z-.334],[.085,.636,.563],.031)
