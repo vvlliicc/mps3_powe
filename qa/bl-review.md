@@ -100,11 +100,11 @@ The hardware was separated from the painted or lamp surface for these tests. All
 | tailL/bumperR | 24.54 |
 | tailL/hatch | 11.03 |
 | tailL/quarterL | 12.00 |
-| tailL/tailL | 10.94 |
+| tailL/tailL | 11.04 |
 | tailR/bumperR | 24.54 |
 | tailR/hatch | 11.03 |
 | tailR/quarterR | 12.00 |
-| tailR/tailR | 10.94 |
+| tailR/tailR | 11.04 |
 
 ## Reproduce
 

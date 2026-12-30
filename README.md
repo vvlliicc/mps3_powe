@@ -2,7 +2,9 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**[Preview v0.3.8](https://github.com/vvlliicc/mps3_powe/tree/v0.3.8)** · Open any of the nine views below to rotate that car in the garage. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**[Preview v0.3.9](https://github.com/vvlliicc/mps3_powe/tree/v0.3.9)** · Open any of the nine views below to rotate that car in the garage. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+
+[Compare the nine views from v0.3.8](https://github.com/vvlliicc/mps3_powe/tree/v0.3.8#pick-a-chassis)
 
 ## Pick a chassis
 
@@ -138,7 +140,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.8 -m "Garage v0.3.8"`. Push the branch and that tag together with `git push --atomic origin main v0.3.8`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.9 -m "Garage v0.3.9"`. Push the branch and that tag together with `git push --atomic origin main v0.3.9`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

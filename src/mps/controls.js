@@ -272,7 +272,10 @@ export function familyControls({parts,set,get,openPart,brakes}){
   if(active==='brakes')brakes.start(car)
   else if(routeViews.has(active))routes(ids)
   else get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:direction,zoom,null,true,photo&&car)
+  // The preset bar becomes visible when the panel finishes switching
+  // models. Read its layout after that update, including on hash changes.
   centerView()
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(centerView)
   if(active==='internals'){section.hidden=false;position(26)}
  }
  return {show,manual,leave}

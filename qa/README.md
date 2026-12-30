@@ -1,4 +1,4 @@
-# Technical review · v0.3.8
+# Technical review · v0.3.9
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -25,6 +25,7 @@ The build matches each record to one viewer ID and displays it in **Workshop rev
 The 260 Gen 1 and 188 BL measurements give **448 sampled gaps and offsets**. They cover the sections identified in each report. They do not describe a complete perimeter.
 
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
+- [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
 
 ## Review the evidence

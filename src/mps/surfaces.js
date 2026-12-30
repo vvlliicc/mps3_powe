@@ -42,7 +42,10 @@ export function geometry(profile){
   return Math.min(W,section
    +relief(z,y)*smooth((r-.31)/.85)*smooth((z-R-4.2)/3)*smooth((5-z)/3.1))
  }
- const side=(s,z,y,d=0)=>[s*(flank(z,y)+d),y,z]
+ // Bring the GG valance up behind the tyre, then carry the turn into
+ // the bumper. Both surfaces use the same height at their common edge.
+ const hem=(z,y)=>bk?y:y+.918*smooth((-z-A-arch)/6.272)*(1-smooth((y-sillLevel)/2.163))
+ const side=(s,z,y,d=0)=>[s*(flank(z,y)+d),hem(z,y),z]
  const axFront=F-profile.frontDepth,axRear=R+profile.rearDepth
  const depth=(front,u)=>{
   const r=front?profile.frontDepth:profile.rearDepth
@@ -82,7 +85,8 @@ export function geometry(profile){
    }
   }
   const x=flank(front?axFront:axRear,y)
-  return [dirX*(x*u+d*u**5),y,z+dir*d*Math.sqrt(Math.max(0,1-u**10))]
+  const lift=front||bk?0:smooth((u-.753)/.157)*(hem(z,y)-y)
+  return [dirX*(x*u+d*u**5),y+lift,z+dir*d*Math.sqrt(Math.max(0,1-u**10))]
  }
  const deckEnd=(front,u)=>front?cowl:tail+(bk?2.94*u**4:.91*u*u)
  function capHeight(z,u){

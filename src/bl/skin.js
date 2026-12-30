@@ -23,6 +23,10 @@ function sideX(z,y){
  const above=sm(y-seamY,.052)/sm(height-seamY,.052)
  let x=w-.344*(1-roll)-.032*bell(y-2.71,.32)+.078*bell(y-6.8,1.86)
  x+=door*(.126*bell(y-sweep(z)-.26,.798)-(.172-.138*bell(z+15.07,1.695))*bell(y-sweep(z)+.297,.619))*(1-.88*rise(-17.5,-22.77,z))
+ // Carry the crease from the rocker onto the face of the rear door.
+ // Taper it away from the two ends where the openings turn into the arches.
+ const emboss=rise(-5.47,-9.26,z)*rise(-22.42,-19.89,z)
+ x+=emboss*(.052*bell(y-sweep(z)-.079,.286)-.029*bell(y-sweep(z)+.269,.377))
  x+=.072*bell(y-seamY+.035,.318)-.043*bell(y-seamY-.39,.46)
  // Shallow pressed handle recesses in the painted panel.
  for(const center of [-13.563,-22.9]){
@@ -713,7 +717,9 @@ for(let s of S){
   const a=3.73+8.38*u+.474*v*bell(u-border,.238)+.147*v*(1-u)**4+.46*rise(.61,1,u)
   const q=a>U2?side(s,D+a-U2,y):R(s*a,y)
   const theta=pi*.5*rise(6.048,10.046,a)
-  return up(q,s*d*sin(theta),0,-d*cos(theta))
+  // Taper the lens, seal and reflector together as they wrap onto the wing.
+  const depth=d*(.854-.367*rise(6.74,10.61,a))
+  return up(q,s*depth*sin(theta),0,-depth*cos(theta))
  }
  const frame=(a,b,j,k,m,d)=>{
   grid(m,65,18,(u,v)=>ta(mix(a,b,u),mix(j,k,v),d+.039*sin(pi*u)*sin(pi*v)))

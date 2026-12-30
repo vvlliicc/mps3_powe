@@ -361,7 +361,28 @@ function stern(g){
  if(bk){
   const f=(u,v,d)=>exhaustRelief(g,(2*u-1)*(.774-.086*v-.032*v**9),mix(1.69,4.919-.047*(2*u-1)**2,v),d)
   intake(f,.056,bowl)
-  grid(absDark,58,13,(u,v)=>f(u,.031+.961*v,.087+.061*sin(pi*v)))
+  const moulding=mat(0x272a2e,.102,.512)
+  // Split the moulding with a shallow step above the honeycomb.
+  grid(moulding,96,31,(u,v)=>{
+   const shoulder=smooth((v-.29)/.072)*smooth((abs(u-.5)-.189)/.106)
+   return f(u,.031+.961*v,.087+.061*sin(pi*v)+.083*shoulder)
+  })
+  // Wrap a rounded trapezoidal recess around the flat plate. Its inner
+  // wall is normal to the plate while the outer lip follows the valance.
+  const plane=end(-1,0,4.013,.24)[2]
+  const bevel=(t,v)=>{
+   const round=x=>Math.sign(x)*abs(x)**.336
+   const a=round(cos(t*tau)),b=round(sin(t*tau))
+   const x=(2.806+.063*b+.183*v)*a,h=4.013+(.701+v*.119)*b
+   return [x,h,mix(plane-.014,plane-.114-.114*(1-b)*.5,v)+.021*abs(a)]
+  }
+  grid(black,88,5,bevel)
+  path(bowl,t=>bevel(t,1),.047,84)
+  grid(moulding,88,6,(t,v)=>{
+   const [x,h,z]=bevel(t,1)
+   const q=end(-1,x/8.11,h,.115)
+   return [x+.132*v*x/3,h+(h-4.013)*.043*v,mix(z,q[2],v)]
+  })
   // On the hatch, the dark insert is divided around the low plate.
   // The driver's left opening stops at the single exhaust return.
   for(const s of S){
@@ -369,7 +390,7 @@ function stern(g){
    honeycomb((u,v)=>panel(u,v,.192),s>0?4:11,4)
    surround(mesh,panel,.024,.195)
   }
-  path(piano,t=>f(.292+.416*t,.426,.166),.039)
+  path(piano,t=>f(.274+.452*t,.38,.198),.031)
   grid(bowl,30,6,(u,v)=>end(-1,(u-.5)*(.092+.082*v),5.312+.245*v,.074-.043*v))
   plate(g,false,4.013)
  }
@@ -380,9 +401,9 @@ function stern(g){
    intake(f,.066,bowl)
   }
   const reflex=(u,v,d)=>end(-1,s*mix(bk?.383:.561,bk?.624:.83,u),(bk?4.537:3.141)+.124*(2*v-1)*(1-.57*(2*u-1)**10)-.061*u,d)
-  grid(ruby,26,5,(u,v)=>reflex(u,v,.222+.031*sin(pi*v)))
-  surround(absDark,reflex,.027,.224)
-  path(enamel,t=>reflex(t,.661,.256),.023)
+  grid(ruby,26,5,(u,v)=>reflex(u,v,(bk?.268:.222)+.031*sin(pi*v)))
+  surround(absDark,reflex,.027,bk?.263:.224)
+  path(enamel,t=>reflex(t,.661,bk?.296:.256),.023)
   if(bk&&s===-1)continue
   const x=s*(bk?5.017:5.191),y=bk?2.321:2.17
   const z=end(-1,x/8.3,y,.145)[2]
@@ -392,9 +413,18 @@ function stern(g){
   const oval=(t,d,r)=>[x+(bk?.582:.785)*r*cos(t*tau),y+.467*r*sin(t*tau),z-d]
   // Form the inlet collar down to the round tailpipe before flaring to the oval.
   grid(steel,48,8,(t,v)=>[x+mix(.325,bk?.582:.785,v)*cos(t*tau),y+mix(.325,.467,v)*sin(t*tau),z+.115*(1-v)])
-  grid(steel,48,7,(t,v)=>oval(t,.315*v,1))
-  path(chrome,t=>oval(t,.319,1),.071,45)
-  grid(seam,48,2,(t,v)=>oval(t,.256,v))
+  // Keep the inlet and pipe joint fixed. A short rolled lip surrounds
+  // the dark inner wall, so the finishers read as hollow in profile.
+  const length=bk?.177:.121
+  grid(bowl,48,5,(t,v)=>oval(t,length*v,1))
+  path(steel,t=>oval(t,length,1),bk?.026:.033,50)
+  path(chrome,t=>oval(t,length+.022,1),.012,50)
+  grid(absDark,48,5,(t,v)=>oval(t,length*v,.945))
+  grid(seam,48,8,(t,v)=>{
+   const [px,py]=oval(t,0,.945)
+   return [mix(px,x+.307*cos(t*tau),v),mix(py,y+.307*sin(t*tau),v),z+.115*v]
+  })
+  grid(steel,48,1,(t,v)=>oval(t,length,mix(.945,1,v)))
  }
 }
 export function fascia(g){

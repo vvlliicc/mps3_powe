@@ -15,7 +15,9 @@
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
 
-## Bodywork · v0.3.8
+## Bodywork · v0.3.9
+
+The BK quarter window now follows a straighter line in side elevation. The rear plate surround follows the bumper surface. The GG quarter panel and bumper share a rising lower edge. Both cars have shorter exhaust finishers with rolled edges. For each of the three outlets, eight sight lines pass through the trim and pipe joint. Eight radial probes check that the bore still has an inner wall. These contours come from photographs. The sixteen changed separations in the [pair ledger](fit-review.json) remain positive in the static model.
 
 On both sides of each car, [the exterior test](body-finish.cjs) casts 12 rays through the fog lamp towards the carrier and 15 through the front and rear doors towards the inner rail. All 108 rays reach both surfaces in the expected order. The same test follows eight bumper joints to the lamp seals and wheel openings. These checks catch visual defects. The [sampled panel sections](gen1-gaps.cjs) use separate limits from the workshop drawings.
 

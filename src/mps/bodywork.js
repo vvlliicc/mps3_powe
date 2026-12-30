@@ -12,10 +12,21 @@ export function bodywork(g){
  const {W,code,F,R,cowl,tail,header,hinge,axRear,axFront,A,H,bk,sill,belt,arch,color,spec,side,cap,roof,piece,greenhouse,windows:w}=g
  const at=(s,z,v,d)=>greenhouse(s,z,v,d)
  const topGlass=bk?
-  curve([w.far,.688],[-30.34,.805],[-29.2,.869],[w.split,.906],[w.b,.95],[header,.944],[-10.45,.895],[-7.06,.737],[w.front,.081]):
+  curve([w.far,.802],[-29.92,.846],[-29.2,.875],[w.split,.906],[w.b,.95],[header,.944],[-10.45,.895],[-7.06,.737],[w.front,.081]):
   curve([w.far,.031],[-25.908,.346],[-25.066,.649],[-23.9,.831],[w.apex,.913],[w.b,.956],[header,.929],[header+2.6,.868],[w.front-1.31,.63],[w.front,.052])
+ // The aft quarter light ends on an oblique cut. Interpolate in the
+ // side elevation since both belt height and pillar rake change here.
+ const cornerZ=w.split-.504
+ const foot=at(1,cornerZ,.061),point=at(1,w.far,.802)
+ const quarterEdge=z=>{
+  if(z>=w.split)return .037
+  if(z>=cornerZ)return mix(.061,.037,(z-cornerZ)/(w.split-cornerZ))
+  const [,base,q]=at(1,z,0)
+  const t=(q-foot[2])/(point[2]-foot[2])
+  return (mix(foot[1],point[1],t)-base-.079*sin(pi*t))/(at(1,z,1)[1]-base)
+ }
  const lowGlass=bk?
-  curve([w.far,.688],[-30.34,.564],[-28.25,.258],[-26.38,.067],[w.split,.037],[w.front,.037]):
+  quarterEdge:
   z=>.037+.102*smooth((w.split-z)/4.2)
  const endWindow=bk?w.far:w.far+.119
  const split=w.split

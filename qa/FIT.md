@@ -33,6 +33,19 @@ The rear wheel housings have an inboard wall on both sides. The GG left return c
 | Filler pipe | — | 9.373 |
 | Filler joint hose | — | 8.843 |
 
+### Rear outlets
+
+The [mesh test](body-finish.cjs) traces eight rays through each outlet into the connecting pipe. Another eight rays per outlet must hit the inside of the pipe. This catches a solid end cap and a missing inner wall. The [distance test](fit-check.cjs) measures the closest approach to the surrounding panels in the displayed pose.
+
+| Static separation (mm) | BK left | GG left | GG right |
+| --- | ---: | ---: | ---: |
+| Finisher to lower valance | 20.196 | 18.866 | 18.866 |
+| Finisher to bumper cover | 24.365 | 22.731 | 22.731 |
+| Tailpipe to lower valance | 30.055 | 30.071 | 30.071 |
+| Tailpipe to bumper cover | 44.487 | 47.023 | 47.023 |
+
+These are distances in the reconstructed mesh. The tests do not cover thermal expansion, movement of the exhaust mounts or trim differences between markets.
+
 ## Fender crowns and scuttle
 
 The wing crowns now belong to the body. Lifting the bonnet leaves both sides of the engine opening in place. The minimum measured separation from the screen and wiper group is 3.240 mm on BK and 7.068 mm on GG. These are static mesh distances. The 30 mm search window in the regression test is a software bound. Neither value is a factory gap. The BK hood-to-cabin and body-to-bulkhead samples were measured again after the split.
@@ -59,7 +72,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.8 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.9 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |

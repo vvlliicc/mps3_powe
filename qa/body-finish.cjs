@@ -2,7 +2,7 @@
 // against rendering defects. They are not Mazda panel-gap specifications.
 'use strict'
 const assert=require('node:assert/strict')
-const {models,T}=require('../check.cjs')
+const {models,parts,T}=require('../check.cjs')
 const xyz=()=>new T.Vector3()
 const node=id=>models.body.getObjectByName(id)
 
@@ -20,6 +20,20 @@ function checkCover(cover,inside,from,dir){
 }
 for(const code of ['bk','gg'])for(const s of [-1,1]){
  const side=s>0?'L':'R'
+ if(code==='gg'||s>0){
+  // Trace the bore past the flared trim and the pipe joint. The wall
+  // outside it must still exist, so deleting the pipe cannot pass.
+  const exit=code+'_exit'+side,pipe=code+'_outPipe'+side
+  const [x,y,z]=parts[exit].inlet
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a)
+   const through=new T.Raycaster(new T.Vector3(x+.222*dx,y+.222*dy,z-.32),new T.Vector3(0,0,1),0,.604)
+   const wall=new T.Raycaster(new T.Vector3(x,y,z+.207),new T.Vector3(dx,dy,0),0,.353)
+   assert.equal(through.intersectObjects([node(exit),node(pipe)],true).length,0,exit+' blocked outlet')
+   const hit=wall.intersectObject(node(pipe),true)[0]
+   assert(hit&&hit.distance>.286&&hit.distance<.321,pipe+' missing inner wall')
+  }
+ }
  for(const x of [5.54,5.7,5.9,6.03])for(const y of [2.98,3.34,3.61])
   checkCover(code+'_fog'+side,code+'_carrier',[s*x,y,12],[0,0,-1])
  for(const z of [-8,-11,-14,-19,-21])for(const y of [2.44,2.56,2.69])

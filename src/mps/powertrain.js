@@ -9,6 +9,7 @@ import {ggBlock,ggHead,ggPump,ggSwirl,ggAirbox,ggResonator,ggInsulator} from './
 // The L3 turbo installation is transverse in both cars. These are estimated
 // centre lines between component ports, not shop dimensions or hose lengths.
 const cast=mat(0x83817e,.48,.518),tube=mat(0x907d69,.662,.457),hot=mat(0x644b3c,.574,.527),galv=mat(0x858991,.699,.371)
+const soot=mat(0x040506,.012,.952)
 function stud(p,a='y',r=.069){
  cyl(steel,p,r*1.295,.057,a)
  cyl(chrome,p,r,.104,a,6)
@@ -77,6 +78,21 @@ function band(a,b,r){
 export function duct(piece,key,label,section,pts,r,from,to,m=seal,sys='air'){
  piece(key,label,sys,section,'Approximate path between the two assemblies.',{ends:[pts[0],pts.at(-1)],connects:[from,to]})
  line(m,pts,r,44,false,19)
+ if(key==='outPipeL'||key==='outPipeR'){
+  // An open sleeve between the silencer and the rolled outlet. Solid
+  // hose clamps here would close the bore when viewed from the rear.
+  line(soot,pts,r-.026,44,false,36)
+  const [x,y,z]=pts.at(-1)
+  const ring=(mat,start,finish,a,b)=>grid(mat,48,1,(t,v)=>{
+   const rad=mix(a,b,v)
+   return [x+rad*cos(t*tau),y+rad*sin(t*tau),z+mix(start,finish,v)]
+  })
+  ring(soot,0,0,r-.026,r+.009)
+  ring(m,0,.184,r+.009,r+.009)
+  ring(alloy,.091,.153,r+.032,r+.032)
+  for(const d of [.091,.153])ring(alloy,d,d,r+.009,r+.032)
+  return
+ }
  for(const seg of [pts,pts.slice().reverse()]){
   const [a,b]=seg,step=Math.hypot(...a.map((x,i)=>b[i]-x))
   const at=d=>a.map((x,i)=>mix(x,b[i],d/step))
