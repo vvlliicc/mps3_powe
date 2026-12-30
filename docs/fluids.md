@@ -1,8 +1,8 @@
-# Steering and washer circuits · v0.3.18
+# Steering and washer circuits · v0.3.19
 
 [Open the garage](https://api.mps.powe.pro/garage/) · [Inspection results](../qa/README.md) · [Download the meshes](../dist/Models)
 
-These pictures are direct projections of the exported 3D parts. Most bodywork is hidden so the connections are visible. Select a picture to open the corresponding area in the interactive garage. The service illustrations identify connections and installation order. The bends, clip coordinates and dimensions of the reconstructed fittings are estimates.
+These pictures are direct projections of the exported 3D parts. Most bodywork is hidden so the connections are visible. Select a current view to open the corresponding area in the interactive garage. The service illustrations identify connections and installation order. The bends, clip coordinates and dimensions of the reconstructed fittings are estimates.
 
 ## Mazda 3 MPS BK · 2007
 
@@ -36,9 +36,20 @@ The selected configuration is a left-hand-drive five-door car without a washer l
 | Rear | [am3zzw00011334–38](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html) and [am3uuw00003285](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802200.html) | A follows the right A-pillar, B runs along the headliner and C passes through the liftgate boot. The valve precedes D and the rear jet. |
 | Motor wiring | [5866-1A-11H, 0919-2b, page 329](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=329) | The white and orange traces follow 0940-01C positions 3C and 3A to 0919-203 A and B respectively. Colours and pin assignment come from the Australian drawing. US applicability is open. |
 
-[![BL tank ears, lower lug, washer pump and connector](images/fluids/bl-res.jpg)](https://api.mps.powe.pro/garage/#assembly-washer)
+### BL tank clearance
 
-Isolate the [front circuit](https://api.mps.powe.pro/garage/#assembly-washer-front) to follow the A–B sleeve and the final hose D to a single inlet below the left nozzle. The [rear circuit](https://api.mps.powe.pro/garage/#assembly-washer-rear) has sleeves at A–B and B–C. The lower lug below the motor has no bolt. The mounting hardware reaches its panels, but the tank shell still intersects two neighbouring body parts. Clip positions, tape and moving clearances at the liftgate need further review.
+[Inspect the tank in 3D](https://api.mps.powe.pro/garage/#assembly-washer-tank) · [Compare with the slider locally](compare.html?pair=washer) · [Read the six measurements](../qa/README.md#bl-bottle-and-filler-clearance-in-v0319)
+
+Read across each row. The two exports use the same camera and lighting. In the lower row the red front apron used to cut through the bottle and the neck. The reshaped shoulder, filler bend and folded support now leave space for the moulding.
+
+| v0.3.18 | v0.3.19 |
+| --- | --- |
+| ![Earlier rounded bottle and filler tube](images/fluids/bl-res-pre.jpg) | [![Stepped shoulder, pump, lower lug and steering sub-tank hook](images/fluids/bl-res.jpg)](https://api.mps.powe.pro/garage/#assembly-washer-tank) |
+| ![Apron crossing the earlier neck and tank](images/fluids/bl-seat-pre.jpg) | [![Filler beside the revised flange, with the upper mounting bolt seated](images/fluids/bl-seat.jpg)](https://api.mps.powe.pro/garage/#assembly-washer-tank) |
+
+The tested meshes clear all three adjacent panels. The closest pair for the bottle is the radiator side panel at 2.065 model mm. The closest pair for the neck is the front apron section at 7.766 model mm. The workshop illustration identifies the fixings and hook. It does not specify these gaps. The apron section still intersects the steering and coolant reservoirs.
+
+Isolate the [front circuit](https://api.mps.powe.pro/garage/#assembly-washer-front) to follow the A–B sleeve and the final hose D to a single inlet below the left nozzle. The [rear circuit](https://api.mps.powe.pro/garage/#assembly-washer-rear) has sleeves at A–B and B–C. The lower lug below the motor has no bolt. Clip positions, tape and moving clearances at the liftgate need further review.
 
 The rear edge of the bonnet moved by 53.4 model mm at the centre to expose the jets at the cowl. This adjustment is a visual reconstruction. No factory tolerance is implied.
 
@@ -48,7 +59,7 @@ The rear edge of the bonnet moved by 53.4 model mm at the centre to expose the j
 
 [am3uuw00006911](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id061400805000.html) identifies the suction hose from the sub-tank (6) and flexible return to the rigid pipe (7). Both belong to the pump group. The pressure union has a hollow bolt and two sealing washers. See [am3uuw00004825 and am3uuw00002630](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008070d3.html). The electrical branch connects the fuse box and pump as a bundle. Separate ground and CAN paths remain open.
 
-Trace the [pressure line](https://api.mps.powe.pro/garage/#assembly-psPressure) or [return](https://api.mps.powe.pro/garage/#assembly-psReturn) separately. The [fitting test](../qa/bl-pumps.cjs) isolates 35 pieces before materials are combined. It checks the motor outlets, plug contacts, sealing washers and nearby solids. The [whole-car scan](../qa/BL.md) checks neighbours separately. The eight washer hose sections are additional to the [62 previously tracked runs](../qa/bl-routes.md). A contact between meshes cannot establish a seal or electrical continuity.
+Trace the [pressure line](https://api.mps.powe.pro/garage/#assembly-psPressure) or [return](https://api.mps.powe.pro/garage/#assembly-psReturn) separately. The [fitting test](../qa/bl-pumps.cjs) isolates the hardware before materials are combined. It checks the motor outlets, plug contacts, sealing washers and nearby solids. The [whole-car scan](../qa/BL.md) checks neighbours separately. The eight washer hose sections are additional to the [62 previously tracked runs](../qa/bl-routes.md). A contact between meshes cannot establish a seal or electrical continuity.
 
 ## Mazda 6 MPS GG · 2006
 

@@ -7,7 +7,7 @@ async function test(){
   alias:{three:path.resolve('src/lib/three.module.min.js')},platform:'node',format:'cjs',bundle:true,write:false,
   plugins:[{name:"measure",setup(build){
    build.onLoad({filter:/\/bl\/family\.js$/},()=>({contents:''}))
-   build.onLoad({filter:/\/bl\/kit\.js$/},({path})=>({contents:"export const raw={};\n"+fs.readFileSync(path,'utf8').replace("const materials=pending.get(g)","if(['ps','psPressure','psReturn','wire_sys11','wire_sysWashB'].includes(g.name)||g.name.startsWith('wash'))(raw[g.name]??=[]).push({geometry:geo,material:m});const materials=pending.get(g)")}))
+   build.onLoad({filter:/\/bl\/kit\.js$/},({path})=>({contents:"export const raw={};\n"+fs.readFileSync(path,'utf8').replace("const materials=pending.get(g)","if(['aprons','ps','psPressure','psReturn','wire_sys11','wire_sysWashB'].includes(g.name)||g.name.startsWith('wash'))(raw[g.name]??=[]).push({geometry:geo,material:m});const materials=pending.get(g)")}))
   }}]
  })).outputFiles[0].text
 const bundle={};Function('module',js)(bundle)
@@ -119,14 +119,50 @@ const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts
  const cyls=by('washer','CylinderGeometry')
  const hexes=cyls.filter(m=>m.geometry.parameters.radialSegments===6)
  const ears=by('washer','RoundedBoxGeometry').filter(m=>m.material.color.getHexString()==='b4c6c5')
- const shell=one(near(raw.washer,[-6.223,4.139,4.987],.01),'washer tank')
+ const shell=one(by('washer','BufferGeometry'),'moulded tank')
  const fixings=[
-  ['upper bolt',[-5.977,6.126,4.179],1,'bl14'],
+  ['upper bolt',[-5.977,6.126,4.331],1,'bl14'],
   ['side nut',[-6.781,5.419,4.481],0,'aprons'],
   ['front bolt',[-6.478,4.612,6.163],0,'bl18']
  ]
  const touches=(ms,id)=>contact(ms,group(id).children)
  const external=ms=>stock('bl').filter(k=>k!=='washer'&&touches(ms,k))
+ // Check the bottle independently. Its ears must meet the panels,
+ // while the moulding and filler tube must clear them.
+ const {index,attributes:{position}}=shell.geometry
+ const edges=new Map(),point=i=>new T.Vector3().fromBufferAttribute(position,i)
+ for(let i=0;i<index.count;i+=3){
+   const tri=[0,1,2].map(j=>index.getX(i+j))
+   assert(new T.Triangle(...tri.map(point)).getArea()>0,'collapsed bottle face')
+   for(const [j,a] of tri.entries()){
+     const b=tri[(j+1)%3],key=a<b?a+':'+b:b+':'+a
+     const edge=edges.get(key)||[0,0]
+     edge[a<b?0:1]++
+     edges.set(key,edge)
+   }
+ }
+ for(const edge of edges.values())assert.deepEqual(edge,[1,1],'open or reversed bottle seam')
+ const carrier=[[-6.634,5.583,4.481],[-6.512,5.763,4.481],[-6.385,5.901,4.481]].map(p=>one(near(raw.aprons,p,.006),'carrier section'))
+ assertJoin([carrier[0]],[carrier[1]],'drop to bridge')
+ assertJoin([carrier[1]],[carrier[2]],'bridge to flange')
+ assert(touches([carrier[2]],'bl14'),'bracket to right apron')
+ const neck=one(by('washer','TubeGeometry').filter(m=>m.geometry.parameters.radius>.1),'washer neck')
+ const cap=one(cyls.filter(m=>m.geometry.parameters.radiusTop===.331),'filler cap')
+ assert.deepEqual(external([shell]),['washSeal'],'bottle wall contacts')
+ assert.deepEqual(external([neck]),['washStay'],'neck contacts')
+ assertJoin([neck],[cap],'neck to cap')
+ assertJoin([neck],[shell],'neck to tank')
+ assert(!contact([neck],[...ears,...cyls.filter(m=>m!==cap)]),'neck hits a mounting')
+ const clearances={}
+ for (const [id,mesh] of [['bottle',shell],['neck',neck]])for (const panel of ['aprons','bl14','bl18']){
+   const gap=Math.min(...group(panel).children.map(m=>{
+     tree(m)
+     return tree(mesh).closestPointToGeometry(m.geometry,transform).distance*100
+   }))
+   assert(Number.isFinite(gap)&&gap>0,id+' intersects '+panel)
+   clearances[id+'/'+panel]=+gap.toFixed(3)
+ }
+ console.log('BL washer static gaps (model mm)',clearances)
  assert.equal(hexes.length,fixings.length)
  for(const [label,p,axis,seat] of fixings){
    const hex=one(near(hexes,p,.005),label)
@@ -137,6 +173,10 @@ const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts
    const outward=(m)=>axis===0?-box(m).min.x:box(m).max.y
    assert.equal(outward(stem)>outward(hex),label==='side nut',label+' exposed stud')
    assert(touches([stem],seat)&&touches([tab],seat),label+' body attachment')
+   if(seat==='aprons'){
+    assertJoin([stem],[carrier[0]],'stud to bracket')
+    assertJoin([tab],[carrier[0]],'outboard ear to bracket')
+   }
    assertJoin([shell],[tab,...ears.filter(m=>m!==tab&&hit(m,tab))],label+' ear to tank')
    assert(!contact([shell],[hex,stem,flange]),label+' intrudes into tank')
    assert.deepEqual(external([hex,flange]),[],label+' obstructed head')

@@ -113,7 +113,6 @@ aprons,bl5,Structure,Structure,other-contact
 aprons,bl6,Structure,Structure,other-contact
 aprons,bulk,Structure,Structure,other-contact
 aprons,coolant,Structure,Oil and cooling,other-contact
-aprons,fan,Structure,Oil and cooling,other-contact
 aprons,frontLinerL,Structure,Exterior,other-contact
 aprons,frontLinerR,Structure,Exterior,other-contact
 aprons,fuelR,Structure,Fuel and EVAP,other-contact
@@ -122,13 +121,12 @@ aprons,gndG01,Structure,Wiring,wiring-route
 aprons,gndG02,Structure,Wiring,wiring-route
 aprons,gndG03,Structure,Wiring,wiring-route
 aprons,injectorRelay,Structure,Electrical devices,other-contact
-aprons,ps,Structure,Chassis,other-contact
 aprons,pumpSpeed,Structure,Electrical devices,other-contact
 aprons,radiator,Structure,Oil and cooling,other-contact
 aprons,strutTower,Structure,Structure,other-contact
 aprons,tieFront,Structure,Structure,other-contact
 aprons,upperTie,Structure,Structure,other-contact
-aprons,washer,Structure,Exterior,other-contact
+aprons,washer,Structure,Exterior,listed-interface
 aprons,wire_injectorRelay_2BE,Structure,Wiring,wiring-route
 aprons,wire_injectorRelay_2BF,Structure,Wiring,wiring-route
 aprons,wire_pumpSpeed_1AA,Structure,Wiring,wiring-route
@@ -331,7 +329,7 @@ bl14,injectorRelay,Structure,Electrical devices,other-contact
 bl14,mainRelay,Structure,Electrical devices,other-contact
 bl14,ps,Structure,Chassis,other-contact
 bl14,radiator,Structure,Oil and cooling,other-contact
-bl14,washer,Structure,Exterior,other-contact
+bl14,washer,Structure,Exterior,listed-interface
 bl14,wire_sys14,Structure,Wiring,wiring-route
 bl14,wire_sys18,Structure,Wiring,wiring-route
 bl14,wire_sys20,Structure,Wiring,wiring-route
@@ -366,7 +364,7 @@ bl18,bl24,Structure,Structure,other-contact
 bl18,bl25,Structure,Structure,other-contact
 bl18,bl5,Structure,Structure,other-contact
 bl18,upperTie,Structure,Structure,other-contact
-bl18,washer,Structure,Exterior,other-contact
+bl18,washer,Structure,Exterior,listed-interface
 bl18,wire_sys20,Structure,Wiring,wiring-route
 bl18,wire_sys28,Structure,Wiring,wiring-route
 bl2,bl3,Structure,Structure,other-contact

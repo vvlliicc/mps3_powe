@@ -745,7 +745,7 @@ function fluidLinks(id){
  const washer=id.startsWith('wash')&&!parts[id].vehicle
  if(!washer&&!['ps','psPressure','psReturn'].includes(id))return
  const links=washer?
-  [['washPump','Pump'],['washer-front','Front'],['washer-rear','Rear'],['washer','Both']]:
+  [['washer-tank','Tank'],['washPump','Pump'],['washer-front','Front'],['washer-rear','Rear'],['washer','Both']]:
   [['ps','Pump'],['psPressure','Pressure'],['psReturn','Return']]
  return el('nav',{className:'fluidLinks',ariaLabel:washer?'Washer circuits':'Power steering lines'},
   ...links.map(([key,label])=>{

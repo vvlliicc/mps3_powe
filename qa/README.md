@@ -1,4 +1,4 @@
-# Technical review · v0.3.18
+# Technical review · v0.3.19
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -33,6 +33,26 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
+### BL bottle and filler clearance in v0.3.19
+
+The [same-camera comparison](../docs/fluids.md#bl-tank-clearance) shows the old and current exports. The [fitting test](bl-pumps.cjs) checks closed seams, three attachment paths, clear bolt heads and six static surface separations. The [whole-car check](bl-check.cjs) now expects exactly five groups to touch the tank assembly. The three panel pairs qualify as mounting interfaces because the separate bottle and filler tests exclude panel contact. The other two are the pump seal and steering sub-tank hook.
+
+| Surface | Aprons | Front apron section 14 | Radiator side panel 18 |
+| --- | ---: | ---: | ---: |
+| Bottle, model mm | 4.708 | 24.036 | 2.065 |
+| Filler, model mm | 11.184 | 7.766 | 143.683 |
+
+Two previous contacts with the front apron envelope disappeared at the fan and steering pump. The right-hand support is a three-piece reconstruction. Its drop connects the stud to a bridge and a flange on section 14. Section 14 still intersects the steering and coolant reservoirs. Dimensions, capacity, hot movement and production tolerances remain open.
+
+As a negative control, four changes were applied individually to a disposable copy. The [fitting test](bl-pumps.cjs) rejected each one at its corresponding assertion.
+
+| Deliberate fault | Detected at |
+| --- | --- |
+| Extend the support drop through the moulding | Bottle wall contacts |
+| Restore a straight lip across the filler | Neck contacts |
+| Shorten the bridge until it misses the drop | Drop to bridge |
+| Remove one triangle from the moulding | Open or reversed bottle seam |
 
 ### Washer and steering follow-up in v0.3.18
 
@@ -83,7 +103,7 @@ Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test]
 
 - [BK and GG group comparison](gen1-manual.md) · 569 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 148 paths through the mesh.
 - [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 191 pairs now show separation. Two pairs meet at the washer mounting tabs. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 841 stock groups yield 353,220 pairs. The [contact inventory](bl-contacts.csv) lists 4,346 contacts, including 1,090 unclassified ones, 104 involving moving parts and 2,831 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL](BL.md) · 841 stock groups yield 353,220 pairs. The [contact inventory](bl-contacts.csv) lists 4,344 contacts, including 1,085 unclassified ones, 104 involving moving parts and 2,831 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 841 stock groups separately. All four see only their expected support. The 3,364 comparisons and selected distances are separate from the stock totals.

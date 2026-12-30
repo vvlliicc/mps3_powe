@@ -16,17 +16,16 @@ function plug(p,r=.078,a='y',material=shadow){
 }
 function plate(t,p,d,r=.058,rot){box(t,p,d,Math.min(r,...d.map(x=>x*.484)),rot)}
 // Rolled, hat-shaped open channel with perimeter seams, flanges and tooling holes.
-function channel(pts,width,height,axis='x',holes=0,material=m){
+function channel(pts,width,height,axis='x',holes=0,material=m,form=p=>p,n=pts.length*4){
  const c=new T.CatmullRomCurve3(pts.map(V),false,'catmullrom',.35),e=axis==='x'?V([1,0,0]):axis==='z'?V([0,0,1]):V([0,1,0])
- const n=pts.length*4
- const frames=sample(n,t=>{let q=c.getTangent(t),b=q.clone().cross(e).normalize(),a=b.clone().cross(q).normalize();return (x,y)=>c.getPoint(t).addScaledVector(a,width*x).addScaledVector(b,height*y).toArray()})
+ const frames=sample(n,t=>{let q=c.getTangent(t),b=q.clone().cross(e).normalize(),a=b.clone().cross(q).normalize();return (x,y)=>form(c.getPoint(t).addScaledVector(a,width*x).addScaledVector(b,height*y).toArray())})
  const path=[[-.68,-.36],[-.48,-.36],[-.39,.33],[-.32,.5],[.32,.5],[.39,.33],[.48,-.36],[.68,-.36]]
  for(let j=0;j<7;j++)grid(material!==paint&&(j===2||j===4)?rim:material,n,1,(u,v)=>frames[Math.round(u*n)](...path[j+v]))
  for(let j of [0,7])line(material,frames.map(f=>f(...path[j])),.019,n)
  for(let j=1;j<=holes;j++){
   let t=j/(holes+1),q=c.getTangent(t),normal=q.clone().cross(e).normalize()
   const p=c.getPoint(t).addScaledVector(normal,height*.503)
-  rod(deep,p.toArray(),p.addScaledVector(normal,.013).toArray(),Math.min(.087,width*.185),11)
+  rod(deep,form(p.toArray()),form(p.addScaledVector(normal,.013).toArray()),Math.min(.087,width*.185),11)
  }
 }
 for(let s of S){
@@ -50,7 +49,17 @@ for(let s of S){
  sheet(10,point(2,0,.173),[1.244,.457,1.2])
  bar(11,[point(2,-.28,.384,.88),point(2,-.264,.306),point(3,-.326,.677)],.238,.624)
  for(let j of S)bar(j===1?13:12,[point(0,j*.216,.415),point(1,j*.216,.415),point(2,j*.216,.415),point(3,j*.216,.397)],.381,.92,'x',7)
- bar(14,[P(5.32,4.567,6.412),P(5.91,5.93,4.736),P(6.314,6.668,2.221)],1.04,.18,'x',3)
+ // The RH flange turns outboard at the washer neck. Keep the
+ // outer seam continuous and form the lip with the centre pressing.
+ const apron=[P(5.32,4.567,6.412),P(5.91,5.93,4.736),P(6.314,6.668,2.221)]
+ if(s===1)bar(14,apron,1.04,.18,'x',3)
+ else{
+  panel(14)
+  channel(apron,1.04,.18,'x',3,m,([x,y,z])=>{
+   const f=Math.max(0,Math.min(1,(.476-Math.abs(z-3.735))/.15))
+   return [x-(x+6.891)*.526*f*f*(3-2*f),y,z]
+  },84)
+ }
  panel(15);grid(paint,36,9,(u,v)=>P(5.909+(1.274-v*.289)*cos(u*tau),5.176+2.16*v,-.522+(1.506-v*.429)*sin(u*tau)))
  bar(16,[point(2,-.498,.129),point(2,-.543,1.991),P(4.988,7.024,-1.168)],.446,.333)
  panel(17);tor(paint,P(5.785,7.474,-.511),1.04,.093,'y')

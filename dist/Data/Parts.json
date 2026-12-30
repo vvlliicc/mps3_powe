@@ -1,5 +1,5 @@
 {
-  "version": "0.3.18",
+  "version": "0.3.19",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -3526,7 +3526,7 @@
     {
       "id": "washer",
       "name": "Washer tank",
-      "description": "Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. Estimated moulding and mounting points.",
+      "description": "Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. The shoulder clears the right apron. Moulding and mounting points are estimated.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801700.html",
       "status": "Section reference"

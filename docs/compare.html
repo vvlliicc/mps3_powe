@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Body and lighting comparison · MPS UA Garage</title>
+<title>Model comparison · MPS UA Garage</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f4ef;--gold:#ffcf45;--edge:#3b4247;--mid:#b4bcc2;font:16px/1.45 system-ui,sans-serif;background:#131719;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,36px)}
@@ -48,20 +48,20 @@ p{max-width:77ch;margin:16px 0 24px}
 <div id="bar"></div><span id="previous">v0.3.10</span><span id="current" class="new">v0.3.12</span>
 </div>
 <input id="split" type="range" max="100" value="36" aria-label="Share of the previous model shown on the left">
-<figcaption>Drag across the car or use the slider. Both images are 3D renders with the same camera and lighting.</figcaption>
+<figcaption>Drag across the image or use the slider. Both images are 3D renders with the same camera and lighting.</figcaption>
 </figure>
 <p id="caption" aria-live="polite"></p>
-<footer><a id="stock" target="_blank" rel="noopener">See factory photos ↗</a><a id="press" target="_blank" rel="noopener">Mazda reference ↗</a><a id="measurements" href="roof-lamps.md">Measurements</a><a href="?pair=rear" id="rearGallery">Rear lamps ↗</a><a id="pair" href="?pair=previous">Previous comparison</a></footer>
+<footer><a id="stock" target="_blank" rel="noopener">See factory photos ↗</a><a id="press" target="_blank" rel="noopener">Mazda reference ↗</a><a id="measurements" href="roof-lamps.md">Measurements</a><a href="?pair=rear" id="rearGallery">Rear lamps ↗</a><a id="washerGallery" href="?pair=washer">BL washer tank ↗</a><a id="pair" href="?pair=previous">Previous comparison</a></footer>
 </main>
 <script>
 const pair=new URLSearchParams(location.search).get('pair')
-const rear=pair==='rear',previous=pair==='previous'
+const rear=pair==='rear',previous=pair==='previous',washer=pair==='washer'
 const cluster={
  bk:'Look at the LED ring above the turn signal and at the lower corner of the hatch seam. The left-hand red insert follows a continental European car.',
  bl:'The old flat silver stripes ran through the red side panel. Compare the new fluted insert, side reflector and clear LED array.',
  gg:'The two small reflectors now stand in front of the red ones. Look at the chrome edges beside the turn and reverse lamps.'
 }
-const versions=rear?['v0.3.13','v0.3.14']:previous?['v0.3.9','v0.3.10']:['v0.3.10','v0.3.12']
+const versions=washer?['v0.3.18','v0.3.19']:rear?['v0.3.13','v0.3.14']:previous?['v0.3.9','v0.3.10']:['v0.3.10','v0.3.12']
 const profiles={
  bk:'Follow the roof from the windscreen to the spoiler. The high point moved forward. The three light units now sit behind the cover, with a smaller indicator at the outer edge.',
  bl:'Look at the slope behind the front seats and the upper edge of the headlamp. The roof bows, mirror foot, light sensor and liftgate pivots also moved with the glass.',
@@ -74,7 +74,38 @@ const cars={
 }
 const el=id=>document.getElementById(id)
 const stage=el('stage'),slider=el('split')
+function renderWasher(){
+ const installed=location.hash==='#apron'
+ const path='images/fluids/bl-'+(installed?'seat':'res')
+ const label=installed?'Right apron':'Washer tank'
+ el('title').textContent='Mazda 3 MPS · BL · '+label
+ el('caption').textContent=installed?
+  'The red pressing crossed the filler neck and the bottle. Both now clear it. The steering and coolant reservoirs still need review.':
+  'Look at the stepped shoulder above the pump and the hook beside the black cap. The mounting layout follows am3zzw00011656. The moulding is estimated.'
+ el('previous').textContent=versions[0]
+ el('current').textContent=versions[1]
+ el('before').src=path+'-pre.jpg'
+ el('after').src=path+'.jpg'
+ el('before').alt=label+' · '+versions[0]
+ el('after').alt=label+' · '+versions[1]
+ el('garage').href='../index.html#assembly-washer-tank'
+ el('measurements').href='fluids.md#bl-tank-clearance'
+ el('pair').href='?pair=current#bl'
+ el('pair').textContent='Roof and headlamps ↗'
+ el('rearGallery').href='?pair=rear#bl'
+ el('washerGallery').hidden=true
+ el('stock').hidden=true
+ el('press').href='https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801700.html'
+ document.querySelector('[data-car]').parentElement.style.display='none'
+ document.querySelectorAll('[data-view]').forEach((button,i)=>{
+  if(i>1){button.hidden=true;return}
+  button.textContent=i?'Apron':'Tank'
+  button.setAttribute('aria-pressed',String(installed===!!i))
+  button.onclick=()=>location.hash=i?'apron':'tank'
+ })
+}
 function render(){
+ if(washer)return renderWasher()
  const match=(rear?/^#(bk|bl|gg)(-back|-quarter)?$/:/^#(bk|bl|gg)(-front|-side)?$/).exec(location.hash)
  const car=match?.[1]||(previous?'bk':'gg'),view=match?(match[2]||''):(previous||rear?'':'-side')
  const [name,year,note,photos,reference]=cars[car]

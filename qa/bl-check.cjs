@@ -317,6 +317,8 @@ async function scan() {
   // BL ESI 09-19. Require both ends of each of the eight hose sections.
   // The two pump outlets and the two motor leads have separate tests too.
   const washerJoints={
+    // bl-pumps separately checks that only the hardware meets the panels.
+    washer:['aprons','bl14','bl18','washSeal','washStay'],
     washStay:['washer','ps'],washSeal:['washer','washPump'],
     washPump:['washSeal','washPlug','washFA','washRA'],washPlug:['washPump','wire_sys11','wire_sysWashB'],
     washFA:['washPump','washFB'],washFB:['washFA','washFV'],washFV:['washFB','washFC'],

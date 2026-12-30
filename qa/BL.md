@@ -42,21 +42,21 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 841 of 848 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,878 of 353,220 pairs. Triangle tests found 4,346 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 841 of 848 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,877 of 353,220 pairs. Triangle tests found 4,344 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |
 | Air and boost | 35 | 44 | 169 | 0 |
 | Cabin | 19 | 8 | 93 | 0 |
-| Chassis | 95 | 128 | 161 | 1 |
+| Chassis | 95 | 128 | 160 | 1 |
 | Electrical devices | 61 | 58 | 304 | 0 |
 | Engine | 94 | 157 | 154 | 11 |
 | Exhaust | 22 | 16 | 62 | 0 |
 | Exterior | 99 | 191 | 96 | 0 |
 | Fuel and EVAP | 46 | 53 | 113 | 0 |
 | HVAC | 16 | 15 | 42 | 0 |
-| Oil and cooling | 40 | 34 | 96 | 0 |
-| Structure | 92 | 303 | 396 | 0 |
+| Oil and cooling | 40 | 34 | 95 | 0 |
+| Structure | 92 | 303 | 394 | 0 |
 | Transmission | 48 | 58 | 48 | 0 |
 | Wiring | 174 | 1995 | 838 | 0 |
 
@@ -64,10 +64,10 @@ Cross-system pairs appear once at each end of the table. Each CSV row has one re
 
 | Review bucket | Unique pairs |
 | --- | ---: |
-| `listed-interface` | 321 |
+| `listed-interface` | 324 |
 | `loom-overlap` | 1,995 |
 | `moving-part` | 104 |
-| `other-contact` | 1,090 |
+| `other-contact` | 1,085 |
 | `wiring-route` | 836 |
 
 ### Selected static separations
@@ -109,7 +109,7 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `checkV/inlet` | 58.62 |
 | `checkV/purge` | 127.89 |
 | `evapHose2/evapHose3` | 27.00 |
-| `ps/washer` | 15.18 |
+| `ps/washer` | 5.90 |
 | `psPressure/psReturn` | 4.25 |
 | `psPressure/acLiquid` | 16.83 |
 | `psPressure/subF` | 12.21 |

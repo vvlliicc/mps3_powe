@@ -345,7 +345,7 @@ body[data-part] #familyName{display:none!important}
 #detail .pcmCaution{color:#ffcf70}
 
 /* Connect the pump close-up to the complete diagram on narrow screens. */
-#detail .fluidLinks{display:flex;gap:4px;margin:12px 0 16px}
+#detail .fluidLinks{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 16px}
 #detail .fluidLinks a{flex:1;display:grid;place-items:center;min-height:42px;padding:0 5px;border-radius:6px;background:#2d3538;border:1px solid #ffffff22;font-size:14px;font-weight:600;color:#eff5f7;text-decoration:none}
 #detail .fluidLinks a:is(:hover,:focus-visible){border-color:#ffcf39}
 #detail .fluidLinks a[aria-current]{background:#ffcf39;color:#141a1e}

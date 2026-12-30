@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.19",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "BL washer tank and filler neck",
+    "changes": [
+      "BL · Select Tank in the washer view for a close look at the shaped reservoir, its lower pump seat and the hook by the steering reservoir.",
+      "The right apron now clears the bottle and the filler. The mounting ears, stud, bolts, pump seal and hook still meet their seats.",
+      "The inspection now checks both surfaces against three neighbouring panels. The gaps describe the 3D model. Factory tolerances and tank capacity remain unverified."
+    ]
+  },
+  {
     "version": "0.3.18",
     "manualSignOff": "open",
     "date": "2026-12-30",

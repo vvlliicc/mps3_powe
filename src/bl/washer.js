@@ -37,12 +37,68 @@ function valve(id,name,sheet,x,y,z,file){
  cyl(black,[x+.026,y,z],.069,.033,'x',18)
  for(const d of [-1,1])cyl(milk,[x+d*.104,y,z],.037,.089,'x',14)
 }
+// am3zzw00011656. The outboard pump pad and the lower front ear
+// project beyond the upper shoulder. Section sizes and the rolled bead
+// are estimates. Reservoir capacity is unverified.
+export function washerBottle(jug,neck){
+ const rows=[
+  // height, edge inset, front lip, front inboard setback, rear, radius
+  [2.844,.145,5.581,.216,4.314,.167],
+  [2.866,.079,5.654,.227,4.243,.191],
+  [2.944,.022,5.739,.245,4.188,.217],
+  [3.074,0,5.786,.266,4.166,.226],
+  [4.168,0,5.807,.265,4.166,.237],
+  [4.193,-.021,5.828,.265,4.145,.237],
+  [4.231,-.021,5.828,.265,4.145,.237],
+  [4.257,0,5.807,.265,4.166,.237],
+  [4.687,0,5.807,.265,4.166,.223],
+  [4.765,0,5.769,.265,4.166,.207],
+  [4.844,0,5.586,.201,4.166,.205],
+  [4.916,0,5.265,.091,4.166,.183],
+  [4.998,0,5.156,.049,4.166,.174],
+  [5.241,.012,5.125,.049,4.189,.175],
+  [5.318,.119,5.087,.05,4.239,.157],
+  [5.362,.162,4.992,.048,4.319,.141],
+  [5.378,.208,4.94,.043,4.364,.129]
+ ]
+ const xyz=[],uv=[],ix=[],n=48
+ for(const [row,[y,i,z,d,back,r]] of rows.entries()){
+  for(let j=0;j<n;j++){
+   const q=Math.floor(j/12),a=(q+j%12/11)*Math.PI/2
+   const x=(q===0||q===3?-5.725-i-r:-6.721+i+r)+r*Math.cos(a)
+   const step=Math.min(1,Math.max(0,(x+6.351)/.196))
+   const front=z-d*step*step*(3-2*step)
+   xyz.push(x,y,(q<2?front-r:back+r)+r*Math.sin(a))
+   uv.push(j/n,row/(rows.length-1))
+   const a0=row*n+j,b0=row*n+(j+1)%n
+   if(row)ix.push(a0-n,a0,b0,b0,b0-n,a0-n)
+  }
+ }
+ for(const [y,z,ring,top] of [[2.844,4.755,0,false],[5.378,4.66,rows.length-1,true]]){
+  const hub=xyz.length/3
+  xyz.push(-6.223,y,z);uv.push(.5,.5)
+  for(let j=0;j<n;j++){
+   const a=ring*n+j,b=ring*n+(j+1)%n
+   ix.push(hub,top?b:a,top?a:b)
+  }
+ }
+ const body=new T.BufferGeometry()
+ body.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ body.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ body.setIndex(ix)
+ body.computeVertexNormals()
+ put(jug,body)
+ const path=[[-5.957,5.007,4.41],[-5.85,5.507,3.975],[-5.837,5.953,3.821],
+  [-5.851,6.313,3.875],[-5.868,6.799,3.862],[-5.862,7.409,3.891]]
+ const c=new T.CatmullRomCurve3(path.map(V),false,'catmullrom',.37)
+ put(neck,new T.TubeGeometry(c,40,.159,24,false))
+}
 export const washerPins=[[-7.246,3.967,4.654],[-7.246,3.967,4.732]]
 export function washerAssembly(){
  // am3zzw00011656, tank without level switch. The leaders show bolt 5
  // from above at the neck and from the side at the lower front ear.
  parts.washer.doc=reference('01700')
- parts.washer.does='Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. Estimated moulding and mounting points.'
+ parts.washer.does='Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. The shoulder clears the right apron. Moulding and mounting points are estimated.'
  part('washer')
  const fastener=(p,axis,stud=false)=>{
   const at=d=>axis==='x'?add(p,-d):add(p,0,d)
@@ -53,9 +109,9 @@ export function washerAssembly(){
    for(const t of [.121,.135,.149])cyl(alloy,at(t),.034,.006,axis,18)
   }else rod(steel,at(-.161),at(.069),.031,18)
  }
- box(milk,[-5.977,6.038,4.266],[.275,.093,.45],.031)
- box(milk,[-5.977,5.664,4.423],[.247,.765,.117],.026)
- fastener([-5.977,6.038,4.179],'y')
+ box(milk,[-5.977,6.038,4.309],[.311,.093,.536],.031)
+ box(milk,[-5.889,5.654,4.51],[.146,.782,.117],.026)
+ fastener([-5.977,6.038,4.331],'y')
  box(milk,[-6.693,5.318,4.481],[.091,.479,.279],.032)
  fastener([-6.693,5.419,4.481],'x',true)
  box(milk,[-6.39,4.612,6.004],[.092,.321,.636],.028)
@@ -72,7 +128,7 @@ export function washerAssembly(){
  const plate=new T.ExtrudeGeometry(lug,{depth:.05,bevelThickness:.009,bevelSize:.009,bevelSegments:2,curveSegments:12})
  put(milk,plate,[-6.404,2.755,4.766],[0,Math.PI/2,0])
  item('washStay','Washer tank hook','01700','Hook 6 at the power steering sub-tank.')
- box(milk,[-5.902,6.425,4.116],[.668,.098,.194],.03)
+ box(milk,[-5.807,6.425,4.065],[.478,.098,.232],.03)
  box(milk,[-5.718,6.487,4.116],[.082,.198,.192],.016)
  box(black,[-5.681,6.532,4.116],[.194,.079,.128],.016)
  // am3uuw00003027. Service from the RH wheel housing.

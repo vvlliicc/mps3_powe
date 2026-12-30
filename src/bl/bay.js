@@ -1,4 +1,4 @@
-import {washerAssembly} from './washer.js'
+import {washerAssembly,washerBottle} from './washer.js'
 import {relief,wingMark} from './relief.js'
 // BL LHD 2.3 DISI. Service positions: Mazda 2013 p.8-20, intake 01-13
 // am3zzw00008691 / am3zzw00012023. Camera faces the car from its nose.
@@ -185,8 +185,7 @@ for(let x of [-5.767,-5.551]){
  rod(trim,[x,7.73,1.027],[x,7.73,1.112],.014,5)
 }
 part('washer')
-box(jug,[-6.223,4.139,4.987],[.996,2.59,1.643],.377)
-hose(milky,[[-6.014,4.652,4.655],[-6.32,5.653,4.454],[-6.381,6.598,4.147],[-5.862,7.391,3.891]],.21)
+washerBottle(jug,milky)
 cyl(yellow,[-5.862,7.446,3.891],.331,.13)
 box(yellow,[-5.862,7.447,4.190],[.337,.112,.195],.054)
 line(pale,[[-6.081,7.518,3.925],[-5.862,7.518,3.858],[-5.641,7.518,3.925],[-5.698,7.518,4.051],[-5.862,7.518,4.019],[-6.025,7.518,4.051],[-6.081,7.518,3.925]],.014,19)
@@ -441,7 +440,14 @@ for(let s of S){
   if(j%3===2)bolt(x,y+.032,z,.099)
   else cyl(trim,[x,y+.009,z],.072,.026)
  }
- box(black,[s*5.414,5.417,4.909],[2.492,1.09,1.646],.252)
+ if(s>0)box(black,[s*5.414,5.417,4.909],[2.492,1.09,1.646],.252)
+ else{
+  // The right apron wraps around the bottle. The stud lands on the
+  // outer drop of the support, leaving the filler and the hook free.
+  box(black,[-6.634,5.583,4.481],[.05,.403,.356],.023)
+  box(black,[-6.512,5.763,4.481],[.291,.06,.356],.023)
+  box(black,[-6.385,5.901,4.481],[.06,.333,.356],.025)
+ }
 }
 part('upperTie')
 box(trim,[0,6.574,6.089],[11.443,.28,1.284],.139)

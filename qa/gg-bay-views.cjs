@@ -52,6 +52,10 @@ for(const id of ['ps','psPressure','psReturn','washer','washPump','washFA','wash
   if(id==='washPump')assert(['washRA','washFA'].every(n=>a.ids.includes(n)))
  }
 }
+const tank=sections.exports.assemblyFor('washer',parts,'tank')
+assert.deepEqual(tank.fit,['washer','washStay','washSeal','washPump','washPlug'])
+for(const id of ['ps','washFA','washRA','wire_sys11','wire_sysWashB'])assert(tank.ids.includes(id)&&!tank.fit.includes(id))
+assert.equal(sections.exports.washerBranch('washPump','tank'),'')
 for(const branch of ['front','rear','all','constructor',undefined]){
  const a=sections.exports.assemblyFor('washer',parts,branch)
  const front=branch!=='rear',rear=branch!=='front'
