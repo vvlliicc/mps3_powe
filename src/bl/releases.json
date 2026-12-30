@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.17",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Steering lines, reservoir mounts and BL washers",
+    "changes": [
+      "BK · Corrected the order of the coolant and steering reservoirs, their shared support and five hose routes.",
+      "BL · Inspect the front and rear washer circuits from the reversible motor to all three jets. Follow the EHPAS pressure fitting, return and suction hoses at the pump.",
+      "GG · Seated the washer tank and the coolant bottle, moved the steering pipe connections to the left end of the rack and traced the cooler across the front. Routing and hardware dimensions remain estimates."
+    ]
+  },
+  {
     "version": "0.3.16",
     "manualSignOff": "open",
     "date": "2026-12-30",

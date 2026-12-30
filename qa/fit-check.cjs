@@ -563,6 +563,21 @@ for(const c of ['bk','gg']){
  }
  // These joints must touch as well. A new missing seat is a regression.
  for(const pair of require('./gen1-seats.json')[c])link(...pair.split('/'))
+ // 2007 Owner's Manual 8-17, lower drawing. The power-steering reservoir
+ // sits ahead of the coolant bottle. Z increases towards the front bumper.
+ // Check the two stays individually. One shared contact is insufficient.
+ if(c==='bk'){
+  const station=k=>mesh(k).box.getCenter(v()).z
+  assert(station('expansion')<station('psBottle')&&station('psBottle')<station('washer'),
+   'BK reservoir order in 8-17')
+  // 406110902 and 681712452, reconstructed centres, in 100 mm scene units.
+  for(const [mate,x,y,z] of [['aprons',-6.45,6.43,2.047],['aprons',-6.45,6.43,3.558],['psBottle',-6.247,6.58,3.558]]){
+   const dist=measure(mesh('expansion'),mesh(mate),10,new T.Vector3(x,y,z),.235)
+   assert(dist<=eps,'BK coolant tank support at '+z+' to '+mate)
+  }
+  for(const [a,b] of [['psFeed','expansion'],['acLiquid','expansion'],['ventHose','psBottle'],['reservoirBleed','psBottle'],['psBottle','washer']])
+   assert(measure(mesh(a),mesh(b),10)>eps,'BK routing crosses '+a+' / '+b)
+ }
  const mandatory={
   lowerHose:['thermostat','rad'],upperHose:['neck','rad'],ventHose:['expansion',c==='gg'?'fillerNeck':'rad'],
   tbFeed:['tb','neck'],tbReturn:['tb','tbBypass'],tbBypass:['thermostat','tbReturn'],

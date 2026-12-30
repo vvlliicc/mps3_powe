@@ -19,6 +19,7 @@ export const titles={
  washerRearMotor:'Rear washer motor',
  batteryService:'Battery cover and tray',
  washerTank:'Washer tank and motors',
+ washerHose:'Windscreen washer hose',washerMotor:'Windscreen washer motor',steeringGear:'Steering rack pipe connections',
  hoodLatch:'Bonnet latch',
  wgActuatorCheck:'Wastegate actuator inspection',
  wgSolenoidCheck:'Wastegate solenoid inspection',

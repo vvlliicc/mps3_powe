@@ -997,7 +997,7 @@
   "bl": {
     "bySystem": {
       "base": {
-        "total": 334,
+        "total": 343,
         "withoutWorkshopLink": [
           "ac",
           "can",
@@ -1015,12 +1015,11 @@
           "oilCap",
           "starter",
           "swirlSwitch",
-          "tank",
-          "washer"
+          "tank"
         ]
       },
       "body": {
-        "total": 107,
+        "total": 115,
         "withoutWorkshopLink": [
           "displayPlate",
           "frontLinerL",
@@ -1054,14 +1053,13 @@
         ]
       },
       "electro": {
-        "total": 173,
+        "total": 174,
         "withoutWorkshopLink": [
           "wire_cv_1AS",
           "wire_ect2_1AR",
           "wire_ect2_2AP",
           "wire_swirlSwitch_2AE",
           "wire_sys10",
-          "wire_sys11",
           "wire_sys12",
           "wire_sys13",
           "wire_sys14",
@@ -1232,6 +1230,10 @@
         "wire_sysStopL",
         "wire_sysStopR"
       ],
+      "329": [
+        "wire_sys11",
+        "wire_sysWashB"
+      ],
       "64": [
         "gndG01",
         "gndG02",
@@ -1268,14 +1270,14 @@
     },
     "ewdPages": {
       "entries": 411,
-      "linked": 20,
-      "unlinked": 391
+      "linked": 21,
+      "unlinked": 390
     },
-    "groups": 830,
+    "groups": 848,
     "htmlArticles": {
       "entries": 4888,
-      "linked": 136,
-      "unlinked": 4752
+      "linked": 143,
+      "unlinked": 4745
     },
     "htmlLinks": {
       "esicont/engine/A13/html/id015000800100.html": [
@@ -2316,6 +2318,38 @@
       "esicont/srvc/html/id091900801200.html": [
         "rearWiper"
       ],
+      "esicont/srvc/html/id091900801600.html": [
+        "washRA",
+        "washRB",
+        "washRC",
+        "washRD",
+        "washRV"
+      ],
+      "esicont/srvc/html/id091900801700.html": [
+        "washStay",
+        "washer"
+      ],
+      "esicont/srvc/html/id091900802000.html": [
+        "washJetL",
+        "washJetR"
+      ],
+      "esicont/srvc/html/id091900802100.html": [
+        "washFA",
+        "washFB",
+        "washFC",
+        "washFD",
+        "washFV"
+      ],
+      "esicont/srvc/html/id091900802200.html": [
+        "washJetRear"
+      ],
+      "esicont/srvc/html/id091900805000.html": [
+        "washPlug",
+        "washSeal"
+      ],
+      "esicont/srvc/html/id091900805100.html": [
+        "washPump"
+      ],
       "esicont/srvc/html/id092000805500.html": [
         "audio"
       ],
@@ -2445,7 +2479,7 @@
       ]
     },
     "indexPathsSha256": "fdda6f8f7a17113c2eb477e0cd6a872848cca4b329a6f01384b95a006d18006d",
-    "linkedGroups": 762,
+    "linkedGroups": 782,
     "perChapter": {
       "engine/A01": {
         "entries": 39,
@@ -2524,8 +2558,8 @@
       },
       "srvc/09": {
         "entries": 1050,
-        "linked": 39,
-        "unlinked": 1011
+        "linked": 46,
+        "unlinked": 1004
       },
       "srvc/94": {
         "entries": 1,
@@ -2592,8 +2626,8 @@
       },
       "lineKeyword": {
         "entries": 39,
-        "linked": 4,
-        "unlinked": 35
+        "linked": 6,
+        "unlinked": 33
       },
       "technicalData": {
         "entries": 23,
@@ -2607,8 +2641,8 @@
       },
       "untaggedTitle": {
         "entries": 952,
-        "linked": 63,
-        "unlinked": 889
+        "linked": 70,
+        "unlinked": 882
       }
     }
   },
@@ -2625,8 +2659,7 @@
       "bay": {
         "total": 4,
         "withoutWorkshopLink": [
-          "gg_aprons",
-          "gg_washer"
+          "gg_aprons"
         ]
       },
       "brakes": {
@@ -2718,7 +2751,7 @@
         "withoutWorkshopLink": []
       }
     },
-    "configuredSections": 90,
+    "configuredSections": 94,
     "configuredWithoutGroups": [
       "awdModule",
       "awdRoute",
@@ -2728,6 +2761,8 @@
       "pistons",
       "tappetFit",
       "valveFit",
+      "washerHose",
+      "washerMotor",
       "wgSolenoidCheck"
     ],
     "gearboxSpecReviewQueue": [
@@ -2739,11 +2774,11 @@
     "index": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
     "indexEntries": {
       "entries": 3023,
-      "linked": 81,
-      "unlinked": 2942
+      "linked": 83,
+      "unlinked": 2940
     },
     "indexPathsSha256": "9d8342daae899d49b74d2907220a2452d34935ace21d8439a3c86a6c66a63f91",
-    "linkedGroups": 333,
+    "linkedGroups": 334,
     "nonLinkFolders": 751,
     "perChapter": {
       "A L L  Diagnostic Trouble Codes ( DTC )": {
@@ -2858,8 +2893,8 @@
       },
       "Steering and Suspension": {
         "entries": 75,
-        "linked": 7,
-        "unlinked": 68
+        "linked": 8,
+        "unlinked": 67
       },
       "Technical Service Bulletins": {
         "entries": 1,
@@ -2878,8 +2913,8 @@
       },
       "Wiper and Washer Systems": {
         "entries": 27,
-        "linked": 0,
-        "unlinked": 27
+        "linked": 1,
+        "unlinked": 26
       }
     },
     "repeatedLinks": 0,
@@ -3251,6 +3286,7 @@
       },
       "fan": {
         "groups": [
+          "gg_expansion",
           "gg_fan0",
           "gg_fan1",
           "gg_fanBridge",
@@ -3258,9 +3294,11 @@
           "gg_fanMotor0",
           "gg_fanMotor1",
           "gg_shroud",
-          "gg_upperHose"
+          "gg_upperHose",
+          "gg_ventHose"
         ],
         "modelRowNumbers": [
+          5,
           6,
           7,
           8,
@@ -3630,13 +3668,13 @@
       "powerSteering": {
         "groups": [
           "gg_psBottle",
-          "gg_psPressure",
-          "gg_psPump",
-          "gg_psReturn"
+          "gg_psPump"
         ],
         "modelRowNumbers": [
           1,
-          8
+          7,
+          8,
+          9
         ],
         "relation": "descendant"
       },
@@ -3663,11 +3701,9 @@
       },
       "radiator": {
         "groups": [
-          "gg_expansion",
           "gg_fillerNeck",
           "gg_lowerHose",
-          "gg_rad",
-          "gg_ventHose"
+          "gg_rad"
         ],
         "modelRowNumbers": [],
         "relation": "descendant"
@@ -3816,6 +3852,17 @@
         "modelRowNumbers": [],
         "relation": "direct"
       },
+      "steeringGear": {
+        "groups": [
+          "gg_psPressure",
+          "gg_psReturn"
+        ],
+        "modelRowNumbers": [
+          5,
+          6
+        ],
+        "relation": "descendant"
+      },
       "tank": {
         "groups": [
           "gg_evapFilter",
@@ -3918,6 +3965,28 @@
         "modelRowNumbers": [],
         "relation": "direct"
       },
+      "washerHose": {
+        "groups": [],
+        "modelRowNumbers": [],
+        "relation": "descendant"
+      },
+      "washerMotor": {
+        "groups": [],
+        "modelRowNumbers": [],
+        "relation": "descendant"
+      },
+      "washerTank": {
+        "groups": [
+          "gg_washer"
+        ],
+        "modelRowNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "relation": "descendant"
+      },
       "wgActuatorCheck": {
         "groups": [
           "gg_wgActuator"
@@ -4002,5 +4071,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.16"
+  "version": "0.3.17"
 }

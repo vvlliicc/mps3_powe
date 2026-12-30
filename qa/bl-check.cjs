@@ -314,6 +314,26 @@ async function scan() {
     gndG15:['bl49','wire_sysTurnGroundR','wire_sysRearBond'],
     gndG16:['hatchHinge','wire_sysReGroundL','wire_sysReGroundR','wire_sysHatchBond']
   }))assert.deepEqual([...hits[id]].sort(),expected.sort(),id+' body seat and returns')
+  // BL ESI 09-19. Require both ends of each of the eight hose sections.
+  // The two pump outlets and the two motor leads have separate tests too.
+  const washerJoints={
+    washStay:['washer','ps'],washSeal:['washer','washPump'],
+    washPump:['washSeal','washPlug','washFA','washRA'],washPlug:['washPump','wire_sys11','wire_sysWashB'],
+    washFA:['washPump','washFB'],washFB:['washFA','washFV'],washFV:['washFB','washFC'],
+    washFC:['washFV','washJetR'],washJetR:['washFC','washFD','cowl'],
+    washFD:['washJetR','washJetL'],washJetL:['washFD','cowl'],
+    washRA:['washPump','washRB'],washRB:['washRA','washRC'],washRC:['washRB','washRV'],
+    washRV:['washRC','washRD'],washRD:['washRV','washJetRear'],washJetRear:['washRD','hatch']
+  }
+  for(const [k,ends] of Object.entries(washerJoints)){
+    assert.deepEqual([...hits[k]].sort(),[...ends].sort(),k+' five-door washer contacts')
+    if(/^wash[FR][A-D]$/.test(k))assert.deepEqual(parts[k].connects,ends,k+' hose stations')
+  }
+  out.washerJoints=washerJoints
+  for(const [key,ends] of Object.entries({
+    wire_sys11:['bcm','washPlug'],wire_sysWashB:['bcm','washPlug'],wire_sys5:['fusebox','ps']
+  }))assert.deepEqual(hits[key].filter(k=>parts[k].file!=='electro').sort(),ends,key+' harness contact')
+  assert(!hits.wire_sys11.includes('wire_sysWashB'),'Washer motor leads intersect')
   const clearancePairs={
     spare:['exhaust','muffler','shield1','shield2','swayR','subR','bl77'],
     cargo:['exhaust','muffler','swayR','fuelTank','springRL','springRR','armRL','armRR','canisterBL','tankVapourSnap','evapFilter','rollValve','rearSeats'],

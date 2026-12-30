@@ -27,6 +27,7 @@ for(const [system,text] of Object.entries(names))for(const id of text.split(' ')
   classOf[id]=system
 }
 function classify(id){
+  if(/^wash/.test(id))return 'Exterior'
   if(classOf[id])return classOf[id]
   if(/^(genBL|startBL|pcmBL)/.test(id))return 'Electrical devices'
   if(/^(park|servo|brakeFluid|ehpasStay|dsc)/.test(id))return 'Chassis'
@@ -39,6 +40,7 @@ function classify(id){
 const systems=Object.fromEntries(ids.map(k=>[k,classify(k)]))
 const pair=(a,b)=>[a,b].sort().join('/')
 const expected=new Set()
+for(const [a,others] of Object.entries(x.washerJoints))for(const b of others)expected.add(pair(a,b))
 for(const [a,others] of Object.entries(x.staticChecks.serviceInterfaces))for(const b of others)
   expected.add(pair(a,b))
 for(const [a,others] of Object.entries(x.staticChecks.solidInterfaces))for(const b of others)expected.add(pair(a,b))

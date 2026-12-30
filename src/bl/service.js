@@ -182,16 +182,46 @@ for(const s of S){
  cyl(steel,[s*6.043,3.188,-28.515],.079,.193,'x',14)
  cyl(alloy,[s*7.691,3.431,-27.62],.094,.19,'x',6)
 }
-// LHD power steering pipe component, am3uuw00004825. The two rigid
-// pipes run across the rack to the control housing on vehicle left.
+// Mazda BL LHD EHPAS. ESI id0614008070d3, am3uuw00004825 and
+// am3uuw00002630 show the combined pipe assembly and pump-side banjo.
+// In am3uuw00006911 (id061400805000) the top hose is suction (6).
+// Return hose (7) joins the rigid pipe to the side of the pump unit.
+// Coordinates, hose bends and fitting dimensions are visual estimates.
 const steering=service('0614008070d3','chassis')
 for(const s of S){
- const id=s>0?'psPressure':'psReturn',a=[-4.717,3.58+s*.159,3.596],b=[2.745,3.347+.092*s,-2.151-.052*s]
- steering(id,'EHPAS '+(s>0?'pressure':'return')+' line')
- line(steel,[a,[-4.489+s*.108,3.237,3.12],[-4.662+s*.109,2.87,2.59],[-4.639+s*.11,2.799,1.72],[-4.456+s*.114,2.825,.091],
+ const pressure=s>0,id=pressure?'psPressure':'psReturn'
+ const b=[2.745,3.347+.092*s,-2.151-.052*s]
+ steering(id,pressure?'EHPAS pressure line':'EHPAS return line',pressure?
+  'Rigid line to the steering gear. The pump end has a hollow connecting bolt and sealing washers. Estimated routing.':
+  'Rigid return pipe. The flexible link at the pump belongs to the pump assembly, hose 7 in am3uuw00006911. Estimated routing.')
+ const lead=pressure?[[-4.388,3.871,3.793],[-4.344,3.639,3.628],[-4.356,3.411,3.365],[-4.381,3.237,3.12]]:
+  [[-5.065,2.824,2.849],[-4.879,2.824,2.849],[-4.794,2.844,2.784]]
+ line(steel,[...lead,[-4.662+s*.109,2.87,2.59],[-4.639+s*.11,2.799,1.72],[-4.456+s*.114,2.825,.091],
   [-4.116+s*.098,2.746,-1.266],[-3.759+s*.105,2.823,-2.117],[-3.619+s*.091,3.224,-2.332-.082*s],
   [-3.143,3.213,-2.294-s*.072],[-1.99,3.212,-2.301-s*.072],[-.866,3.192,-2.304-s*.072],[1.01,3.222,-2.312-s*.072],
-  [1.948,3.283,-2.305-s*.072],[2.318,3.347+.092*s,-2.151-.052*s],b],.046,115,false,12)
- cyl(alloy,a,.098,.243,'x',6)
+  [1.948,3.283,-2.305-s*.072],[2.318,3.347+.092*s,-2.151-.052*s],b],.046,132,false,12)
  cyl(steel,[2.567,b[1],b[2]],.074,.125,'x',6)
+ if(pressure){
+  const boss=x=>[x,3.921,3.817]
+  ring(steel,boss(-4.388),.061,.118,.128)
+  part('ps')
+  cyl(alloy,boss(-4.502),.095,.07,'x',22)
+  for(const x of [-4.46,-4.316])ring(alloy,boss(x),.059,.104,.018)
+  ring(steel,boss(-4.394),.027,.062,.225)
+  cyl(alloy,boss(-4.266),.101,.086,'x',6)
+ }else{
+  part('ps')
+  // Pump with hoses (4). The overlap at each end is hidden by a clamp.
+  cyl(steel,[-5.607,4.507,3.817],.055,.248,'x',16)
+  tor(alloy,[-5.642,4.507,3.817],.056,.009,'x',24)
+  line(seal,[[-5.631,4.507,3.817],[-5.829,4.507,3.817],[-5.937,4.401,3.817],[-5.951,4.111,3.817],
+   [-5.85,3.731,3.792],[-5.741,3.277,3.847],[-5.639,2.916,3.818],[-5.501,2.784,3.597],
+   [-5.378,2.804,3.106],[-5.215,2.824,2.884],[-5.065,2.824,2.849],[-4.943,2.824,2.849]],.074,82,false,14)
+  ring(seal,[-5.671,4.507,3.817],.052,.076,.017)
+  ring(seal,[-4.982,2.824,2.849],.044,.076,.017)
+  for(const [x,y,z] of [[-5.697,4.507,3.817],[-5.007,2.824,2.849]]){
+   ring(alloy,[x,y,z],.073,.081,.077)
+   box(steel,[x,y+.083,z],[.071,.041,.096],.011)
+  }
+ }
 }

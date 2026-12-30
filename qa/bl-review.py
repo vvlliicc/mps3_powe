@@ -87,6 +87,25 @@ for a,b in zip(chain,chain[1:]):
     assert b in items[a]["contacts"]
     tested[a].add("EVAP contact with "+b+" only, terminal detail open")
 # Non-empty rows are taken from the actual archive, independently of pcm.json.
+# Five-door washer service views and LHD steering line installation.
+for code,figure,keys,note in [
+ ('091900801700','am3zzw00011656','washer washStay','Tank without level sensor. Hook 6 to EHPAS sub-tank.'),
+ ('091900805000','am3uuw00003027','washPump washPlug washSeal washFA washRA','5HB dual outlet pump, connector and grommet.'),
+ ('091900805100','am3zzw00011341','washPump washPlug wire_sys11 wire_sysWashB','Polarity reversal on the same motor for rear wash.'),
+ ('091900802100','am3zzw00011339','washFA washFB washFV washFC washFD','Front A to B, valve and C to right jet. D continues to left jet.'),
+ ('091900801600','am3zzw00011334','washRA washRB washRC washRV washRD','A to the headliner. B to hatch. C and D joined by valve. Figures 11334 through 11338.'),
+ ('091900802000','am3uuw00004520','washJetR washJetL','Both nozzles meet the cowl.'),
+ ('091900802200','am3uuw00003285','washJetRear','Nozzle meets the upper hatch.'),
+ ('0614008070d3','am3uuw00004825','ps psPressure psReturn','LHD rack and pump. Separate rigid feed and return.'),
+ ('061400805000','am3uuw00006911','ps psReturn','Suction 6 from sub-tank and flexible return 7 at pump side.')
+]:
+    assert figure in archive.read(article(code)).decode('utf8'),(code,figure)
+    for k in keys.split():
+        link(k,article(code),' '+figure)
+        tested[k].add(note+' Coordinates estimated.')
+for k in ['wire_sysWashB','wire_sys11','washPlug']:
+    link(k,'esicont/srvc/pdf/elwiring.pdf#page=329',' 0919-203 washer, AU 0919-2b')
+    tested[k].add('AU reference. 3A orange and 3C white. Check US variant.')
 pcm = archive.read(article("0140e5802500")).decode("utf-8","replace")
 rows = [' '.join(html.unescape(re.sub('<[^>]+>',' ',row)).split()) for row in re.findall('<tr.*?</tr>',pcm,re.S|re.I)]
 pcm_rows = {r.split()[0]:r for r in rows if re.match(r"^[12][A-Z]+ ",r)}

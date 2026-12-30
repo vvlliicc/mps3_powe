@@ -145,7 +145,10 @@ for(const [key,lead,host] of [['alternator','genBLOutput','genBLRectifier'],['sy
  assert.deepEqual(route,['battery',lead,host])
  assert.deepEqual(parts[lead].ends,[host,'battery'])
 }
-assert.equal(stops,370)
+assert.equal(stops,373)
+assert.deepEqual(circuits.sys11.legs.map(l=>l.path),[['bcm','wire_sys11','washPlug'],['bcm','wire_sysWashB','washPlug']])
+assert.deepEqual(parts.wire_sys11.colors,['emW'])
+assert.deepEqual(parts.wire_sysWashB.colors,['emO'])
 // Mazda 5866-1A-11H, 0918-6a/b and 0740-3. US five-door, manual transaxle.
 assert.deepEqual(parts.wire_sysBackupSwitch.ends,['fuseCabin','reversePlug'])
 assert.deepEqual(parts.wire_sysReverseBcm.ends,['reversePlug','bcm'])

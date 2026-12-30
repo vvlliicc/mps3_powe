@@ -22,12 +22,12 @@ REPORT = HERE / 'gen1-manual.tsv'
 WORKSHOP = json.loads((PROJECT / 'src/mps/workshop.json').read_text())
 BASE = WORKSHOP['base']
 LIGHTS = {car+'_inner': BASE[car]+WORKSHOP['pages'][car]['innerLight'] for car in BASE}
-SUPPLEMENTS = {'gg_'+k: BASE['gg']+WORKSHOP['pages']['gg'][k] for k in ('valveFit','tappetFit','turboOil')}
+SUPPLEMENTS = {'gg_'+k: BASE['gg']+WORKSHOP['pages']['gg'][k] for k in ('valveFit','tappetFit','turboOil','washerHose','washerMotor','steeringGear')}
 PDF_FILES = {'bkMPS':'BK.pdf','ggMPS':'GG.pdf','bk_spoiler':'bk_spoiler.pdf',
-             'bk_interior':'bk_interior.pdf','gg_stabilizerF':'gg_stabilizerF.pdf','gg_filler':'gg_filler.pdf'}
+             'bk_interior':'bk_interior.pdf','bk_filler':'bk_filler.pdf','gg_stabilizerF':'gg_stabilizerF.pdf','gg_filler':'gg_filler.pdf'}
 INDEXED = {BASE[code]+url:(code,section) for code in BASE for section,url in WORKSHOP['pages'][code].items()}
 LABELS = {'bkMPS':'UK-spec','ggMPS':'EU-spec','bk_spoiler':'US-launch','gg_stabilizerF':'US-launch',
-          'bk_interior':'CA-spec','gg_filler':'owner','bk_plug1':'plug-spec','gg_plug1':'plug-spec',
+          'bk_interior':'CA-spec','bk_filler':'owner','gg_filler':'owner','bk_plug1':'plug-spec','gg_plug1':'plug-spec',
           'gg_discFR':'rotor-spec'}
 
 
@@ -179,6 +179,11 @@ def checks(mesh):
         station(2,'exitL silencerL')
         if bk:
             station(0,'washer expansion dipstick')
+            station(2,'expansion psBottle washer')
+            station(0,'expansion filler icCover')
+            station(2,'filler dipstick')
+            note(['expansion','psBottle','washer','filler','icCover','dipstick'],
+                 'Owner 8-17. With turbocharger, steering bottle ahead of coolant reservoir and oil filler beside intercooler.')
             station(1,'battery batteryLid')
             station(2,'shift trans')
             station(1,'oilCartridge oilAdapter')
@@ -311,6 +316,10 @@ def audit(groups,source_list,mesh):
         extra = []
         # When an assembly spans two procedures, validate the cited
         # drawing against its specific companion page as well.
+        if key in {'bk_psBottle','bk_expansion','bk_washer','bk_icCover','bk_dipstick'}:
+            extra.append('bk/owner')
+        if key=='bk_psBottle':
+            extra.append('bk/bottle')
         if key.startswith('gg_'):
             for section, keys in [
                 ('607956994','acPorts heaterFeed heaterReturn acLow acLiquid bulkhead heaterLower heaterUpper'),
@@ -318,6 +327,8 @@ def audit(groups,source_list,mesh):
                 ('senderCircuit','bcm'), ('rearScreen','glassRear'), ('fuseMap','screenRelay'),
                 ('wiring','pumpGround pumpGround13 screenGround'),
                 ('frontRear','pumpFeed pumpOutput screenSupply screenFeed'),
+                ('washerHose','washer'), ('washerMotor','washer'), ('steeringGear','psPressure psReturn'),
+                ('fan','expansion'),
                 ('master','fluidLevel'),('clutchMaster','clutchFeed clutchPipe')]:
                 if key[3:] in keys.split():
                     extra.append('gg/'+section)

@@ -160,12 +160,35 @@ function panels(g){
  }
  decal(-2.447,7.055,z-.623,.954,.253)
  decal(.992,7.055,z-.645,.369,.239,warning)
- piece('washer','Windscreen washer filler and reservoir','bay',bk?'washerTank':'spec',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'')
+ piece('washer','Windscreen washer filler and reservoir','bay','washerTank',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'Right front tank and pump. The hose follows the wing to the scuttle joint. Both mounting tabs and pipe bends are estimates.',bk?{}:{drawingRows:[1,2,3,4]})
  const p=bk?[-6.395,6.769,z-1.582]:[-6.055,7.03,5.196]
  cyl(ivory,[p[0],bk?5.855:6.056,p[2]],.182,bk?1.81:1.964)
  box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
  cyl(yellow,p,.257,.093)
  box(yellow,[p[0]-.218,p[1],p[2]],[.246,.091,.237],.041)
+ if(bk)return
+ // 777497464, upper neck ear and lower tank foot. Landing areas are
+ // reconstructed on the right wing return and the longitudinal member.
+ box(ivory,[-6.406,6.632,5.196],[.691,.092,.238],.036)
+ cyl(steel,[-6.712,6.679,5.196],.101,.046)
+ cyl(chrome,[-6.712,6.721,5.196],.065,.082,'y',6)
+ box(ivory,[-5.455,4.28,4.964],[.568,.144,.266],.047)
+ box(ivory,[-5.252,4.119,4.964],[.106,.443,.266],.042)
+ box(ivory,[-5.104,3.961,4.964],[.392,.097,.261],.038)
+ screw([-5.044,4.038,4.964],.073)
+ // Right front pump, intake grommet, two-terminal plug and delivery barb.
+ cyl(seal,[-6.223,4.369,4.769],.115,.179,'z')
+ cyl(black,[-6.223,4.564,4.624],.126,.538)
+ cyl(plastic,[-6.223,4.395,4.624],.144,.159)
+ box(ink,[-6.223,4.896,4.624],[.189,.226,.158],.03)
+ for(const x of [-6.261,-6.185])cyl(lead,[x,5.012,4.624],.013,.059,'y',8)
+ cyl(plastic,[-6.369,4.39,4.624],.045,.158,'x')
+ // 776706245. The cabin end is the joint pipe. No bonnet jets or
+ // electrical continuity are implied by the motor connector.
+ const run=[[-6.428,4.39,4.624],[-6.487,4.39,4.624],[-6.513,4.528,4.622],[-6.352,5.482,4.641],[-6.326,6.502,4.614],[-6.324,6.927,3.606],[-6.445,7.008,2.107],[-6.464,7.615,1.321],[-6.452,8.168,.585],[-6.444,8.173,-.142],[-6.573,8.103,-1.086],[-6.528,7.891,-2.107],[-6.526,7.964,-3.182],[-6.526,8.013,-3.519]]
+ line(seal,run,.034,202,false,12)
+ cyl(black,[-6.526,8.013,-3.614],.069,.266,'z')
+ cyl(ivory,[-6.526,8.013,-3.505],.075,.054,'z')
 }
 export function gen1Bay(g,duct){
  engineElectrics(g,duct)

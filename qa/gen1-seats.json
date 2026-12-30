@@ -1,8 +1,9 @@
 {
   "bk": [
-    "snail/wgActuator", "snail/wgSolenoid", "washer/washerFront", "washer/washerRear", "washer/aprons", "hoodLatch/upperPanel", "battery/batteryLid"
+    "snail/wgActuator", "snail/wgSolenoid", "washer/washerFront", "washer/washerRear", "washer/aprons", "hoodLatch/upperPanel", "battery/batteryLid", "expansion/aprons", "expansion/psBottle"
   ],
   "gg": [
+    "washer/aprons", "washer/rails", "washer/bulkhead", "expansion/shroud",
     "snail/wgActuator", "snail/wgSolenoid", "manifold/swirl", "manifold/swirlSolenoid", "swirl/swirlSolenoid", "airbox/resonator", "heatLower/hotManifold",
     "fuseArray/relay", "mainRelay/relay", "pumpRelay/relay", "pumpSpeedRelay/relay", "relay/starterRelay", "relay/relayLid", "aprons/pumpResistor",
     "clutchSlave/trans", "fluidLevel/master", "clutchMaster/bulkhead", "acCase/evaporator", "acCase/heaterCore", "evapSensor/evaporator", "acCase/acDrain", "acCase/acDucts", "acCase/acControls", "acCase/rearHeat", "blower/blowerFilter", "blower/blowerMotor", "acDucts/blower", "acControls/acDucts",

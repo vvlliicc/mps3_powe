@@ -1,3 +1,4 @@
+import {washerPins} from './washer.js'
 import {rearSocket,lampConnector} from './rear-loom.js'
 import {mazda} from './bodybook.js'
 import {sillToGate} from './hatch-route.js'
@@ -88,6 +89,13 @@ function finishBranch(pts,id){
   box(tab,hop(e,0,.097,-.031),[.103,.036,.102],.009)
   return
  }
+ if(id==='sys5'){
+  // Combined jacket at the inboard face. The two EHPAS connectors
+  // require a separate circuit review.
+  box(boot,e,[.119,.16,.175],.024)
+  box(tab,hop(e,.021,.076,0),[.072,.044,.11],.011)
+  return
+ }
  if(id==='sys7'){
   cyl(boot,e,.055,.086,'x',12)
   return
@@ -138,7 +146,7 @@ function harness(id,title,a,b,paths,hues,desc){
  part(w,title,desc,'electro',{colors:hues,ends:[a,b==='alternator'?'genBLRegulator':b]})
  strands[w]=paths[0]
  const body=id.startsWith('sys')
- if(b==='tailL'||b==='tailR'){
+ if(b==='washPlug'||b==='tailL'||b==='tailR'){
   line(wireM[hues[0]],paths[0],.015,paths[0].length*8,false,9)
   return w
  }
@@ -252,7 +260,7 @@ for(const [index,n] of pcm.nodes.entries()){
  circuits[id]={name:n.title,system:n.category,does:'PCM '+label+'. '+warn,look:isRear?[.65,1,.5]:[.4,1,.63],legs:[{path:[{node:'pcm',note:label},...links.map((node,j)=>({node,name:n.pins[j]+' · '+terminals[n.pins[j]]})),{node:id==='alternator'?'genBLRegulator':id,note:n.search}]}],pins:n.pins,links,manual:table,sheet:sheet===null?null:catalog.sheets[sheet],search:sub.search}
 }
 const bodyWarn='Components of the same system. Simplified route, intermediate connectors and grounds omitted. Varies by equipment.'
-const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.82,7.873,-7.748],abs:[4.962,6.571,-3.551],ps:[-4.622,4.331,3.645],pcm:[3.23,7.309,-.722],starterMotor:[2.221,5.603,2.636],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.534,10.621,-32.448],hatch:[0,5.879,-34.181],washer:[-5.726,3.936,4.971],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
+const dots={fusebox:[5.95,6.416,1.71],bcm:[5.496,6.47,-7.129],cluster:[3.82,7.873,-7.748],abs:[4.962,6.571,-3.551],ps:[-4.622,4.331,3.645],pcm:[3.23,7.309,-.722],starterMotor:[2.221,5.603,2.636],fuelpump:[-3.412,4.614,-21.108],wipers:[2.898,8.83,-4.796],backWindow:[5.534,10.621,-32.448],hatch:[0,5.879,-34.181],washer:washerPins[1],blower:[-4.517,5.756,-6.827],horn:[-3.035,4.861,6.952],audio:[0,6.662,-7.941],lamp:[0,13.322,-11.924],acComp:[-3.265,3.037,2.802],...at}
 for(let [id,n] of Object.entries({bcm:'Body control module · BCM',blower:'Blower motor',horn:'Horn',audio:'Head unit',lamp:'Front map light'})){
  let p=dots[id];part(id,n,bodyWarn,id==='lamp'?'body':id==='horn'?'base':'cabin')
  if(id==='horn'||id==='blower')cyl(black,p,id==='horn'?.511:1.013,.62,'z');else box(id==='lamp'?ivory:plastic,p,id==='lamp'?[1.272,.132,.48]:[1.78,1.003,.852],.064)
@@ -329,6 +337,17 @@ for(let s of S){
 }
 // The service diagrams identify components and zones. These control points
 // describe a visual loom along the body, not an as-built harness drawing.
+function washerRoute(n){
+ const d=(n-.5)*.064
+ return [[5.356+d,6.47,-6.664],[5.31+d,6.178,-6.206],[5.242+d,5.633,-5.701],
+ [5.044+d,5.598,-5.109],[4.777+d,5.703,-4.441],[4.39+d,5.797,-3.364],
+ [4.034+d,5.742,-2.772],[3.722+d,6.338,-2.64],[3.712+d,7.817,-2.826],
+ [3.382,8.782+d,-3.207],[1.44,8.986+d,-3.374],[-1.672,8.977+d,-3.407],
+ [-4.544,8.997+d,-3.557],[-6.418,8.54+d,-3.281],[-7.097,8.392+d,-2.392],
+ [-7.924,8.316+d,-1.031],[-8.209,7.721+d,1.586],[-8.013,6.843+d,3.148],
+ [-7.882,5.862+d,4.274],[-7.454,4.986,4.628+d],[-7.246,4.464,4.693+d],
+ [-7.246,4.083,washerPins[n][2]],washerPins[n]]
+}
 function bodyRoute(i,a,b,p,q){
  const sign=q[0]<0?-1:1,k=(i%5)*.081,side=sign*(6.44+k),h=2.78+.061*(i%4)
  const dash=[[5.943,6.787+k,-6.744],[5.733,6.925+k,-6.133]]
@@ -346,8 +365,11 @@ function bodyRoute(i,a,b,p,q){
    return [headlampFeed(sign),...headlampBends(sign),q]
  }else if(b.startsWith('fog')){
    u=[...front,...support,[sign*6.281,6.14+k,5.652],[sign*6.529,5.485,6.253],[sign*6.935,4.162,6.406],[sign*7.022,3.318,6.414],[sign*6.995,3.058,6.643]]
- }else if(b==='ps'||b==='washer'||b==='horn'){
-   u=[...feed,...front,...(b==='horn'?[...support.slice(0,3),[-3.239,6.198,6.704]]:[...support,[-5.824,5.783,5.274],[-5.676,4.778,4.918]])]
+ }else if(b==='ps'){
+   return [[5.83,7.12,3.955],[5.88,7.229,4.193],[5.879,7.342,4.714],[5.639,7.322,5.693],[5.205,7.124,6.715],
+    [4.833,7.022,7.28],[4.245,6.918,7.672],[2.107,6.824,7.739],[0,6.839,7.761],[-2.107,6.824,7.739],[-4.416,6.795,7.614],[-5.072,6.675,7.586],[-5.745,5.472,7.452],[-5.683,4.336,6.941],[-5.483,3.962,5.648],[-5.483,4.115,4.981],[-5.396,4.282,4.521],[-5.342,4.294,4.268]]
+ }else if(b==='horn'){
+   u=[...feed,...front,...support.slice(0,3),[-3.239,6.198,6.704]]
  }else if(b==='fan')u=[...front,[4.767,6.038,5.498],[3.74,6.095,5.249]]
  else if(b==='lamp')u=[...dash,[7.034,7.412,-6.157],[7.255,8.992,-6.932],[6.533,11.374,-9.323],[5.814,12.703,-11.295],[4.341,13.074,-11.952],[1.215,13.257,-11.955]]
  else if(b==='blower'||b==='audio')u=[...cross.slice(0,b==='blower'?4:0),...(b==='audio'?[[4.386,6.674,-6.622],[1.416,6.413,-6.725],[.554,6.314,-7.032]]:[[-4.969,6.745,-6.446]])]
@@ -383,6 +405,21 @@ for(let [i,[a,b,name,idx]] of systems.entries()){
  if(b==='hatch')q=hop(q,0,.036,-.17)
  if(a==='bcm')p=hop(p,(i%7-3)*.167,((i/7|0)%3-1)*.132,0)
  if(a==='abs')p=[4.954,6.161+.184*[25,26,33,34].indexOf(i),-3.548]
+ if(b==='washer'){
+  // EWD 0919-2b. The polarity changes inside the BCM. These are the two
+  // sides of one reversible motor, not a permanent chassis return.
+  const name='Washer motor · 0919-203',manual=mazda+'esicont/srvc/pdf/elwiring.pdf#page=329'
+  const does='BCM 0940-01C 3C (white) and 3A (orange) to the five-door reversible motor. Estimated path. Check the US wiring option.'
+  const legs=[]
+  for(const [n,lead,col,feed] of [[1,'sys11','emW','3C → A'],[0,'sysWashB','emO','3A → B']]){
+   const paths=washerRoute(n)
+   const w=harness(lead,'Washer · '+feed,'bcm','washPlug',[paths],[col],does)
+   parts[w].manual=manual
+   legs.push({path:['bcm',w,'washPlug']})
+  }
+  circuits[id]={name,system:'Electrical system',does,manual,legs,look:[-.87,.62,.78]}
+  continue
+ }
  let pts=bodyRoute(i,a,b,p,q)
  if(a==='abs'){
   const bends = b==='speedFR'?[[4.674,5.991,-3.815],[4.69,5.839,-4.28],[4.354,5.84,-4.559],[4.017,6.17,-4.605]]:

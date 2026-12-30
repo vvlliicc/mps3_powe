@@ -1,6 +1,6 @@
 import {bkSteeringReturn} from './bk-cooling.js'
 import {ggDSC} from './gg-bay.js'
-import {parts,S,tau,sin,cos,box,cyl,line,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
+import {parts,S,rod,tau,sin,cos,box,cyl,line,tor,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
 const zinc=mat(0x8d9293,.65,.327),lineMetal=mat(0x686963,.624,.344),poly=mat(0xddd8b1,.01,.398)
 function lid(x,y,z,r,oil=false){
  cyl(black,[x,y,z],r,.122,'y',34)
@@ -100,25 +100,77 @@ export function hydraulics({piece,bk,code},duct){
  cyl(alloy,[-3.722,6.029,2.552],.469,.415,'x',36)
  box(zinc,[-3.746,6.279,2.958],[.487,.472,.777],.105)
  for(const s of S)bolt([-3.746+s*.126,6.529,3.078],.055)
- const psX=bk?-5.429:-3.861,psZ=bk?2.428:3.393,psY=bk?6.796:6.958
- part('psBottle','Power steering reservoir','powerSteering',[bk?6:8],bk?'Separate reservoir and suction hose.':'Pump-mounted tank, sealed at the case.')
+ const psX=bk?-5.761:-3.861,psZ=bk?4.297:3.393,psY=bk?6.655:6.958
+ part('psBottle','Power steering reservoir','powerSteering',bk?[6]:[8,7,9],bk?'Separate reservoir and suction hose.':'Pump-mounted tank, sealed at the case.')
  box(poly,[psX,psY,psZ],bk?[1.232,.974,.976]:[.87,.98,.791],.171)
  box(ivory,[psX,psY+.061,psZ],bk?[1.266,.104,1.015]:[.89,.085,.816],.04)
  cyl(poly,[psX,psY+.5,psZ],.241,.156)
  lid(psX,psY+.612,psZ,.279,true)
  if(bk){
-  box(zinc,[-6.193,6.613,psZ],[.567,.105,.708],.042)
-  box(steel,[-6.391,6.561,psZ],[.182,.317,.779],.041)
-  for(const s of S)bolt([-6.214,6.684,psZ+s*.233],.065)
+  // One screw through the steering reservoir lug, above the coolant
+  // tank foot. Workshop views 681712452 and 406110902, item 1.
+  box(poly,[-6.123,6.624,3.809],[.472,.091,.556],.04)
+  cyl(poly,[-6.247,6.625,3.558],.137,.092,'y',22)
+  cyl(zinc,[-6.247,6.601,3.558],.038,.263,'y',14)
+  bolt([-6.247,6.706,3.558],.068)
+  box(zinc,[-6.346,6.583,psZ],[.303,.119,.284],.033)
+  box(steel,[-6.392,6.497,psZ],[.182,.304,.285],.027)
   hose('psFeed','Power steering suction hose','powerSteering',
-   [[psX+.518,psY-.241,psZ],[psX+.779,psY-.25,psZ],[-4.456,6.583,3.172],[-4.261,6.5,3.213],[-3.948,6.41,3.172]],.096,'psBottle','psPump',[3,4])
+   [[psX+.518,psY-.241,psZ],[psX+.779,psY-.25,psZ],[-4.726,6.398,4.009],[-4.491,6.411,3.495],[-4.261,6.5,3.213],[-3.948,6.41,3.172]],.096,'psBottle','psPump',[3,4])
  }else{
-  tor(seal,[-3.738,6.533,3.238],.125,.043,'y',26)
+  // 573170842, pump-side clips 7, reservoir 8, seal 9.
+  cyl(poly,[-3.771,6.417,3.451],.106,.29,'z',28)
+  cyl(poly,[-3.771,6.487,3.505],.116,.199)
+  tor(seal,[-3.771,6.413,3.356],.111,.023,'z',26)
   for(const s of S)box(steel,[-3.753+s*.238,6.516,3.244],[.05,.241,.167],.014)
  }
+ if(!bk)return ggSteeringPipes(piece)
  hose('psPressure','Steering pump to rack','powerSteering',
-  [[-3.773,6.154,3.293],[-3.812,6.063,3.559],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],[-4.279,4.739,-1.289],[-3.583,4.463,-1.579],[-3.227,4.019,-1.58]],.046,'psPump','rack',bk?[2]:[])
- if(bk)return bkSteeringReturn(piece)
- hose('psReturn','Steering rack return · routing study','powerSteering',
-  [[-2.839,4.025,-1.566],[-2.992,4.387,-1.587],[-4.151,4.627,-1.753],[-4.617,5.216,-1.408],[-4.588,5.862,.619],[-4.573,6.077,1.565],bk?[-4.734,6.449,1.763]:[-4.403,6.944,2.626],bk?[-4.979,6.54,2.008]:[-4.131,6.923,3.216]],.049,'rack','psBottle')
+  [[-3.773,6.154,3.293],[-3.812,6.063,3.559],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],[-4.279,4.739,-1.289],[-3.583,4.463,-1.579],[-3.227,4.019,-1.58]],.046,'psPump','rack',[2])
+ bkSteeringReturn(piece)
+}
+
+// GG LHD, 576909530 and 576934327. Both connections sit by the steering
+// input on the left. Only the station and joint types come from the plates.
+function ggSteeringPipes(piece){
+ const pump=[-3.773,6.154,3.293],inlet=[2.839,4.04,-1.586]
+ piece('psPressure','Steering pump to rack','hydraulics','steeringGear',
+  'Pressure pipe 5 and its bolted eye. The line crosses to the left end of the steering gear. Fitting dimensions and clocking are estimates.',
+  {drawingRows:[5],connects:['psPump','rack'],ends:[pump,inlet]})
+ const union=[-4.279,4.739,-1.289]
+ line(seal,[pump,[-3.812,6.063,3.559],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],union],.057,96,false,16)
+ rod(zinc,pump,[-3.806,6.092,3.492],.074,16)
+ rod(steel,union,[-4.324,4.788,-1.035],.069,16)
+ line(lineMetal,[union,[-3.583,4.463,-1.579],[-3.219,4.203,-1.629],[-2.542,4.173,-1.584],[-1.739,4.125,-1.344],
+  [-1.331,3.713,-1.282],[-1.093,3.548,-1.611],[-.877,3.64,-1.949],[-.448,3.734,-2.022],[.553,3.743,-2.023],
+  [1.568,3.995,-1.987],[2.53,4.169,-1.785],[2.839,4.165,-1.587]],.046,180,false,16)
+ cyl(zinc,[2.839,4.165,-1.586],.116,.104,'y',24)
+ cyl(steel,[2.839,4.13,-1.586],.081,.198,'y',18)
+ for(const y of [4.098,4.232])cyl(alloy,[2.839,y,-1.586],.109,.036,'y',24)
+ cyl(chrome,[2.839,4.285,-1.586],.094,.089,'y',6)
+
+ // 578738395. The return takes the long path across the front to
+ // the pump-mounted tank. Tube bends and unions are approximate.
+ const rack=[3.227,4.025,-1.566],tank=[-4.071,6.49,3.549]
+ piece('psReturn','Steering rack return · routing study','hydraulics','steeringGear',
+  'Rack to the pump-mounted reservoir via the front return pipe. Bends and clamp stations are estimates.',
+  {drawingRows:[6],connects:['rack','psBottle'],ends:[rack,tank]})
+ const a=[4.078,4.537,-1.338],b=[-4.669,5.05,4.262]
+ const end=(path,r)=>{
+  line(seal,path,r,18*path.length,false,16)
+  for(const [p,q] of [[path[0],path[1]],[path.at(-1),path.at(-2)]]){
+   const step=d=>p.map((v,i)=>v+d*(q[i]-v)/Math.hypot(...p.map((w,j)=>w-q[j])))
+   rod(seal,p,step(.182),r+.008,16)
+   rod(steel,step(.065),step(.129),r+.018,16)
+  }
+ }
+ end([rack,[3.238,4.323,-1.57],[3.655,4.569,-1.511],a],.052)
+ end([tank,[-4.071,6.197,3.549],[-4.12,6.008,3.984],[-4.454,5.907,4.268],[-4.711,5.424,4.146],b],.066)
+ const z=8.35,y=2.156
+ const pipe=[a,[4.592,4.898,-1.325],[5.114,5.014,-1.21],[5.277,5.046,-.826],[5.268,5.037,.452],[5.402,5.017,1.873],
+  [5.012,4.847,2.515],[4.792,4.317,2.822],[4.743,4.143,3.298],[4.492,4.127,3.886],[4.198,4.127,4.545],[4.157,4.146,5.024],
+  [3.972,2.83,5.886],[3.784,1.785,6.395],[3.784,1.732,7.115],[3.684,1.814,7.971],[3.452,y,z],[3.1,y,z],[-3.1,y,z],[-3.417,y,z],
+  [-3.767,1.711,8.016],[-3.854,1.601,7.023],[-3.894,1.776,6.226],[-4.17,2.686,5.611],[-4.573,4.197,4.923],b]
+ line(lineMetal,pipe,.047,384,false,14)
+ for(const [p,i] of [[a,1],[b,pipe.length-2]])rod(zinc,p,p.map((v,j)=>v+.18*(pipe[i][j]-v)),.059,16)
 }

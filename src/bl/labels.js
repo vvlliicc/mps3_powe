@@ -147,6 +147,7 @@ const phrases={'Power':'Power','Sensors':'Sensors','Fuel':'Fuel','Cooling':'Cool
 let names=['Main power','Battery ground','Engine start','Fuel pump','Engine cooling','Power steering pump','Instrument cluster','Data link CAN','ABS / DSC','Body electronics','Wiper','Washer','Hatch latch','Rear window defroster','Horn','Front map light','Audio system','HVAC','Air conditioning']
 for(let [id,c] of Object.entries(circuits)){
  c.system=phrases[c.system]||c.system;c.search=(c.search||'')+' '+c.name
+ if(id==='sys11')continue
  if(c.pins){
   c.name=parts[id].name;c.does='Pins at the PCM. Wire colors and paths are approximate. Check connector orientation before service.'
   if(control[id]){

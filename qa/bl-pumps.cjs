@@ -1,0 +1,122 @@
+// Inspect the individual fittings before the viewer combines them by material.
+const path=require("node:path"),fs=require("node:fs"),assert=require("node:assert/strict")
+const es=require(path.resolve("node_modules/esbuild"))
+async function test(){
+ const js=(await es.build({
+  stdin:{resolveDir:process.cwd(),contents:"export * from './src/bl/exportData.js'; export { raw } from './src/bl/kit.js'; export { MeshBVH } from './src/lib/three-mesh-bvh.module.js'"},
+  alias:{three:path.resolve('src/lib/three.module.min.js')},platform:'node',format:'cjs',bundle:true,write:false,
+  plugins:[{name:"measure",setup(build){
+   build.onLoad({filter:/\/bl\/family\.js$/},()=>({contents:''}))
+   build.onLoad({filter:/\/bl\/kit\.js$/},({path})=>({contents:"export const raw={};\n"+fs.readFileSync(path,'utf8').replace("const materials=pending.get(g)","if(['ps','psPressure','psReturn','wire_sys11','wire_sysWashB'].includes(g.name)||g.name.startsWith('wash'))(raw[g.name]??=[]).push({geometry:geo,material:m});const materials=pending.get(g)")}))
+  }}]
+ })).outputFiles[0].text
+const bundle={};Function('module',js)(bundle)
+const {T,MeshBVH,parts,models,strands}=bundle.exports
+const crossing=require(path.resolve('qa/bl-triangles.cjs'))(T)
+const transform=new T.Matrix4(), group=id=>models[parts[id].file].getObjectByName(id)
+const box=m=>m.geometry.boundingBox??(m.geometry.computeBoundingBox(),m.geometry.boundingBox)
+const tree=m=>m.geometry.boundsTree??=new MeshBVH(m.geometry,{maxLeafSize:12})
+function hit(a,b){
+ if(!box(a).intersectsBox(box(b)))return null
+ const bounds=new T.Box3()
+ tree(a).bvhcast(tree(b),transform,{intersectsTriangles(t,u){crossing(t,u,bounds);return false}})
+ if(bounds.isEmpty())return null
+ return [...bounds.min,...bounds.max].map(x=>+(x*100).toFixed(2)).join(' ')
+}
+const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts[id].vehicle===c)
+ &&!parts[id].alternative&&!(parts[id].serviceDetail&&parts[id].spare)&&!['ref2010','filter','downpipe'].includes(id))
+
+
+ const {raw}=bundle.exports
+ const V=p=>new T.Vector3(...p)
+ const center=m=>box(m).getCenter(new T.Vector3()).toArray().map(x=>+x.toFixed(3))
+ const by=(id,k)=>raw[id].filter(m=>m.geometry.type===k)
+ const neighbors=m=>stock('bl').filter(k=>!['ps','psPressure','psReturn'].includes(k)&&group(k).children.some(b=>hit(m,b)))
+ const contact=(a,b)=>a.some(m=>b.some(n=>hit(m,n)))
+ const assertJoin=(a,b,label)=>assert(contact(a,b),'Disconnected '+label)
+
+ const one=(arr,label)=>{assert.equal(arr.length,1,label+' count');return arr[0]}
+ const role=(type,color)=>raw.ps.filter(m=>m.geometry.type===type&&m.material.color.getHexString()===color)
+ const near=(ms,p,r)=>ms.filter(m=>V(center(m)).distanceTo(V(p))<r)
+ const hose=one(role('TubeGeometry','191c1f'),'return hose')
+ const suction=one(role('TubeGeometry','181a1e'),'pump suction hose')
+ const rigid=one(by('psReturn','TubeGeometry'),'rigid return')
+ const pressure=one(by('psPressure','TubeGeometry'),'pressure')
+ const pump=one(near(role('CylinderGeometry','181a1e'),[-5.041,4.42,3.817],.05),'pump unit')
+ const cast=one(near(role('CylinderGeometry','95948e'),[-5.041,3.925,3.817],.05),'cast port')
+ const tank=one(role('RoundedBoxGeometry','799491'),'sub tank')
+ const motor=one(near(role('CylinderGeometry','51535a'),[-5.041,3.553,3.817],.05),'lower motor')
+ const nipple=one(near(role('CylinderGeometry','51535a'),[-5.607,4.507,3.817],.05),'return nipple')
+ const lipTop=near(role('BufferGeometry','191c1f'),[-5.671,4.507,3.817],.05)
+ const lipBottom=near(role('BufferGeometry','191c1f'),[-4.982,2.824,2.849],.05)
+ const clampTop=near(role('BufferGeometry','a2a4a4'),[-5.697,4.507,3.817],.05)
+ const clampBottom=near(role('BufferGeometry','a2a4a4'),[-5.007,2.824,2.849],.05)
+ const pressureBolt=near(role('BufferGeometry','51535a'),[-4.394,3.921,3.817],.12)
+ const eye=by('psPressure','BufferGeometry')
+ const washers=near(role('BufferGeometry','a2a4a4'),[-4.388,3.921,3.817],.09)
+ const head=one(near(role('CylinderGeometry','a2a4a4'),[-4.266,3.921,3.817],.05),'pressure bolt head')
+ const shoulder=one(near(role('CylinderGeometry','a2a4a4'),[-4.502,3.921,3.817],.05),'pump fitting')
+ const returns=[nipple,hose,...lipTop,...lipBottom,...clampTop,...clampBottom]
+ const inlet=[...pressureBolt,head,shoulder,...washers]
+ for(const r of [lipTop,lipBottom,clampTop,clampBottom,pressureBolt,eye])assert.equal(r.length,4,'annular surface count')
+ assert.equal(washers.length,8,'two pressure washers')
+ assertJoin([suction],[pump],'suction to pump')
+ assertJoin([suction],[tank],'suction to reservoir')
+ const bands=near(role('TorusGeometry','babbb8'),[-5.403,4.949,3.847],.12).concat(near(role('TorusGeometry','babbb8'),[-5.234,5.523,3.895],.11))
+ const tabs=near(role('RoundedBoxGeometry','51535a'),[-5.514,4.949,3.847],.05).concat(near(role('RoundedBoxGeometry','51535a'),[-5.345,5.523,3.895],.05))
+ assert.equal(bands.length,4)
+ assert.equal(tabs.length,2)
+ for(const b of bands) {
+   assertJoin([suction],[b],'suction clamp to rubber')
+   assertJoin([b],tabs,'suction clamp to tab')
+ }
+ for(const m of [suction,...bands,...tabs])assert.deepEqual(neighbors(m),[],'unintended suction contact '+center(m))
+ assertJoin([pump],[nipple],'side nipple to pump')
+ assertJoin([nipple],lipTop,'side nipple to hose lip')
+ assertJoin([hose],lipTop,'upper lip to return hose')
+ assertJoin([hose],lipBottom,'lower lip to return hose')
+ assertJoin([hose],clampTop,'return hose to pump clamp')
+ assertJoin([hose],clampBottom,'return hose to pipe clamp')
+ assertJoin([rigid],lipBottom,'return pipe to hose lip')
+ assertJoin([pressure],eye,'pressure pipe to banjo')
+ assertJoin(pressureBolt,eye,'banjo to bolt')
+ assertJoin(pressureBolt,[head],'bolt to head')
+ assertJoin(pressureBolt,[shoulder],'bolt to shoulder')
+ assertJoin([cast],[shoulder],'shoulder to pump outlet')
+ for(let i of [-1,1]){
+   const w=washers.filter(m=>(center(m)[0]+4.388)*i>0)
+   assert.equal(w.length,4)
+   assertJoin(w,eye,'washer to eye')
+   assertJoin(w,i>0?[head]:[shoulder],'washer to bearing face')
+ }
+ for(const [id,pipe] of [['psReturn',rigid],['psPressure',pressure]]){
+   assertJoin([pipe],group('rack').children,id+' to rack')
+   assert.deepEqual(neighbors(pipe),['rack'],id+' rigid pipe contacts')
+ }
+ assert(!contact([rigid,pressure,...returns,...inlet],[motor]),'lower motor case contacted')
+ assert(!contact([pressure,...inlet],[rigid,...returns]),'pressure and return crossed')
+ const newParts=raw.ps.filter((m,i)=>i>=raw.ps.indexOf(nipple))
+ for(const m of newParts)assert.deepEqual(neighbors(m),[],'unintended EHPAS contact '+center(m))
+ const rows=['psPressure','psReturn'].map(id=>[id,stock('bl').filter(k=>k!==id&&contact(group(k).children,group(id).children))])
+ for(const [,v] of rows)assert.deepEqual(v.slice().sort(),['ps','rack'])
+ // Check both positions on 0919-203 at the plug, independently of the
+ // assembly-level intersections. Coordinates are in 100 mm scene units.
+ const contacts=raw.washPlug.filter(m=>m.geometry.type==='TorusGeometry')
+ assert.equal(contacts.length,2)
+ for(const [key,z] of [['wire_sys11',4.732],['wire_sysWashB',4.654]]){
+   const seat=one(near(contacts,[-7.246,3.967,z],.001),key+' terminal')
+   assert(V(strands[key].at(-1)).distanceTo(V(center(seat)))<.001,key+' seat')
+   assertJoin([seat],raw[key],key+' terminal ring')
+   assert(!contact(contacts.filter(x=>x!==seat),raw[key]),key+' crosses adjacent ring')
+ }
+ const outlets=by('washPump','CylinderGeometry')
+ for(const [id,z] of [['washFA',4.554],['washRA',4.974]]){
+   const port=one(near(outlets,[-7.249,id==='washFA'?3.491:3.521,z],.002),id+' nipple')
+   assertJoin([port],by(id,'TubeGeometry'),id+' pump end')
+ }
+ assert.deepEqual(neighbors(suction),[],'Suction line obstruction')
+ console.log({lines:rows,stock:stock('bl').length,activeSuctionNeighbors:neighbors(suction),newFittings:newParts.length,newFittingInterference:0})
+
+}
+test().catch(e=>{console.error(e);process.exitCode=1})
+

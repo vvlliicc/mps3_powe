@@ -11,6 +11,7 @@ python3 verify-esi.py /path/to/mazdabl-esi.zip --check
 node check-clearance.cjs
 node qa/engine-check.cjs
 node qa/bl-check.cjs
+node qa/bl-pumps.cjs
 node qa/bl-check.cjs --json > /tmp/bl-review.json
 node qa/bl-contacts.cjs /tmp/bl-review.json --check
 python3 qa/bl-review.py /tmp/bl-review.json /path/to/mazdabl-esi.zip --check
@@ -41,33 +42,33 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 823 of 830 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,210 of 338,253 pairs. Triangle tests found 4,362 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 841 of 848 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,874 of 353,220 pairs. Triangle tests found 4,346 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |
 | Air and boost | 35 | 44 | 169 | 0 |
-| Cabin | 19 | 8 | 94 | 0 |
-| Chassis | 95 | 128 | 162 | 1 |
-| Electrical devices | 61 | 58 | 306 | 0 |
+| Cabin | 19 | 8 | 93 | 0 |
+| Chassis | 95 | 128 | 161 | 1 |
+| Electrical devices | 61 | 58 | 304 | 0 |
 | Engine | 94 | 157 | 154 | 11 |
 | Exhaust | 22 | 16 | 62 | 0 |
-| Exterior | 82 | 174 | 94 | 0 |
+| Exterior | 99 | 191 | 96 | 0 |
 | Fuel and EVAP | 46 | 53 | 113 | 0 |
 | HVAC | 16 | 15 | 42 | 0 |
-| Oil and cooling | 40 | 34 | 98 | 0 |
-| Structure | 92 | 303 | 416 | 0 |
+| Oil and cooling | 40 | 34 | 96 | 0 |
+| Structure | 92 | 303 | 396 | 0 |
 | Transmission | 48 | 58 | 48 | 0 |
-| Wiring | 173 | 2002 | 866 | 0 |
+| Wiring | 174 | 1995 | 838 | 0 |
 
 Cross-system pairs appear once at each end of the table. Each CSV row has one review bucket. The buckets prioritize listed interfaces, wiring, fuel routes, intake routes and moving parts in that order. The remaining pairs need individual classification. Grouped details such as clips and attached wire sleeves share their host ID. A contact alone cannot establish interference or factory approval.
 
 | Review bucket | Unique pairs |
 | --- | ---: |
-| `listed-interface` | 298 |
-| `loom-overlap` | 2,002 |
+| `listed-interface` | 321 |
+| `loom-overlap` | 1,995 |
 | `moving-part` | 104 |
-| `other-contact` | 1,092 |
-| `wiring-route` | 866 |
+| `other-contact` | 1,090 |
+| `wiring-route` | 836 |
 
 ### Selected static separations
 
@@ -109,11 +110,11 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `checkV/purge` | 127.89 |
 | `evapHose2/evapHose3` | 27.00 |
 | `ps/washer` | 15.18 |
-| `psPressure/psReturn` | 4.36 |
+| `psPressure/psReturn` | 4.25 |
 | `psPressure/acLiquid` | 16.83 |
-| `psPressure/subF` | 12.17 |
-| `psReturn/acLiquid` | 38.68 |
-| `psReturn/subF` | 7.09 |
+| `psPressure/subF` | 12.21 |
+| `psReturn/acLiquid` | 37.94 |
+| `psReturn/subF` | 7.04 |
 | `masterPrimary/masterSecondary` | 23.80 |
 | `masterPrimary/clutchSupply` | 2.08 |
 | `masterSecondary/clutchSupply` | 38.42 |
@@ -155,7 +156,7 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `rack/gearbox` | 1.91 |
 | `rack/catStay` | 1.74 |
 | `swayF/mount1` | 26.17 |
-| `swayF/ps` | 270.19 |
+| `swayF/ps` | 220.79 |
 | `swayF/armFR` | 3.52 |
 | `swayF/armFL` | 3.52 |
 | `swayF/shaftFR` | 1.47 |
@@ -274,7 +275,7 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `jointCarrier/turboStay` | 7.74 |
 | `jointCarrier/catStay` | 0.77 |
 | `cableClip/column` | 1.34 |
-| `rackScreen/psReturn` | 1.90 |
+| `rackScreen/psReturn` | 1.83 |
 | `rackScreen/psPressure` | 14.17 |
 | `shaftLockFL/brakeFL` | 5.58 |
 | `shaftLockFR/brakeFR` | 5.58 |

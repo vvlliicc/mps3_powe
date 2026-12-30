@@ -11,7 +11,7 @@ Run `node qa/fit-check.cjs --all` from the repository root for the endpoint tabl
 | Distinct assembled group pairs screened | 21,528 | 55,945 |
 | Distinct section pairs per sampled position | 78 | 78 |
 | Declared route ends checked locally | 94 | 202 |
-| Expected assembled adjacencies checked | 222 | 403 |
+| Expected assembled adjacencies checked | 224 | 407 |
 | Front and rear suspension rows mapped | 6 + 9 | 9 + 8 |
 
 The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and DSC outlets, 12 mm for caliper fittings and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
@@ -58,21 +58,21 @@ The [Mazda US overview, page 8-11](https://www.mazdausa.com/siteassets/pdf/owner
 
 ## Follow-up measurements · v0.3.7
 
-The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. 192 pairs now have positive static distance. The BK washer tab meets its apron mount. The [mounting test](gen1-boost.cjs) restricts that contact to the tab. The 141 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
+The [ledger](fit-review.json) contains the original 206 contacts and an additional 128 Gen 1 pairs first seen during this review. 191 pairs now have positive static distance. The [BK mounting test](gen1-boost.cjs) and [GG mounting test](gen1-manual.cjs) restrict washer contact with the apron to the attachment ear. The 141 remaining contacts are unresolved. Neither a surface change nor a proposed interface constitutes manual sign-off.
 
 | Review status | BK | GG | Both |
 | --- | ---: | ---: | ---: |
 | Original observations | 92 | 114 | 206 |
 | Added Gen 1 observations | 68 | 60 | 128 |
 | All reviewed pairs | 160 | 174 | 334 |
-| Separated in current geometry | 94 | 98 | 192 |
-| Washer tab at its mount | 1 | 0 | 1 |
+| Separated in current geometry | 94 | 97 | 191 |
+| Washer tab at its mount | 1 | 1 | 2 |
 | Possible mating or mounting surfaces | 35 | 45 | 80 |
 | Panel, glass and trim overlays | 26 | 25 | 51 |
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.16 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.17 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -92,9 +92,9 @@ The ledger retains the 0.3.0 observation and records the 0.3.16 status and minim
 | Relay enclosure to apron | 14.456 | 18.478 |
 | Battery group to bulkhead | 0.600 | 12.400 |
 | Brake pipe 1 to brake pipe 2 | 9.420 | 6.700 |
-| Steering pressure line to return | 2.036 | 2.045 |
-| Steering pressure line to accessory drive | 19.782 | 18.814 |
-| Steering return to accessory drive | 50.731 | 36.065 |
+| Steering pressure line to return | 2.036 | 11.909 |
+| Steering pressure line to accessory drive | 19.782 | 15.005 |
+| Steering return to accessory drive | 50.731 | 42.292 |
 | Steering suction hose to accessory drive | 12.477 | Pump-mounted tank |
 | Brake vacuum hose to cold charge pipe | 44.287 | 47.571 |
 | Turbo oil supply to oil drain | 59.482 | 59.381 |

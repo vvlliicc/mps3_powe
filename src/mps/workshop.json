@@ -94,7 +94,11 @@
    "wgSolenoidCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Solenoid/Testing%20and%20Inspection/",
    "boostLayout": "Diagrams/Vacuum%20and%20Vapor%20Hose%20Diagrams/Powertrain%20Management/System%20Diagram/",
    "rearScreen": "Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
-   "frontRear": "Diagrams/Connector%20Views/C06%20to%20C08/"
+   "frontRear": "Diagrams/Connector%20Views/C06%20to%20C08/",
+   "washerTank": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Reservoir/Service%20and%20Repair/Washer%20Tank%20%28L3%20With%20TC%29/",
+   "washerHose": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Hose/Service%20and%20Repair/Windshield%20Washer%20Hose%20%5BL3%20With%20TC%5D/",
+   "washerMotor": "Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Motor/Testing%20and%20Inspection/Windshield%20Washer%20Motor%20Inspection%20%5BL3%20With%20TC%5D/",
+   "steeringGear": "Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Steering%20Gear%20and%20Linkage%20Removal%2FInstallation%20%5BL3%20With%20TC%5D/"
   },
   "bk": {
    "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
@@ -563,6 +567,19 @@
    ],
    "frontRear": [
     "784975166"
+   ],
+   "washerTank": [
+    "777497464"
+   ],
+   "washerHose": [
+    "776706245"
+   ],
+   "washerMotor": [
+    "776973384"
+   ],
+   "steeringGear": [
+    "576909530",
+    "576934327"
    ]
   },
   "bk": {

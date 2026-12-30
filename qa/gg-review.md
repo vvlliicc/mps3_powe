@@ -18,16 +18,16 @@ The last column identifies outstanding work for every group. The route column gi
 
 ## Static fit and motion
 
-The assembled check covers 335 external groups and 55,945 pairs. All 202 ends of 101 declared routes reached a target surface. The 403 intended adjacencies touched in the model. A further 76 contacts include 25 overlays, 45 joint regions and six uncertain contacts. There are 85 additional pairs separated by less than 3 mm. The numerical contact threshold is 0.01 mm. These counts cannot certify fluid flow, connector pinning, sealing or moving clearance.
+The assembled check covers 335 external groups and 55,945 pairs. All 202 ends of 101 declared routes reached a target surface. The 407 intended adjacencies touched in the model. A further 76 contacts include 25 overlays, 45 joint regions and six uncertain contacts. There are 83 additional pairs separated by less than 3 mm. The numerical contact threshold is 0.01 mm. These counts cannot certify fluid flow, connector pinning, sealing or moving clearance.
 
 Reproduce the checks from the repository root with `node check-family.cjs` and `node qa/fit-check.cjs --all --motion --snapshot --strict`. The latter samples the slider-crank calculation at 145 positions and screens the 13 internal groups at eight crank poses. The narrowest sampled piston-to-valve distance was **8.409 mm**. The section uses fixed valves and illustrative camshaft positions. No valve-to-piston safety margin can be inferred.
 
 | GG static separation | Model mm |
 | --- | ---: |
 | Master-cylinder pipes | 6.700 |
-| Steering pressure / return | 2.045 |
-| Steering pressure / belt | 18.814 |
-| Steering return / belt | 36.065 |
+| Steering pressure / return | 11.909 |
+| Steering pressure / belt | 15.005 |
+| Steering return / belt | 42.292 |
 | Brake booster hose / charge hose | 47.571 |
 | Each rear damper barrel / floor | 21.881 |
 

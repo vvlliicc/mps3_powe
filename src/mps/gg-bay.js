@@ -128,10 +128,17 @@ export function ggDSC({piece}){
  }
 }
 export function ggBottle({piece}){
- piece('expansion','Coolant recovery reservoir','cooling','radiator','Front centre behind the upper tie bar. Owner book, page 8-11.')
+ piece('expansion','Coolant recovery reservoir','cooling','fan','Behind the fan shroud. See owner book 8-11. The mounting tabs are reconstructed.',{drawingRows:[6]})
  box(tank,[-1.156,5.753,5.972],[1.839,1.21,1.021],.252)
  box(resin,[-1.156,6.321,5.972],[1.879,.582,1.038],.263)
  box(ivory,[-1.156,6.221,5.972],[1.911,.068,1.078],.033)
+ // 385630767, mounted behind fan assembly 6. The drawing shows the
+ // carrier but does not specify the tab count, sections or centres.
+ for(const x of [-1.677,-.607]){
+  box(resin,[x,6.459,6.581],[.238,.121,.429],.033)
+  box(resin,[x,6.372,6.492],[.083,.256,.248],.029)
+  box(ivory,[x,6.46,6.748],[.268,.16,.081],.023)
+ }
  for(const s of S)box(resin,[-1.15+s*.849,6.539,5.978],[.274,.134,.237],.046)
  cyl(resin,[-.925,6.666,6.054],.216,.28)
  cyl(black,[-.925,6.834,6.054],.256,.131,'y',32)
@@ -145,9 +152,9 @@ export function ggBottle({piece}){
  cyl(zinc,[1.201,7.091,6.315],.257,.109,'y',34)
  tor(chrome,[1.201,7.157,6.315],.225,.013,'y',30)
  cyl(yellow,[1.201,7.15,6.315],.21,.012,'y',30)
- for(let j=0;j<4;j++)box(seal,[1.201,7.159,6.274+j*.033],[j%2?.234:.185,.005,.016])
+ for(let j=0;j<4;j++)box(seal,[1.201,7.157,6.274+j*.033],[j%2?.234:.185,.005,.016])
  const path=[[-.722,6.692,6.066],[-.511,6.702,6.066],[-.217,6.789,6.105],[.804,6.914,6.305],[1.046,6.926,6.315]]
- piece('ventHose','Radiator overflow to recovery reservoir','cooling','radiator','Estimated run between the neck and the bottle.',{connects:['expansion','fillerNeck'],ends:[path[0],path.at(-1)]})
+ piece('ventHose','Radiator overflow to recovery reservoir','cooling','fan','Estimated run between the neck and the bottle.',{drawingRows:[5],connects:['expansion','fillerNeck'],ends:[path[0],path.at(-1)]})
  line(rubber,path,.054,44,false,12)
  for(const x of [-.584,.939])cyl(alloy,[x,x<0?6.699:6.924,x<0?6.066:6.311],.061,.061,'x')
 }

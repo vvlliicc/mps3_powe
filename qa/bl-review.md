@@ -1,6 +1,6 @@
 # 2013 Mazdaspeed3 BL · independent review
 
-**Open.** The [group ledger](bl-review.csv) contains 830 distinct selectable groups. The [source ledger](esi-rows.csv) samples 450 drawing positions. Of those, 346 have direct identities, 99 have an assembly match, 0 still lack an identified part and 5 belong to an excluded variant. A group can combine several parts. A reference to a section alone establishes no manufacturing dimension.
+**Open.** The [group ledger](bl-review.csv) contains 848 distinct selectable groups. The [source ledger](esi-rows.csv) samples 450 drawing positions. Of those, 346 have direct identities, 99 have an assembly match, 0 still lack an identified part and 5 belong to an excluded variant. A group can combine several parts. A reference to a section alone establishes no manufacturing dimension.
 
 The modeled car is a left-hand-drive five-door with the 2.3 DISI Turbo, A26M-R manual gearbox and front-wheel drive. The source archive is [Mazda3 ESI d9e3-1a-22c v17](https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/index.html). It covers several markets and powertrains. The target US vehicle's VIN, production changes, options and installed modifications remain unknown.
 
@@ -8,14 +8,14 @@ The modeled car is a left-hand-drive five-door with the 2.3 DISI Turbo, A26M-R m
 
 | Highest type of check recorded | Groups |
 | --- | ---: |
-| Branch contact | 156 |
+| Branch contact | 157 |
 | Display accessory | 1 |
 | Option or reference | 7 |
-| Selected measurements | 332 |
+| Selected measurements | 349 |
 | Static scan and reference | 276 |
 | Wire host contact | 58 |
 
-All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,362 surface contacts found among 338,253 possible pairs of 823 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
+All rows include the mesh triangle count and its axis-aligned bounding dimensions in millimetres. These dimensions can include fittings, hardware and attached leads. Each stock row includes its contact count. The [complete pair list](bl-contacts.csv) covers 4,346 surface contacts found among 353,220 possible pairs of 841 stock groups. A hit may indicate an intended seat or an interference. An enclosing solid may have no surface hit. These counts alone cannot establish fit.
 
 The only unmatched display item in the stock sweep is displayPlate, the decorative front “3 MPS” plaque. It cannot stand in for a rear plate lamp or registration bracket. The 2010 comparison shell, cone filter, custom downpipe and four equipment alternatives are outside the stock sweep. The [engine report](ENGINE.md) explains how the A13 measurement ranges apply across families of cylinders, bearings and valves. The [body review](esi-review.md) covers 1952 sampled gap and offset measurements over 18 specifications. The [static fit report](BL.md) records 203 other selected separations. None of these establishes full suspension travel, thermal clearance or load performance.
 
@@ -25,7 +25,7 @@ The [per-position review](bl-positions-036.csv) includes the source article, dra
 
 The [detail checks](esi-detail.cjs) require 77 mounting or connection contacts in addition to verifying the legend links. The parking brake cable uses three continuous runs to the equalizer and two separate caliper ends. The checks also reject the earlier CKP pair crossing at the first injector fork, the wire crossing at the fuel filter rim and a brake switch plug touching the clevis pin.
 
-The four equipment alternatives were checked independently against 823 stock groups each. Each only met its own support. The bracket under the front crossmember (am3zzw00010887 #13) clears the return tube and pressure pipe. The ring at the ignition switch clears the stalk, and the manual level wheel meets the dash (am3zzw00010320 #8 and #1). All three optional PCM set bolts meet cover No. 1 (am3zzw00012318 #7–8) without crossing the wires. The [position ledger](bl-positions-036.csv) reports mesh distances for this fit study. These measurements do not establish Mazda tolerances or vehicle equipment.
+The four equipment alternatives were checked independently against 841 stock groups each. Each only met its own support. The bracket under the front crossmember (am3zzw00010887 #13) clears the return tube and pressure pipe. The ring at the ignition switch clears the stalk, and the manual level wheel meets the dash (am3zzw00010320 #8 and #1). All three optional PCM set bolts meet cover No. 1 (am3zzw00012318 #7–8) without crossing the wires. The [position ledger](bl-positions-036.csv) reports mesh distances for this fit study. These measurements do not establish Mazda tolerances or vehicle equipment.
 
 The CKP illustration follows the twentieth tooth reference in am3zzw00011803. The sensor and pulley are 1 mm apart in this pose. ESI id0140e5800500 specifies 0.5–1.5 mm. Each of the 58 modeled teeth was brought to the pickup individually. The sampled range is 1.000–1.000 mm. Installed runout, vehicle timing and harness routing are unverified. The joint shaft clip measures 31.2 mm OD with its split facing up (am3uuw00006183, maximum 31.2 mm). The LH drive shaft uses its own clip and specification.
 
@@ -40,7 +40,7 @@ The CKP illustration follows the twentieth tooth reference in am3zzw00011803. Th
 ## Hydraulic and mechanical corrections
 
 - The previous battery tray reinforcement crossed both transmission switches. The replacement uses folded 2.00 mm stock from the 5HB body schedule, item 8. The measured clearances are 51.05 mm at the neutral switch and 28.56 mm at the reverse switch. The fold profile remains an estimate.
-- The rack and stabilizer now meet their respective mounts. The stabilizer clears the rack by 4.37 mm and the rack clears engine mount No. 1 by 2.11 mm. The left pinion and paired lines follow the layout of figures am3uuw00002291, am3uuw00005740 and am3uuw00004825. The pressure and return runs are 4.36 mm apart at their closest surfaces.
+- The rack and stabilizer now meet their respective mounts. The stabilizer clears the rack by 4.37 mm and the rack clears engine mount No. 1 by 2.11 mm. The left pinion and paired lines follow the layout of figures am3uuw00002291, am3uuw00005740 and am3uuw00004825. The pressure and return runs are 4.25 mm apart at their closest surfaces.
 - Each of the six pipes runs to the DSC block with its own union, following am3uuw00002730. Viewed from the pump end, the four upper ports are secondary, LF, RF and primary from left to right. The motor face carries RR and LR. The connector sits on the inboard edge (am3zzw00007239). The block and connector group clears the strut tower by 1.00 mm. Connector pin assignments and internal hydraulic passages are outside these checks.
 - The five schematic DSC branches clear all six rigid pipes in the stock pose. Of the 30 pairs, the closest is `wire_sys8/brakePipeRR` at 2.61 mm. The front sensor branches use the liner openings and meet just the controller, their own sensor and upright among solid groups. Inner loom contacts, rear harness conflicts and suspension movement remain open.
 - The 280 mm rear disc selects id0411001904h5. Its figure am3zzw00007511 identifies the fixed pipe, clip and flexible hose. Both rear calipers now have hose connections. The modeled right rear pipe clears the firewall by 4.05 mm and the fuel feed by 9.79 mm. Tube paths, clip seating angles, port coordinates and bracket profiles are estimates.
@@ -66,7 +66,7 @@ The CKP illustration follows the twentieth tooth reference in am3zzw00011803. Th
 
 The 124 numbered body and chassis branches have individual references into Mazda wiring book 5866-1A-11H. These locate the relevant circuits by PDF file page. Grouping window motors, mirrors, washer, blower and other equipment at the BCM omits intermediate switches, relays or controllers. Those drawn branches cannot be used as direct wiring instructions. Audio, air conditioning and access-system variants have separate references pending equipment identification.
 
-The audit checks 156 modeled branches at both ends, including five common-screen paths. A terminal must intersect its declared host within 60 mm of its displayed anchor. This test radius accommodates components drawn as solid enclosures. It is a software check and has no status as a connector tolerance. The route anchor distances in the CSV can include depth inside a housing. The five 2X screens meet their paired cable jackets. No spare sensor pin is implied.
+The audit checks 157 modeled branches at both ends, including five common-screen paths. A terminal must intersect its declared host within 60 mm of its displayed anchor. This test radius accommodates components drawn as solid enclosures. It is a software check and has no status as a connector tolerance. The route anchor distances in the CSV can include depth inside a housing. The five 2X screens meet their paired cable jackets. No spare sensor pin is implied.
 
 - For the BL turbo throttle, compare 5866-1A-11H printed page 122, 0140-7d, with the harness-side convention on printed page 7. The [electrical check](electric-positions.cjs) compares the six terminal positions against the indexed meshes and tests the shield drain separately. It screens each lead against solid parts, including the stock airbox, its alternative, hoses, controller guards, generator output and fan. Overlaps with other displayed wire bundles at the PCM remain open. Geometry alone cannot confirm calibration, insulation, vehicle pinout or electrical continuity.
 

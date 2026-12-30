@@ -269,7 +269,8 @@ belt(paint,u=>F((2*u-1)*U,lo),u=>up(F((2*u-1)*U,lo),-(2*u-1)*.181,-.045,-.53),90
 const hoodSide=curve([0,hl],[.23,6.066],[.64,6.927],[.84,7.144],[1,7.18])
 const hoodBlank=(u,t)=>{
  let a=abs(u),p=F(u*hl,hoodY(u*hl)),x=u*mix(abs(F(hl,hoodY(hl))[0]),7.18,t)+u*(hoodSide(t)-mix(hl,7.18,t))
- let z=mix(p[2],-3.402-1.758*sq(u),t)
+ // Leave the centre of the cowl exposed for the snap-in washer jets.
+ let z=mix(p[2],-3.402-1.758*sq(u),t)+.534*rise(.845,1,t)*rise(.916,.67,a)
  let y=mix(p[1],9.872-.702*a*a,1-(1-t)**1.863)
  y+=(.172*bell(a-.799,.14)-.052*bell(a-.608,.121))*sin(pi*t)
  y+=.182*(1-rise(.385,.697,a))*sin(pi*t)
@@ -615,6 +616,7 @@ box(black,bladeR(.36,.142),[.394,.154,.201],.061,[0,.18,.154])
 line(seal,sample(32,t=>bladeR(.153+t*.505,.019)),.044,44)
 line(plastic,sample(34,t=>bladeR(.153+t*.503,.065+.092*sin(pi*t))),.049,42)
 shell('cowl','Cowl')
+export const washerCowlSeat=u=>lerp(cap(u,A),hoodAt(u,1),.53)
 belt(seal,t=>cap(t*2-1,A),t=>hoodAt(t*2-1,1),66)
 for(let s of S)belt(paint,t=>edge(s,A),t=>lerp(hoodAt(s,1),cap(s,A),t),12)
 // Five-door tail with a separate upper wing, twin tailpipes and split clear lenses.

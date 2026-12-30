@@ -23,7 +23,6 @@ abs,dscBolt,Chassis,Chassis,listed-interface
 abs,dscBracket,Chassis,Chassis,listed-interface
 abs,masterPrimary,Chassis,Chassis,listed-interface
 abs,masterSecondary,Chassis,Chassis,listed-interface
-abs,wire_sys11,Chassis,Wiring,wiring-route
 abs,wire_sys14,Chassis,Wiring,wiring-route
 abs,wire_sys25,Chassis,Wiring,wiring-route
 abs,wire_sys26,Chassis,Wiring,wiring-route
@@ -42,13 +41,11 @@ ac,wire_mainRelay_1AT,Electrical devices,Wiring,wiring-route
 ac,wire_mainRelay_1BE,Electrical devices,Wiring,wiring-route
 ac,wire_mainRelay_1BF,Electrical devices,Wiring,wiring-route
 ac,wire_mainRelay_2E,Electrical devices,Wiring,wiring-route
-ac,wire_sys11,Electrical devices,Wiring,wiring-route
 ac,wire_sys14,Electrical devices,Wiring,wiring-route
 ac,wire_sys18,Electrical devices,Wiring,wiring-route
 ac,wire_sys20,Electrical devices,Wiring,wiring-route
 ac,wire_sys28,Electrical devices,Wiring,wiring-route
 ac,wire_sys4,Electrical devices,Wiring,wiring-route
-ac,wire_sys5,Electrical devices,Wiring,wiring-route
 ac,wire_sysAcF4,Electrical devices,Wiring,wiring-route
 acComp,acLines,HVAC,HVAC,listed-interface
 acComp,acLow,HVAC,HVAC,listed-interface
@@ -135,12 +132,10 @@ aprons,washer,Structure,Exterior,other-contact
 aprons,wire_injectorRelay_2BE,Structure,Wiring,wiring-route
 aprons,wire_injectorRelay_2BF,Structure,Wiring,wiring-route
 aprons,wire_pumpSpeed_1AA,Structure,Wiring,wiring-route
-aprons,wire_sys11,Structure,Wiring,wiring-route
 aprons,wire_sys14,Structure,Wiring,wiring-route
 aprons,wire_sys20,Structure,Wiring,wiring-route
 aprons,wire_sys28,Structure,Wiring,wiring-route
 aprons,wire_sys4,Structure,Wiring,wiring-route
-aprons,wire_sys5,Structure,Wiring,wiring-route
 armFL,ballJointFL,Chassis,Chassis,listed-interface
 armFL,caliperFL,Chassis,Chassis,listed-interface
 armFL,hubFL,Chassis,Chassis,listed-interface
@@ -245,6 +240,7 @@ bcm,wire_sys7,Electrical devices,Wiring,wiring-route
 bcm,wire_sys8,Electrical devices,Wiring,wiring-route
 bcm,wire_sys9,Electrical devices,Wiring,wiring-route
 bcm,wire_sysReverseBcm,Electrical devices,Wiring,wiring-route
+bcm,wire_sysWashB,Electrical devices,Wiring,wiring-route
 belt,beltAuto,Engine,Engine,listed-interface
 belt,beltIdler1,Engine,Engine,listed-interface
 belt,beltIdler2,Engine,Engine,listed-interface
@@ -301,7 +297,6 @@ bl12,panRails,Structure,Structure,other-contact
 bl12,ps,Structure,Chassis,other-contact
 bl12,radiator,Structure,Oil and cooling,other-contact
 bl12,tieFront,Structure,Structure,other-contact
-bl12,wire_sys5,Structure,Wiring,wiring-route
 bl12,wire_sysGearA,Structure,Wiring,wiring-route
 bl13,bl14,Structure,Structure,other-contact
 bl13,bl2,Structure,Structure,other-contact
@@ -322,7 +317,6 @@ bl13,radiator,Structure,Oil and cooling,other-contact
 bl13,strutTower,Structure,Structure,other-contact
 bl13,tieFront,Structure,Structure,other-contact
 bl13,wire_sys1,Structure,Wiring,wiring-route
-bl13,wire_sys5,Structure,Wiring,wiring-route
 bl13,wire_sysGearA,Structure,Wiring,wiring-route
 bl14,bl18,Structure,Structure,other-contact
 bl14,bl3,Structure,Structure,other-contact
@@ -338,13 +332,11 @@ bl14,mainRelay,Structure,Electrical devices,other-contact
 bl14,ps,Structure,Chassis,other-contact
 bl14,radiator,Structure,Oil and cooling,other-contact
 bl14,washer,Structure,Exterior,other-contact
-bl14,wire_sys11,Structure,Wiring,wiring-route
 bl14,wire_sys14,Structure,Wiring,wiring-route
 bl14,wire_sys18,Structure,Wiring,wiring-route
 bl14,wire_sys20,Structure,Wiring,wiring-route
 bl14,wire_sys28,Structure,Wiring,wiring-route
 bl14,wire_sys4,Structure,Wiring,wiring-route
-bl14,wire_sys5,Structure,Wiring,wiring-route
 bl15,bl16,Structure,Structure,other-contact
 bl15,bl8,Structure,Structure,listed-interface
 bl15,coolant,Structure,Oil and cooling,other-contact
@@ -357,7 +349,6 @@ bl15,tyreFL,Structure,Chassis,other-contact
 bl15,tyreFR,Structure,Chassis,other-contact
 bl15,wheelFL,Structure,Chassis,other-contact
 bl15,wheelFR,Structure,Chassis,other-contact
-bl15,wire_sys11,Structure,Wiring,wiring-route
 bl15,wire_sys14,Structure,Wiring,wiring-route
 bl15,wire_sys3,Structure,Wiring,wiring-route
 bl15,wire_sys9,Structure,Wiring,wiring-route
@@ -375,6 +366,7 @@ bl18,bl24,Structure,Structure,other-contact
 bl18,bl25,Structure,Structure,other-contact
 bl18,bl5,Structure,Structure,other-contact
 bl18,upperTie,Structure,Structure,other-contact
+bl18,washer,Structure,Exterior,other-contact
 bl18,wire_sys20,Structure,Wiring,wiring-route
 bl18,wire_sys28,Structure,Wiring,wiring-route
 bl2,bl3,Structure,Structure,other-contact
@@ -411,7 +403,6 @@ bl23,gndG03,Structure,Wiring,wiring-route
 bl23,strutTower,Structure,Structure,other-contact
 bl23,wire_sys20,Structure,Wiring,wiring-route
 bl23,wire_sys28,Structure,Wiring,wiring-route
-bl23,wire_sys5,Structure,Wiring,wiring-route
 bl24,bl25,Structure,Structure,other-contact
 bl24,bl26,Structure,Structure,other-contact
 bl24,bl58,Structure,Structure,other-contact
@@ -420,16 +411,15 @@ bl24,fusebox,Structure,Electrical devices,other-contact
 bl24,upperTie,Structure,Structure,other-contact
 bl24,wire_sys28,Structure,Wiring,wiring-route
 bl25,bl5,Structure,Structure,other-contact
+bl25,gndG01,Structure,Wiring,wiring-route
 bl25,radMount,Structure,Oil and cooling,other-contact
 bl25,radiator,Structure,Oil and cooling,other-contact
 bl25,tieFront,Structure,Structure,other-contact
 bl25,upperTie,Structure,Structure,other-contact
-bl25,wire_sys11,Structure,Wiring,wiring-route
 bl25,wire_sys14,Structure,Wiring,wiring-route
 bl25,wire_sys20,Structure,Wiring,wiring-route
 bl25,wire_sys28,Structure,Wiring,wiring-route
 bl25,wire_sys4,Structure,Wiring,wiring-route
-bl25,wire_sys5,Structure,Wiring,wiring-route
 bl27,bl28,Structure,Structure,other-contact
 bl27,bl63,Structure,Structure,other-contact
 bl27,bl64,Structure,Structure,other-contact
@@ -550,7 +540,6 @@ bl4,drier,Structure,HVAC,other-contact
 bl4,ps,Structure,Chassis,other-contact
 bl4,radiator,Structure,Oil and cooling,other-contact
 bl4,tieFront,Structure,Structure,other-contact
-bl4,wire_sys5,Structure,Wiring,wiring-route
 bl40,bl41,Structure,Structure,other-contact
 bl40,bl42,Structure,Structure,other-contact
 bl40,pan,Structure,Structure,other-contact
@@ -647,7 +636,6 @@ bl6,mount4stay,Structure,Chassis,other-contact
 bl6,ps,Structure,Chassis,other-contact
 bl6,radiator,Structure,Oil and cooling,other-contact
 bl6,tieFront,Structure,Structure,other-contact
-bl6,wire_sys5,Structure,Wiring,wiring-route
 bl60,bl62,Structure,Structure,other-contact
 bl60,bulk,Structure,Structure,other-contact
 bl60,dash,Structure,Cabin,other-contact
@@ -685,7 +673,6 @@ bl63,wire_ignition_1AY,Structure,Wiring,wiring-route
 bl63,wire_o2_2D,Structure,Wiring,wiring-route
 bl63,wire_o2_2I,Structure,Wiring,wiring-route
 bl63,wire_o2_2Q,Structure,Wiring,wiring-route
-bl63,wire_sys11,Structure,Wiring,wiring-route
 bl63,wire_sys14,Structure,Wiring,wiring-route
 bl63,wire_sys26,Structure,Wiring,wiring-route
 bl63,wire_sys3,Structure,Wiring,wiring-route
@@ -706,7 +693,6 @@ bl7,panRails,Structure,Structure,other-contact
 bl7,ps,Structure,Chassis,other-contact
 bl7,strutTower,Structure,Structure,other-contact
 bl7,wire_sys1,Structure,Wiring,wiring-route
-bl7,wire_sys5,Structure,Wiring,wiring-route
 bl70,hatchHinge,Structure,Exterior,other-contact
 bl70,hatchStay,Structure,Exterior,other-contact
 bl72,bl76,Structure,Structure,other-contact
@@ -934,7 +920,6 @@ bulk,strutTower,Structure,Structure,other-contact
 bulk,wipers,Structure,Exterior,other-contact
 bulk,wire_injectorRelay_2BF,Structure,Wiring,wiring-route
 bulk,wire_sys10,Structure,Wiring,wiring-route
-bulk,wire_sys11,Structure,Wiring,wiring-route
 bulk,wire_sys14,Structure,Wiring,wiring-route
 bulk,wire_sys3,Structure,Wiring,wiring-route
 bulk,wire_sys7,Structure,Wiring,wiring-route
@@ -1232,8 +1217,9 @@ cowl,hood,Exterior,Exterior,other-contact
 cowl,mirrorBaseL,Exterior,Exterior,other-contact
 cowl,mirrorBaseR,Exterior,Exterior,other-contact
 cowl,roof,Exterior,Exterior,other-contact
+cowl,washJetL,Exterior,Exterior,listed-interface
+cowl,washJetR,Exterior,Exterior,listed-interface
 cowl,windshield,Exterior,Exterior,other-contact
-cowl,wipers,Exterior,Exterior,other-contact
 crankGear,crankshaft,Engine,Engine,moving-part
 crankGear,oilChain,Engine,Engine,other-contact
 crankGear,oilPump,Engine,Oil and cooling,other-contact
@@ -1287,7 +1273,6 @@ dash,wire_cruise_1AQ,Cabin,Wiring,wiring-route
 dash,wire_cruise_1W,Cabin,Wiring,wiring-route
 dash,wire_ignition_1AY,Cabin,Wiring,wiring-route
 dash,wire_sys10,Cabin,Wiring,wiring-route
-dash,wire_sys11,Cabin,Wiring,wiring-route
 dash,wire_sys14,Cabin,Wiring,wiring-route
 dash,wire_sys15,Cabin,Wiring,wiring-route
 dash,wire_sys16,Cabin,Wiring,wiring-route
@@ -1427,7 +1412,6 @@ firewall,wire_o2_2D,Structure,Wiring,wiring-route
 firewall,wire_o2_2I,Structure,Wiring,wiring-route
 firewall,wire_o2_2Q,Structure,Wiring,wiring-route
 firewall,wire_sys10,Structure,Wiring,wiring-route
-firewall,wire_sys11,Structure,Wiring,wiring-route
 firewall,wire_sys14,Structure,Wiring,wiring-route
 firewall,wire_sys26,Structure,Wiring,wiring-route
 firewall,wire_sys3,Structure,Wiring,wiring-route
@@ -1570,7 +1554,6 @@ fusebox,wire_pumpRelay_1H,Electrical devices,Wiring,wiring-route
 fusebox,wire_pumpSpeed_1AA,Electrical devices,Wiring,wiring-route
 fusebox,wire_starter_1B,Electrical devices,Wiring,wiring-route
 fusebox,wire_sys0,Electrical devices,Wiring,wiring-route
-fusebox,wire_sys11,Electrical devices,Wiring,wiring-route
 fusebox,wire_sys14,Electrical devices,Wiring,wiring-route
 fusebox,wire_sys18,Electrical devices,Wiring,wiring-route
 fusebox,wire_sys19,Electrical devices,Wiring,wiring-route
@@ -1634,12 +1617,9 @@ genBLRegulator,genBLRotor,Electrical devices,Electrical devices,other-contact
 genBLRegulator,gndG29,Electrical devices,Wiring,wiring-route
 genBLRegulator,wire_alternator_1AW,Electrical devices,Wiring,wiring-route
 genBLRegulator,wire_alternator_1AX,Electrical devices,Wiring,wiring-route
-gndG01,wire_sys11,Wiring,Wiring,loom-overlap
-gndG01,wire_sys20,Wiring,Wiring,loom-overlap
-gndG01,wire_sys28,Wiring,Wiring,loom-overlap
-gndG01,wire_sys5,Wiring,Wiring,loom-overlap
+gndG01,wire_sys14,Wiring,Wiring,loom-overlap
+gndG01,wire_sys4,Wiring,Wiring,loom-overlap
 gndG02,wire_sys20,Wiring,Wiring,loom-overlap
-gndG02,wire_sys5,Wiring,Wiring,loom-overlap
 gndG03,wire_sys20,Wiring,Wiring,loom-overlap
 gndG06,head,Wiring,Engine,wiring-route
 gndG06,wire_af_2AC,Wiring,Wiring,loom-overlap
@@ -1704,6 +1684,7 @@ hatch,roof,Exterior,Exterior,other-contact
 hatch,spoiler,Exterior,Exterior,other-contact
 hatch,tailL,Exterior,Exterior,other-contact
 hatch,tailR,Exterior,Exterior,other-contact
+hatch,washJetRear,Exterior,Exterior,listed-interface
 hatch,wire_sys12,Exterior,Wiring,wiring-route
 hatchHinge,roof,Exterior,Exterior,other-contact
 head,heaterA,Engine,Oil and cooling,listed-interface
@@ -1757,8 +1738,6 @@ heaterB,waterRail,Oil and cooling,Oil and cooling,listed-interface
 hidBallast,lightL,Exterior,Exterior,other-contact
 hidBallast,lightR,Exterior,Exterior,other-contact
 hood,scoop,Exterior,Exterior,other-contact
-hood,windshield,Exterior,Exterior,other-contact
-hood,wipers,Exterior,Exterior,other-contact
 horn,tieFront,Electrical devices,Structure,other-contact
 horn,wire_sys14,Electrical devices,Wiring,wiring-route
 hoseLower,radiator,Oil and cooling,Oil and cooling,listed-interface
@@ -2094,6 +2073,7 @@ pressurePlate,releaseBearing,Transmission,Transmission,listed-interface
 ps,psPressure,Chassis,Chassis,listed-interface
 ps,psReturn,Chassis,Chassis,listed-interface
 ps,strutTower,Chassis,Structure,other-contact
+ps,washStay,Chassis,Exterior,listed-interface
 ps,wire_sys5,Chassis,Wiring,wiring-route
 psPressure,rack,Chassis,Chassis,listed-interface
 psReturn,rack,Chassis,Chassis,listed-interface
@@ -2142,10 +2122,8 @@ radiator,tieFront,Oil and cooling,Structure,other-contact
 radiator,upperTie,Oil and cooling,Structure,other-contact
 radiator,wire_ect2_1AR,Oil and cooling,Wiring,wiring-route
 radiator,wire_ect2_2AP,Oil and cooling,Wiring,wiring-route
-radiator,wire_sys11,Oil and cooling,Wiring,wiring-route
 radiator,wire_sys20,Oil and cooling,Wiring,wiring-route
 radiator,wire_sys4,Oil and cooling,Wiring,wiring-route
-radiator,wire_sys5,Oil and cooling,Wiring,wiring-route
 rail,wire_rail_2K,Fuel and EVAP,Wiring,wiring-route
 rail,wire_rail_2P,Fuel and EVAP,Wiring,wiring-route
 rail,wire_rail_2R,Fuel and EVAP,Wiring,wiring-route
@@ -2221,7 +2199,6 @@ speedRR,strutRR,Chassis,Chassis,other-contact
 speedRR,wire_sys26,Chassis,Wiring,wiring-route
 springFL,strutFL,Chassis,Chassis,other-contact
 springFL,strutTower,Chassis,Structure,other-contact
-springFL,wire_sys11,Chassis,Wiring,wiring-route
 springFL,wire_sys14,Chassis,Wiring,wiring-route
 springFL,wire_sys3,Chassis,Wiring,wiring-route
 springFL,wire_sys9,Chassis,Wiring,wiring-route
@@ -2271,13 +2248,11 @@ strutRR,wire_sys26,Chassis,Wiring,wiring-route
 strutTower,tyreFL,Structure,Chassis,other-contact
 strutTower,tyreFR,Structure,Chassis,other-contact
 strutTower,wire_sys0,Structure,Wiring,wiring-route
-strutTower,wire_sys11,Structure,Wiring,wiring-route
 strutTower,wire_sys14,Structure,Wiring,wiring-route
 strutTower,wire_sys20,Structure,Wiring,wiring-route
 strutTower,wire_sys28,Structure,Wiring,wiring-route
 strutTower,wire_sys3,Structure,Wiring,wiring-route
 strutTower,wire_sys4,Structure,Wiring,wiring-route
-strutTower,wire_sys5,Structure,Wiring,wiring-route
 strutTower,wire_sys9,Structure,Wiring,wiring-route
 strutTower,wire_sysAcF4,Structure,Wiring,wiring-route
 subBracket,subF,Chassis,Chassis,other-contact
@@ -2341,10 +2316,8 @@ throttle,wire_throttle_2AL,Air and boost,Wiring,wiring-route
 throttle,wire_throttle_2AO,Air and boost,Wiring,wiring-route
 throttle,wire_throttle_2B,Air and boost,Wiring,wiring-route
 tieFront,upperTie,Structure,Structure,other-contact
-tieFront,wire_sys11,Structure,Wiring,wiring-route
 tieFront,wire_sys20,Structure,Wiring,wiring-route
 tieFront,wire_sys4,Structure,Wiring,wiring-route
-tieFront,wire_sys5,Structure,Wiring,wiring-route
 timingChain,timingCover,Engine,Engine,other-contact
 timingCover,vvt,Engine,Engine,other-contact
 timingCover,wire_ocv_2AF,Engine,Wiring,wiring-route
@@ -2367,12 +2340,10 @@ tyreFR,wheelFR,Chassis,Chassis,other-contact
 tyreRL,wheelRL,Chassis,Chassis,other-contact
 tyreRR,wheelRR,Chassis,Chassis,other-contact
 upperTie,wire_fan_1AE,Structure,Wiring,wiring-route
-upperTie,wire_sys11,Structure,Wiring,wiring-route
 upperTie,wire_sys14,Structure,Wiring,wiring-route
 upperTie,wire_sys20,Structure,Wiring,wiring-route
 upperTie,wire_sys28,Structure,Wiring,wiring-route
 upperTie,wire_sys4,Structure,Wiring,wiring-route
-upperTie,wire_sys5,Structure,Wiring,wiring-route
 vAct,vacSwirl,Air and boost,Air and boost,listed-interface
 vAct,wire_swirlSwitch_2AE,Air and boost,Wiring,wiring-route
 vacHose,wire_swirl_2AS,Air and boost,Wiring,wiring-route
@@ -2390,8 +2361,25 @@ vapourLine,wire_ocv_2O,Fuel and EVAP,Wiring,wiring-route
 vapourLine,wire_purge_2AB,Fuel and EVAP,Wiring,wiring-route
 vvt,wire_ocv_2AF,Engine,Wiring,wiring-route
 vvt,wire_ocv_2O,Engine,Wiring,wiring-route
-washer,wire_sys11,Exterior,Wiring,wiring-route
-washer,wire_sys5,Exterior,Wiring,wiring-route
+washFA,washFB,Exterior,Exterior,listed-interface
+washFA,washPump,Exterior,Exterior,listed-interface
+washFB,washFV,Exterior,Exterior,listed-interface
+washFC,washFV,Exterior,Exterior,listed-interface
+washFC,washJetR,Exterior,Exterior,listed-interface
+washFD,washJetL,Exterior,Exterior,listed-interface
+washFD,washJetR,Exterior,Exterior,listed-interface
+washJetRear,washRD,Exterior,Exterior,listed-interface
+washPlug,washPump,Exterior,Exterior,listed-interface
+washPlug,wire_sys11,Exterior,Wiring,listed-interface
+washPlug,wire_sysWashB,Exterior,Wiring,listed-interface
+washPump,washRA,Exterior,Exterior,listed-interface
+washPump,washSeal,Exterior,Exterior,listed-interface
+washRA,washRB,Exterior,Exterior,listed-interface
+washRB,washRC,Exterior,Exterior,listed-interface
+washRC,washRV,Exterior,Exterior,listed-interface
+washRD,washRV,Exterior,Exterior,listed-interface
+washSeal,washer,Exterior,Exterior,listed-interface
+washStay,washer,Exterior,Exterior,listed-interface
 wastegate,wgHose,Air and boost,Air and boost,listed-interface
 wastegate,wgReturn,Air and boost,Air and boost,listed-interface
 wastegate,wire_wastegate_2AA,Air and boost,Wiring,wiring-route
@@ -2869,11 +2857,13 @@ wire_brake_1AB,wire_mainRelay_1BF,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_o2_2I,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_o2_2Q,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_pumpSpeed_1AA,Wiring,Wiring,loom-overlap
+wire_brake_1AB,wire_sys11,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_sys7,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_sysBackupSwitch,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_sysStopF23,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_sysStopL,Wiring,Wiring,loom-overlap
 wire_brake_1AB,wire_sysStopR,Wiring,Wiring,loom-overlap
+wire_brake_1AB,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_can_1AI,wire_can_1AM,Wiring,Wiring,loom-overlap
 wire_can_1AI,wire_cruise_1AQ,Wiring,Wiring,loom-overlap
 wire_can_1AI,wire_cruise_1W,Wiring,Wiring,loom-overlap
@@ -4186,11 +4176,9 @@ wire_sys0,wire_sys1,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys20,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys28,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys4,Wiring,Wiring,loom-overlap
-wire_sys0,wire_sys5,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys0,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys1,wire_sysGearA,Wiring,Wiring,loom-overlap
-wire_sys10,wire_sys11,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys14,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys15,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys30,Wiring,Wiring,loom-overlap
@@ -4198,16 +4186,10 @@ wire_sys10,wire_sys31,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys7,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys8,Wiring,Wiring,loom-overlap
 wire_sys10,wire_sys9,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys14,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys15,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys18,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys20,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys30,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys31,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys32,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys5,Wiring,Wiring,loom-overlap
-wire_sys11,wire_sys7,Wiring,Wiring,loom-overlap
 wire_sys11,wire_sys9,Wiring,Wiring,loom-overlap
+wire_sys11,wire_sysStopF23,Wiring,Wiring,loom-overlap
+wire_sys11,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys13,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys31,Wiring,Wiring,loom-overlap
@@ -4242,7 +4224,6 @@ wire_sys2,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sys2,wire_sysTailR,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys28,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys4,Wiring,Wiring,loom-overlap
-wire_sys20,wire_sys5,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys20,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys21,wire_sys22,Wiring,Wiring,loom-overlap
@@ -4265,6 +4246,7 @@ wire_sys23,wire_sys3,Wiring,Wiring,loom-overlap
 wire_sys23,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys23,wire_sysStopR,Wiring,Wiring,loom-overlap
 wire_sys23,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sys23,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sys24,wire_sys3,Wiring,Wiring,loom-overlap
 wire_sys24,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys24,wire_sys9,Wiring,Wiring,loom-overlap
@@ -4277,7 +4259,6 @@ wire_sys26,wire_sysStopGroundR,Wiring,Wiring,loom-overlap
 wire_sys26,wire_sysStopR,Wiring,Wiring,loom-overlap
 wire_sys26,wire_sysTailR,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sys4,Wiring,Wiring,loom-overlap
-wire_sys28,wire_sys5,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys28,wire_sysTailL,Wiring,Wiring,loom-overlap
@@ -4296,6 +4277,7 @@ wire_sys30,wire_sys31,Wiring,Wiring,loom-overlap
 wire_sys30,wire_sys32,Wiring,Wiring,loom-overlap
 wire_sys30,wire_sys34,Wiring,Wiring,loom-overlap
 wire_sys30,wire_sys9,Wiring,Wiring,loom-overlap
+wire_sys30,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sys31,wire_sys32,Wiring,Wiring,loom-overlap
 wire_sys31,wire_sys34,Wiring,Wiring,loom-overlap
 wire_sys31,wire_sys9,Wiring,Wiring,loom-overlap
@@ -4307,13 +4289,10 @@ wire_sys33,wire_sys8,Wiring,Wiring,loom-overlap
 wire_sys34,wire_sys8,Wiring,Wiring,loom-overlap
 wire_sys34,wire_sysStopL,Wiring,Wiring,loom-overlap
 wire_sys34,wire_sysTailL,Wiring,Wiring,loom-overlap
-wire_sys4,wire_sys5,Wiring,Wiring,loom-overlap
 wire_sys4,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys4,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys4,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sys4,wire_sysTailR,Wiring,Wiring,loom-overlap
-wire_sys5,wire_sys9,Wiring,Wiring,loom-overlap
-wire_sys5,wire_sysAcF4,Wiring,Wiring,loom-overlap
 wire_sys6,wire_sys7,Wiring,Wiring,loom-overlap
 wire_sys6,wire_sys8,Wiring,Wiring,loom-overlap
 wire_sys7,wire_sys8,Wiring,Wiring,loom-overlap
@@ -4329,6 +4308,7 @@ wire_sysBackupSwitch,wire_sysReverseR,Wiring,Wiring,loom-overlap
 wire_sysBackupSwitch,wire_sysStopF23,Wiring,Wiring,loom-overlap
 wire_sysBackupSwitch,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysBackupSwitch,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sysBackupSwitch,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sysHatchBond,wire_sysTurnGroundL,Wiring,Wiring,loom-overlap
 wire_sysReGroundL,wire_sysReverseL,Wiring,Wiring,loom-overlap
 wire_sysReGroundR,wire_sysReverseL,Wiring,Wiring,loom-overlap
@@ -4339,15 +4319,19 @@ wire_sysReverseBcm,wire_sysReverseR,Wiring,Wiring,loom-overlap
 wire_sysReverseBcm,wire_sysStopF23,Wiring,Wiring,loom-overlap
 wire_sysReverseBcm,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysReverseBcm,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sysReverseBcm,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sysReverseL,wire_sysReverseR,Wiring,Wiring,loom-overlap
 wire_sysReverseL,wire_sysStopF23,Wiring,Wiring,loom-overlap
 wire_sysReverseL,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysReverseL,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sysReverseL,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sysReverseR,wire_sysStopF23,Wiring,Wiring,loom-overlap
 wire_sysReverseR,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysReverseR,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sysReverseR,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sysStopF23,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysStopF23,wire_sysTailR,Wiring,Wiring,loom-overlap
+wire_sysStopF23,wire_sysWashB,Wiring,Wiring,loom-overlap
 wire_sysStopGroundL,wire_sysStopL,Wiring,Wiring,loom-overlap
 wire_sysStopGroundL,wire_sysTailL,Wiring,Wiring,loom-overlap
 wire_sysStopGroundL,wire_sysTurnGroundL,Wiring,Wiring,loom-overlap

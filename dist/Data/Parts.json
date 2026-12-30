@@ -1,5 +1,5 @@
 {
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -3526,9 +3526,9 @@
     {
       "id": "washer",
       "name": "Washer tank",
-      "description": "",
+      "description": "Five-door washer reservoir without level sensor or headlamp cleaner. Estimated tank moulding.",
       "group": "base",
-      "manual": "https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mazdaspeed3/2013-mazda3-owners-manual.pdf#page=484",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801700.html",
       "status": "Section reference"
     },
     {
@@ -6376,6 +6376,174 @@
       "status": "Drawing reference"
     },
     {
+      "id": "washStay",
+      "name": "Washer tank hook",
+      "description": "Hook 6 at the power steering sub-tank. Estimated installation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801700.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washSeal",
+      "name": "Pump grommet",
+      "description": "Seal 5 between pump and washer reservoir. Estimated installation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900805000.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washPump",
+      "name": "Reversible washer motor",
+      "description": "5HB. A positive drives the front jets. B positive drives the rear jet. See 0919-203. Estimated installation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900805100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washPlug",
+      "name": "Washer motor plug · 0919-203",
+      "description": "Two-way lock. Harness face B and A. Refer to the market wiring book. Estimated installation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900805000.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washJetR",
+      "name": "Windscreen nozzle · right",
+      "description": "Snap-in cowl nozzle with lower hose seat. Estimated installation.",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802000.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washJetL",
+      "name": "Windscreen nozzle · left",
+      "description": "Snap-in cowl nozzle with lower hose seat. Estimated installation.",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802000.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washFA",
+      "name": "Windscreen hose A",
+      "description": "Reversible washer motor → hose B. Estimated installation.",
+      "connects": [
+        "washPump",
+        "washFB"
+      ],
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washFV",
+      "name": "Windscreen check valve",
+      "description": "One-way valve before the outlet. Estimated installation.",
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washFB",
+      "name": "Windscreen hose B",
+      "description": "Windscreen hose A → Windscreen check valve. Estimated installation.",
+      "connects": [
+        "washFA",
+        "washFV"
+      ],
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washFC",
+      "name": "Windscreen hose C",
+      "description": "Windscreen check valve → Windscreen nozzle · right. Estimated installation.",
+      "connects": [
+        "washFV",
+        "washJetR"
+      ],
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washFD",
+      "name": "Windscreen hose D",
+      "description": "Windscreen nozzle · right → Windscreen nozzle · left. Estimated installation.",
+      "connects": [
+        "washJetR",
+        "washJetL"
+      ],
+      "group": "base",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802100.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washJetRear",
+      "name": "Liftgate washer nozzle",
+      "description": "Hatch-mounted jet below the spoiler. Estimated installation.",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900802200.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washRV",
+      "name": "Rear check valve",
+      "description": "One-way valve before the outlet. Estimated installation.",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washRA",
+      "name": "Rear hose A · right pillar",
+      "description": "Reversible washer motor → hose B along the headliner. Estimated installation.",
+      "connects": [
+        "washPump",
+        "washRB"
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washRB",
+      "name": "Rear hose B · headliner",
+      "description": "Rear hose A · right pillar → hose C on the liftgate. Estimated installation.",
+      "connects": [
+        "washRA",
+        "washRC"
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washRC",
+      "name": "Rear hose C · liftgate",
+      "description": "Rear hose B · headliner → Rear check valve. Estimated installation.",
+      "connects": [
+        "washRB",
+        "washRV"
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html",
+      "status": "Section reference"
+    },
+    {
+      "id": "washRD",
+      "name": "Rear hose D · nozzle",
+      "description": "Rear check valve → Liftgate washer nozzle. Estimated installation.",
+      "connects": [
+        "washRV",
+        "washJetRear"
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801600.html",
+      "status": "Section reference"
+    },
+    {
       "id": "batteryLid",
       "name": "Battery cover",
       "description": "Factory photos show a cover. Press «Hide», to see the terminals. ",
@@ -8547,14 +8715,26 @@
     },
     {
       "id": "wire_sys11",
-      "name": "Harness · Washer",
-      "description": "System overview. Route is schematic, intermediate connectors and pins omitted. Check vehicle options.",
+      "name": "Washer · 3C → A",
+      "description": "BCM 0940-01C 3C (white) and 3A (orange) to the five-door reversible motor. Estimated path. Check the US wiring option.",
       "ends": [
         "bcm",
-        "washer"
+        "washPlug"
       ],
       "group": "electro",
-      "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/system_wiring_diagrams/system_wiring_diagrams_wiper_washer_2013/",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=329",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysWashB",
+      "name": "Washer · 3A → B",
+      "description": "BCM 0940-01C 3C (white) and 3A (orange) to the five-door reversible motor. Estimated path. Check the US wiring option.",
+      "ends": [
+        "bcm",
+        "washPlug"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=329",
       "status": "Section reference"
     },
     {
@@ -11670,7 +11850,7 @@
     {
       "id": "psReturn",
       "name": "EHPAS return line",
-      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "description": "Rigid return pipe. The flexible link at the pump belongs to the pump assembly, hose 7 in am3uuw00006911. Estimated routing.",
       "group": "chassis",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008070d3.html",
       "drawings": [
@@ -11701,7 +11881,7 @@
     {
       "id": "psPressure",
       "name": "EHPAS pressure line",
-      "description": "Illustrative geometry. Mounting and running clearances require confirmation.",
+      "description": "Rigid line to the steering gear. The pump end has a hollow connecting bolt and sealing washers. Estimated routing.",
       "group": "chassis",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0614008070d3.html",
       "drawings": [
@@ -16519,9 +16699,9 @@
       ],
       "ends": [
         [
-          -4.9110000000000005,
-          6.555000000000001,
-          2.428
+          -5.243,
+          6.414000000000001,
+          4.297
         ],
         [
           -3.948,
@@ -16581,9 +16761,9 @@
           -1.566
         ],
         [
-          -4.979,
-          6.54,
-          2.008
+          -5.456,
+          6.228,
+          4.357
         ]
       ],
       "group": "body",
@@ -17883,9 +18063,9 @@
       ],
       "ends": [
         [
-          -5.318,
-          6.606,
-          5.061
+          -5.363,
+          6.804,
+          3.332
         ],
         [
           5.443,
@@ -17913,9 +18093,9 @@
       ],
       "ends": [
         [
-          -5.036,
-          6.606,
-          5.061
+          -5.081,
+          6.804,
+          3.332
         ],
         [
           1.284,
@@ -17943,9 +18123,9 @@
       ],
       "ends": [
         [
-          -5.239,
-          5.577,
-          4.247
+          -5.0760000000000005,
+          5.775,
+          2.518
         ],
         [
           -4.214,
@@ -21573,13 +21753,19 @@
     {
       "id": "gg_washer",
       "name": "Windscreen washer filler and reservoir · GG",
-      "description": "Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "Right front tank and pump. The hose follows the wing to the scuttle joint. Both mounting tabs and pipe bends are estimates. Washer tank and motors. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "spec",
+      "section": "washerTank",
       "system": "bay",
+      "drawingRows": [
+        1,
+        2,
+        3,
+        4
+      ],
       "group": "body",
-      "manual": "https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18",
-      "status": "Specification reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Reservoir/Service%20and%20Repair/Washer%20Tank%20%28L3%20With%20TC%29/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_servo",
@@ -21750,7 +21936,9 @@
       "section": "powerSteering",
       "system": "hydraulics",
       "drawingRows": [
-        8
+        8,
+        7,
+        9
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
@@ -21759,10 +21947,13 @@
     {
       "id": "gg_psPressure",
       "name": "Steering pump to rack · GG",
-      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "description": "Pressure pipe 5 and its bolted eye. The line crosses to the left end of the steering gear. Fitting dimensions and clocking are estimates. Steering rack pipe connections. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "powerSteering",
+      "section": "steeringGear",
       "system": "hydraulics",
+      "drawingRows": [
+        5
+      ],
       "connects": [
         "psPump",
         "rack"
@@ -21774,41 +21965,44 @@
           3.293
         ],
         [
-          -3.227,
-          4.019,
-          -1.58
+          2.839,
+          4.04,
+          -1.586
         ]
       ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Steering%20Gear%20and%20Linkage%20Removal%2FInstallation%20%5BL3%20With%20TC%5D/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_psReturn",
       "name": "Steering rack return · routing study · GG",
-      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "description": "Rack to the pump-mounted reservoir via the front return pipe. Bends and clamp stations are estimates. Steering rack pipe connections. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "powerSteering",
+      "section": "steeringGear",
       "system": "hydraulics",
+      "drawingRows": [
+        6
+      ],
       "connects": [
         "rack",
         "psBottle"
       ],
       "ends": [
         [
-          -2.839,
+          3.227,
           4.025,
           -1.566
         ],
         [
-          -4.131,
-          6.923,
-          3.216
+          -4.071,
+          6.49,
+          3.549
         ]
       ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/Service%20and%20Repair/Steering%20Gear%20and%20Linkage%20Removal%2FInstallation%20%5BL3%20With%20TC%5D/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_brakeLineFL",
@@ -23019,13 +23213,16 @@
     {
       "id": "gg_expansion",
       "name": "Coolant recovery reservoir · GG",
-      "description": "Front centre behind the upper tie bar. Owner book, page 8-11. Radiator. Shape and location are estimates.",
+      "description": "Behind the fan shroud. See owner book 8-11. The mounting tabs are reconstructed. Dual cooling fans. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "radiator",
+      "section": "fan",
       "system": "cooling",
+      "drawingRows": [
+        6
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_fillerNeck",
@@ -23041,10 +23238,13 @@
     {
       "id": "gg_ventHose",
       "name": "Radiator overflow to recovery reservoir · GG",
-      "description": "Estimated run between the neck and the bottle. Radiator. Shape and location are estimates.",
+      "description": "Estimated run between the neck and the bottle. Dual cooling fans. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "radiator",
+      "section": "fan",
       "system": "cooling",
+      "drawingRows": [
+        5
+      ],
       "connects": [
         "expansion",
         "fillerNeck"
@@ -23062,8 +23262,8 @@
         ]
       ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Radiator%20Cooling%20Fan%20Motor/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "gg_turboFeed",

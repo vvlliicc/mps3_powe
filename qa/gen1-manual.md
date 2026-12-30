@@ -5,15 +5,23 @@
 | Current check | 2007 Mazda 3 MPS BK | 2006 Mazda 6 MPS GG |
 | --- | ---: | ---: |
 | Registered groups with a mesh and a recorded limit | 221 | 348 |
-| Groups with a service page as primary evidence | 204 | 341 |
-| Groups with a specification, press or owner PDF as primary evidence | 17 | 7 |
-| Service pages in this sample, including the inboard rear lights | 63 | 104 |
-| Manufacturer PDFs | 3 | 3 |
+| Groups with a service page as primary evidence | 203 | 341 |
+| Groups with a specification, press or owner PDF as primary evidence | 18 | 7 |
+| Service pages in this sample, including the inboard rear lights | 63 | 107 |
+| Manufacturer PDFs | 4 | 3 |
 | Declared routes with a continuous static surface path | 47 of 47 | 101 of 101 |
 | Declared endpoints | 94 | 202 |
 | Minimum distance between the two rear lamp covers per side | 6.89 mm | 7.09 mm |
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
+
+## GG fluid reservoirs
+
+The [mesh test](gen1-manual.cjs) checks the two washer mounts, cowl joint and two reconstructed tabs on the fan carrier. It also checks every crossing of the steering hoses and recovery line and requires one connected surface path through each assembly.
+
+- **Washer.** 777497464 shows the two bolts, plug, hose and tank. 776973384 identifies a two-terminal motor. The hose reaches the scuttle joint shown on 776706245. Clip locations, the nozzle side of the joint and wiring remain open.
+- **Coolant.** The owner book 8-11 distinguishes the recovery tank and radiator filler. 385630767 identifies hose 5 and the fan assembly 6. Tab count, shape, retention and tank capacity are estimates.
+- **Steering.** 573170842 shows clips 7, pump-mounted reservoir 8 and O-ring 9. 576909530 and 576934327 place pressure pipe 5 and return 6 at the steering input. The US left-hand-drive model traces the long cross-car return shown on 578738395. The valve body, detailed bends, joints, running clearances and pressure switch are unresolved.
 
 ## GG rear wiring
 
@@ -99,4 +107,5 @@ To check documents again, pass `--cache` followed by one or more private source 
 | bk_interior.pdf | 2007 Mazdaspeed3 Canadian specifications, page 2 |
 | GG.pdf | European Mazda 6 MPS press specifications, page 17 |
 | gg_stabilizerF.pdf | US Mazdaspeed6 launch release, page 4 |
+| bk_filler.pdf | Mazda3 US owner manual, page 8-17, lower turbocharged layout |
 | gg_filler.pdf | Mazdaspeed6 owner manual, printed page 8-11 |

@@ -155,12 +155,53 @@ for (const [key,part] of Object.entries(parts)) {
   if (part.ends || part.connects) {
     assert(part.ends?.length && part.ends.length===part.connects?.length,key+' endpoints')
     metrics[key].route = route(key,part)
-  } else if(part.vehicle==='gg' && (part.system==='fuel'||part.key==='master')){
+  } else if(part.vehicle==='gg' && (part.system==='fuel'||['master','washer','expansion','psPump','psBottle','fillerNeck'].includes(part.key))){
     // A connected hose can still hide detached float arms or spring
     // rings. The left and right mounting straps are independent.
     const straps=key==='gg_straps'
     assert.equal(route(key,{...part,connects:[],ends:[]}).components,straps?2:1,key+' detached hardware')
   }
+}
+// GG US LHD. The radii bound reconstructed contacts in this scene.
+// They are not manufacturing tolerances or hydraulic tests.
+const ggSeats={
+ washer:{aprons:[[-6.69,6.59,5.196,.17]],rails:[[-5.065,3.936,4.956,.222]],bulkhead:[[-6.526,8.013,-3.73,.108]]},
+ expansion:{shroud:[[-1.677,6.46,6.778,.166],[-.607,6.46,6.778,.166]],ventHose:[[-.722,6.692,6.066,.1]]}
+}
+for(const [name,mates] of Object.entries({psPressure:['psPump','rack'],psReturn:['rack','psBottle'],ventHose:['expansion','fillerNeck']})){
+ const key='gg_'+name,p=parts[key]
+ assert.deepEqual(p.connects,mates,key+' routing')
+ assert.equal(metrics[key].route.components,1,key+' loose fitting')
+ assert(metrics[key].route.joined,key+' interrupted hose')
+ ggSeats[name]=Object.fromEntries(mates.map((m,i)=>[m,[[...p.ends[i],.13]]]))
+}
+for(const [name,regions] of Object.entries(ggSeats)){
+ const key='gg_'+name,seen=new Set()
+ for(const [other,geometry] of geom){
+  if(!other.startsWith('gg')||other===key||parts[other].sectionOnly)continue
+  const line=new T.Line3(),seats=regions[parts[other].key]
+  for(const a of geom.get(key))for(const b of geometry)if(bounds(a).intersectsBox(bounds(b))){
+   tree(a).bvhcast(tree(b),identity,{intersectsTriangles:(s,t)=>{
+    if(!cross(s,t,null,line))return false
+    for(const pt of [line.start,line.end]){
+     const seat=seats?.find(([x,y,z,r])=>pt.distanceTo(new T.Vector3(x,y,z))<r)
+     assert(seat,key+' unexpected crossing at '+other+' '+xyz(pt))
+     seen.add(seat)
+    }
+    return false
+   }})
+  }
+ }
+ for(const [host,seats] of Object.entries(regions))for(const seat of seats)assert(seen.has(seat),key+' missing seat '+host+' '+seat)
+}
+const ggIn=parts.gg_psPressure.ends[1],ggOut=parts.gg_psReturn.ends[0],ggTank=parts.gg_psReturn.ends[1]
+assert(ggIn[0]>2 && ggOut[0]>2 && ggOut[0]>ggIn[0]+.2,'576909530 pressure 5 and return 6 at LH rack input')
+assert(ggTank[1]<6.6 && ggTank[0]<-3.5,'573170842 return at underside of reservoir')
+assert(metrics.gg_psReturn.max[2]>metrics.gg_rad.max[2],'578738395 front cross pipe omitted')
+assert(metrics.gg_psReturn.max[0]>metrics.gg_rad.max[0]*.8,'578738395 left return leg omitted')
+for(const [k,section,rows] of [['washer','washerTank',[1,2,3,4]],['psBottle','powerSteering',[7,8,9]],['psPressure','steeringGear',[5]],['psReturn','steeringGear',[6]],['ventHose','fan',[5]],['expansion','fan',[6]]]){
+ const p=parts['gg_'+k]
+ assert(p.section===section && rows.every(i=>p.drawingRows.includes(i)),k+' procedure mismatch')
 }
 // BK 375011056 and 375026126. Both liquid circuits share one
 // vehicle group but have four different ports. Check every intersection,

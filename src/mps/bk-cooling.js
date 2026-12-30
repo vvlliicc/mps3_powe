@@ -50,23 +50,42 @@ export function bkCooling(piece,z,upper,lower){
  cyl(plastic,[tee[0],tee[1]+.144,tee[2]],.118,.389,'y')
  piece('expansion','Coolant reservoir and pressure cap','cooling','bottle',
   'Twin thin connections at the shoulder and a larger lower connection. Bottle moulding and mounts are provisional.',{drawingRows:[3]})
- const x=-5.177,front=4.943
- box(ivory,[x,6.296,4.145],[1.567,1.337,1.626],.274)
- box(ivory,[x,6.396,4.145],[1.601,.097,1.693],.043)
- for(const s of S)box(ivory,[x+s*.399,6.783,4.154],[.722,.436,1.431],.159)
- cyl(ivory,[x,6.954,4.066],.343,.172)
- cyl(black,[x,7.082,4.066],.329,.227)
- for(let j=0;j<14;j++)cyl(black,[x+.321*cos(j*tau/14),7.082,4.066+.321*sin(j*tau/14)],.047,.194)
- tor(steel,[x,7.201,4.066],.254,.013,'y')
+ // 2007 US workshop companion owner manual 8-17, lower drawing.
+ // As seen from the front, the reservoir sits between the oil filler and
+ // the washer neck, behind the small power-steering bottle.
+ const x=-5.222,front=3.214
+ box(ivory,[x,6.494,2.416],[1.567,1.337,1.626],.274)
+ box(ivory,[x,6.594,2.416],[1.601,.097,1.693],.043)
+ for(const s of S)box(ivory,[x+s*.399,6.981,2.425],[.722,.436,1.431],.159)
+ cyl(ivory,[x,7.152,2.337],.343,.172)
+ cyl(black,[x,7.28,2.337],.329,.227)
+ for(let j=0;j<14;j++)cyl(black,[x+.321*cos(j*tau/14),7.28,2.337+.321*sin(j*tau/14)],.047,.194)
+ tor(steel,[x,7.399,2.337],.254,.013,'y')
  for(const d of [-.141,.141]){
-  cyl(ivory,[x+d,6.606,front+.078],.055,.306,'z')
-  cyl(ivory,[x+d,6.606,front+.028],.093,.132,'z')
+  cyl(ivory,[x+d,6.804,front+.078],.055,.306,'z')
+  cyl(ivory,[x+d,6.804,front+.028],.093,.132,'z')
  }
- cyl(ivory,[x-.062,5.603,4.247],.116,.394)
+ // 406110902: the rear foot and the forward stay for the steering
+ // reservoir meet the apron. These mounting centres are illustrative.
+ for(const [zFoot,forward] of [[2.047,false],[3.558,true]]){
+  const xFoot=-6.247,h=6.526
+  box(zinc,[-6.353,h-.099,zFoot],[.311,.138,.317],.026)
+  cyl(zinc,[xFoot,h-.049,zFoot],.128,.098,'y',22)
+  const tabZ=forward?3.244:zFoot
+  box(ivory,[-6.043,h+.023,tabZ],[.529,.054,forward?.768:.264],.022)
+  cyl(ivory,[xFoot,h+.024,zFoot],.136,.062,'y',22)
+  for(const sign of S)box(ivory,[-5.949,h+.102,forward?tabZ-.205+sign*.096:zFoot+sign*.089],[.314,.144,.044],.018,[0,0,.344])
+  if(!forward){
+   cyl(steel,[xFoot,h+.071,zFoot],.106,.046,'y',24)
+   cyl(steel,[xFoot,h+.115,zFoot],.069,.06,'y',6)
+   cyl(zinc,[xFoot,h+.009,zFoot],.038,.204,'y',14)
+  }
+ }
+ cyl(ivory,[x+.146,5.801,2.518],.116,.394)
  const run=(k,name,row,b,path,r,note)=>branch(piece,k,name,'bottle',row,'expansion',b,path,r,note)
- run('ventHose','Reservoir vent to radiator',2,'rad',[[x-.141,6.606,5.061],[x-.141,6.606,5.34],[-4.931,6.717,5.685],[-3.802,6.761,5.826],[-1.709,6.761,5.907],[1.245,6.761,5.92],[3.849,6.746,5.919],[5.145,6.682,5.916],[left,6.39,6.021],[left,bleed,6.234],[left,bleed,z-.498]],.058,'Radiator removal step 6 identifies the reservoir hose. Estimated run along the upper support.')
- run('reservoirBleed','Reservoir vent to water outlet',2,'neck',[[x+.141,6.606,5.061],[x+.141,6.606,5.332],[-4.679,6.535,5.582],[-3.81,6.469,5.761],[-1.103,6.478,5.779],[.701,6.536,5.628],[1.178,6.549,4.716],[1.064,6.419,3.701],[1.055,6.211,3.272],[1.112,6.117,3.008],[1.284,6.117,3.008]],.055,'Second small connection in the tank drawing. Outlet junction and actual routing require confirmation.')
- run('reservoirReturn','Reservoir lower hose to return tee',4,'lowerHose',[[x-.062,5.577,4.247],[x-.062,5.271,4.247],[-4.692,4.956,4.694],[-4.269,4.677,5.198],[-4.214,4.283,5.426],[-4.214,3.31,5.426]],.103,'Large bottom branch to the lower hose. Junction placement is estimated from the parts illustration.')
+ run('ventHose','Reservoir vent to radiator',2,'rad',[[x-.141,6.804,3.332],[x-.141,6.804,3.558],[-5.11,6.953,3.696],[-4.922,7.01,3.993],[-4.855,6.981,4.512],[-4.691,6.863,5.286],[-4.392,6.799,5.68],[-3.802,6.761,5.826],[-1.709,6.761,5.907],[1.245,6.761,5.92],[3.849,6.746,5.919],[5.145,6.682,5.916],[left,6.39,6.021],[left,bleed,6.234],[left,bleed,z-.498]],.058,'Radiator removal step 6 identifies the reservoir hose. Estimated run along the upper support.')
+ run('reservoirBleed','Reservoir vent to water outlet',2,'neck',[[x+.141,6.804,3.332],[x+.141,6.804,3.519],[-4.901,6.784,3.658],[-4.676,6.79,4.046],[-4.606,6.723,4.578],[-4.407,6.547,5.311],[-4.218,6.482,5.608],[-3.81,6.469,5.761],[-1.103,6.478,5.779],[.701,6.536,5.628],[1.178,6.549,4.716],[1.064,6.419,3.701],[1.055,6.211,3.272],[1.112,6.117,3.008],[1.284,6.117,3.008]],.055,'Second small connection in the tank drawing. Outlet junction and actual routing require confirmation.')
+ run('reservoirReturn','Reservoir lower hose to return tee',4,'lowerHose',[[x+.146,5.775,2.518],[x+.146,5.469,2.518],[-5.129,5.216,3.048],[-5.096,4.994,4.005],[-4.692,4.956,4.694],[-4.269,4.677,5.198],[-4.214,4.283,5.426],[-4.214,3.31,5.426]],.103,'Large bottom branch to the lower hose. Junction placement is estimated from the parts illustration.')
 }
 
 // HVAC Basic System Location Index (BK). The cabin is represented only by
@@ -281,7 +300,7 @@ function bkTurboOil(piece){
 // descends to a double-pass cooler at the nose before reaching the tank.
 // Positions under the lower crossmember are reconstructed, in 100 mm units.
 export function bkSteeringReturn(piece){
- const rack=[-2.839,4.025,-1.566],tank=[-4.979,6.54,2.008]
+ const rack=[-2.839,4.025,-1.566],tank=[-5.456,6.228,4.357]
  piece('psReturn','Power steering return and front cooler','hydraulics','steering',
   'L3 with TC return loop. Hose joins, clamp stations and cooler bends are approximate.',
   {connects:['rack','psBottle'],ends:[rack,tank]})
@@ -297,7 +316,7 @@ export function bkSteeringReturn(piece){
   }
  }
  rubber([rack,[-2.992,4.387,-1.587],[-4.151,4.627,-1.753],[-4.617,5.216,-1.408],[-4.661,5.565,.671],[-4.743,5.371,2.543],[-4.59,5.155,3.82],[-4.633,4.665,4.476],first],.049)
- rubber([tank,[-4.856,6.223,2.02],[-4.938,5.725,2.377],[-4.987,5.31,3.697],[-4.794,4.807,4.144],[-4.341,4.728,4.251],second],.062)
+ rubber([tank,[-5.456,5.889,4.357],[-5.29,5.798,4.655],[-4.982,5.589,4.979],[-4.534,5.36,5.161],[-4.27,5.04,4.985],second],.062)
  const reach=3.748
  const pass=(end,y,x,x0,entry)=>{
   const pts=[end,entry,[x,3.267,5.965],[x,2.478,5.933],[x,1.911,6.183],

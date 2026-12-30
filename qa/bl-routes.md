@@ -6,6 +6,10 @@ Use the [BL check commands](BL.md#reproduce-the-checks) to regenerate these resu
 
 Source keys refer to the BL workshop archive d9e3-1a-22c v17, section `esicont/srvc/html`. The short numbers 05758 and 08464 stand for `am3uuw00005758` and `am3uuw00008464`. The others use the prefix `am3zzw000`. The drawings identify parts and routing relationships. Body reliefs, clearances and exact coordinates remain estimates. No Mazda acceptance limit is assigned to the separations below.
 
+## Steering pump and washer branches
+
+The two rigid steering runs are counted in the line tests. The suction and return hoses (6 and 7 in am3uuw00006911) belong to the pump group. The [pump test](bl-pumps.cjs) checks the pressure bolt and its two sealing washers separately. The eight windscreen and rear washer hose sections are also separate from the main line count. See [drawings and inspection views](../docs/fluids.md).
+
 ## Fuel and EVAP
 
 | Model pair | Gap (mm) | ESI figure and positions | Interpretation |
@@ -107,8 +111,8 @@ Each row below checks both ends of the original tube mesh before group merging. 
 | `brakeHoseRL` · 1 | `brakePipeRL` | `caliperRL` | 12 / 51 |
 | `brakePipeRR` · 1 | `abs` | `brakeHoseRR` | 3 / 220 |
 | `brakeHoseRR` · 1 | `brakePipeRR` | `caliperRR` | 12 / 51 |
-| `psPressure` · 1 | `ps` | `rack` | 6 / 115 |
-| `psReturn` · 1 | `ps` | `rack` | 6 / 115 |
+| `psPressure` · 1 | `ps` | `rack` | 6 / 132 |
+| `psReturn` · 1 | `ps` | `rack` | 7 / 132 |
 | `masterPrimary` · 1 | `bmc` | `abs` | 9 / 62 |
 | `masterSecondary` · 1 | `bmc` | `abs` | 15 / 62 |
 | `fresh2` · 1 | `fresh1` | `fresh3` | 12 / 36 |

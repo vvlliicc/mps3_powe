@@ -1,12 +1,14 @@
 # 2007 Mazda 3 MPS BK review
 
-The [group register](bk-review.csv) covers 221 BK groups. The latest additions are two turbo oil lines, two washer motors, the bonnet latch and a clipped battery cover. Of these groups, 32 have a dimension comparison, 174 have a partial comparison and 15 remain unresolved. Each record names a comparison, the reference used, the modeled route or neighboring surfaces where applicable and the outstanding checks. **Factory fit, pin mapping and complete manual coverage remain open.**
+The [group register](bk-review.csv) covers 221 BK groups. The latest additions are two turbo oil lines, two washer motors, the bonnet latch and a clipped battery cover. Of these groups, 32 have a dimension comparison, 175 have a partial comparison and 14 remain unresolved. Each record names a comparison, the reference used, the modeled route or neighboring surfaces where applicable and the outstanding checks. **Factory fit, pin mapping and complete manual coverage remain open.**
 
 The BK model combines a UK exterior specification with US Mazdaspeed3 workshop material. The [Mazda USA release](https://news.mazdausa.com/download/2007-MAZDASPEED3.pdf) and [Mazda Canada specification](https://filecache.mediaroom.com/mr5mr_mazdaca/184482/download/2007%20Mazdaspeed3%20Specifications%20and%20Features.pdf#page=2) provide additional equipment and dimension comparisons. Market equipment, exact VIN applicability and replacement numbers need separate confirmation.
 
 See the [independent Gen 1 cross-check](gen1-manual.md) for the lamp drawings, coolant joints, surface connectivity and remaining source limitations.
 
 The bumper, body and roof groups now measure 4435.5 × 1765.0 × 1465.0 mm. The arch trim, antenna and mirrors are separate from these measurements.
+
+The [Mazda USA handbook, 8-17](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2007/mzdspeed3/2007-mazda3-owners-manual.pdf#page=291) shows the turbocharged layout in the lower illustration. The steering reservoir sits ahead of the coolant bottle. The dipstick is in front of the oil filler. The order and two apron support contacts are checked independently of the hose endpoints. Exact bracket dimensions, hose radii and the far end of the secondary vent remain open.
 
 ## Reading the register
 
