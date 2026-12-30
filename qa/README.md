@@ -1,4 +1,4 @@
-# Technical review · v0.3.10
+# Technical review · v0.3.11
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -22,6 +22,10 @@ The build matches each record to one viewer ID and displays it in **Workshop rev
 
 ## Exterior checks
 
+[Roof profiles and headlamps](../docs/roof-lamps.md) compares v0.3.10 with v0.3.11. The [profile check](body-finish.cjs) measures the roof crest and rear slope at fixed fractions of each wheelbase. It also checks both lamp tips against the front axle. These are visual estimates from photographs.
+
+The [BL roof test](bl-roof.cjs) casts vertical rays through 47,571 upper vertices, checks the ends of six roof bows and checks both hinges, both gas springs, the sensor, mirror and visor mounts. It allows up to 0.1 mm at the modeled mounting faces. The closed mesh gives no information about load or the trajectory of the opening liftgate.
+
 The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets**. Of these, 2,065 check bonnet gaps and 804 check BL bonnet height differences. [Front panel comparisons](../docs/front-panels.md) show the two releases from matched viewpoints. They cover the sections identified in each report. They do not describe a complete perimeter.
 
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
@@ -34,7 +38,7 @@ Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test]
 
 - [BK and GG group comparison](gen1-manual.md) · 560 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 143 paths through the mesh.
 - [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 192 pairs now show separation. One further pair meets at the BK washer mounting tab. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,377 contacts, including 1,118 unclassified ones, 104 involving moving parts and 2,857 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL](BL.md) · 811 stock groups yield 328,455 pairs. The [contact inventory](bl-contacts.csv) lists 4,358 contacts, including 1,102 unclassified ones, 104 involving moving parts and 2,854 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 811 stock groups separately. All four see only their expected support. The 3,244 comparisons and selected distances are separate from the stock totals.

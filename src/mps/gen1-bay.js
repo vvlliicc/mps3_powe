@@ -1,7 +1,7 @@
 import {ggHVAC,ggFirewall} from './gg-hvac.js'
 import {ggBranches,ggEngineLoom} from './gg-lines.js'
 import {ggSupply} from './gg-bay.js'
-import {S,pi,tau,sin,cos,mix,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
+import {S,pi,tau,sin,cos,mix,smooth,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
 import {hydraulics} from './gen1-hydraulics.js'
 import {wheelLines} from './wheel-lines.js'
 import {relief} from '../bl/relief.js'
@@ -81,10 +81,14 @@ function panels(g){
   })
   tor(ink,center,.426,.065,'y')
   for(let j=0;j<3;j++)screw([center[0]+.684*cos(tau*j/3),8.035,sz+.684*sin(tau*j/3)],.087)
-  grid(color,56,12,(u,v)=>{
-   const d=mix(rear,z-.94,u),x=6.965+.82*v-.778*u**6
-   return [s*x,7.733+.226*v-.983*u**3-.48*v**6,d]
-  })
+  // Turn the return inboard behind the combination lamp. Keep the
+  // outboard flange short and the inner washer-filler seat in place.
+  const apron=(u,v)=>{
+   const x=6.965+.82*v-.778*u**6
+   const inset=Math.max(0,(u-.68)/.32)**2*(.13+1.29*v)*(bk?smooth((x-6.652)/.257):1)
+   return [s*x,7.733+.226*v-.983*u**3-.48*v**6,mix(rear,z-.94,u)-inset]
+  }
+  grid(color,56,16,apron)
   // Drawn wheelhouse pressing. The centre is open for the strut mount.
   const wheelHouse=(u,v)=>{
    const t=tau*u,dx=cos(t),dz=sin(t),r=Math.max(Math.abs(dx),Math.abs(dz))
@@ -119,8 +123,9 @@ function panels(g){
   }
   decal(s*6.448,7.332,sz-.891,.729,.479)
   for(let j=0;j<8;j++){
-   const u=.1+j*.106,d=mix(rear,z-.94,u)
-   screw([s*(7.219-.778*u**6),7.827-.983*u**3,d])
+   const p=apron(.1+j*.106,.31)
+   p[1]+=.024
+   screw(p)
   }
  }
  piece('bulkhead','Bulkhead, cowl seal and engine loom','bay','wiring','Body boundary and main trunk only. Wire colours and pin locations are unverified.')
@@ -143,7 +148,7 @@ function panels(g){
  piece('upperPanel',bk?'Upper radiator duct and striker opening':'Upper radiator duct and bonnet latch','bay','bumper')
  grid(plastic,46,12,(u,v)=>{
   const x=2*u-1
-  return [x*6.115,6.984+.066*cos(pi*v)+.039*x*x,z-.836+.99*v-.576*x**6]
+  return [x*(bk?5.917:6.115),6.984+.066*cos(pi*v)+.039*x*x,z-.836+.99*v-.576*x**6]
  })
  box(black,[0,7.008,z-.431],[1.517,.131,.71],.057)
  box(ink,[0,7.081,z-.461],[.746,.057,.364],.028)

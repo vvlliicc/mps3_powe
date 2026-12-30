@@ -103,7 +103,8 @@ export function geometry(profile){
   const lift=front||bk?0:smooth((u-.753)/.157)*(hem(z,y)-y)
   return [dirX*(x*u+d*u**5),y+lift,z+dir*d*Math.sqrt(Math.max(0,1-u**10))]
  }
- const deckEnd=(front,u)=>front?cowl:tail+(bk?2.94*u**4:.91*u*u)
+ const rearSweep=bk?2.94:1.58
+ const deckEnd=(front,u)=>front?cowl:tail+rearSweep*u**(bk?4:2)
  function capHeight(z,u){
   const f=z>cowl-.001, tip=f?F:R
   const k=clamp((z-(f?cowl:tail))/(tip-(f?cowl:tail)))
@@ -154,11 +155,11 @@ export function geometry(profile){
  }
  const tilt=z=>bk?.272+.038*smooth((-z-21)/7):.307
  const top=z=>profile.crown(z)
- const sillZ=z=>z+(bk?2.94:.91)*smooth((cowl-z)/(cowl-tail))**5
+ const sillZ=z=>z+rearSweep*smooth((cowl-z)/(cowl-tail))**5
  const rise=z=>Math.max(0,top(z)-belt(sillZ(z)))
  const roofEdge=z=>belt(sillZ(z))+(bk?
-  Math.max(0,rise(z)-.55-.073*smooth((cowl-z)/4)-.135*smooth((-z-25)/5))*smooth(Math.min(cowl-z,z-tail)/.76):
-  Math.max(0,rise(z)-.521-.125*smooth((-z-22)/7))*smooth(Math.min(cowl-z,z-tail)/.926))
+  Math.max(0,rise(z)-.538+.113*smooth((cowl-z)/6)-.159*smooth((-z-25)/5))*smooth(Math.min(cowl-z,z-tail)/.76):
+  Math.max(0,rise(z)-.514+.139*smooth((cowl-z)/7)-.173*smooth((-z-23)/7))*smooth(Math.min(cowl-z,z-tail)/.926))
  const upperX=z=>flank(sillZ(z),belt(sillZ(z)))-tilt(z)*Math.max(0,roofEdge(z)-belt(sillZ(z)))
  function greenhouse(s,z,v,d=0){
   const b=sillZ(z),h=roofEdge(z)-belt(b)

@@ -1,10 +1,38 @@
-// BK and GG, from the finished meshes in the viewer. These limits guard
+// BK, BL and GG, from the finished meshes in the viewer. These limits guard
 // against rendering defects. They are not Mazda panel-gap specifications.
 'use strict'
 const assert=require('node:assert/strict')
 const {models,parts,T}=require('../check.cjs')
 const xyz=()=>new T.Vector3()
 const node=id=>models.body.getObjectByName(id)
+// Wheelbase-normalised landmarks from the three stock side elevations.
+// Use the centre of the painted panel rather than the mast, gutter or
+// spoiler. At the rear axle on the saloon the ray falls on the backlight.
+for(const [code,roof,rear,wb,peak,fall] of [
+ ['BK','bk_roof',null,26.4,[.60,.69],[.021,.035]],
+ ['BL','roof',null,26.4,[.59,.67],[.025,.039]],
+ ['GG','gg_roof','gg_glassRear',26.75,[.685,.76],[.03,.052]]
+]){
+ const panels=node(roof).children.filter(m=>m.material.isMeshPhysicalMaterial)
+ if(rear)panels.push(...node(rear).children.filter(m=>m.material.transparent))
+ const ray=new T.Raycaster(xyz(),new T.Vector3(0,-1,0),0,12)
+ function height(t){
+  ray.ray.origin.set(0,19,-wb*t)
+  const hit=ray.intersectObjects(panels,false)[0]
+  assert(hit,code+' missing roof surface at '+t)
+  return hit.point.y
+ }
+ let crest=0,location=0
+ for(let i=54;i<=81;i++){
+  const y=height(i/100)
+  if(y>crest){crest=y;location=i/100}
+ }
+ const drop=(crest-height(1))/wb
+ assert(location>=peak[0]&&location<=peak[1],code+' crest at '+location)
+ assert(drop>=fall[0]&&drop<=fall[1],code+' rear roof drop '+drop)
+ if(code==='GG')assert((crest-height(.9))/wb<.02,'GG backlight starts too early')
+ console.log(code,'roof peak at',Math.round(location*100),'% WB, rear axle drop',(drop*100).toFixed(2),'% WB')
+}
 // Compare the rear edge of each headlamp with the front axle in
 // profile. The proportions are estimates from the stock side photos.
 // One percentage point of wheelbase is a visual regression threshold.

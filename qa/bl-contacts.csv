@@ -198,12 +198,8 @@ audio,dash,Electrical devices,Cabin,other-contact
 audio,evaporator,Electrical devices,HVAC,other-contact
 audio,wire_sys16,Electrical devices,Wiring,wiring-route
 autoLightSensor,windshield,Exterior,Exterior,other-contact
-backWindow,bl46,Exterior,Structure,other-contact
-backWindow,bl50,Exterior,Structure,other-contact
-backWindow,bl70,Exterior,Structure,other-contact
 backWindow,hatch,Exterior,Exterior,other-contact
 backWindow,rearWiper,Exterior,Exterior,other-contact
-backWindow,spoiler,Exterior,Exterior,other-contact
 backWindow,wire_sys13,Exterior,Wiring,wiring-route
 battery,batteryBracket,Electrical devices,Electrical devices,listed-interface
 battery,batteryLid,Electrical devices,Electrical devices,other-contact
@@ -491,12 +487,14 @@ bl30,bl31,Structure,Structure,other-contact
 bl30,bl36,Structure,Structure,other-contact
 bl30,bl38,Structure,Structure,other-contact
 bl30,bl42,Structure,Structure,other-contact
+bl30,bl65,Structure,Structure,other-contact
 bl30,wire_sys15,Structure,Wiring,wiring-route
 bl31,bl32,Structure,Structure,other-contact
 bl31,bl35,Structure,Structure,other-contact
 bl31,bl36,Structure,Structure,other-contact
 bl31,bl38,Structure,Structure,other-contact
 bl31,bl42,Structure,Structure,other-contact
+bl31,bl65,Structure,Structure,other-contact
 bl31,bulk,Structure,Structure,other-contact
 bl31,dash,Structure,Cabin,other-contact
 bl31,wire_sys15,Structure,Wiring,wiring-route
@@ -513,12 +511,12 @@ bl32,frontCheck,Structure,Exterior,other-contact
 bl32,frontHinge,Structure,Exterior,other-contact
 bl32,pan,Structure,Structure,other-contact
 bl33,bl38,Structure,Structure,other-contact
+bl33,bl42,Structure,Structure,other-contact
 bl33,bl45,Structure,Structure,other-contact
 bl33,bl46,Structure,Structure,other-contact
 bl33,bl50,Structure,Structure,other-contact
+bl33,bl69,Structure,Structure,other-contact
 bl33,bl70,Structure,Structure,other-contact
-bl33,quarterL,Structure,Exterior,other-contact
-bl33,quarterR,Structure,Exterior,other-contact
 bl34,bl40,Structure,Structure,other-contact
 bl34,bl41,Structure,Structure,other-contact
 bl34,bl42,Structure,Structure,other-contact
@@ -537,6 +535,7 @@ bl35,dash,Structure,Cabin,other-contact
 bl35,frontHinge,Structure,Exterior,other-contact
 bl36,bl38,Structure,Structure,other-contact
 bl36,bl42,Structure,Structure,other-contact
+bl36,bl65,Structure,Structure,other-contact
 bl36,bulk,Structure,Structure,other-contact
 bl36,dash,Structure,Cabin,other-contact
 bl36,wire_sys15,Structure,Wiring,wiring-route
@@ -553,15 +552,12 @@ bl38,bl42,Structure,Structure,other-contact
 bl38,bl45,Structure,Structure,other-contact
 bl38,bl46,Structure,Structure,other-contact
 bl38,bl50,Structure,Structure,other-contact
+bl38,bl65,Structure,Structure,other-contact
 bl38,bl66,Structure,Structure,other-contact
 bl38,bl67,Structure,Structure,other-contact
 bl38,bl68,Structure,Structure,other-contact
 bl38,bl69,Structure,Structure,other-contact
 bl38,bl70,Structure,Structure,other-contact
-bl38,hatch,Structure,Exterior,other-contact
-bl38,quarterL,Structure,Exterior,other-contact
-bl38,quarterR,Structure,Exterior,other-contact
-bl38,spoiler,Structure,Exterior,other-contact
 bl39,bl41,Structure,Structure,other-contact
 bl39,bl42,Structure,Structure,other-contact
 bl39,pan,Structure,Structure,other-contact
@@ -590,16 +586,14 @@ bl42,bl43,Structure,Structure,other-contact
 bl42,bl45,Structure,Structure,other-contact
 bl42,bl46,Structure,Structure,other-contact
 bl42,bl50,Structure,Structure,other-contact
+bl42,bl65,Structure,Structure,other-contact
 bl42,bl70,Structure,Structure,other-contact
 bl42,bulk,Structure,Structure,other-contact
 bl42,dash,Structure,Cabin,other-contact
 bl42,frontHinge,Structure,Exterior,other-contact
 bl42,pan,Structure,Structure,other-contact
-bl42,quarterL,Structure,Exterior,other-contact
-bl42,quarterR,Structure,Exterior,other-contact
 bl42,rearCheck,Structure,Exterior,other-contact
 bl42,rearHinge,Structure,Exterior,other-contact
-bl42,spoiler,Structure,Exterior,other-contact
 bl42,wire_sys15,Structure,Wiring,wiring-route
 bl42,wire_sys24,Structure,Wiring,wiring-route
 bl42,wire_sys32,Structure,Wiring,wiring-route
@@ -623,13 +617,9 @@ bl45,bl52,Structure,Structure,other-contact
 bl45,rearBody,Structure,Structure,other-contact
 bl45,rearLinerL,Structure,Exterior,other-contact
 bl45,rearLinerR,Structure,Exterior,other-contact
-bl45,roof,Structure,Exterior,other-contact
 bl46,bl50,Structure,Structure,other-contact
 bl46,bl70,Structure,Structure,other-contact
-bl46,hatch,Structure,Exterior,other-contact
 bl46,hatchStay,Structure,Exterior,other-contact
-bl46,quarterL,Structure,Exterior,other-contact
-bl46,quarterR,Structure,Exterior,other-contact
 bl47,bl49,Structure,Structure,other-contact
 bl47,rearBody,Structure,Structure,other-contact
 bl47,strutRL,Structure,Chassis,other-contact
@@ -648,10 +638,9 @@ bl5,drier,Structure,HVAC,other-contact
 bl5,tieFront,Structure,Structure,other-contact
 bl5,upperTie,Structure,Structure,other-contact
 bl50,bl51,Structure,Structure,other-contact
+bl50,bl52,Structure,Structure,other-contact
 bl50,bl70,Structure,Structure,other-contact
 bl50,hatchStay,Structure,Exterior,other-contact
-bl50,quarterL,Structure,Exterior,other-contact
-bl50,quarterR,Structure,Exterior,other-contact
 bl51,bl52,Structure,Structure,other-contact
 bl52,bl54,Structure,Structure,other-contact
 bl52,hatchStay,Structure,Exterior,other-contact
@@ -730,7 +719,6 @@ bl64,mainCat,Structure,Exhaust,other-contact
 bl64,pan,Structure,Structure,other-contact
 bl64,shield6,Structure,Exhaust,other-contact
 bl65,vanityLights,Structure,Cabin,other-contact
-bl65,windshield,Structure,Exterior,other-contact
 bl67,roofDome,Structure,Cabin,other-contact
 bl7,bl9,Structure,Structure,other-contact
 bl7,mount4,Structure,Chassis,other-contact
@@ -740,11 +728,8 @@ bl7,ps,Structure,Chassis,other-contact
 bl7,strutTower,Structure,Structure,other-contact
 bl7,wire_sys1,Structure,Wiring,wiring-route
 bl7,wire_sys5,Structure,Wiring,wiring-route
-bl70,hatch,Structure,Exterior,other-contact
 bl70,hatchHinge,Structure,Exterior,other-contact
 bl70,hatchStay,Structure,Exterior,other-contact
-bl70,quarterL,Structure,Exterior,other-contact
-bl70,quarterR,Structure,Exterior,other-contact
 bl72,bl76,Structure,Structure,other-contact
 bl72,bl81,Structure,Structure,other-contact
 bl72,fuelTank,Structure,Fuel and EVAP,other-contact
@@ -1752,7 +1737,6 @@ hatch,tailL,Exterior,Exterior,other-contact
 hatch,tailR,Exterior,Exterior,other-contact
 hatch,wire_sys12,Exterior,Wiring,wiring-route
 hatchHinge,roof,Exterior,Exterior,other-contact
-hatchHinge,spoiler,Exterior,Exterior,other-contact
 head,heaterA,Engine,Oil and cooling,listed-interface
 head,hpfp,Engine,Fuel and EVAP,other-contact
 head,inj1,Engine,Fuel and EVAP,other-contact
@@ -4265,12 +4249,9 @@ wire_sys11,wire_sys9,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys13,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sys31,Wiring,Wiring,loom-overlap
-wire_sys12,wire_sysReGroundL,Wiring,Wiring,loom-overlap
 wire_sys12,wire_sysReverseR,Wiring,Wiring,loom-overlap
 wire_sys13,wire_sys30,Wiring,Wiring,loom-overlap
 wire_sys13,wire_sys31,Wiring,Wiring,loom-overlap
-wire_sys13,wire_sysReGroundL,Wiring,Wiring,loom-overlap
-wire_sys13,wire_sysReverseL,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys16,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys18,Wiring,Wiring,loom-overlap
 wire_sys14,wire_sys19,Wiring,Wiring,loom-overlap

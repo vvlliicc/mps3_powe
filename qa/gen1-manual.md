@@ -15,6 +15,10 @@
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
 
+## Roof and headlamps · v0.3.11
+
+The [side elevations and headlamp views](../docs/roof-lamps.md) register the two body styles against their own wheel centres. Both lamps on each car must meet the bumper skin and clear the upper duct, support, apron, radiator, bonnet, wing and high-pressure refrigerant line. These contact tests use the closed mesh. The service plates locate the assemblies but do not supply the exterior surface coordinates.
+
 ## Front panels · v0.3.10
 
 The [reference gallery](../docs/front-panels.md) separates the estimated contours from the manual checks. The bonnet and front wings share a leading profile across each grille. The radiator support turns inboard at the lamps. The [gap test](gen1-gaps.cjs) now cuts both sides of the painted shells every 2.5 mm over the selected sections. The [exterior test](body-finish.cjs) compares lamp position in profile and bonnet span. These two visual checks use model targets, independent of the service intervals.

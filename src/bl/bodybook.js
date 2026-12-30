@@ -23,7 +23,8 @@ export const mirror=([x,y,z])=>[-x,y,z]
 export const shellIds=eu.filter(r=>r.ids[0].match(/^bl\d/)).flatMap(r=>r.ids)
 export const bareIds=[...shellIds,'frontBeam','bulk','strutTower','aprons','tieFront','upperTie','rearBody','spare','panRails','cargo','pan','firewall']
 // Roof seam and A-pillar projection. A-B controls the incline. Other locations are visual registrations.
-export const wpB=[7.09,8.91,-5.43],wpA=[5.62,13.36,wpB[2]-Math.sqrt(7.31**2-1.47**2-4.45**2)]
-export const hTop=[3.5,13.14,-30.19]
-export const backPts=[hTop,[5.595,12.02,-31.51],[6.34,8.21,-32.896],[5.955,7.29,-33.12],[7.25,8.16,-32.89],[3.47,4.08,-32.796],[2.85,3.95,-33.627],null,[5.95,4.37,-33.51],[5.375,3.928,-33.72]]
+export const wpB=[7.09,8.91,-5.43],wpA=[5.62,13.08,0]
+wpA[2]=wpB[2]-Math.sqrt(7.31**2-(wpB[0]-wpA[0])**2-(wpA[1]-wpB[1])**2)
+export const hTop=[3.5,13.06,-28.82]
+export const backPts=[hTop,[5.595,11.71,-31.18],[6.34,8.21,-32.896],[5.955,7.29,-33.12],[7.25,8.16,-32.89],[3.47,4.08,-32.796],[2.85,3.95,-33.627],null,[5.95,4.37,-33.51],[5.375,3.928,-33.72]]
 

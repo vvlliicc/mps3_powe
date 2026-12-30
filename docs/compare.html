@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Front panel comparison · MPS UA Garage</title>
+<title>Roof and headlamp comparison · MPS UA Garage</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f4ef;--gold:#ffcf45;--edge:#3b4247;--mid:#b4bcc2;font:16px/1.45 system-ui,sans-serif;background:#131719;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,36px)}
@@ -32,7 +32,7 @@ p{max-width:77ch;margin:16px 0 24px}
 </style>
 <main>
 <header><strong>MPS <i>UA</i> GARAGE</strong><a href="../index.html" id="garage">Explore in 3D ↗</a></header>
-<h1 id="title">Front panel comparison</h1>
+<h1 id="title">Roof and headlamp comparison</h1>
 <nav aria-label="Choose the car and view">
 <div class="group" role="group" aria-label="Car">
 <button data-car="bk">3 BK</button><button data-car="bl">3 BL</button><button data-car="gg">6 GG</button>
@@ -45,15 +45,22 @@ p{max-width:77ch;margin:16px 0 24px}
 <div id="stage">
 <img id="after" alt="Updated model">
 <img id="before" alt="Previous model">
-<div id="bar"></div><span id="previous">v0.3.9</span><span id="current" class="new">v0.3.10</span>
+<div id="bar"></div><span id="previous">v0.3.10</span><span id="current" class="new">v0.3.11</span>
 </div>
 <input id="split" type="range" max="100" value="36" aria-label="Share of the previous model shown on the left">
 <figcaption>Drag across the car or use the slider. Both images are 3D renders with the same camera and lighting.</figcaption>
 </figure>
 <p id="caption" aria-live="polite"></p>
-<footer><a id="stock" target="_blank" rel="noopener">See factory photos ↗</a><a id="press" target="_blank" rel="noopener">Mazda reference ↗</a><a href="front-panels.md">Measurements</a></footer>
+<footer><a id="stock" target="_blank" rel="noopener">See factory photos ↗</a><a id="press" target="_blank" rel="noopener">Mazda reference ↗</a><a id="measurements" href="roof-lamps.md">Measurements</a><a id="pair" href="?pair=previous">Previous comparison</a></footer>
 </main>
 <script>
+const previous=new URLSearchParams(location.search).get('pair')==='previous'
+const versions=previous?['v0.3.9','v0.3.10']:['v0.3.10','v0.3.11']
+const profiles={
+ bk:'Follow the roof from the windscreen to the spoiler. The high point moved forward. The three light units now sit behind the cover, with a smaller indicator at the outer edge.',
+ bl:'Look at the slope behind the front seats and the upper edge of the headlamp. The roof bows, mirror foot, light sensor and liftgate pivots also moved with the glass.',
+ gg:'Look above the rear door. The roof stays higher before it turns down to the boot. The aerial has moved back, and the dipped beams now face forwards inside the swept covers.'
+}
 const cars={
  bk:['Mazda 3 MPS · BK','2007','The bonnet seam now meets the lamp farther out. Compare the creases beside the grille, the return into the front arch and the rectangular fog lamp surrounds.','2006-3_mps','https://www.ots.at/presseaussendung/OTS_20061002_OTS0133/mazda3-mps-stilvolles-temperamentbuendel'],
  bl:['Mazda 3 MPS · BL','2013','Look at the reflection above the projector. The upper wing curves continuously into the wheel arch. The scoop lip is lower and the bumper wraps around the internal guide.','2013-3_mps','https://news.mazdausa.com/vehicles-2013-mazdapeed3'],
@@ -63,16 +70,21 @@ const el=id=>document.getElementById(id)
 const stage=el('stage'),slider=el('split')
 function render(){
  const match=/^#(bk|bl|gg)(-front|-side)?$/.exec(location.hash)
- const car=match?.[1]||'bk',view=match?.[2]||''
+ const car=match?.[1]||(previous?'bk':'gg'),view=match?(match[2]||''):(previous?'':'-side')
  const [name,year,note,photos,reference]=cars[car]
  el('title').textContent=name+' · '+year
- el('caption').textContent=note
+ el('caption').textContent=previous?note:profiles[car]
+ el('measurements').href=previous?'front-panels.md':'roof-lamps.md'
+ el('pair').href=(previous?'?pair=current':'?pair=previous')+'#'+car+view
+ el('pair').textContent=previous?'Roof and headlamps ↗':'Earlier bonnet and bumper views ↗'
+ el('previous').textContent=versions[0]
+ el('current').textContent=versions[1]
  el('stock').href='https://www.netcarshow.com/mazda/'+photos+'/'
  el('press').href=reference
  el('garage').href='../index.html#'+(car==='bl'?({'':'bl','-front':'head-on','-side':'side'})[view]:car+view)
- const src='images/stock/'+car+view
- el('after').src=src+'.jpg'
- el('before').src=src+'-039.jpg'
+ const src=car+view
+ el('after').src=(previous?'images/stock/':'images/roof/')+src+'.jpg'
+ el('before').src='images/stock/'+src+(previous?'-039':'')+'.jpg'
  for(const button of document.querySelectorAll('button')){
   const {car:c,view:v}=button.dataset
   button.setAttribute('aria-pressed',String(c===car||v===view))
@@ -85,7 +97,7 @@ function update(){
  const width=stage.clientWidth
  el('previous').hidden=x*width<9000
  el('current').hidden=(100-x)*width<9500
- slider.setAttribute('aria-valuetext',x+'% v0.3.9, '+(100-x)+'% v0.3.10')
+ slider.setAttribute('aria-valuetext',x+'% '+versions[0]+', '+(100-x)+'% '+versions[1])
 }
 function drag(e){
  const rect=stage.getBoundingClientRect()

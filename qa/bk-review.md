@@ -6,7 +6,7 @@ The BK model combines a UK exterior specification with US Mazdaspeed3 workshop m
 
 See the [independent Gen 1 cross-check](gen1-manual.md) for the lamp drawings, coolant joints, surface connectivity and remaining source limitations.
 
-The bumper, body and roof groups now measure 4435.6 × 1765.0 × 1465.5 mm. The arch trim, antenna and mirrors are separate from these measurements.
+The bumper, body and roof groups now measure 4435.5 × 1765.0 × 1465.0 mm. The arch trim, antenna and mirrors are separate from these measurements.
 
 ## Reading the register
 

@@ -60,7 +60,7 @@ for(let s of [-1,1]){
  // along the header rather than cutting diagonally across the glass.
  const toGate=sillToGate(s<0?1:0)
  const sideLeg=s<0?[[3.742,12.716,-30.101],[1.12,12.862,-30.087],[-1.12,12.862,-30.087],[-3.827,12.716,-30.101],[-4.598,12.691,-29.988]]:[]
- const gate=[...sideLeg,[5.094*s,12.559,-30.364],[5.435*s,11.693,-31.13],[5.707*s,10.177,-32.131],[5.656*s,9.358,-32.739],[5.531*s,8.969,-32.943],end]
+ const gate=[...sideLeg,[4.935*s,12.223,-30.244],[5.33*s,11.589,-31.018],[5.707*s,10.177,-32.131],[5.656*s,9.358,-32.739],[5.531*s,8.969,-32.943],end]
  const route=[...feed,...toGate,...gate]
  branch(lamps,'sysReverse'+side,'reverse','tail'+side,'W',route,307,'0918-'+lamp+' · reverse light '+side+' · W → W/R')
  // Red tracer on the hatch loom after C-20.

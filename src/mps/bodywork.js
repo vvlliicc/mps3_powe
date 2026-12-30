@@ -12,8 +12,8 @@ export function bodywork(g){
  const {W,code,F,R,cowl,tail,header,hinge,axRear,axFront,A,H,bk,sill,belt,arch,color,spec,side,cap,roof,piece,greenhouse,windows:w}=g
  const at=(s,z,v,d)=>greenhouse(s,z,v,d)
  const topGlass=bk?
-  curve([w.far,.802],[-29.92,.846],[-29.2,.875],[w.split,.906],[w.b,.95],[header,.944],[-10.45,.895],[-7.06,.737],[w.front,.081]):
-  curve([w.far,.031],[-25.908,.346],[-25.066,.649],[-23.9,.831],[w.apex,.913],[w.b,.956],[header,.929],[header+2.6,.868],[w.front-1.31,.63],[w.front,.052])
+  curve([w.far,.802],[-29.92,.846],[-29.2,.875],[w.split,.938],[-20.6,.957],[w.b,.962],[header,.944],[-10.45,.897],[-7.06,.737],[w.front,.081]):
+  curve([w.far,.031],[-25.9,.271],[-24.16,.683],[-22.91,.86],[w.apex,.927],[-19.2,.968],[w.b,.962],[header,.951],[header+2.6,.925],[w.front-1.31,.76],[w.front,.052])
  // The aft quarter light ends on an oblique cut. Interpolate in the
  // side elevation since both belt height and pillar rake change here.
  const cornerZ=w.split-.504
@@ -207,8 +207,8 @@ export function bodywork(g){
  piece('roof','Roof and pillars')
  piece('aerial','Roof antenna and base','skin','spec')
  // Flexible mast is outside the nominal body envelope.
- const base=roof(1,hinge+(bk?1.476:1.888),0,.028)
- const aerial=t=>[base[0],base[1]+.066+t*(bk?1.774:2.409),base[2]-.048-t*(bk?1.199:1.938)-.18*t*t]
+ const base=roof(1,hinge+(bk?1.476:.506),0,.028)
+ const aerial=t=>[base[0],base[1]+.066+t*(bk?1.774:1.985),base[2]-.048-t*(bk?1.199:2.147)-.18*t*t]
  ball(black,base,[.247,.16,.461],[bk?-.088:-.164,0,0])
  grid(seal,14,9,(u,v)=>{
   const [x,y,z]=aerial(v)
@@ -238,7 +238,7 @@ export function bodywork(g){
   for(const [j,z0] of [w.b,split,w.front-1.008].entries()){
    const width=[bk?.416:.357,bk?.199:.109,1.012][j]
    const bar=(u,v,d=0)=>{
-    const z=Math.min(w.front,z0+(u*2-1)*width+(j===1?(bk?-.522:.446):j===2?-.216:bk?-.193:-.728)*v)
+    const z=Math.min(w.front,z0+(u*2-1)*width+(j===1?(bk?-.522:-.574):j===2?-.216:bk?-.193:-1.083)*v)
     return at(s,z,mix(edge(z),topGlass(z),v),d)
    }
    grid(piano,9,18,(u,v)=>bar(u,v,.043))
@@ -381,7 +381,10 @@ export function bodywork(g){
  }
  box(black,[0,7.628,dashZ],[bk?15.203:14.72,2.109,3.324],.644)
  box(black,[0,5.24,bk?-16.922:-15.561],[2.16,1.338,bk?10.1:7.378],.36)
- box(black,[0,8.766,tail+(bk?4.73:2.81)],[13.58,1.124,4.51],.481)
+ // Keep the forward edge of the GG shelf on the rear-seat partition
+ // as the backlight moves. The BK parcel cover lifts with the hatch.
+ const forward=bk?tail+6.985:-25.605,back=tail+(bk?2.475:.555)
+ box(black,[0,8.766,(forward+back)/2],[13.58,1.124,forward-back],.481)
  for(const s of S){
   for(const [z,high] of [[-14.23,11.31],[-23.513,11.02]]){
    if(!bk&&z<-22)continue // GG uses the sedan split seats and partition in gg-cabin-detail.js

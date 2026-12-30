@@ -1,6 +1,6 @@
 # Factory references and front panel changes
 
-[Open the comparison slider locally](compare.html) · [Technical review](../qa/README.md) · [Garage](../index.html)
+[Open the comparison slider locally](compare.html?pair=previous) · [Technical review](../qa/README.md) · [Garage](../index.html)
 
 The photographs linked below show production MPS cars. Each pair of images on this page is a render of the exported GLB files with the same camera, lighting and paint for both versions. The studio renderer uses the model triangles. Reflections and glass differ from the WebGL viewer. The side camera uses a long focal length to reduce perspective distortion. The photos and the models have different camera positions, so compare landmarks relative to the wheel centres.
 

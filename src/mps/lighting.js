@@ -16,6 +16,58 @@ const surround=(m,f,r=.025,d=.0)=>{
 const metalBright=mat(0xdbe4e9,.84,.138),metalDark=mat(0x42434b,.68,.158)
 const stopGlass=mat(0x9f020a,.4,.144,{emissive:0x280002,emissiveIntensity:.41})
 const absDark=mat(0x101216,.23,.328)
+// The perimeter is used twice. Split the painted fascia around the
+// aperture and seat the lamp case on those same edges. Each station is
+// [fraction of front half-width, lower edge, upper edge] in elevation.
+function headOpening(bk){
+ const stations=bk?
+  [[.487,5.634,5.659],[.544,5.682,6.223],[.607,5.73,6.815],[.672,5.779,7.121],[.788,5.887,7.271],[.898,6.054,7.39],[.955,6.303,7.448],[.981,6.692,7.455],[.996,7.065,7.421],[.9999,7.308,7.344]]:
+  [[.478,5.472,5.493],[.519,5.457,6.083],[.593,5.49,6.621],[.672,5.534,6.833],[.793,5.653,7.013],[.89,5.826,7.107],[.956,6.143,7.159],[.987,6.468,7.163],[.998,6.791,7.108],[.9999,6.975,7.003]]
+ return {
+  span:u=>mix(stations[0][0],stations.at(-1)[0],1-(1-u)**1.68),
+  lower:curve(...stations.map(([x,y])=>[x,y])),
+  upper:curve(...stations.map(([x,,y])=>[x,y]))
+ }
+}
+// A reflector sits in a barrel behind the cover. Orient it independently
+// from the wrap of the fender, otherwise the lenses face sideways.
+const tungsten=mat(0xb75e1d,.5,.283),satin=mat(0x939da5,.83,.225)
+function frontOptic(at,s,x,y,r,recess,yaw,kind){
+ const [cx,,cz]=at(x,y,0),turn=kind==='turn',beam=kind==='beam'
+ const point=(u,v,d)=>{
+  const dx=r*v*cos(tau*u),dy=r*v*sin(tau*u)
+  return [cx+s*(dx*cos(yaw)+d*sin(yaw)),y+dy,cz-recess-dx*sin(yaw)+d*cos(yaw)-(kind==='main'?.187:.084)*dy]
+ }
+ const ring=(a,b,d,e,m)=>grid(m,56,3,(u,v)=>point(u,mix(a,b,v),mix(d,e,v)))
+ ring(1.015,1,kind==='main'?-.155:beam?-.183:-.246,0,smoke)
+ ring(1,.924,0,.026,beam?reflector:metalDark)
+ ring(.924,.858,.026,.019,turn?satin:metalBright)
+ ring(.858,.806,.019,-.044,beam?satin:bowl)
+ if(beam){
+  ring(.806,.696,-.044,-.086,smoke)
+  ring(.696,.594,-.086,.012,metalDark)
+  ring(.594,.542,.012,-.022,satin)
+  // Secondary rim under the top of the shroud.
+  grid(chrome,34,3,(u,v)=>point(.028+.444*u,.744+.042*v,-.049-.012*v))
+  grid(blue,54,13,(u,v)=>point(u,.544*v,.105-.127*v*v))
+  grid(projector,38,4,(u,v)=>point(.535+.438*u,.268+.219*v,.081-.073*v))
+  path(quartz,t=>point(.079+.205*t,.436,.028),.012,18)
+  return
+ }
+ // Segmented bowls with an amber bulb only in the indicator.
+ const facets=turn?[bowl,satin,tungsten,metalDark]:[satin,metalBright,silver,reflector]
+ for(let k=0;k<24;k++){
+  const upper=k<12
+  grid(upper?facets[k%4]:turn?[reflector,tungsten,satin][k%3]:k%3?reflector:chrome,3,7,(u,v)=>
+   point((k+u)/24,.21+.599*v,-.196+.155*v*v+.013*sin(pi*u)))
+ }
+ ring(.268,.346,-.152,-.166,turn?tungsten:metalDark)
+ grid(turn?amber:kind==='position'?quartz:bowl,28,8,(u,v)=>point(u,.267*v,-.109-.043*v*v))
+ if(kind==='main'){
+  grid(satin,14,3,(u,v)=>point(.16+.36*u,.26+.09*v,-.122))
+  path(silver,t=>point(.85,.23+.51*t,-.119+.032*t),.018,8)
+ }
+}
 function optic(at,x,y,r,kind='beam',scale=1){
  const red=kind==='red', dark=kind==='beam', blink=kind==='turn',fog=kind==='fog'
  const point=(t,a,d)=>at(x+cos(t*tau)*r*a*.118*scale,y+sin(t*tau)*r*a,d)
@@ -78,7 +130,7 @@ function bumperJoint(g,dir,s,x,height){
  const step=.015,n=Math.ceil(span/step),m=Math.ceil(run/step)
  line(seam,[...sample(n,flank),...sample(m,corner).slice(1)],.017,2*(n+m))
 }
-function lamps(g,dir,s){
+function lamps(g,dir,s,opening){
  const {bk,piece,end,color}=g,front=dir===1
  piece((front?'head':'tail')+(s>0?'L':'R'),(front?'Headlamp':'Rear combination lamp')+(s>0?' · left':' · right'),
   'skin',front?'frontLight':'rearLight',
@@ -87,18 +139,17 @@ function lamps(g,dir,s){
   {drawingRows:front?(bk?[4,8,9]:[4]):[3]})
  const at=(x,y,d)=>end(dir,x*s,y,d)
  // Upper/lower edges are measured in normalized half-widths in front elevation.
- const outline=front?bk?
-  [[.487,5.632,5.667],[.543,5.666,6.236],[.607,5.708,6.888],[.665,5.764,7.21],[.773,5.867,7.337],[.902,5.974,7.426],[.958,6.177,7.439],[.987,6.618,7.408],[.998,7.117,7.368],[.9999,7.289,7.316]]:
-  [[.478,5.458,5.507],[.518,5.439,6.094],[.591,5.461,6.746],[.672,5.483,6.917],[.792,5.558,7.074],[.891,5.696,7.162],[.967,5.966,7.198],[.991,6.31,7.181],[.998,6.692,7.129],[.9999,6.973,7.012]]:
-  bk?[[.427,7.008,7.097],[.459,7.03,8.216],[.513,7.051,8.818],[.601,7.079,8.999],[.731,7.139,9.058],[.896,7.315,9.079],[.968,7.786,9.023],[.996,8.436,8.957],[.999,8.839,8.88]]:
+ const outline=bk?[[.427,7.008,7.097],[.459,7.03,8.216],[.513,7.051,8.818],[.601,7.079,8.999],[.731,7.139,9.058],[.896,7.315,9.079],[.968,7.786,9.023],[.996,8.436,8.957],[.999,8.839,8.88]]:
   [[.391,6.908,7.011],[.422,6.892,7.93],[.488,6.922,8.486],[.584,6.953,8.699],[.699,7.002,8.772],[.866,7.113,8.753],[.949,7.375,8.692],[.986,7.702,8.516],[.999,8.105,8.21]]
- const lower=curve(...outline.map(([x,y])=>[x,y])),upper=curve(...outline.map(([x,,y])=>[x,y]))
- const span=u=>mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
+ const {lower,upper,span}=opening||{
+  lower:curve(...outline.map(([x,y])=>[x,y])),upper:curve(...outline.map(([x,,y])=>[x,y])),
+  span:u=>mix(outline[0][0],outline.at(-1)[0],1-(1-u)**1.68)
+ }
  const local=(x,v,d=.0)=>{
   return at(x,mix(lower(x),upper(x),v),d)
  }
  const project=(u,v,d=.0)=>local(span(u),v,d)
- const housing=front?bk?bowl:smoke:bk?smoke:metalDark
+ const housing=front?smoke:bk?smoke:metalDark
  // The rear lamp is serviced in two pieces. BK 1088218696 and
  // 1088225127, GG 770757445 and 770786954. Keep one selectable side,
  // but give each housing its own bezel, wall, lip and clear cover.
@@ -112,7 +163,19 @@ function lamps(g,dir,s){
    return local(x,v,d)
   }
   const steps=front?70:inner?32:52
-  grid(housing,steps,16,(u,v)=>face(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
+  // A shallow inner pocket clears the upper tie and the radiator
+  // end tank. The outboard barrel has room to extend into the wing.
+  const pocket=(u,v)=>{
+   const p=face(u,v),x=abs(p[0]),rim=smooth(11*Math.min(u,1-u,v,1-v))
+   const inset=face(u,v,-.768*rim)
+   const bridge=.79-.307*smooth((x-4.987)/.196)-(bk?.68:.874)*smooth((x-5.473)/.638)
+   // The BK high-pressure pipe turns past the lower inboard corner.
+   const relief=bk?.244*smooth((6.051-p[1])/.196)*smooth((5.598-x)/.52):0
+   const base=g.F-2.337+bridge+relief
+   const t=smooth((x-6.007)/.603)
+   return [mix(p[0],inset[0],t),p[1],mix(mix(p[2],base,rim),inset[2],t)]
+  }
+  grid(housing,steps,front?32:16,front?pocket:(u,v)=>face(u,v,.036+.017*sin(pi*u)*sin(pi*v)))
   if(front)surround(absDark,face,.043,.041)
   else for(const k of [0,1]){
    path(absDark,t=>face(t,k,.041),.043,steps)
@@ -127,13 +190,20 @@ function lamps(g,dir,s){
    grid(bowl,52,4,(u,v)=>face(u,k,.027+v*.078))
    grid(bowl,14,4,(u,v)=>face(k,u,.027+v*.078))
   }
-  grid(front&&bk?chrome:steel,56,5,(u,v)=>face(u,.907+v*.077,.071+.045*v))
-  grid(front?metalDark:silver,56,4,(u,v)=>face(u,.026+.186*v,.119-.06*v))
+  grid(front?bowl:steel,56,5,(u,v)=>face(u,.907+v*.077,front?-.193+.283*v:.071+.045*v))
+  grid(front?metalDark:silver,56,4,(u,v)=>face(u,.026+(front?.096:.186)*v,front?.061-.254*v:.119-.06*v))
   path(front?black:chrome,u=>face(u,.04,.116),.018,50)
-  path(chrome,u=>face(u,.944,.097),.014,48)
+  path(front?silver:chrome,u=>face(u,.944,.097),.014,48)
   grid(lens,front?64:steps,18,(u,v)=>face(u,v,.124+.141*sin(v*pi)**.66*sin(u*pi)**.4))
  }
  if(front){
+  // The ribbed end of the clear lens continues into the side return.
+  // Keep the ribs behind the cover and forward of the black backing.
+  for(let j=0;j<15;j++){
+   const a=.949+.00297*j
+   grid(j%4===1?silver:metalDark,2,8,(u,v)=>
+    local(a+.00151*u+.003*v,.162+.618*v,.033+.021*sin(pi*u)))
+  }
   if(bk){
    // Mazdaspeed3 front combination lamp, 1062146796 items 8 and 9.
    // Folded inner tab with washer and bolt. Mounting dimensions estimated.
@@ -142,16 +212,16 @@ function lamps(g,dir,s){
    box(smoke,[x,y-.069,z-.014],[.203,.169,.055],.019)
    cyl(steel,[x,y+.031,z-.148],.087,.022,'y')
    cyl(alloy,[x,y+.068,z-.148],.061,.062,'y',6)
-   optic(at,.653,6.42,.612,'reflector',.984)
-   optic(at,.791,6.54,.645,'beam',.885)
-   optic(at,.923,6.712,.541,'turn',.751)
-   path(metalBright,t=>project(.035+.708*t,.124+.058*t,.119),.017)
+   frontOptic(at,s,.647,6.393,.554,.111,.259,'main')
+   frontOptic(at,s,.788,6.53,.627,.374,.218,'beam')
+   frontOptic(at,s,.907,6.739,.448,.519,.375,'turn')
+   path(satin,t=>project(.035+.708*t,.091+.029*t,.084),.014)
   }else{
    // GG, inboard to outboard, main reflector, position, indicator, dipped.
-   optic(at,.621,6.104,.56,'reflector',1.028)
-   optic(at,.739,6.208,.339,'clear',.93)
-   optic(at,.822,6.273,.365,'turn',.827)
-   optic(at,.922,6.404,.531,'beam',.69)
+   frontOptic(at,s,.62,6.093,.535,.13,.25,'main')
+   frontOptic(at,s,.728,6.221,.344,.318,.178,'position')
+   frontOptic(at,s,.811,6.289,.335,.367,.25,'turn')
+   frontOptic(at,s,.907,6.512,.501,.612,.231,'beam')
   }
  }else{
   if(bk){
@@ -321,7 +391,7 @@ function nose(g){
    path(seal,t=>cover(t,1,.01),.012,50)
    grid(color,52,4,(t,v)=>cover(t,v,.03-.017*v**4))
   }else{
-   const side=(t,v,d)=>end(1,s*(.96+.031*v*cos(t*tau)),4.674+.149*v*sin(t*tau)+.049*v*cos(t*tau),d)
+   const side=(t,v,d)=>end(1,s*(.96+.031*v*cos(t*tau)),5.209+.146*v*sin(t*tau)-.063*v*cos(t*tau),d)
    grid(amber,36,6,(u,v)=>side(u,v,.083-.046*v*v))
    path(bowl,t=>side(t,1,.035),.014)
    for(const x of [.59,.858]){
@@ -451,11 +521,25 @@ export function fascia(g){
    const x=sin((u-.5)*pi),y=g.capHeight(f?g.F:g.R,abs(x))
    return f?g.end(dir,x,mix(g.sill,y,v),d):exhaustRelief(g,x,mix(g.sill,y,v),d)
   }
-  grid(g.color,g.bk?204:182,g.bk?74:61,face)
+  const opening=f?headOpening(g.bk):null
+  if(f){
+   const {span,lower,upper}=opening
+   const strip=(s,x,bottom,top,cols,rows)=>grid(g.color,cols,rows,(u,v)=>{
+    const a=x(u)
+    return g.end(1,s*a,mix(bottom(a),top(a),v))
+   })
+   const sill=()=>g.sill,lid=a=>g.capHeight(g.F,a)
+   for(const s of S){
+    strip(s,t=>span(0)*t,sill,lid,49,72)
+    strip(s,span,sill,lower,70,62)
+    strip(s,span,upper,lid,70,12)
+    strip(s,t=>1-(1-span(1))*(1-t)**2,sill,lid,4,72)
+   }
+  }else grid(g.color,g.bk?204:182,g.bk?74:61,face)
   path(f?seal:g.color,t=>face(t,.016,.026),.059,98)
   if(f)path(seam,t=>face(.5+(t-.5)*2*Math.asin(g.seamU(true,1))/pi,1,.008),.019,65)
   if(f&&!g.bk)path(g.color,t=>face(t,.069,.014),.039,91)
-  for(const s of S)lamps(g,dir,s)
+  for(const s of S)lamps(g,dir,s,opening)
  }
  nose(g)
  stern(g)

@@ -197,14 +197,14 @@ for(const s of S){
 
 door(10,'hatchStay','Liftgate stays · 5HB','Pair of gas springs between the opening flanges and liftgate returns. The stroke and mounting points depict the closed hatch.')
 for(const s of S){
- const base=[s*6.048,9.425,-31.928],tip=[s*5.08,12.884,-29.842]
+ const base=[s*6.048,9.425,-31.928],tip=[s*5.08,12.826,-28.7]
  const p=t=>between(base,tip,t)
  rod(chrome,base,p(.497),.046,14)
  rod(black,p(.373),p(.929),.106,18)
  for(let t of [.385,.903])rod(steel,p(t),p(t+.025),.115,16)
  rod(seal,p(.904),tip,.068,14)
  for(let t of [0,1]){
-  const end=t?[s*5.21,13.271,-29.839]:[s*6.429,9.425,-31.913]
+  const end=t?[s*5.21,12.88,-29.515]:[s*6.429,9.425,-31.913]
   rod(steel,p(t),end,.065)
   ball(black,p(t),[.143,.141,.142],undefined,14)
   cyl(alloy,end,.1,.109,'x',6)
@@ -212,28 +212,28 @@ for(const s of S){
 }
 door(11,'hatchHinge','Liftgate hinges · 5HB','Roof header brackets and pivot barrels at the head of the hatch, following am3uuw00008116.')
 for(const s of S){
- const x=s*3.852,p=[x,13.41,-29.666]
- box(paint,[x,13.313,-29.493],[.689,.122,.525],.041,[.289,0,0])
+ const x=s*3.5,p=[x,13.1188,-29.68]
+ box(paint,[x,13.012,-29.173],[.689,.122,.997],.041,[.021,0,0])
  for(let h of S){
-  rod(paint,[x+h*.227,13.291,-29.492],offset(p,h*.227),.103)
+  rod(paint,[x+h*.227,12.975,-29.418],offset(p,h*.227),.103)
   cyl(steel,offset(p,h*.228),.119,.152,'x')
-  cyl(alloy,[x+h*.224,13.216,-29.391],.075,.158,'y',6)
+  cyl(alloy,[x+h*.224,12.931,-28.817],.075,.158,'y',6)
  }
  cyl(alloy,p,.065,.677,'x',14)
  cyl(paint,p,.129,.314,'x')
- rod(paint,p,[x,13.663,-29.675],.122)
- box(paint,[x,13.669,-29.675],[.412,.085,.142],.031,[.245,0,0])
+ rod(paint,p,[x,13.1116,-29.803],.122)
+ box(paint,[x,13.1826,-29.803],[.412,.085,.142],.031,[.245,0,0])
 }
 
 // id091800800100, 5HB exterior and interior layouts. Equipment of the
 // represented VIN is unknown. Keep the manual leveling alternative
 // separate from the automatic system and use the LHD column layout.
 exterior(1,'autoLightSensor','Automatic light sensor','Auto light and wiper option. The optical pad shares the rain sensor housing above the rear-view mirror shoe.')
-const rake=[-.369,0,0]
-box(black,[0,13.126,-9.412],[.713,.248,.732],.104,rake)
-cyl(piano,[0,13.242,-9.366],.268,.068,rake,32)
-for(const x of [-.102,.102])cyl(chrome,[x,13.271,-9.355],.068,.022,rake,16)
-box(plastic,[0,13.191,-9.786],[.378,.172,.211],.029,rake)
+const rake=[.396,0,0]
+box(black,[0,12.77,-9.412],[.713,.248,.732],.104,rake)
+cyl(piano,[0,12.866,-9.366],.268,.068,rake,32)
+for(const x of [-.102,.102])cyl(chrome,[x,12.8925,-9.355],.068,.022,rake,16)
+box(plastic,[0,12.881,-9.786],[.378,.172,.211],.029,rake)
 
 exterior(6,'hidBallast','Discharge headlight control modules','HID option. Finned ballast cases under each headlight, three mounting ears and connector A from am3uuw00007846. Internal wiring is omitted.')
 for(const s of S){
@@ -307,7 +307,7 @@ for(const s of S){
  rod(steel,[x-s*1.59,13.338,-12.909],[x+s*1.527,13.338,-12.909],.065)
  for(let i of S){
   const pin=x+s*i*1.432
-  rod(black,[pin,13.338,-12.909],[pin,13.792,-12.57],.062)
+  rod(black,[pin,13.338,-12.909],[pin,13.693,-12.682],.062)
   cyl(plastic,[pin,13.621,-12.688],.117,.116)
  }
  box(black,[x,12.665,-13.007],[1.916,.92,.084],.037)

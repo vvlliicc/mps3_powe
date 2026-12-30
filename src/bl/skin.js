@@ -212,7 +212,7 @@ const edgeX=curve([0,0],[3,3],[4.6,4.6],[5.6,5.585],[6.84,6.701],[7.9,7.535],[8.
 const edgeZ=curve([0,9.688],[1.5,9.632],[3.6,9.35],[4.9,9.063],[6.7,8.402],[7.96,7.716],[8.91,6.927],[10.1,5.513],[11,4.419],[U,fore])
 const setback=curve([1.5,-.505],[1.778,-.129],[2.095,-.063],[2.443,-.199],[3.127,-.051],[4.148,0],[5.347,-.07],[5.69,-.134],[6.16,-.378],[6.85,-.773],[7.5,-1.378],[8.38,-2.82])
 const lampBottom=curve([ll,6.031],[5.33,6.104],[6.38,6.205],[7.47,6.335],[8.18,6.512],[8.86,6.793],[9.44,7.218],[9.92,7.774],[tip,8.217],[U,sill(fore)])
-const highEdge=curve([ll,6.031],[5.054,6.78],[hl,7.435],[6.36,7.87],[7.64,8.071],[9.21,8.174],[tip,8.217],[10.94,8.336],[U,sill(fore)])
+const highEdge=curve([ll,6.031],[5.054,6.78],[hl,7.435],[6.32,7.686],[7.54,7.758],[8.72,7.893],[9.62,8.056],[tip,8.217],[10.94,8.336],[U,sill(fore)])
 const lowEdge=a=>a<tip?lampBottom(a):highEdge(a)
 const hoodY=u=>7.572-.137*sq(u/hl)
 // A single rail controls the full upper lens. Starting a second sweep
@@ -423,18 +423,19 @@ for(const s of S){
  for(let edge of [0,1]){
   outline(seam,a=>lensAt(a,edge,.021),ll,tip,.037,91)
   outline(polished,a=>lensAt(a,.051+edge*.892,.025),ll+.156,tip-.143,.022,79)
-  grid(bright,76,8,(u,v)=>{
+  grid(edge?ringDark:polished,76,8,(u,v)=>{
     const a=mix(ll+.171,tip-.171,u),f=edge?1-v:v
     return lensAt(a,edge?.863+.096*v:.085+.143*v,.014-.39*sin(pi*u)*f)
   })
  }
  grid(piano,76,4,(u,v)=>lensAt(mix(ll+.057,tip-.141,u),.016+.073*v,.02))
  // The inner high-beam reflector has separate faceted surfaces.
- const hi=(a,r,d)=>L(5.735+.777*cos(a)*r+.213*sin(a)*r,6.821+.573*sin(a)*r,d)
+ const hi=(a,r,d)=>L(5.741+.686*cos(a)*r+.192*sin(a)*r,6.821+.524*sin(a)*r,d)
  for(let j=0;j<26;j++){
-  grid(j%4===1?polished:reflector,1,8,(u,v)=>hi((j+u)*tau/26,v,-.644+.703*v*v))
+  grid([polished,ringDark,reflector,polished,glint][j%5],3,9,(u,v)=>hi((j+u)*tau/26,v,-.644+.672*v*v+.014*sin(pi*u)))
  }
- outline(beam,t=>hi(t*tau,1,.065),0,1,.029,51)
+ outline(ringDark,t=>hi(t*tau,1.063,.037),0,1,.046,51)
+ outline(polished,t=>hi(t*tau,1,.065),0,1,.024,51)
  ball(steel,hi(0,0,-.267),[.159,.135,.116])
  line(chrome,[hi(0,0,-.262),hi(-pi/2,.791,-.306)],.033,8)
  const origin=[s*6.915,7.078,6.336]
@@ -443,8 +444,8 @@ for(const s of S){
  const bead=(r,d,m,w)=>outline(m,t=>O(t,r,d),0,1,w,68)
  // Fluted chrome funnel, turned bezel and convex projection lens.
  surround(black,.709,.694,-.691,-.022)
- grid(polished,66,6,(t,v)=>{
-   const outer=L(7.092+.998*cos(t*tau)+.23*sin(t*tau),7.147+.834*sin(t*tau),.038)
+ grid(ringDark,66,6,(t,v)=>{
+   const outer=L(7.092+.967*cos(t*tau)+.207*sin(t*tau),7.022+.647*sin(t*tau),.038)
    return lerp(O(t,.686,.01),outer,v)
  })
  for(let j=0;j<45;j++){
@@ -460,20 +461,25 @@ for(const s of S){
  grid(glint,23,2,(u,v)=>O(.095+.337*u,.289+.021*v,.089-.027*v))
  grid(beam,15,2,(u,v)=>O(.56+.131*u,.287+.021*v,.09-.018*v))
  // Split indicator compartment and outer prismatic reflector.
- grid(beam,29,12,(u,v)=>lensAt(mix(8.03+.36*(1-v),tip-.162,u),.128+.71*v,-.058))
- grid(amber,19,7,(u,v)=>lensAt(mix(8.645+.289*(1-v),9.479,u),.238+.362*v,-.017))
- for(let j=0;j<22;j++){
-   let a=8.081+.078*j
-   grid(j%5===0?bright:reflector,2,10,(u,v)=>lensAt(a+.038*u+.282*(1-v),.192+.631*v,.028+.024*sin(u*pi)))
+ grid(ringDark,29,12,(u,v)=>lensAt(mix(8.03+.36*(1-v),tip-.162,u),.128+.71*v,-.138))
+ grid(polished,27,9,(u,v)=>lensAt(mix(8.974+.404*(1-v),tip-.172,u),.208+.582*v,-.034))
+ grid(amber,19,7,(u,v)=>lensAt(mix(8.71+.199*(1-v),9.199,u),.313+.197*v,-.062))
+ for(let j=0;j<17;j++){
+   let a=8.174+.101*j
+   grid(j<8?polished:j%5===0?bright:reflector,2,10,(u,v)=>lensAt(a+.036*u+.243*(1-v),.231+.523*v,.017+.02*sin(u*pi)))
  }
  grid(lens,99,32,(u,v)=>lensAt(mix(ll,tip,u),v,.063+.257*sin(pi*u)**.56*sin(pi*v)))
 
 }
 // Continuous roof, windscreen and hatch glass. The upper side rail is the common boundary.
 const hatchTop=-28.96,frontTop=-12.75
-const crown=curve([D,10.172],[-30.42,11.659],[-29.57,12.937],[hatchTop,13.871],[-26.38,14.177],[-22,14.479],[-18,14.591],[-15.92,14.548],[-14.36,14.42],[frontTop,14.024],[-10.3,13.019],[-7.2,11.622],[A,9.872])
-const centerZ=curve([D,-33.78],[-30.42,-32.827],[-29.57,-31.617],[hatchTop,-30.175],[-26,-26.31],[-18,-17.73],[frontTop,-11.591],[-10,-8.459],[-6,-4.749],[A,-3.402])
-const upperEdge=z=>crown(z)-(.493+.079*sin((z+30)*.196))*rise(A,A-4,z)*rise(D,hatchTop,z)-.702*rise(A-4,A,z)
+// Separate tangents at the folded hatch lip. The spoiler seat follows
+// the same section as the last roof bow, even at the outer corners.
+const roofCrown=curve([hatchTop,13.406],[-26.16,13.812],[-23.32,14.169],[-20.04,14.452],[-17.06,14.591],[-15.37,14.537],[-13.73,14.284],[frontTop,14.003],[-10.3,12.967],[-7.2,11.514],[A,9.872])
+const hatchCrown=curve([D,10.172],[-30.42,11.552],[-29.57,12.622],[hatchTop,13.406])
+const crown=z=>z<hatchTop?hatchCrown(z):roofCrown(z)
+const centerZ=curve([D,-33.78],[-30.42,-32.827],[-29.57,-31.617],[hatchTop,-30.175],[-26,-26.31],[-18,-17.73],[frontTop,-12.059],[-10,-9.187],[-6,-4.91],[A,-3.402])
+const upperEdge=z=>crown(z)-(.373+.049*sin((z+30)*.196))*rise(A,A-4,z)*rise(D,hatchTop,z)-.702*rise(A-4,A,z)
 const glassWidth=curve([D,7.492],[-30.42,7.118],[-29.57,6.538],[hatchTop,6.231],[-26,6.414],[-21,6.483],[-16,6.409],[frontTop,6.411],[-9,6.884],[-6.8,7.324],[A,7.882])
 const backSeam=z=>rearCut(z,10.16)
 function windowAt(s,z,y,off=0){
@@ -506,9 +512,10 @@ for(let [id,m,z0,z1] of [['roof',paint,hatchTop,frontTop],['windshield',glass,fr
  if(id!=='roof')for(let z of [z0,z1])outline(seal,u=>cap(u,z),-w,w,id==='backWindow'?.041:.087,68)
 }
 shell('roof')
-ball(piano,[0,14.151,-26.71],[.292,.144,.581])
-rod(seal,[0,14.164,-26.775],[0,15.747,-28.322],.058,11,.026)
-const post=curve([D,10.16],[-30.85,10.571],[-29,12.153],[-27.55,12.657],[-26.51,12.976],[-24.6,13.255],[-20,13.637],[-16.7,13.697],[-14.672,13.521],[-12.8,13.115],[-11,12.487],[-9.34,11.611],[-7.48,10.564],[-6.161,9.66],[-5.54,9.23],[A,9.17])
+const aerialSeat=cap(0,-26.32)
+ball(piano,aerialSeat,[.292,.144,.581],[-.113,0,0])
+rod(seal,up(aerialSeat,0,.013,-.065),up(aerialSeat,0,1.596,-1.612),.058,11,.026)
+const post=curve([D,10.16],[-30.85,10.571],[-29,12.073],[-27.55,12.848],[-26.51,13.094],[-24.6,13.341],[-20,13.854],[-16.7,14.013],[-14.672,13.856],[-12.8,13.383],[-11,12.516],[-9.34,11.587],[-7.48,10.517],[-6.161,9.66],[-5.54,9.23],[A,9.17])
 for(let s of S){
  const suffix=s>0?'L':'R',W=(z,t,o=0)=>windowAt(s,z,mix(sill(z),post(z),t),o)
  // Rear quarter fixed light has its thinnest section at the belt.

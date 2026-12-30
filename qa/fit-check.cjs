@@ -351,6 +351,15 @@ for(const c of ['bk','gg']){
  const car=allGroups.filter(p=>p.system!=='internal')
  const internal=allGroups.filter(p=>p.system==='internal')
  const mesh=k=>{if(!cache.has(k))cache.set(k,build(c,k));return cache.get(k)}
+ // The apertures are cut out of the painted fascia. A cover must seat
+ // on the bumper and the recessed lamp body must clear the support.
+ for(const id of ['headL','headR']){
+  const housing=mesh(id)
+  assert(measure(housing,mesh('bumperF'),1)<=eps,c+' detached '+id)
+  for(const k of ['aprons','upperPanel','rad','carrier','hood','MPS','acHigh']){
+   assert(measure(housing,mesh(k),1)>eps,c+' '+id+' crosses '+k)
+  }
+ }
  for(const [section,entries] of Object.entries(rows[c])){
   entries.forEach((pattern,index)=>{
    for(const side of pattern.endsWith('*')?['L','R']:['']){

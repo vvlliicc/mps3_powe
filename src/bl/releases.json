@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.3.11",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Roof profiles and headlamps",
+    "changes": [
+      "BK has a more forward roof crest, a lower rear roof edge and separate recessed reflectors inside each headlamp.",
+      "BL has a smoother windscreen transition and slimmer swept headlamps. The roof bows, mirror mount, sensor and liftgate hardware follow the revised roof. Four wiring routes clear the gas springs.",
+      "GG has a longer roof behind the centre pillars, a shorter rear window and a repositioned aerial. The headlamp projectors face forward inside the wraparound housings.",
+      "The shapes follow stock photos. Selected gaps and mounting contacts were checked. Full manual review remains open."
+    ]
+  },
+  {
     "version": "0.3.10",
     "date": "2026-12-30",
     "title": "Bonnet, front wings and bumper",

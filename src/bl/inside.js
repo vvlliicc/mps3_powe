@@ -242,8 +242,8 @@ box(leather,[0,9.881,-24.24],[2.4,1.403,1.44],.428)
 interior('mirrorCab','Rearview mirror')
 box(black,[0,11.85,-10.522],[2.554,.831,.421],.194)
 // The rear-view mirror shoe follows the centre of the windscreen.
-rod(black,[0,11.942,-10.46],[0,12.942,-8.659],.076)
-box(black,[0,12.942,-8.659],[.492,.126,.572],.048,[-.481,0,0])
+rod(black,[0,11.942,-10.46],[0,12.551,-8.659],.076)
+box(black,[0,12.551,-8.659],[.492,.126,.572],.048,[.389,0,0])
 box(chrome,[0,11.856,-10.733],[2.361,.655,.05],.024)
 
 part('block','Cylinder block L3 Turbo','Four nominal 87.50 mm bores. The castings, port locations and deck height are estimates.')
