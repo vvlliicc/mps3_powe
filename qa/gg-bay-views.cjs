@@ -89,6 +89,7 @@ class Control{
  addEventListener(){}
  setAttribute(name,value){this[name]=value}
  querySelector(){return this.children.find(b=>b['aria-pressed']==='true')}
+ querySelectorAll(){return []}
 }
 let resizeViews
 global.ResizeObserver=class{constructor(fn){resizeViews=fn}observe(){}}
@@ -277,3 +278,33 @@ for(const id of ['dsc','washer','expansion','fillerNeck','rhMount','batteryBar',
 app.show('gg','core')
 assert(!call[0].includes('gg_maf')&&!call[0].includes('gg_icCover'))
 console.log('Gen 1 controls · GG bay wiring, 11 GG and 5 BK HVAC lines, fuel, boost, oil and cabin, hydraulics, cooling circuits and vehicle isolation')
+
+// A hash change goes through the BL home screen. If the new preset is
+// applied too late, the camera reads a hidden dock as zero height. The dock
+// can end the frame at the same size and never fire a resize notification.
+const panel={}
+Function('module',es.buildSync({
+ stdin:{contents:"import './src/js/car.js';export {initBL} from './src/bl/panel.js'",resolveDir:process.cwd()},
+ platform:'node',bundle:true,format:'cjs',
+ alias:{three:path.resolve('src/lib/three.module.min.js')},write:false}).outputFiles[0].text)(panel)
+global.document.body=new Control()
+Object.assign(viewer,{
+ isHidden:()=>false,showAll(){},stripBody(){},raiseHood(){},overview(){},
+ modeBL(...args){
+  if(!args[6])return
+  assert.equal(document.body.dataset.preset,args[6],'dock hidden during '+args[6]+' camera fit')
+  call=args
+ }
+})
+const garage=panel.exports.initBL({...ui,bodyButtons(){}})
+for(const car of ['bk','gg','bk']){
+ garage.clear()
+ assert.equal(document.body.dataset.preset,'car')
+ garage.set(car,'bay')
+ assert.equal(call[6],car)
+ assert(call[0].includes(car+'_icCover'))
+ garage.set(car,'shroud')
+ assert(!call[0].includes(car+'_icCover'))
+ assert.equal(location.hash,'#'+car+'-shroud')
+}
+console.log('Gen 1 deep links · dock visible before camera fit')

@@ -158,7 +158,7 @@ export function chargeCooler({piece,bk},cx,cz){
    cyl(zinc,[x,7.952,p[2]],.053,.046,'y',6)
   }
  }
- piece('icCover','Gen 1 intercooler cover and grille','air','intake','Two front retainers and a mesh guard.',{drawingRows:bk?[8]:[]})
+ piece('icCover','Gen 1 intercooler cover and grille','air','intake','Two recessed front retainers and an open grille. Select Shroud off to see the tubes and fins underneath.',{drawingRows:bk?[8]:[]})
  chargeShell(bk,cx,cz)
 }
 

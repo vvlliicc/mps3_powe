@@ -5,7 +5,7 @@ import {T,S,pi,tau,sin,cos,mix,put,grid,mat,box,cyl,tor,black,chrome,steel,seal,
 import {relief,wingMark} from '../bl/relief.js'
 
 const mould=mat(0x323234,.08,.49), edge=mat(0x1e1e21,.11,.46), guard=mat(0x28292e,.14,.39)
-const fins=mat(0x888b89,.63,.52), web=mat(0x62645f,.48,.63), seat=mat(0x14151a,.07,.56)
+const fins=mat(0xb4b6b1,.62,.42), web=mat(0x525651,.52,.65), seat=mat(0x14151a,.07,.56)
 const plating=mat(0x958672,.66,.39)
 const corners=10,side=32,steps=4*(corners+side)
 // Walk the straight portions at the same stations on every ring. This
@@ -50,16 +50,25 @@ export function coreMatrix(cx,cz){
  }
 }
 function lattice(cx,cz){
- // Crossed slats have a bevel and vertical sides. Air and sight lines
- // pass through to the metal matrix, including on an oblique view.
- const n=11,d=3.22/21
- for(let j=0;j<=21;j++){
+ // The Mazda 6 engine photograph and the Mazda 3 cutaway show staggered
+ // rows with short straight links. Each link meets the crests of two ribs.
+ // The cell pitch is estimated. Keep the matrix visible through the openings.
+ const n=9,rows=20,pitch=3.22/rows,span=3.504,rise=.052
+ const profile=[[-.016,8.012],[-.016,8.064],[-.011,8.073],[.011,8.073],
+  [.016,8.064],[.016,8.012],[-.016,8.012]]
+ for(let j=0;j<=rows;j++){
   const sign=j%2?-1:1
-  const profile=[[-.019,7.986],[-.019,8.061],[-.012,8.072],[.012,8.072],[.019,8.061],[.019,7.986],[-.019,7.986]]
-  grid(guard,n*10,6,(u,v)=>{
-   const [off,y]=profile[Math.round(6*v)],wave=cos(tau*u*n)
-   return [cx+3.51*(u-.5),y,cz+d*(j-10.5)+sign*.062*wave+off]
+  const z=cz+pitch*(j-rows/2)
+  grid(guard,n*8,6,(u,v)=>{
+   const [off,y]=profile[Math.round(6*v)]
+   const wave=1-4*Math.abs(u*n-Math.round(u*n))
+   return [cx+span*(u-.5),y,z+sign*rise*wave+off]
   })
+  if(j===rows)break
+  for(let i=0;i<n-(j%2===0?1:0);i++){
+   const x=cx+span*((i+(sign>0?1:.5))/n-.5)
+   box(guard,[x,8.042,z+pitch/2],[.031,.06,pitch-2*rise+.016])
+  }
  }
 }
 function well(x,z,level){
@@ -92,9 +101,9 @@ export function chargeShell(bk,cx,cz){
   if((z>start)!==(next>start))pts.push(ends[x>0?1:0])
   return pts
  })
- face(mould,cx,section(false),[outline(3.588,back,front,.134)],level)
+ face(mould,cx,section(false),[outline(3.653,back-.042,front+.042,.147)],level)
  face(mould,cx,section(true),holes,level)
- sweep(edge,cx,[[3.588,back,front,.134,0],[3.542,back+.021,front-.021,.113,-.019],
+ sweep(edge,cx,[[3.653,back-.042,front+.042,.147,0],[3.588,back,front,.134,-.018],[3.542,back+.021,front-.021,.113,-.042],
   [3.467,back+.046,front-.046,.083,-.139],[3.449,back+.056,front-.056,.075,-.24],
   [3.43,back+.063,front-.063,.071,-.328]],level)
  lattice(cx,cz)
@@ -123,7 +132,7 @@ export function chargeShell(bk,cx,cz){
  cyl(edge,[cx,8.242,badgeZ],.347,.012,'y',56)
  wingMark(chrome,[cx,8.26,badgeZ],bk?.835:.854)
  const textZ=nose-.886
- relief(ivory,'MZR 2.3 DISI TURBO',[cx,level(textZ)+.012,textZ],.156,bk?2.638:2.703,'y',.014,.046,0,Math.atan(slope))
+ relief(ivory,'MZR 2.3 DISI TURBO',[cx,level(textZ)+.012,textZ],.148,bk?2.678:2.697,'y',.014,.046,0,Math.atan(slope))
 
  // The lower side guide has its own seal and two short bridges. Its
  // footprint follows the return hose and stops short of the air cleaner.

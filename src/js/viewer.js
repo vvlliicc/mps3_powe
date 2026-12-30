@@ -1,3 +1,4 @@
+import {frameBay,swapsShroud} from '../mps/bay-frame.js'
 import {brakeColour} from '../mps/brake-view.js'
 import {contactRenderer,materialDetail} from '../bl/finish.js'
 import {bayPoints} from '../bl/underhood.js'
@@ -361,8 +362,26 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     else if (id && of(id).some(o => o.visible)) { const a = (sel ? sel.spot.clone() : dim.visible && !step.label ? dim.position.clone().sub(shift) : step?.label ? W(step.label, step.part) : (parts[id].anchor ? W(parts[id].anchor, id) : middle[id].clone())).applyMatrix4(sel?.at || dim.visible && !step.label ? new THREE.Matrix4() : carry(id, t)).add(shift).project(camera); out = { x: (a.x + 1) / 2, y: (1 - a.y) / 2, seen: a.z < 1 && !sel?.lost && (sel || whole > .3) }; }
     onFrame?.(out);
   }
-  // a long car fits a narrow screen only from farther away
-  new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); controls.maxDistance = 212 * Math.max(1, 1.3 / camera.aspect); dirty = 3; if ((last?.wide || last?.fit) && !moved && !sel?.linked) { const [p, a] = place(last); if (fly) fly.p1 = p; else { camera.position.copy(p); controls.target.copy(a); } } draw(performance.now() / 1000, true); }).observe(canvas);
+  function refitCamera(){
+    const [p,a]=place(last)
+    if(fly){fly.p1=p;fly.a1=a}
+    else {camera.position.copy(p);controls.target.copy(a)}
+    dirty=3
+  }
+  const dock=document.getElementById('familyDock'),badge=document.getElementById('familyName')
+  const bayResize=new ResizeObserver(()=>{
+    if(dock?.clientHeight && (last?.photo==='bk'||last?.photo==='gg') && !moved && !sel)refitCamera()
+  })
+  if(dock)bayResize.observe(dock)
+  if(badge)bayResize.observe(badge)
+  new ResizeObserver(()=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h)return
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+    controls.maxDistance=212*Math.max(1,1.3/camera.aspect);dirty=3
+    if((last?.wide||last?.fit)&&!moved&&!sel?.linked)refitCamera()
+    draw(performance.now()/1000,true)
+  }).observe(canvas)
   document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden; if (running && !was) { dirty = 3; requestAnimationFrame(frame); } });
   requestAnimationFrame(frame);
 
@@ -379,9 +398,16 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     return [p, p.clone().addScaledVector(z, mid / Math.max(1, k) - d)];
   }
   const place = v => { if(v.photo){
-    const gg=v.photo==='gg',gen1=gg||v.photo==='bk',a=camera.aspect,z=V(v.look).normalize()
-    const aim=V(gen1?[0,7.24,gg?2.14:2.06]:[-.38,7.49,1.38])
-    const visible=gen1?Math.max(gg?11.82:11.32,15.98/a):Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
+    const a=camera.aspect,z=V(v.look).normalize()
+    if(v.photo==='bk'||v.photo==='gg'){
+      const w=canvas.clientWidth||1,h=canvas.clientHeight||1
+      const rect=canvas.getBoundingClientRect(),label=badge?.getBoundingClientRect()
+      const covered=dock?.clientHeight?Math.max(0,rect.bottom-dock.getBoundingClientRect().top):0
+      return frameBay(v.photo,z,camera.fov,w,h,covered,box,
+        label?.width?{right:label.right-rect.left,bottom:label.bottom-rect.top}:null)
+    }
+    const aim=V([-.38,7.49,1.38])
+    const visible=Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
     return [aim.clone().addScaledVector(z,visible/(2*Math.tan(camera.fov*Math.PI/360))),aim]
   }
   if (v.fit) { if (v.fit.length && v.fit.some(k=>nodes[k])) return around(v); v = areas.car.view; } const a = v.flip ? new THREE.Vector3(-v.at[0], v.at[1], v.at[2]) : V(v.at), p = v.flip ? new THREE.Vector3(-v.from[0], v.from[1], v.from[2]) : V(v.from); p.sub(a).multiplyScalar(1.394).add(a); if (v.wide) p.sub(a).multiplyScalar(Math.max(1, 1.3 / camera.aspect)).add(a); return [p, a]; };
@@ -548,7 +574,12 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
 
      scene.userData.aim(areas[close?'bay':area||'car'].light)
      stale=true;
-     onlyBL=ids?new Set(ids):null;reset();if(highlight)trace=highlight;mark();look && go({photo,fit:fit.filter(n=>nodes[n]&&nodes[n].visible),look,margin})
+     onlyBL=ids?new Set(ids):null;reset();if(highlight)trace=highlight;mark()
+     if(!look)return
+     const next={photo,fit:fit.filter(n=>nodes[n]&&nodes[n].visible),look,margin}
+     // Change only the layer after an orbit, pan or zoom. View still recentres.
+     if(moved&&swapsShroud(last,next))last=next
+     else go(next)
     },
     angleBay(photo,look,fit){go({photo,fit,look,margin:1.034})},
     projectBL(id){

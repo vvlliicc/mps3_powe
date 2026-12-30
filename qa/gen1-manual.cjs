@@ -8,6 +8,7 @@ const bundle = require('esbuild').buildSync({
     import './src/bl/family.js'
     import {finish} from './src/bl/kit.js'
     finish()
+    export {bayLook,frameBay,swapsShroud} from './src/mps/bay-frame.js'
     export {T,models,parts,tire} from './src/bl/kit.js'
     export {MeshBVH} from './src/lib/three-mesh-bvh.module.js'
   `,resolveDir:process.cwd()},
@@ -291,6 +292,7 @@ for(const [car,pairs] of Object.entries(require('./gen1-seats.json'))){
     for(const [host,mate] of [[a,b],[b,a]])(metrics[host].seats??=[]).push(mate)
   }
 }
+require('./gen1-framing.cjs')(mod.exports)
 require('./gen1-bay.cjs')({T,models,geom,shells,touch})
 require('./gen1-cap-lift.cjs')({T,models,parts,tree,touch,shells})
 require('./gen1-cooler-seats.cjs')({T,geom,shells,touch})

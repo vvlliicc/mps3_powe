@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.21",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "A closer look under the bonnet",
+    "changes": [
+      "BK and GG · Zoom in or rotate the engine bay, then switch between Engine bay and Shroud off. The camera keeps your angle and zoom. Select View to reset it.",
+      "Look through the staggered grille to see the metal tubes and fins. The BK coolant reservoir now has a ribbed shoulder, a raised filler neck and a moulded seam.",
+      "Direct links to both bays now keep the radiator support above the view buttons. On short landscape screens, the buttons sit beside Keys."
+    ]
+  },
+  {
     "version": "0.3.20",
     "manualSignOff": "open",
     "date": "2026-12-30",

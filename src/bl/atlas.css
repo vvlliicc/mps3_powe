@@ -349,3 +349,8 @@ body[data-part] #familyName{display:none!important}
 #detail .fluidLinks a{flex:1;display:grid;place-items:center;min-height:42px;padding:0 5px;border-radius:6px;background:#2d3538;border:1px solid #ffffff22;font-size:14px;font-weight:600;color:#eff5f7;text-decoration:none}
 #detail .fluidLinks a:is(:hover,:focus-visible){border-color:#ffcf39}
 #detail .fluidLinks a[aria-current]{background:#ffcf39;color:#141a1e}
+/* Preserve the radiator support on short landscape screens. */
+@media(max-width:960px) and (max-height:540px) and (orientation:landscape){
+ body:is([data-preset=bk],[data-preset=gg]):not([data-part])[data-mode=home] #familyDock{bottom:9px;max-width:calc(100% - 148px)}
+ body:is([data-preset=bk],[data-preset=gg]) #familyName{top:7px;left:7px;font-size:12px;padding:5px 8px}
+}

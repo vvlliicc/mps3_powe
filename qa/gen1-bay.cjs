@@ -10,7 +10,7 @@ module.exports=({T,models,geom,shells,touch})=>{
   const group=key=>models.body.getObjectByName(name(key))
   // One seated housing can conceal a detached seal or a floating handle.
   // Check each shell, including raised lettering and fasteners.
-  for(const key of ['icCover','filler','dipstick','cooler']){
+  for(const key of ['icCover','filler','dipstick','cooler',...(bk?['expansion']:[])]){
    const pieces=cuts(key).flatMap(shells)
    const seen=new Set([0])
    for(const a of seen)for(let b=0;b<pieces.length;b++){
@@ -40,6 +40,27 @@ module.exports=({T,models,geom,shells,touch})=>{
    }
   }
   assert(open>165&&blocked>78,name('icCover')+' check lattice '+open+'/'+blocked)
+  // A diamond grid can pass the open-area test yet miss the vertical links.
+  // Probe a bridge and a window on alternate rows across the whole face.
+  for(let i=0;i<20;i++){
+   const z=cz+.161*(i-9.5)
+   const x=cx+(i%2===0?-.5:0)*3.504/9
+   assert(top('icCover',x,z)>8.05,name('icCover')+' missing web '+i)
+   assert(top('icCover',x+3.504/18,z)===-Infinity,name('icCover')+' closed cell '+i)
+  }
+  if(bk){
+   const x=-5.222
+   for(let j=-5;j<=5;j++){
+    const rib=x+j*.124
+    // Use the local slope of the shoulder on both sides of the crest.
+    const base=(top('expansion',rib-.042,2.88)+top('expansion',rib+.042,2.88))/2
+    const relief=top('expansion',rib,2.88)-base
+    assert(relief>.01&&relief<.04,'BK reservoir shoulder rib '+j+' relief '+relief)
+   }
+   for(const key of ['hood','acLow','acLiquid','psFeed','icCover']){
+    assert(!cuts('expansion').some(g=>cuts(key).some(h=>touch(g,h))),'BK reservoir hits '+key)
+   }
+  }
   const nose=bk?4.887:4.996
   for(const s of [-1,1]){
    const x=cx+s*((bk?4.174:4.273)/2-.346),z=nose-.908

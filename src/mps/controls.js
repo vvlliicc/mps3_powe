@@ -1,11 +1,12 @@
+import {bayLook} from './bay-frame.js'
 import {brakeScene} from './brake-view.js'
 import {gen1Pose} from './gen1-section.js'
 import {vehicles,titles,source,sections,familyIds} from './vehicles.js'
 const $=id=>document.getElementById(id)
 const views={
  overview:['3/4',[.858,.211,1],.746],
- bay:['Engine bay',[.001,1,.557],1.024],
- shroud:['Shroud off',[.001,1,.557],1.024],
+ bay:['Engine bay',bayLook.bk,1.024],
+ shroud:['Shroud off',bayLook.bk,1.024],
  boost:['Boost control',[.91,.459,-1],.738],
  oil:['Turbo oil',[-.13,.097,1],.638],
  fuel:['Fuel & EVAP',[.687,.861,.303],.82],
@@ -72,7 +73,7 @@ export function inspectionView(p){
  if(['engine','ignition','air','fuelRail'].includes(p.system))return 'engine'
  return 'overview'
 }
-const bayAngle=[.001,1,.49]
+
 
 export function familyControls({parts,set,get,openPart,brakes}){
  let car='',active='',frame=0,angleDeg=0
@@ -221,7 +222,8 @@ export function familyControls({parts,set,get,openPart,brakes}){
     link('Mazda engine bay · stock photo','https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg')
    }else{
     link('Mazda engine bay · owner’s manual 8-17, lower figure','https://www.mazdausa.com/siteassets/pdf/owners-optimized/2007/mzdspeed3/2007-mazda3-owners-manual.pdf#page=291')
-    link('Mazda engine and air intake · press photo','https://news.mazdausa.com/download/2007_ms3-engine-2.jpg')
+    link('Mazda intercooler and intake · engine cutaway','https://news.mazdausa.com/download/2007_ms3-engine-1.jpg')
+    link('Mazda powertrain · engine and transaxle','https://news.mazdausa.com/download/2007_ms3-engine-2.jpg')
    }
    add('h3','Technical review in progress')
    add('p','The geometry test measures axles, tyre diameter, track, brake discs and the body envelope. It also checks the drive layout. A link to a drawing identifies the assembly. It does not confirm dimensions, exact routing or fitment.')
@@ -299,10 +301,9 @@ export function familyControls({parts,set,get,openPart,brakes}){
   else {
    const portrait=globalThis.matchMedia?.('(orientation: portrait)').matches
    const margin=active==='overview'&&portrait ? .89 : zoom
-   get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:direction,margin,null,true,photo&&car)
+   get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo?bayLook[car]:direction,margin,null,true,photo&&car)
   }
-  // The preset bar becomes visible when the panel finishes switching
-  // models. Read its layout after that update, including on hash changes.
+  // Repeat after fonts and the new model's tabs have settled.
   centerView()
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(centerView)
   if(active==='internals'){section.hidden=false;position(26)}

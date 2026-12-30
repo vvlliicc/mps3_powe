@@ -1,7 +1,7 @@
 // 2007 Mazdaspeed3 L3 with TC. Radiator removal 411227512 / 411233168,
 // reserve tank 406110902 / 406116525, HVAC 716355930, refrigerant lines 305800303.
 // The diagrams establish the interfaces. Space between them is reconstructed.
-import {T,V,S,grid,box,cyl,rod,tor,line,mat,steel,alloy,ivory,black,plastic,seal,tau,sin,cos} from '../bl/kit.js'
+import {T,V,S,put,grid,box,cyl,rod,tor,line,mat,steel,alloy,ivory,black,plastic,seal,tau,sin,cos} from '../bl/kit.js'
 const tube=mat(0x959ca1,.71,.33),zinc=mat(0x62676e,.62,.38)
 const left=5.443,right=-5.443,high=5.34,low=2.864,bleed=6.174
 const highR=.163,lowR=.17
@@ -38,6 +38,45 @@ function branch(piece,k,label,source,row,a,b,path,r,note,hard=false){
  }
  return c
 }
+// Tank 3 in 406110902. Retain the three hose centres and the mounting tabs.
+// The shell has a raised filler shoulder, a welded flange and moulded ribs.
+// The two material tones describe the moulding, not a fluid measurement.
+function reserveShell(x,z){
+ const upper=mat(0xd2d3bb,.015,.39),lower=mat(0xa7b6a4,.015,.51)
+ const rim=mat(0xdde0c7,.02,.42)
+ // Sweep the rounded section across the width. The two ends taper into
+ // the seam. The ribs follow the same section around the upper corners.
+ const outline=[
+  [0,6.535],[.734,6.535],[.77,6.56],[.77,6.907],[.751,7.013],
+  [.697,7.097],[.60,7.161],[.475,7.196],[.28,7.218],
+  [-.285,7.218],[-.494,7.20],[-.632,7.166],[-.715,7.091],
+  [-.764,6.974],[-.78,6.831],[-.78,6.578],[-.737,6.535],[0,6.535]
+ ]
+ function wall(dx,i,raised=0){
+  const [d,y]=outline[i],edge=Math.max(0,(Math.abs(dx)-.49)/.29)
+  const lift=Math.min(1,(y-6.535)/.26)
+  return [x+dx,y+lift*(raised-.206*edge**2),z+d*(1-.19*edge**2+raised*1.24)]
+ }
+ const last=outline.length-1
+ grid(upper,40,last,(u,v)=>wall((u-.5)*1.55,Math.round(last*v)))
+ for(const s of S){
+  const points=[V([x+.783*s,6.765,z])],idx=[]
+  for(let i=0;i<last;i++){
+   points.push(V(wall(.775*s,i)))
+   const a=i+1,b=(i+1)%last+1
+   idx.push(0,s<0?a:b,s<0?b:a)
+  }
+  put(upper,new T.BufferGeometry().setFromPoints(points).setIndex(idx))
+ }
+ for(let j=-5;j<=5;j++){
+  const dx=.124*j
+  grid(rim,6,last-4,(u,v)=>wall(dx+(u-.5)*.066,2+Math.round((last-4)*v),.025*sin(Math.PI*u)-.005))
+ }
+ box(lower,[x,6.203,z],[1.534,.752,1.607],.19)
+ box(rim,[x,6.556,z],[1.601,.097,1.693],.043)
+ cyl(upper,[x,7.215,z-.079],.37,.14,'y',44,.395)
+ tor(rim,[x,7.269,z-.079],.348,.025,'y',44)
+}
 export function bkCooling(piece,z,upper,lower){
  oilAndTurbo(piece)
  const hose=(k,name,row,a,b,path,r,note)=>branch(piece,k,name,'radiator',row,a,b,path,r,note)
@@ -49,19 +88,17 @@ export function bkCooling(piece,z,upper,lower){
  cyl(plastic,tee,.191,.395,'x',24)
  cyl(plastic,[tee[0],tee[1]+.144,tee[2]],.118,.389,'y')
  piece('expansion','Coolant reservoir and pressure cap','cooling','bottle',
-  'Twin thin connections at the shoulder and a larger lower connection. Bottle moulding and mounts are provisional.',{drawingRows:[3]})
+  'Two small hose connections on the ribbed shoulder and a larger return underneath. The shell profile and mounting points are estimates. The colour change marks the seam.',{drawingRows:[3]})
  // 2007 US workshop companion owner manual 8-17, lower drawing.
  // As seen from the front, the reservoir sits between the oil filler and
  // the washer neck, behind the small power-steering bottle.
  const x=-5.222,front=3.214
- box(ivory,[x,6.494,2.416],[1.567,1.337,1.626],.274)
- box(ivory,[x,6.594,2.416],[1.601,.097,1.693],.043)
- for(const s of S)box(ivory,[x+s*.399,6.981,2.425],[.722,.436,1.431],.159)
- cyl(ivory,[x,7.152,2.337],.343,.172)
- cyl(black,[x,7.28,2.337],.329,.227)
- for(let j=0;j<14;j++)cyl(black,[x+.321*cos(j*tau/14),7.28,2.337+.321*sin(j*tau/14)],.047,.194)
- tor(steel,[x,7.399,2.337],.254,.013,'y')
- const ink=(a,b)=>[x+a,7.397,2.337+b]
+ reserveShell(x,2.416)
+ const capY=7.36
+ cyl(black,[x,capY,2.337],.329,.227,'y',40)
+ for(let j=0;j<14;j++)cyl(black,[x+.321*cos(j*tau/14),capY,2.337+.321*sin(j*tau/14)],.047,.194)
+ tor(steel,[x,capY+.119,2.337],.254,.013,'y')
+ const ink=(a,b)=>[x+a,capY+.117,2.337+b]
  for(const s of S){
   for(let j=0;j<4;j++)rod(ivory,ink(.034*s+j*.038*s,-.039),ink(.034*s+j*.038*s,.048),.008,7)
   rod(ivory,ink(.034*s,-.045),ink(.154*s,-.045),.008,7)

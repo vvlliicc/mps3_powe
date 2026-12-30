@@ -1,4 +1,4 @@
-# Technical review · v0.3.20
+# Technical review · v0.3.21
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -33,6 +33,14 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
+### Gen 1 camera in v0.3.21
+
+The [camera test](gen1-framing.cjs) projects the vertices of eleven groups, including the cowl, air cleaner and radiator support, at twelve screen sizes per car. It checks all four edges, the model label and the view selector. Run `BAY_FRAME_LOG=1 node qa/gen1-manual.cjs > /dev/null` to print the pixel bounds.
+
+The [view test](gg-bay-views.cjs) follows direct links between BK and GG and checks that the selector is visible when the camera takes its measurements. In the viewer, rotate the car and zoom in. Switch between **Engine bay** and **Shroud off** on that car. Both views should retain the chosen angle and zoom until you select **View**.
+
+The [geometry test](gen1-bay.cjs) samples twenty bridges and twenty openings on each grille in addition to the 525 sight lines. On BK it checks the eleven modelled reservoir ribs and tests the tank against the hood, two A/C lines, the steering feed and the shroud. The rib profile and spacing are visual estimates.
 
 ### Gen 1 engine bays in v0.3.20
 

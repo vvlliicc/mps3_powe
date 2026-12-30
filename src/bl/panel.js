@@ -136,9 +136,6 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    else if(mode==='cooling')coolant.start(sub)
    else if(mode==='mechanism')motion.start(sub)
    else if(mode==='bay'){factory=true;photo=true;showBay()}
-   else if(mode==='bk'||mode==='gg'){
-    family.show(mode,sub,route)
-   }
    else if(mode==='assembly'){
     const a=assemblyFor(sub,parts,route)
     v.modeBL(a.ids,a.fit||a.ids,a.look,a.margin,a.trace||null,true,false,sub)
@@ -151,7 +148,11 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    else if(mode==='motor'){v.modeBL(motor,motor,[.432,1,.71],.72)}
    else if(mode==='chassis')v.modeBL(frame,frame,[.83,.72,1],.788)
    else if(mode==='under')v.modeBL(null,['tyreFL','tyreRR','bumperF','bumperR','frontDoorL','rearDoorR'],[.001,-1,.039],.759)
-   bodyButtons();mark();draw()
+   // A hash change can briefly show the BL while switching from BK to GG.
+   // Reveal the dock before measuring it. A same-size dock won't resize.
+   mark()
+   if(mode==='bk'||mode==='gg')family.show(mode,sub,route)
+   bodyButtons();draw()
  }
  for(let b of slot.querySelectorAll('[data-preset]'))b.onclick=()=>set(b.dataset.preset)
  pins.onclick=()=>{numbered=!numbered;$('markers').hidden=!numbered;mark();draw()}

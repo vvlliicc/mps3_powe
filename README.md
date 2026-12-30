@@ -2,7 +2,7 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.20** · [Compare the Gen 1 engine bays before and after](docs/gen1-bays.md) · [Rear lamps](docs/rear-lamps.md) · [Roofs and headlamps](docs/roof-lamps.md)
+**Preview v0.3.21** · [Compare the Gen 1 engine bays before and after](docs/gen1-bays.md) · [Rear lamps](docs/rear-lamps.md) · [Roofs and headlamps](docs/roof-lamps.md)
 
 ## Gen 1 engine bays
 
@@ -11,7 +11,7 @@
 | [![BK shroud, oil filler and cowl braces](docs/images/gen1/bk-new-detail.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG shroud, steering reservoir and battery](docs/images/gen1/gg-new-detail.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
 | [Lift the BK shroud](https://api.mps.powe.pro/garage/#bk-shroud) | [Lift the GG shroud](https://api.mps.powe.pro/garage/#gg-shroud) |
 
-Select **Shroud off** to expose the intercooler without changing the view. Select **Intercooler off** to inspect the top of the engine. The [workshop review](https://api.mps.powe.pro/garage/#review) tracks source links and open questions. Use the applicable service manual and parts catalogue for repairs.
+Rotate or zoom in **Engine bay**, then select **Shroud off** to see the intercooler at the same angle and scale. Switch back to **Engine bay** to put the cover back. **View** resets the camera. Select **Intercooler off** to inspect the top of the engine. The [workshop review](https://api.mps.powe.pro/garage/#review) tracks source links and open questions. Use the applicable service manual and parts catalogue for repairs.
 
 ## Reservoirs and steering
 
@@ -171,7 +171,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.20 -m "Garage v0.3.20"`. Push the branch and that tag together with `git push --atomic origin main v0.3.20`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.21 -m "Garage v0.3.21"`. Push the branch and that tag together with `git push --atomic origin main v0.3.21`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

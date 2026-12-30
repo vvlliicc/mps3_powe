@@ -1,5 +1,5 @@
 {
-  "version": "0.3.20",
+  "version": "0.3.21",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -16966,7 +16966,7 @@
     {
       "id": "bk_icCover",
       "name": "Gen 1 intercooler cover and grille · BK",
-      "description": "Two front retainers and a mesh guard. Intake manifold. Shape and location are estimates.",
+      "description": "Two recessed front retainers and an open grille. Select Shroud off to see the tubes and fins underneath. Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "intake",
       "system": "air",
@@ -18047,7 +18047,7 @@
     {
       "id": "bk_expansion",
       "name": "Coolant reservoir and pressure cap · BK",
-      "description": "Twin thin connections at the shoulder and a larger lower connection. Bottle moulding and mounts are provisional. Coolant reservoir. Shape and location are estimates.",
+      "description": "Two small hose connections on the ribbed shoulder and a larger return underneath. The shell profile and mounting points are estimates. The colour change marks the seam. Coolant reservoir. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "bottle",
       "system": "cooling",
@@ -22266,7 +22266,7 @@
     {
       "id": "gg_icCover",
       "name": "Gen 1 intercooler cover and grille · GG",
-      "description": "Two front retainers and a mesh guard. Intake manifold. Shape and location are estimates.",
+      "description": "Two recessed front retainers and an open grille. Select Shroud off to see the tubes and fins underneath. Intake manifold. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "intake",
       "system": "air",
