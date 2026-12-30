@@ -199,9 +199,18 @@ export function bodywork(g){
    seamPath(t=>edge(station(t),0,-.005),bk?.022:.02,seam,68)
    if(f)seamPath(u=>cap(s,cowl+.125,mix(g.seamU(f,startWing,1),1,u),.012),.029)
    piece(f?'hood':'boot',title,'skin',f?'hoodGap':'lidGap',note)
-   grid(color,80,49,(t,u)=>cap(s,mix(start,end,t),g.seamU(f,t,-1)*u))
+   // Leave a channel under the GG rear hem, with the original fixed
+   // wing stations at either end. The centre setback is reconstructed.
+   const skin=(t,u,h=0)=>{
+    const a=f&&!bk?t+.56/(end-start)*(1-smooth((u-.56)/.43))*(1-smooth(t/.24)):t
+    return cap(s,mix(start,end,a),g.seamU(f,a,-1)*u,h)
+   }
+   grid(color,80,49,(t,u)=>skin(t,u))
    grid(color,80,3,(t,v)=>edge(t,-1,-v*.081))
-   if(f)seamPath(t=>cap(s,cowl,t*g.seamU(true,0,-1),.012),.029)
+   if(f){
+    seamPath(u=>skin(0,u,.012),.029)
+    if(!bk)grid(color,49,2,(u,v)=>skin(0,u,-v*.034))
+   }
   }
  }
  piece('roof','Roof and pillars')
@@ -253,6 +262,14 @@ export function bodywork(g){
    grid(piano,36,8,(u,v)=>roof(s,mix(header,cowl,u),.921-v*(.015+.041*(2*u-1)**12),.009))
    grid(black,28,5,(u,v)=>roof(s,header+v*(.139+.371*u**9),.922*u,.011))
    grid(black,28,5,(u,v)=>roof(s,cowl-v*(.289+.071*u**8),.922*u,.011))
+  }
+  if(!bk){
+   // Black trim slopes down from the glass into the recessed scuttle.
+   grid(black,52,9,(u,v)=>{
+    const [x,y,z]=roof(s,cowl,.921*u)
+    const span=(1-smooth((u-.56)/.44))*.79
+    return [x,y-.006-v*(.14+span*.49),z+span*v]
+   })
   }
   seamPath(u=>roof(s,cowl-.486+.342*sin(pi*u),.895*u,.031),.031)
   const wiper=t=>roof(s,cowl-.644-.397*t,.85*t,.085)

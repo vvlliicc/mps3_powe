@@ -8,6 +8,7 @@ const views={
  boost:['Boost control',[.91,.459,-1],.738],
  oil:['Turbo oil',[-.13,.097,1],.638],
  fuel:['Fuel & EVAP',[.687,.861,.303],.82],
+ washer:['Washers',[-.67,.67,1],.76],
  pump:['In-tank pump',[.443,.448,1],.689],
  cabin:['Cabin',[.997,.574,.426],.779],
  rearwire:['Rear wiring',[.589,.907,-.369],.81],
@@ -38,7 +39,7 @@ const routeNotes={
  rearwire:'Fuel pump, level senders and rear defroster · Estimated routing',
  wiring:'Display colours only · Pin assignments unverified',
  hvac:'Estimated line paths · Cabin internals omitted',
- hydraulics:'Four wheel lines · Estimated routing',
+ hydraulics:'Brakes and steering · Estimated routing',
  boost:'Compressor, two actuator ports and control valve',
  oil:'Upper feed and lower return · Water connections shown for context',
  fuel:'Tank, EVAP and level senders · Estimated routing'
@@ -53,6 +54,7 @@ const routeView=(key,p)=>key==='rearwire'?p.rearBranch||['screenRelay','pumpRela
  key==='fuel'?['fuel','fuelRail'].includes(p.system):p.system===key
 export function inspectionView(p){
  if(p.sectionOnly)return 'internals'
+ if(['washer','washerFront','washerRear'].includes(p.key))return 'washer'
  if(p.vehicle==='gg'){
   if(p.system==='cabin')return 'cabin'
   if(pumpParts.includes(p.key))return 'pump'
@@ -83,7 +85,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  const jump=$('vehicleView')
  const viewGroups={
   'Body':['overview','front','side','rear','lamps','sockets','socketsr','back','under'],
-  'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac'],
+  'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac','washer'],
   'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','rearwire','cabin']
  }
  function syncViews(){
@@ -115,9 +117,14 @@ export function familyControls({parts,set,get,openPart,brakes}){
  nav.addEventListener('scroll',edges,{passive:true})
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(centerView).observe(nav)
  const routeBox=$('bayRoutes'),choice=$('routeChoice'),inspect=$('routeInspect')
+ function saveView(route=''){
+  const hash='#'+car+(active==='overview'?'':'-'+active)+(route?'-'+route:'')
+  if(location.hash!==hash)try{history.replaceState(history.state,'',hash)}catch{}
+ }
  function traceRoute(){
   const ids=visible(car,active)
   const id=choice.value,p=parts[id],selected=id?[id,...(p.connects||[]).map(k=>car+'_'+k)]:ids.filter(k=>routeView(active,parts[k]))
+  saveView(id?p.key:'')
   const [,angle,zoom]=views[active]
   inspect.hidden=!id
   $('routeNote').textContent=id?p.connects.map(k=>parts[car+'_'+k].name.replace(' · '+car.toUpperCase(),'')).join(' ↔ ')+' · Illustrative':active==='hvac'&&car==='gg'?'Heater core, evaporator and blower · Estimated routing':routeNotes[active]
@@ -130,6 +137,8 @@ export function familyControls({parts,set,get,openPart,brakes}){
   // behind the compressor and can make a seated line look disconnected.
   const direction=p?.key==='turboFeed'?[-.49,.81,.994]:
    p?.key==='turboReturn'?[.175,-.59,1]:
+   p?.key==='psReturn'?[.57,.73,.86]:
+   p?.key==='psPressure'?[.45,.91,-.75]:
    p?.key==='wgSource'?[1,.25,-.522]:angle
   // The engine end remains in the scene and in the endpoint labels.
   // Keep the block translucent on close-ups as well as the overview.
@@ -138,10 +147,13 @@ export function familyControls({parts,set,get,openPart,brakes}){
  }
  choice.onchange=traceRoute
  inspect.onclick=()=>{if(choice.value)openPart(choice.value)}
- function routes(ids){
+ function routes(ids,route){
   const keys=ids.filter(k=>routeView(active,parts[k])&&parts[k].connects)
   choice.replaceChildren(new Option(routeHeadings[active],''))
   for(const k of keys)choice.add(new Option(parts[k].name.replace(' · '+car.toUpperCase(),''),k))
+  // Accept only routes from the active model and view. Unknown routes
+  // fall back to the complete circuit, including when following old links.
+  choice.value=keys.find(id=>parts[id].key===route)||''
   routeBox.hidden=false
   traceRoute()
  }
@@ -226,7 +238,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
    const p=parts[id],button=add('button',p.name)
    button.onclick=()=>{
     dialog.close()
-    if(!visible(car,active).includes(id)||active==='overview')set(car,inspectionView(p))
+    if(!visible(car,active).includes(id)||active==='overview'||p.connects&&routeViews.has(inspectionView(p)))set(car,inspectionView(p),p.connects?p.key:null)
     openPart(id)
    }
   }
@@ -241,6 +253,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  const removed=new Set(['icCover','cooler','boost','cold','bypass','recirc','vacuum','airbox','suction','maf','breather','wgReturn','heat','heatLower','resonator'])
  function visible(code,view){
   if(view==='sockets'||view==='socketsr')return [code+(view==='sockets'?'_tailL':'_tailR')]
+  if(view==='washer')return (code==='bk'?['washer','washerFront','washerRear']:['washer']).map(k=>code+'_'+k)
   if(view==='brakes')return brakeScene(code).ids
   return familyIds(parts,code,p=>view==='internals'?p.sectionOnly:
    p.sectionOnly?false:
@@ -261,7 +274,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
    view==='hydraulics'?p.system==='hydraulics'||p.system==='brakes'||['rack','belt','manifold'].includes(p.key):
    view==='under'?!['skin','cabin'].includes(p.system):true)
  }
- function show(code,key){
+ function show(code,key,route){
   leave()
   car=code
   active=validFamilyView(key,car)?key:'overview'
@@ -273,12 +286,11 @@ export function familyControls({parts,set,get,openPart,brakes}){
    b.setAttribute('aria-pressed',String(b.dataset.angle===active))
   }
   syncViews()
-  const hash='#'+car+(active==='overview'?'':'-'+active)
-  if(location.hash!==hash)try{history.replaceState(history.state,'',hash)}catch{}
+  if(!routeViews.has(active))saveView()
   const focus=active==='lamps'?['tailL']:active==='bay'?['aprons','upperPanel','bulkhead','icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
   const photo=active==='bay'
   if(active==='brakes')brakes.start(car)
-  else if(routeViews.has(active))routes(ids)
+  else if(routeViews.has(active))routes(ids,route)
   else {
    const portrait=globalThis.matchMedia?.('(orientation: portrait)').matches
    const margin=active==='overview'&&portrait ? .89 : zoom

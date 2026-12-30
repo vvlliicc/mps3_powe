@@ -1,3 +1,4 @@
+import {ggWasherDetail,ggGrille,atJet} from './gg-washer.js'
 import {ggHVAC,ggFirewall} from './gg-hvac.js'
 import {ggBranches,ggEngineLoom} from './gg-lines.js'
 import {ggSupply} from './gg-bay.js'
@@ -134,9 +135,11 @@ function panels(g){
  box(seal,[0,8.196,rear+.039],[14.31,.239,.217],.114)
  // Acoustic shield, wiring saddles and ribbed scuttle return.
  if(bk)grid(ink,72,17,(u,v)=>[(u-.5)*13.81,5.803+2.15*v,rear+.079+.045*sin(20*pi*u)**2])
- grid(black,60,9,(u,v)=>[(u-.5)*14.2,7.953+.112*v+.09*cos(pi*u),rear+.022+.316*v])
+ if(bk)grid(black,60,9,(u,v)=>[(u-.5)*14.2,7.953+.112*v+.09*cos(pi*u),rear+.022+.316*v])
+ else ggGrille()
  for(let i=0;i<108;i++){
   const x=i/108
+  if(!bk&&atJet((x-.5)*14))continue
   box(plastic,[(x-.5)*14,8.062+.09*cos(x*pi),rear+.278],[.037,.077,.161],.018)
  }
  for(let i=0;i<10;i++)box(ink,[i*1.413-6.33,7.391+.147*cos(tau*i/9),rear+.25],[.161,.447,.14],.061)
@@ -160,7 +163,7 @@ function panels(g){
  }
  decal(-2.447,7.055,z-.623,.954,.253)
  decal(.992,7.055,z-.645,.369,.239,warning)
- piece('washer','Windscreen washer filler and reservoir','bay','washerTank',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'Right front tank and pump. The hose follows the wing to the scuttle joint. Both mounting tabs and pipe bends are estimates.',bk?{}:{drawingRows:[1,2,3,4]})
+ piece('washer','Windscreen washer filler and reservoir','bay','washerTank',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'Right front tank with pump and level sensor. The hose reaches both cowl nozzles. The branch shape, clip positions and mounting faces are estimates.',bk?{}:{drawingRows:[1,2,3,4]})
  const p=bk?[-6.395,6.769,z-1.582]:[-6.055,7.03,5.196]
  cyl(ivory,[p[0],bk?5.855:6.056,p[2]],.182,bk?1.81:1.964)
  box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
@@ -183,12 +186,12 @@ function panels(g){
  box(ink,[-6.223,4.896,4.624],[.189,.226,.158],.03)
  for(const x of [-6.261,-6.185])cyl(lead,[x,5.012,4.624],.013,.059,'y',8)
  cyl(plastic,[-6.369,4.39,4.624],.045,.158,'x')
- // 776706245. The cabin end is the joint pipe. No bonnet jets or
- // electrical continuity are implied by the motor connector.
+ // 776706245. The right-wing hose joins the cowl feed at pipe 2.
  const run=[[-6.428,4.39,4.624],[-6.487,4.39,4.624],[-6.513,4.528,4.622],[-6.352,5.482,4.641],[-6.326,6.502,4.614],[-6.324,6.927,3.606],[-6.445,7.008,2.107],[-6.464,7.615,1.321],[-6.452,8.168,.585],[-6.444,8.173,-.142],[-6.573,8.103,-1.086],[-6.528,7.891,-2.107],[-6.526,7.964,-3.182],[-6.526,8.013,-3.519]]
  line(seal,run,.034,202,false,12)
  cyl(black,[-6.526,8.013,-3.614],.069,.266,'z')
  cyl(ivory,[-6.526,8.013,-3.505],.075,.054,'z')
+ ggWasherDetail()
 }
 export function gen1Bay(g,duct){
  engineElectrics(g,duct)

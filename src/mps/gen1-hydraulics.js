@@ -99,7 +99,12 @@ export function hydraulics({piece,bk,code},duct){
  part('psPump','Hydraulic power steering pump','powerSteering',[bk?5:1],'Belt driven. GG carries its reservoir on the pump.')
  cyl(alloy,[-3.722,6.029,2.552],.469,.415,'x',36)
  box(zinc,[-3.746,6.279,2.958],[.487,.472,.777],.105)
- for(const s of S)bolt([-3.746+s*.126,6.529,3.078],.055)
+ for(const s of S)bolt([-3.746+s*.126,6.529,bk?2.886:3.078],.055)
+ if(bk){
+  cyl(zinc,[-3.741,6.517,3.183],.118,.066)
+  cyl(zinc,[-4.009,6.379,3.207],.079,.232,'x',24)
+  cyl(steel,[-4.053,6.379,3.207],.103,.049,'x',24)
+ }
  const psX=bk?-5.761:-3.861,psZ=bk?4.297:3.393,psY=bk?6.655:6.958
  part('psBottle','Power steering reservoir','powerSteering',bk?[6]:[8,7,9],bk?'Separate reservoir and suction hose.':'Pump-mounted tank, sealed at the case.')
  box(poly,[psX,psY,psZ],bk?[1.232,.974,.976]:[.87,.98,.791],.171)
@@ -115,8 +120,23 @@ export function hydraulics({piece,bk,code},duct){
   bolt([-6.247,6.706,3.558],.068)
   box(zinc,[-6.346,6.583,psZ],[.303,.119,.284],.033)
   box(steel,[-6.392,6.497,psZ],[.182,.304,.285],.027)
-  hose('psFeed','Power steering suction hose','powerSteering',
-   [[psX+.518,psY-.241,psZ],[psX+.779,psY-.25,psZ],[-4.726,6.398,4.009],[-4.491,6.411,3.495],[-4.261,6.5,3.213],[-3.948,6.41,3.172]],.096,'psBottle','psPump',[3,4])
+  // 681712452 items 3 and 4. Raised moulded elbow and a spring
+  // band on each end of the suction hose. Clocking is estimated.
+  const feed=[-5.183,7.317,4.297],pump=[-4.042,6.379,3.207]
+  line(poly,[[-5.342,7.101,psZ],[-5.342,7.212,psZ],[-5.296,7.291,psZ],feed,[-5.097,feed[1],psZ]],.082,32,false,24)
+  cyl(poly,[-5.342,7.136,psZ],.101,.075)
+  cyl(ivory,[-5.182,feed[1],psZ],.107,.038,'x',26)
+  piece('psFeed','Power steering suction hose','hydraulics','powerSteering',
+   'Suction hose 4 at the upper elbow and pump, with both bands 3. The bend and clip positions are illustrative.',
+   {drawingRows:[3,4],connects:['psBottle','psPump'],ends:[feed,pump]})
+  line(seal,[feed,[-4.909,7.317,psZ],[-4.628,7.172,4.153],[-4.476,6.847,3.805],
+   [-4.393,6.526,3.401],[-4.282,6.379,3.207],pump],.096,92,false,20)
+  for(const [x,y,z] of [feed,pump]){
+   const sign=x===feed[0]?1:-1,k=x+sign*.113
+   cyl(seal,[x+sign*.094,y,z],.104,.172,'x',24)
+   cyl(steel,[k,y,z],.117,.074,'x',28)
+   for(const side of S)box(steel,[k+side*.017,y+.121,z+side*.024],[.032,.061,.018],.006,[side*.24,0,0])
+  }
  }else{
   // 573170842, pump-side clips 7, reservoir 8, seal 9.
   cyl(poly,[-3.771,6.417,3.451],.106,.29,'z',28)
@@ -125,8 +145,28 @@ export function hydraulics({piece,bk,code},duct){
   for(const s of S)box(steel,[-3.753+s*.238,6.516,3.244],[.05,.241,.167],.014)
  }
  if(!bk)return ggSteeringPipes(piece)
- hose('psPressure','Steering pump to rack','powerSteering',
-  [[-3.773,6.154,3.293],[-3.812,6.063,3.559],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],[-4.279,4.739,-1.289],[-3.583,4.463,-1.579],[-3.227,4.019,-1.58]],.046,'psPump','rack',[2])
+ // 681712452 item 2. Two replaceable sealing washers sit above
+ // and below the pump eye. 270918167 (L3 WITH TC) shows the line
+ // continuing across the steering gear to the input side.
+ const pump=[-3.741,6.551,3.183],rack=[2.921,4.165,-1.463]
+ piece('psPressure','Steering pump to rack','hydraulics','powerSteering',
+  'Pressure pipe 2 with pump eye, two sealing washers and bolt. Valve end at the left input of the rack. Port order, bends and dimensions are estimates.',
+  {drawingRows:[2],connects:['psPump','rack'],ends:[pump,rack]})
+ const copper=mat(0xb57951,.73,.328)
+ const [x,y,z]=pump
+ cyl(zinc,[x,y+.075,z],.111,.115,'y',32)
+ for(const h of [.01,.141])cyl(copper,[x,y+h,z],.097,.024,'y',32)
+ cyl(steel,[x,y+.06,z],.062,.235,'y',24)
+ cyl(steel,[x,y+.164,z],.093,.034)
+ cyl(chrome,[x,y+.206,z],.091,.067,'y',6)
+ const joint=[-4.279,4.739,-1.289]
+ line(lineMetal,[[x,y+.075,z+.079],[x,y+.075,3.486],[-3.886,6.521,3.713],[-4.137,6.074,3.812]],.046,48,false,18)
+ rod(zinc,[-4.101,6.14,3.8],[-4.184,5.988,3.826],.068,20)
+ line(seal,[[-4.137,6.074,3.812],[-4.269,5.572,3.59],[-4.431,5.252,2.336],[-4.434,5.072,.549],joint],.057,88,false,18)
+ rod(steel,joint,[-4.304,4.773,-1.107],.07,18)
+ line(lineMetal,[joint,[-3.591,4.418,-1.416],[-3.066,4.078,-1.354],[-2.427,3.893,-1.274],
+  [-1.896,3.838,-1.271],[1.542,3.839,-1.271],[2.246,3.897,-1.277],[2.66,4.132,-1.337],rack],.046,168,false,16)
+ cyl(steel,[2.857,4.165,-1.463],.075,.117,'x',6)
  bkSteeringReturn(piece)
 }
 

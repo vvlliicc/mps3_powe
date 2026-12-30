@@ -22,7 +22,8 @@ REPORT = HERE / 'gen1-manual.tsv'
 WORKSHOP = json.loads((PROJECT / 'src/mps/workshop.json').read_text())
 BASE = WORKSHOP['base']
 LIGHTS = {car+'_inner': BASE[car]+WORKSHOP['pages'][car]['innerLight'] for car in BASE}
-SUPPLEMENTS = {'gg_'+k: BASE['gg']+WORKSHOP['pages']['gg'][k] for k in ('valveFit','tappetFit','turboOil','washerHose','washerMotor','steeringGear')}
+SUPPLEMENTS = {'gg_'+k: BASE['gg']+WORKSHOP['pages']['gg'][k] for k in ('valveFit','tappetFit','turboOil','washerHose','washerMotor','steeringGear',
+    'washerLocations','washerLevel','washerNozzle','cowlGrille')}
 PDF_FILES = {'bkMPS':'BK.pdf','ggMPS':'GG.pdf','bk_spoiler':'bk_spoiler.pdf',
              'bk_interior':'bk_interior.pdf','bk_filler':'bk_filler.pdf','gg_stabilizerF':'gg_stabilizerF.pdf','gg_filler':'gg_filler.pdf'}
 INDEXED = {BASE[code]+url:(code,section) for code in BASE for section,url in WORKSHOP['pages'][code].items()}
@@ -184,6 +185,9 @@ def checks(mesh):
             station(2,'filler dipstick')
             note(['expansion','psBottle','washer','filler','icCover','dipstick'],
                  'Owner 8-17. With turbocharger, steering bottle ahead of coolant reservoir and oil filler beside intercooler.')
+            note(['psPump','psFeed','psBottle'],'681712452. Raised reservoir elbow, two bands and a separate pump inlet.')
+            note(['rack','psPressure','psReturn'],'270918167 lower view. Separate pressure and return contacts on the left input housing. Port order open.')
+            note(['psPressure'],'681712452. Two washers on either side of the pump eye and one bolt head.')
             station(1,'battery batteryLid')
             station(2,'shift trans')
             station(1,'oilCartridge oilAdapter')
@@ -281,7 +285,10 @@ def checks(mesh):
         if not bk:
             order(2,['rearDiff','prop','transfer'])
             note(['rearDiff','prop','transfer'],'543701616 and 533707444. Transfer, shaft, rear differential in longitudinal order.')
-            order(0,['washer','psBottle','dipstick','expansion','fillerNeck','master','battery','airbox','relay'])
+            # The delivery hose now spans the scuttle. Locate the filler itself.
+            require(part('washer')['fillerX'] < center('psBottle',0),'GG washer cap must lie outboard of the steering tank')
+            order(0,['psBottle','dipstick','expansion','fillerNeck','master','battery','airbox','relay'])
+            note(['washer'],'244098090. Check sensor, hose clips, both snap-in nozzles and four outlet recesses. Branch geometry estimated.')
             order(2,['battery','airbox'])
             note(['washer','psBottle','dipstick','expansion','fillerNeck','master','battery','airbox','relay'],
                  'Owner 8-11. Relative lateral order of bay groups and air filter ahead of battery.')
@@ -320,6 +327,8 @@ def audit(groups,source_list,mesh):
             extra.append('bk/owner')
         if key=='bk_psBottle':
             extra.append('bk/bottle')
+        if key=='bk_psPressure':
+            extra.append('bk/steering')
         if key.startswith('gg_'):
             for section, keys in [
                 ('607956994','acPorts heaterFeed heaterReturn acLow acLiquid bulkhead heaterLower heaterUpper'),
@@ -327,6 +336,8 @@ def audit(groups,source_list,mesh):
                 ('senderCircuit','bcm'), ('rearScreen','glassRear'), ('fuseMap','screenRelay'),
                 ('wiring','pumpGround pumpGround13 screenGround'),
                 ('frontRear','pumpFeed pumpOutput screenSupply screenFeed'),
+                ('washerLocations','washer'), ('washerLevel','washer'), ('washerNozzle','washer'),
+                ('cowlGrille','washer bulkhead'),
                 ('washerHose','washer'), ('washerMotor','washer'), ('steeringGear','psPressure psReturn'),
                 ('fan','expansion'),
                 ('master','fluidLevel'),('clutchMaster','clutchFeed clutchPipe')]:

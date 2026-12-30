@@ -72,7 +72,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.17 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.18 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |
@@ -92,10 +92,10 @@ The ledger retains the 0.3.0 observation and records the 0.3.17 status and minim
 | Relay enclosure to apron | 14.456 | 18.478 |
 | Battery group to bulkhead | 0.600 | 12.400 |
 | Brake pipe 1 to brake pipe 2 | 9.420 | 6.700 |
-| Steering pressure line to return | 2.036 | 11.909 |
-| Steering pressure line to accessory drive | 19.782 | 15.005 |
-| Steering return to accessory drive | 50.731 | 42.292 |
-| Steering suction hose to accessory drive | 12.477 | Pump-mounted tank |
+| Steering pressure line to return | 9.873 | 11.909 |
+| Steering pressure line to accessory drive | 15.913 | 15.005 |
+| Steering return to accessory drive | 50.730 | 42.292 |
+| Steering suction hose to accessory drive | 12.348 | Pump-mounted tank |
 | Brake vacuum hose to cold charge pipe | 44.287 | 47.571 |
 | Turbo oil supply to oil drain | 59.482 | 59.381 |
 | Turbo oil drain to steering rack | 14.486 | 11.653 |

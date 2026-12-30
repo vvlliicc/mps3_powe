@@ -138,6 +138,10 @@ for (const [key,part] of Object.entries(parts)) {
       stats.coverGap = mm(hit.distance)
     }
   }
+  if (key==='gg_washer') {
+    stats.fillerX=require('./gg-washer.cjs')({T,obj,grille:models.body.getObjectByName('gg_bulkhead'),
+      hood:models.body.getObjectByName('gg_hood'),screen:models.body.getObjectByName('gg_screen'),shells,bounds,touch,mm})
+  }
   if (key==='bk_turboPipe') {
     const seats = obj.children.filter(m=>m.material.color.getHex()===0xaa6945)
       .flatMap(m=>shells(m.geometry)).sort((a,b)=>bounds(a).min.z-bounds(b).min.z)
@@ -165,7 +169,11 @@ for (const [key,part] of Object.entries(parts)) {
 // GG US LHD. The radii bound reconstructed contacts in this scene.
 // They are not manufacturing tolerances or hydraulic tests.
 const ggSeats={
- washer:{aprons:[[-6.69,6.59,5.196,.17]],rails:[[-5.065,3.936,4.956,.222]],bulkhead:[[-6.526,8.013,-3.73,.108]]},
+ washer:{
+  aprons:[[-6.69,6.59,5.196,.17],[-6.96,6.927,3.606,.077],[-6.528,7.31,-2.107,.087]],
+  rails:[[-5.065,3.936,4.956,.222]],
+  bulkhead:[[-6.526,8.013,-3.73,.108],[-3.48,8.34,-3.569,.173],[3.48,8.34,-3.569,.173]]
+ },
  expansion:{shroud:[[-1.677,6.46,6.778,.166],[-.607,6.46,6.778,.166]],ventHose:[[-.722,6.692,6.066,.1]]}
 }
 for(const [name,mates] of Object.entries({psPressure:['psPump','rack'],psReturn:['rack','psBottle'],ventHose:['expansion','fillerNeck']})){
@@ -203,15 +211,49 @@ for(const [k,section,rows] of [['washer','washerTank',[1,2,3,4]],['psBottle','po
  const p=parts['gg_'+k]
  assert(p.section===section && rows.every(i=>p.drawingRows.includes(i)),k+' procedure mismatch')
 }
+// BK 681712452. Check the actual merged meshes, including both end bands,
+// pressure eye and the two washers on opposite sides of the eye.
+const bkHardware=key=>models.body.getObjectByName('bk_'+key).children.flatMap(m=>shells(m.geometry))
+const bkInlet=parts.bk_psFeed.ends,bkPressure=parts.bk_psPressure.ends,bkReturn=parts.bk_psReturn.ends
+const bandBoxes=bkHardware('psFeed').map(bounds).filter(b=>{
+ const d=b.getSize(new T.Vector3())
+ return d.x<.09&&d.y>.21&&d.z>.21
+})
+assert.equal(bandBoxes.length,2,'681712452 item 3 hose bands')
+for(const end of bkInlet){
+ const pt=new T.Vector3(...end)
+ assert.equal(bandBoxes.filter(b=>b.getCenter(new T.Vector3()).distanceTo(pt)<.16).length,1,'681712452 item 4 band placement')
+}
+const eyeParts=bkHardware('psPressure').filter(g=>{
+ const c=bounds(g).getCenter(new T.Vector3()),[x,,z]=bkPressure[0]
+ return Math.hypot(c.x-x,c.z-z)<.01
+})
+const eyeBoxes=eyeParts.map(bounds).sort((a,b)=>a.min.y-b.min.y)
+const height=b=>b.max.y-b.min.y
+const washers=eyeBoxes.filter(b=>height(b)<.03),eye=eyeBoxes.find(b=>height(b)>.1&&height(b)<.13)
+const bolt=eyeBoxes.find(b=>height(b)>.20),head=eyeBoxes.find(b=>height(b)>.05&&height(b)<.08)
+assert.equal(washers.length,2,'681712452 item 2 sealing washers')
+assert(eye&&bolt&&head&&washers[0].min.y<eye.min.y&&washers[1].max.y>eye.max.y&&
+ washers.every(w=>w.intersectsBox(eye)&&w.intersectsBox(bolt))&&head.min.y>washers[1].max.y,
+ '681712452 eye, washers and bolt stack')
+assert(bkInlet[0][1]>7.15&&bkInlet[0][1]>bkInlet[1][1]&&bkInlet[0][1]>bkReturn[1][1],'681712452 raised suction elbow')
+assert(bkPressure[0][0]<0&&bkPressure[1][0]>2.5&&bkReturn[0][0]>2.5&&
+ new T.Vector3(...bkPressure[1]).distanceTo(new T.Vector3(...bkReturn[0]))>.17,'270918167 separate LHD valve seats')
+assert(metrics.bk_psReturn.max[2]>metrics.bk_rad.max[2]&&metrics.bk_psReturn.max[0]>350,'270918167 front cooler')
+for(const name of ['psBottle','psPump','rack']){
+ const key='bk_'+name
+ assert.equal(route(key,{...parts[key],connects:[],ends:[]}).components,1,key+' detached steering hardware')
+}
 // BK 375011056 and 375026126. Both liquid circuits share one
 // vehicle group but have four different ports. Check every intersection,
 // including the steering rack under the rigid water line. The thresholds
 // bound the modeled seats and are not Mazda assembly tolerances.
-const bkTurboRoutes={
+const bkFluidRoutes={
+ psFeed:['psBottle','psPump'],psPressure:['psPump','rack'],psReturn:['rack','psBottle'],
  turboPipe:['snail','turboWater'],turboWater:['turboPipe','block'],
  turboEgr:['snail','egr'],turboFeed:['block','snail'],turboReturn:['snail','block']
 }
-for(const [name,mates] of Object.entries(bkTurboRoutes)){
+for(const [name,mates] of Object.entries(bkFluidRoutes)){
  const key='bk_'+name
  const p=parts[key]
  assert.deepEqual(p.connects,mates,key+' routing')

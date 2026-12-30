@@ -114,9 +114,50 @@ const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts
    const port=one(near(outlets,[-7.249,id==='washFA'?3.491:3.521,z],.002),id+' nipple')
    assertJoin([port],by(id,'TubeGeometry'),id+' pump end')
  }
+ // ESI am3zzw00011656. Two bolts and a nut on a projecting stud.
+ // Test the individual mounting faces, not just tank-to-body overlap.
+ const cyls=by('washer','CylinderGeometry')
+ const hexes=cyls.filter(m=>m.geometry.parameters.radialSegments===6)
+ const ears=by('washer','RoundedBoxGeometry').filter(m=>m.material.color.getHexString()==='b4c6c5')
+ const shell=one(near(raw.washer,[-6.223,4.139,4.987],.01),'washer tank')
+ const fixings=[
+  ['upper bolt',[-5.977,6.126,4.179],1,'bl14'],
+  ['side nut',[-6.781,5.419,4.481],0,'aprons'],
+  ['front bolt',[-6.478,4.612,6.163],0,'bl18']
+ ]
+ const touches=(ms,id)=>contact(ms,group(id).children)
+ const external=ms=>stock('bl').filter(k=>k!=='washer'&&touches(ms,k))
+ assert.equal(hexes.length,fixings.length)
+ for(const [label,p,axis,seat] of fixings){
+   const hex=one(near(hexes,p,.005),label)
+   const mates=cyls.filter(m=>m!==hex&&hit(m,hex))
+   const stem=one(mates.filter(m=>m.geometry.parameters.height>.2),label+' shank')
+   const flange=one(mates.filter(m=>m.geometry.parameters.radiusTop>.08),label+' flange')
+   const tab=one(ears.filter(m=>hit(m,stem)&&hit(m,flange)),label+' ear')
+   const outward=(m)=>axis===0?-box(m).min.x:box(m).max.y
+   assert.equal(outward(stem)>outward(hex),label==='side nut',label+' exposed stud')
+   assert(touches([stem],seat)&&touches([tab],seat),label+' body attachment')
+   assertJoin([shell],[tab,...ears.filter(m=>m!==tab&&hit(m,tab))],label+' ear to tank')
+   assert(!contact([shell],[hex,stem,flange]),label+' intrudes into tank')
+   assert.deepEqual(external([hex,flange]),[],label+' obstructed head')
+   assert.deepEqual(external([stem,tab]).filter(k=>!['aprons','bl14','bl18'].includes(k)),[],label+' obstruction')
+ }
+ const lug=one(by('washer','ExtrudeGeometry'),'pierced lug')
+ assertJoin([lug],[shell],'lug to tank')
+ assert.deepEqual(external([lug]),[],'lug obstruction')
+ // Service joint pipes. Both hose skins must meet the same sleeve.
+ for(const [a,b] of [['washFA','washFB'],['washRA','washRB'],['washRB','washRC']]){
+   const sleeve=one(by(a,'CylinderGeometry').filter(m=>m.material.color.getHexString()==='b4c6c5'),a+' sleeve')
+   for(const id of [a,b])assertJoin([sleeve],by(id,'TubeGeometry'),a+' sleeve to '+id)
+ }
+ // The terminal LH jet has a single lower inlet (am3uuw00004520).
+ const hoseD=by('washFD','TubeGeometry')
+ const end=one(by('washJetL','CylinderGeometry').filter(m=>contact([m],hoseD)),'LH nozzle seat')
+ assert(box(end).max.x-box(end).min.x<.09,'LH nozzle has an unused lateral branch')
+ assertJoin(by('washJetR','CylinderGeometry'),hoseD,'RH nozzle to hose D')
+ assert.deepEqual(stock('bl').filter(k=>k!=='washFD'&&touches(hoseD,k)).sort(),['washJetL','washJetR'])
  assert.deepEqual(neighbors(suction),[],'Suction line obstruction')
- console.log({lines:rows,stock:stock('bl').length,activeSuctionNeighbors:neighbors(suction),newFittings:newParts.length,newFittingInterference:0})
+ console.log({lines:rows,stock:stock('bl').length,activeSuctionNeighbors:neighbors(suction),newFittings:newParts.length,newFittingInterference:0,washerFasteners:hexes.length})
 
 }
 test().catch(e=>{console.error(e);process.exitCode=1})
-

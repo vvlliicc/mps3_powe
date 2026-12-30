@@ -19,6 +19,8 @@ export const titles={
  washerRearMotor:'Rear washer motor',
  batteryService:'Battery cover and tray',
  washerTank:'Washer tank and motors',
+ washerLocations:'Washer component index · L3 turbo, third drawing',washerLevel:'Washer fluid level sensor',
+ washerNozzle:'Windscreen washer nozzle',cowlGrille:'Cowl grille and weatherstrip',
  washerHose:'Windscreen washer hose',washerMotor:'Windscreen washer motor',steeringGear:'Steering rack pipe connections',
  hoodLatch:'Bonnet latch',
  wgActuatorCheck:'Wastegate actuator inspection',

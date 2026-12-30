@@ -2,15 +2,15 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.17** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Inspect the sockets on [BK](https://api.mps.powe.pro/garage/#bk-sockets) and [GG](https://api.mps.powe.pro/garage/#gg-sockets). [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.18** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Inspect the sockets on [BK](https://api.mps.powe.pro/garage/#bk-sockets) and [GG](https://api.mps.powe.pro/garage/#gg-sockets). [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
 
 ## Reservoirs and steering
 
-| [BK · reservoir mounts](https://api.mps.powe.pro/garage/#bk-bay) | [BL · two washer outlets](https://api.mps.powe.pro/garage/#assembly-washPump) | [GG · steering return](https://api.mps.powe.pro/garage/#gg-hydraulics) |
+| [BK · reservoir mounts](https://api.mps.powe.pro/garage/#bk-bay) | [BL · two washer outlets](https://api.mps.powe.pro/garage/#assembly-washPump) | [GG · steering return](https://api.mps.powe.pro/garage/#gg-hydraulics-psReturn) |
 | --- | --- | --- |
-| [![BK expansion tank above the steering reservoir and washer neck](docs/images/fluids/bk-bottles.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![BL washer motor, plug and two hoses](docs/images/fluids/bl-wash.jpg)](https://api.mps.powe.pro/garage/#assembly-washPump) | [![GG rack and cooler loop](docs/images/fluids/gg-rack.jpg)](https://api.mps.powe.pro/garage/#gg-hydraulics) |
+| [![BK expansion tank above the steering reservoir and washer neck](docs/images/fluids/bk-bottles.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![BL washer motor, plug and two hoses](docs/images/fluids/bl-wash.jpg)](https://api.mps.powe.pro/garage/#assembly-washPump) | [![GG rack and cooler loop](docs/images/fluids/gg-rack.jpg)](https://api.mps.powe.pro/garage/#gg-hydraulics-psReturn) |
 
-Select a picture to inspect the installation. The [illustrated workshop notes](docs/fluids.md) show the BL washer branches, the steering pump and the GG mounting points. Each image is a projection of the exported 3D parts.
+Select a picture to inspect the installation. The [illustrated workshop notes](docs/fluids.md) use direct projections of the exported parts. The garage now saves the selected branch in the address for 96 BK and GG selections. Try the [BK steering gear](https://api.mps.powe.pro/garage/#bk-hydraulics-psPressure) or compare the [BK motors](https://api.mps.powe.pro/garage/#bk-washer), [BL front hoses](https://api.mps.powe.pro/garage/#assembly-washer-front) and [GG jets](https://api.mps.powe.pro/garage/#gg-washer).
 
 ## Rear lamp wiring
 
@@ -63,7 +63,7 @@ The engine, wiring and chassis views below open directly in the garage. Some wor
 | [BK · open the bonnet](https://api.mps.powe.pro/garage/#bk-bay) | [GG · open the bonnet](https://api.mps.powe.pro/garage/#gg-bay) |
 | --- | --- |
 | [![BK engine bay with the boxed battery](docs/images/bk-bay.jpg)](https://api.mps.powe.pro/garage/#bk-bay) | [![GG engine bay with its intake duct and strut towers](docs/images/gg-bay.jpg)](https://api.mps.powe.pro/garage/#gg-bay) |
-| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#bk-core) · [Hydraulics](https://api.mps.powe.pro/garage/#bk-hydraulics) | [Engine](https://api.mps.powe.pro/garage/#gg-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#gg-core) · [Hydraulics](https://api.mps.powe.pro/garage/#gg-hydraulics) |
+| [Engine](https://api.mps.powe.pro/garage/#bk-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#bk-core) · [Hydraulics](https://api.mps.powe.pro/garage/#bk-hydraulics) | [Engine](https://api.mps.powe.pro/garage/#gg-engine) · [Intercooler off](https://api.mps.powe.pro/garage/#gg-core) · [Hydraulics](https://api.mps.powe.pro/garage/#gg-hydraulics-psReturn) |
 | [![BK crankshaft, rods, pistons and camshafts](docs/images/bk-internals.jpg)](https://api.mps.powe.pro/garage/#bk-internals) | [![GG intake, intercooler and steering pump tank](docs/images/gg-engine.jpg)](https://api.mps.powe.pro/garage/#gg-engine) |
 | [Rotate the BK crankshaft](https://api.mps.powe.pro/garage/#bk-internals) | [Rotate the GG crankshaft](https://api.mps.powe.pro/garage/#gg-internals) |
 
@@ -114,7 +114,7 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 | Scope | Evidence for this preview |
 | --- | --- |
 | BK and GG | [Static fit](qa/FIT.md) covers 296 modeled route ends and 631 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 191 have positive separation, two meet at the washer mounts and 141 remain open. |
-| Gen 1 manuals | [Per-group comparison](qa/gen1-manual.md) of the BK and GG against 170 service pages and seven Mazda PDFs. All 148 declared routes were tested for continuity through the mesh between their endpoints. |
+| Gen 1 manuals | [Per-group comparison](qa/gen1-manual.md) of the BK and GG against 174 service pages and seven Mazda PDFs. All 148 declared routes were tested for continuity through the mesh between their endpoints. |
 | BK and GG geometry | [1,248 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
 | Brakes | All 12 wheel meshes rotate past their calipers and hoses in 360 sampled positions per wheel. Suspension travel and hose flex still need testing. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
@@ -160,7 +160,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.17 -m "Garage v0.3.17"`. Push the branch and that tag together with `git push --atomic origin main v0.3.17`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.18 -m "Garage v0.3.18"`. Push the branch and that tag together with `git push --atomic origin main v0.3.18`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

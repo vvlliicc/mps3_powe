@@ -405,15 +405,25 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     fanHarness:0xbb9cff,fanBridge:0xbb9cff,acLow:0x67beff,acHigh:0xff8a56,
     acLiquid:0x87e89f,heaterFeed:0xf1be47,heaterReturn:0x57d8d5
   }
+  function fluidColour(id){
+    if(inspectionOption==='washer'){
+      if(/^washF[A-DV]$/.test(id))return 0x56dcff
+      if(/^washR[A-DV]$/.test(id))return 0xc39bff
+    }
+    const key=parts[id]?.vehicle?parts[id].key:id
+    if(key==='psPressure')return 0xff8655
+    if(key==='psReturn')return 0x58dcff
+    if(key==='psFeed')return 0x6fe0a8
+  }
   function traceColour(id){
-    const part=parts[id]
+    const part=parts[id],fluid=fluidColour(id)
     const brake=brakeColour(id)
-    if(!brake&&part?.vehicle!=='gg')return
-    const colour=brake||(part.key.startsWith('injectorTail')?0x57e2ab:traceColours[part.key])
+    if(!brake&&!fluid&&part?.vehicle!=='gg')return
+    const colour=fluid||brake||(part.key.startsWith('injectorTail')?0x57e2ab:traceColours[part.key])
     if(!colour)return
     for(const m of nodes[id]?.meshes||[]){
       const base=m.userData.base
-      if(base.metalness>.45&&part.system!=='hvac'&&base.name!=='brake_tube')continue
+      if(!fluid&&base.metalness>.45&&part.system!=='hvac'&&base.name!=='brake_tube')continue
       if(!m.userData.routeColour){
         const c=m.userData.routeColour=base.clone()
         c.color.setHex(colour)
@@ -426,6 +436,10 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   function mark() {
     clearLight(); restPose(); arrow.visible = dim.visible = false; settle(); const lead = pre?.id || sel?.id || step?.part || focus?.id;
     for (const id of ghosts) if (id !== lead && id !== sel?.id) ghost(id);
+    // Keep the other pipes readable while the inspected item is highlighted.
+    if(sel&&trace&&!iso&&onlyBL)for(const id of trace){
+      if(id!==lead&&id!==sel.id&&fluidColour(id))traceColour(id)
+    }
     if (sel) { if (sel.apart) light(step.part); if (!panels.has(lead) || pre || sel.apart) light(lead); if (pre) calmly(sel.id); return; }
     if(trace && !iso && onlyBL) trace.forEach(traceColour)
     const id = step?.part || focus?.id; if (id) light(id); if (step?.motion?.out) (step.with || []).forEach(calmly); arrow.visible = step?.motion?.kind === 'turn'; dim.visible = !!step?.measure; t0 = performance.now() / 1000 + .5;

@@ -69,19 +69,23 @@ section('levelWheel adaptiveOff dscOff adaptiveModule hazardButton gloveLamp','d
 section('lightStalk columnSwitch anglePickup keyLamp','column ignition',[-.47,.47,-1])
 section('vanityLights consoleAccent roofDome','lamp bl65 bl67',[.42,-1,.51])
 section('cargoLight','bl54')
-export function assemblyFor(id,parts){
+export function washerBranch(id,branch){
+ return id==='washer'&&['front','rear'].includes(branch)?branch:''
+}
+export function assemblyFor(id,parts,branch){
  if(['ps','psPressure','psReturn'].includes(id)){
-  const ids=['ps','psPressure','psReturn','rack','ehpasStay','wire_sys5']
+  const ids=['ps','psPressure','psReturn','rack','ehpasStay','wire_sys5','fusebox']
   return {ids,trace:ids,fit:id==='ps'?['ps']:['ps',id],look:[-.83,.17,.96],margin:.68}
  }
  if(id.startsWith('wash')&&parts[id]&&!parts[id].vehicle){
   const motor=['washer','washStay','washSeal','washPump','washPlug']
   const front=['washFA','washFB','washFV','washFC','washFD','washJetR','washJetL']
   const rear=['washRA','washRB','washRC','washRV','washRD','washJetRear']
-  const power=['wire_sys11','wire_sysWashB']
-  const all=id==='washer',target=all?[...front,...rear]:rear.includes(id)?rear:front.includes(id)?front:[]
+  const power=['wire_sys11','wire_sysWashB','bcm']
+  const all=id==='washer',side=washerBranch(id,branch)
+  const target=side==='rear'?rear:side==='front'?front:all?[...front,...rear]:rear.includes(id)?rear:front.includes(id)?front:[]
   const ids=[...motor,...target,...(target.length?[]:['washFA','washRA']),...power]
-  return {ids,trace:ids,fit:all?[...target,'washer']:motor.includes(id)?['washPump','washPlug','washSeal']:[id],look:all?[-.87,.75,.3]:[-1,.24,-.61],margin:.68}
+  return {ids,trace:ids,fit:all?[...target,'washer']:motor.includes(id)?['washPump','washPlug','washSeal']:[id],look:all?(side==='front'?[-.41,1,.85]:[-.8,.77,.52]):[-1,.24,-.61],margin:all?.79:.68}
  }
  if(id==='tailL'||id==='tailR'){
   const left=id==='tailL',side=id.at(-1)

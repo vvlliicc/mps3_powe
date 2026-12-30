@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.3.18",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Steering gear, washer jets and direct circuit links",
+    "changes": [
+      "BK · Follow the two steering pipes to the left-hand rack input. The reservoir elbow, hose bands and pump fitting have been rebuilt.",
+      "BL · Switch between the front and rear washer hoses. The tank now has two bolts and a stud with a nut. The last nozzle has one inlet.",
+      "GG · Inspect the level sensor, two hose clips and the jets in the cowl. Each of the four modelled outlet axes now clears the closed bonnet. Aim and dimensions are illustrative.",
+      "BK and GG · Copy the address after choosing a hose or wiring branch to open the same selection again."
+    ]
+  },
+  {
     "version": "0.3.17",
     "manualSignOff": "open",
     "date": "2026-12-30",

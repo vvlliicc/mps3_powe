@@ -1,4 +1,4 @@
-# Technical review · v0.3.17
+# Technical review · v0.3.18
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -33,6 +33,14 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
+### Washer and steering follow-up in v0.3.18
+
+The [inspection gallery](../docs/fluids.md) links to individual circuits. The [navigation test](gg-bay-views.cjs) covers 96 branch addresses across BK and GG and checks the additional BL selections.
+
+- **BK** · The [Gen 1 test](gen1-manual.cjs) checks the suction elbow, clamps, pressure eye and washers, and the two connections at the left steering input. The valve port order and full washer plumbing are unresolved.
+- **BL** · The [fitting test](bl-pumps.cjs) checks tank hardware, three hose sleeves and the single inlet at the last front jet. The shell still intersects two adjacent body parts. The chosen five-door configuration omits the optional washer level switch and headlamp washers.
+- **GG** · The [washer test](gg-washer.cjs) checks the sensor, hose seats, grille openings, jet retention and four outlet axes. The inferred branch and the straight rays do not establish spray performance or complete wiring.
 
 ### Steering and washer circuits in v0.3.17
 

@@ -42,7 +42,7 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 841 of 848 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,874 of 353,220 pairs. Triangle tests found 4,346 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 841 of 848 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,878 of 353,220 pairs. Triangle tests found 4,346 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |

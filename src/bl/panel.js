@@ -124,7 +124,7 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    if(mode==='cooling')coolant.off()
    if(mode==='brakes')brakes.stop()
  }
- function set(key,sub){
+ function set(key,sub,route){
    if(!get())return
    closePart(true)
    const v=get()
@@ -137,10 +137,10 @@ export function initBL({get,openPart,home,closePart,bodyButtons,diagrams}){
    else if(mode==='mechanism')motion.start(sub)
    else if(mode==='bay'){factory=true;photo=true;showBay()}
    else if(mode==='bk'||mode==='gg'){
-    family.show(mode,sub)
+    family.show(mode,sub,route)
    }
    else if(mode==='assembly'){
-    const a=assemblyFor(sub,parts)
+    const a=assemblyFor(sub,parts,route)
     v.modeBL(a.ids,a.fit||a.ids,a.look,a.margin,a.trace||null,true,false,sub)
    }
    else if(mode==='record'){v.modeBL([sub],[sub],[.57,.39,1],.646,null,true)}

@@ -7,7 +7,7 @@
 | Registered groups with a mesh and a recorded limit | 221 | 348 |
 | Groups with a service page as primary evidence | 203 | 341 |
 | Groups with a specification, press or owner PDF as primary evidence | 18 | 7 |
-| Service pages in this sample, including the inboard rear lights | 63 | 107 |
+| Service pages in this sample, including the inboard rear lights | 63 | 111 |
 | Manufacturer PDFs | 4 | 3 |
 | Declared routes with a continuous static surface path | 47 of 47 | 101 of 101 |
 | Declared endpoints | 94 | 202 |
@@ -19,7 +19,8 @@ The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance
 
 The [mesh test](gen1-manual.cjs) checks the two washer mounts, cowl joint and two reconstructed tabs on the fan carrier. It also checks every crossing of the steering hoses and recovery line and requires one connected surface path through each assembly.
 
-- **Washer.** 777497464 shows the two bolts, plug, hose and tank. 776973384 identifies a two-terminal motor. The hose reaches the scuttle joint shown on 776706245. Clip locations, the nozzle side of the joint and wiring remain open.
+- **Washer.** 777497464 shows the two bolts, plug, hose and tank. 776973384 identifies a two-terminal motor. The L3 turbo index 244098090 identifies the motor, separate level sensor and two cowl jets. The [washer test](gg-washer.cjs) follows the grommet and sensor lead (243939631), two clips and the joint (776706245), then checks both nozzle elbows, snap tabs and four recessed outlets (777662831) in the grille (671920770). The branch location and fitting shape are estimates. Wiring, spray pattern, support dimensions and clip coordinates remain open.
+  The closed-bonnet reconstruction uses a 56 mm setback at the centre and a 19 mm rise at the nozzle pads in model space. The side-gap samples are unchanged. Each of the four straight rays must hit the glass first. These values describe the mesh only. Factory panel tolerance, wiper sweep and actual spray aim are unverified.
 - **Coolant.** The owner book 8-11 distinguishes the recovery tank and radiator filler. 385630767 identifies hose 5 and the fan assembly 6. Tab count, shape, retention and tank capacity are estimates.
 - **Steering.** 573170842 shows clips 7, pump-mounted reservoir 8 and O-ring 9. 576909530 and 576934327 place pressure pipe 5 and return 6 at the steering input. The US left-hand-drive model traces the long cross-car return shown on 578738395. The valve body, detailed bends, joints, running clearances and pressure switch are unresolved.
 

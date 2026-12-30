@@ -42,6 +42,24 @@ assert.deepEqual(new Set(tp.trace),new Set(['throttle','tpSensor','pcm','tbWater
 assert(tp.look[2]>0&&tp.trace.every(k=>tp.ids.includes(k))&&['waterRail','waterNeck'].every(k=>tp.ids.includes(k)),'show all six leads from harness side')
 assert(parts.ckp.does.includes('0.5–1.5 mm'))
 assert(['caliperRL','caliperRR'].every(k=>parts[k].does.includes('parking brake cable branch')))
+for(const id of ['ps','psPressure','psReturn','washer','washPump','washFA','washRA','washJetR','washJetL','washJetRear']){
+ const a=sections.exports.assemblyFor(id,parts)
+ assert(a.ids.includes(id)&&a.fit.length&&a.fit.every(n=>a.ids.includes(n)))
+ assert(a.ids.every(n=>parts[n]&&!parts[n].vehicle))
+ if(id.startsWith('wash')){
+  for(const key of ['washPump','washPlug','wire_sys11','wire_sysWashB'])assert(a.ids.includes(key))
+  if(id==='washer')assert(['washJetRear','washJetL','washJetR'].every(n=>a.fit.includes(n)))
+  if(id==='washPump')assert(['washRA','washFA'].every(n=>a.ids.includes(n)))
+ }
+}
+for(const branch of ['front','rear','all','constructor',undefined]){
+ const a=sections.exports.assemblyFor('washer',parts,branch)
+ const front=branch!=='rear',rear=branch!=='front'
+ for(const key of ['washFA','washFB','washFV','washFC','washFD','washJetL','washJetR'])assert.equal(a.fit.includes(key),front)
+ for(const key of ['washRA','washRB','washRC','washRV','washRD','washJetRear'])assert.equal(a.fit.includes(key),rear)
+ assert(a.ids.includes('washPump')&&a.ids.includes('washPlug'))
+ assert.equal(sections.exports.washerBranch('ps',branch),'')
+}
 const missing=matchingRows(lists.fig,'open','')
 assert.equal(missing.length,0)
 const added=matchingRows(lists.fig,'added','')
@@ -54,7 +72,7 @@ assert.equal(matchingRows(lists.fig,'added','parking brake cable').filter(r=>r.s
 assert.equal(matchingRows(lists.fig,'option','').length,4)
 assert(matchingRows(lists.fig,'direct','am3zzw00007511').some(r=>r.ids.includes('brakeHoseRR')))
 assert(matchingRows(lists.gg,'discrepancy','').every(r=>r.status==='discrepancy'))
-console.log('Workshop review',Object.keys(registers.groups).length,'model groups,',lists.fig.length,'BL callouts,',missing.length,'open')
+console.log('Workshop review',Object.keys(registers.groups).length,'model groups,',lists.fig.length,'BL callouts,',missing.length,'unlinked drawing rows')
 const js=es.buildSync({entryPoints:['src/mps/controls.js'],platform:'node',bundle:true,format:'cjs',
  alias:{three:path.resolve('src/lib/three.module.min.js')},write:false}).outputFiles[0].text
 const library={}
@@ -157,6 +175,7 @@ for(const code of ['bk','gg','bl']){
  assert(nodes.brakeView.hidden)
 }
 console.log('Brake controls · 3 cars × 4 wheels, isolated pipe, DSC and caliper views')
+let routeChecks=0
 for(const [car,k,count] of [['bk','boost',3],['gg','boost',3],['gg','oil',2],['bk','oil',2],['gg','fuel',16],['gg','rearwire',10],['gg','wiring',23],['gg','hvac',11],['bk','hvac',5],['bk','hydraulics',10],['gg','hydraulics',11]]){
  app.show(car,k)
  assert.equal(location.hash,'#'+car+'-'+k)
@@ -176,6 +195,13 @@ for(const [car,k,count] of [['bk','boost',3],['gg','boost',3],['gg','oil',2],['b
   assert(parts[value].connects.length===2)
   routeChoice.value=value
   routeChoice.onchange()
+  const route=parts[value].key
+  assert.equal(location.hash,'#'+car+'-'+k+'-'+route)
+  const fromPicker=call
+  app.show(car,k,route)
+  assert.equal(routeChoice.value,value)
+  assert.deepEqual(call,fromPicker,'Restoring a route must restore both endpoints and camera')
+  routeChecks++
   if(k==='oil'){
    assert(call[2][2]>0,'Both oil lines must be viewed from the block side')
    assert(value.endsWith('Feed')?call[2][1]>0:call[2][1]<0,'Approach the selected flange from its visible side')
@@ -195,6 +221,24 @@ for(const [car,k,count] of [['bk','boost',3],['gg','boost',3],['gg','oil',2],['b
   assert.equal(opened,value)
  }
  assert(routeChoice.children.slice(1).every(({value})=>value.startsWith(car+'_')))
+ routeChoice.value=''
+ routeChoice.onchange()
+ assert.equal(location.hash,'#'+car+'-'+k)
+ app.show(car,k,'constructor')
+ assert.equal(routeChoice.value,'')
+ assert(routeInspect.hidden)
+ assert.equal(location.hash,'#'+car+'-'+k)
+}
+app.show('bk','hydraulics','wgSource')
+assert.equal(nodes.routeChoice.value,'')
+assert.equal(location.hash,'#bk-hydraulics')
+console.log('Route links',routeChecks,'dropdown and direct views match, invalid branches reset')
+for(const car of ['bk','gg']){
+ app.show(car,'washer')
+ const keys=car==='bk'?['bk_washer','bk_washerFront','bk_washerRear']:['gg_washer']
+ assert.deepEqual(call[0],keys)
+ assert(keys.every(key=>parts[key].vehicle===car&&library.exports.inspectionView(parts[key])==='washer'))
+ assert.equal(location.hash,'#'+car+'-washer')
 }
 app.show('gg','pump')
 assert.deepEqual(call[0].sort(),['gg_mainSender','gg_pumpCap','gg_pumpModule','gg_pumpMotor','gg_pumpRegulator'])

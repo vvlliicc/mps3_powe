@@ -300,9 +300,9 @@ function bkTurboOil(piece){
 // descends to a double-pass cooler at the nose before reaching the tank.
 // Positions under the lower crossmember are reconstructed, in 100 mm units.
 export function bkSteeringReturn(piece){
- const rack=[-2.839,4.025,-1.566],tank=[-5.456,6.228,4.357]
+ const rack=[2.921,4.068,-1.671],tank=[-5.456,6.228,4.357]
  piece('psReturn','Power steering return and front cooler','hydraulics','steering',
-  'L3 with TC return loop. Hose joins, clamp stations and cooler bends are approximate.',
+  'The L3 turbo return crosses from the left valve to the front cooling loop. Port order, clamp stations and bends are estimates.',
   {connects:['rack','psBottle'],ends:[rack,tank]})
  const lo=2.032,hi=2.352,z=7.805
  const first=[-4.549,4.577,4.812],second=[-4.036,4.693,4.789]
@@ -315,7 +315,13 @@ export function bkSteeringReturn(piece){
    rod(steel,at(.067),at(.121),r+.016,18)
   }
  }
- rubber([rack,[-2.992,4.387,-1.587],[-4.151,4.627,-1.753],[-4.617,5.216,-1.408],[-4.661,5.565,.671],[-4.743,5.371,2.543],[-4.59,5.155,3.82],[-4.633,4.665,4.476],first],.049)
+ // 270918167, lower view. Return from the input side of the LHD
+ // rack. The short metal leg and hose joint are illustrative.
+ const union=[-3.373,4.346,-1.749]
+ line(zinc,[rack,[2.704,4.107,-1.778],[2.446,3.878,-1.877],[1.953,3.645,-1.744],
+  [1.373,3.628,-1.515],[-1.842,3.628,-1.515],[-2.506,3.639,-1.641],[-2.813,3.882,-1.863],[-3.039,4.188,-1.831],union],.043,168,false,16)
+ cyl(steel,[2.857,4.068,-1.671],.075,.117,'x',6)
+ rubber([union,[-3.878,4.587,-1.734],[-4.151,4.627,-1.753],[-4.617,5.216,-1.408],[-4.661,5.565,.671],[-4.743,5.371,2.543],[-4.59,5.155,3.82],[-4.633,4.665,4.476],first],.049)
  rubber([tank,[-5.456,5.889,4.357],[-5.29,5.798,4.655],[-4.982,5.589,4.979],[-4.534,5.36,5.161],[-4.27,5.04,4.985],second],.062)
  const reach=3.748
  const pass=(end,y,x,x0,entry)=>{

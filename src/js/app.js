@@ -1,6 +1,6 @@
 import './car.js'
 import {initModelPicker, modelChoices, linkModel, modelPreset} from '../bl/model-picker.js'
-import {assemblyFor} from '../bl/service-view.js'
+import {assemblyFor,washerBranch} from '../bl/service-view.js'
 import {initWorkshopReview,linkBLDrawings} from '../mps/workshop-review.js'
 import {initReleases} from '../bl/releases.js'
 import {checked,catalog} from '../bl/verification.js'
@@ -499,7 +499,7 @@ function openPart(id, point, tapped) {
   const shut = el('button', { id: 'shut', on: closePart, title: 'Close (Esc)' }); shut.setAttribute('aria-label', 'Close');
   shut.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>');
   unpeek(); document.body.dataset.part = id; $('tag').textContent = p.name;
-  sheet.replaceChildren(...[el('div', { id: 'part' }, el('h2', { textContent: p.name }), shut), p.does && el('p', { id: 'does', textContent: p.does }), (p.mechanism||['head','cover','block','sump'].includes(id))&&el('button',{className:'inspectWater',textContent:'View engine internals',on:()=>{home();extrasBL.set('mechanism',id)}}),(p.coolantLine||['heaterCore','evaporator','gearbox','throttle','thermo','radiator','waterNeck','coolant','turbo','oilHX','waterRail'].includes(id))&&el('button',{className:'inspectWater',textContent:'Trace connections',on:()=>{home();extrasBL.set('cooling',id)}}),partRecord(id,p),reviewCard(id,p),jobBlock(work), partSpecs(id, near),reference(p.doc,'Manual section'),reference(p.manual,p.pins?'Table PCM':'Source'),
+  sheet.replaceChildren(...[el('div', { id: 'part' }, el('h2', { textContent: p.name }), shut), p.does && el('p', { id: 'does', textContent: p.does }), fluidLinks(id), (p.mechanism||['head','cover','block','sump'].includes(id))&&el('button',{className:'inspectWater',textContent:'View engine internals',on:()=>{home();extrasBL.set('mechanism',id)}}),(p.coolantLine||['heaterCore','evaporator','gearbox','throttle','thermo','radiator','waterNeck','coolant','turbo','oilHX','waterRail'].includes(id))&&el('button',{className:'inspectWater',textContent:'Trace connections',on:()=>{home();extrasBL.set('cooling',id)}}),partRecord(id,p),reviewCard(id,p),jobBlock(work), partSpecs(id, near),reference(p.doc,'Manual section'),reference(p.manual,p.pins?'Table PCM':'Source'),
     el('div', { id: 'peelPart' }, withKey('H', { id: 'hide', textContent: 'Hide', on: hidePart }), withKey('I', { id: 'isolate', textContent: 'Isolate', on: isolatePart }), withKey('F', { id: 'zoom', textContent: 'Zoom in', on: zoomPart })),
     near.length > 0 && block('Related parts', ...brief(near.map(n => { const li = row(parts[n.id].name, n.how, () => openPart(n.id), n.unsure); li.firstChild.dataset.peek = n.id; return li; }))),
     runs.length > 0 && block('Wiring', ...brief(runs.map(circuitRow), 4))].filter(Boolean));
@@ -685,11 +685,11 @@ const showKeys = on => { $('keyList').hidden = !on; $('keys').setAttribute('aria
 $('keys').onclick = () => showKeys($('keyList').hidden);
 $('search').oninput = e => find(e.target.value); $('search').onkeydown = e => { if (e.key === 'Enter') $('sheet').querySelector('.row')?.click(); };
 $('brand').textContent = car.name; $('sections').querySelector('[data-section=wiring]').hidden = !Object.keys(circuits).length; $('brand').onclick = home;
-function chooseModel(code,angle) {
+function chooseModel(code,angle,route) {
   const preset=code==='bl'&&angle==='brakes'?'brakes':modelPreset(code)
   home()
   linkModel(code)
-  when(first,car.name,()=>extrasBL.set(preset,angle))
+  when(first,car.name,()=>extrasBL.set(preset,angle,route))
 }
 const toggleModels = initModelPicker({
   trigger: $('chooseModel'), panel: $('modelPicker'), select: chooseModel,
@@ -734,11 +734,26 @@ connect(changed => {
   if (changed) { view?.refresh(); if (view && browsing()) rest(); }
   if (screen === openFitted || changed && !open && (screen === home || screen === openJobs)) screen();
 });
-function inspectBL(id,mode='record'){
+function inspectBL(id,mode='record',route){
  const show=(mode==='assembly'&&assemblyFor(id,parts))?'assembly':'record'
- extrasBL.set(show,id)
- linkModel((show==='assembly'?'assembly':'part')+'-'+id)
+ const branch=show==='assembly'?washerBranch(id,route):''
+ extrasBL.set(show,id,branch)
+ linkModel((show==='assembly'?'assembly':'part')+'-'+id+(branch?'-'+branch:''))
  openPart(id)
+}
+function fluidLinks(id){
+ const washer=id.startsWith('wash')&&!parts[id].vehicle
+ if(!washer&&!['ps','psPressure','psReturn'].includes(id))return
+ const links=washer?
+  [['washPump','Pump'],['washer-front','Front'],['washer-rear','Rear'],['washer','Both']]:
+  [['ps','Pump'],['psPressure','Pressure'],['psReturn','Return']]
+ return el('nav',{className:'fluidLinks',ariaLabel:washer?'Washer circuits':'Power steering lines'},
+  ...links.map(([key,label])=>{
+   const href='#assembly-'+key
+   const link=el('a',{href,textContent:label})
+   if(href===location.hash)link.setAttribute('aria-current','page')
+   return link
+  }))
 }
 import {source as workshopSource} from '../mps/vehicles.js'
 import {inspectionView} from '../mps/controls.js'
@@ -761,7 +776,7 @@ const reviewIndex=initWorkshopReview({
         return inspectBL(id,mode)
       }else{
         const angle=inspectionView(p)
-        extrasBL.set(code,angle)
+        extrasBL.set(code,angle,p.connects?p.key:null)
       }
       openPart(id)
     })
@@ -776,12 +791,12 @@ try {
   view = await createViewer($('gl'), { paths, parts, areas, files, inside, absent, resting: atRest, onPeel: peel, onFrame: p => { callout(p);drawLoom();extrasBL?.draw();bookBL?.draw(); speed?.(); }, onMoved: () => { $('reset').hidden = false; }, onHover: hover, onPick: (id, point) => bookBL ? bookBL.pick(id) : id ? openPart(id, point, true) : closePart() });
   $('view').classList.add('ready'); redraw();
   const linkToBay=()=>{
-    const [hash,angle]=location.hash.split('-')
+    const [hash,angle,route]=location.hash.split('-')
     const model=modelChoices.find(c=>'#'+c.code===hash)
-    if(model){chooseModel(model.code,angle);return}
+    if(model){chooseModel(model.code,angle,route);return}
     if(['#assembly','#part'].includes(hash)&&Object.hasOwn(parts,angle)&&!parts[angle].vehicle){
       home()
-      when(first,'BL',()=>inspectBL(angle,hash==='#assembly'?'assembly':'record'))
+      when(first,'BL',()=>inspectBL(angle,hash==='#assembly'?'assembly':'record',route))
       return
     }
     if(['#review','#review-new','#review-missing'].includes(location.hash)){

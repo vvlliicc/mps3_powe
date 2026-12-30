@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedBuild": "0.3.17",
+  "reviewedBuild": "0.3.18",
   "scope": "BK and GG static group pairs in millimetres. Original contacts retain v0.3.0 status. The gen1 array records additional contacts first seen in v0.3.1. Null v0.3.0 means the pair was absent. Scene distances rounded to 0.001 mm are not service tolerances.",
   "classes": {
     "priority": "A specific geometry defect. A repeat contact fails strict checks.",
@@ -448,11 +448,11 @@
     ["bk","aprons/wheelFL","arch-clearance",[670.3,533,104.7],null,"separated",129.736],
     ["bk","aprons/trans","arch-clearance",[427,532.9,107.6],null,"separated",118.65],
     ["bk","aprons/washer","washer-mount",[-680.2,496.5,517.2],null,"mounted",0],
-    ["bk","aprons/psPressure","arch-clearance",[-442.4,528,221.9],null,"separated",168.812],
+    ["bk","aprons/psPressure","arch-clearance",[-442.4,528,221.9],null,"separated",167.774],
     ["bk","aprons/belt","arch-clearance",[-410.1,688.3,21.1],null,"separated",105.678],
     ["bk","airbox/aprons","inner-panel",[442.7,527,259.8],null,"separated",39.188],
     ["bk","aprons/suction","arch-clearance",[410.1,688.3,5],null,"separated",17.701],
-    ["bk","belt/psFeed","arch-clearance",[-409.3,615.1,315.9],null,"separated",12.477],
+    ["bk","belt/psFeed","arch-clearance",[-409.3,615.1,315.9],null,"separated",12.348],
     ["gg","MPS/aprons","inner-panel",[-699.2,632.6,184.1],null,"separated",8.431],
     ["gg","aprons/tyreFR","arch-clearance",[-699.3,588.7,186.1],null,"separated",48.898],
     ["gg","aprons/tyreFL","arch-clearance",[698.6,599.9,168.9],null,"separated",48.898],

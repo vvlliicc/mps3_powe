@@ -1,3 +1,4 @@
+import {ggGrilleTop,padRise} from './gg-washer.js'
 // US 2006 Mazdaspeed6. Layout references: owner book 8-11, Mazda USA
 // 2006_MAZDASPEED6-1, charging E6U01170000W01, DSC HU/CM, HVAC locations.
 // Viewed from the grille, +x is on the right, +z towards the radiator.
@@ -233,10 +234,11 @@ export function ggTrim({piece,color}){
   pin(x,6.993,z+.53,.055,black)
  }
  piece('bulkhead','Bulkhead, cowl seal and engine loom','bay','wiring')
- grid(plastic,42,12,(u,v)=>[(u-.5)*14.054,8.106+.314*v+.106*cos(tau*u),-3.48-.487*v+.182*cos(tau*u)])
+ ggGrilleTop()
  for(let i=0;i<28;i++){
   const u=(i+.5)/28
-  box(black,[(u-.5)*13.92,8.236+.12*cos(tau*u),-3.667+.243*cos(tau*u)],[.057,.195,.52],.026,[.376,0,0])
+  const x=(u-.5)*13.92
+  box(black,[x,padRise(x)+8.236+.12*cos(tau*u),-3.667+.243*cos(tau*u)],[.057,.195,.52],.026,[.376,0,0])
  }
 }
 

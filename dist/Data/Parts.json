@@ -1,5 +1,5 @@
 {
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -3526,7 +3526,7 @@
     {
       "id": "washer",
       "name": "Washer tank",
-      "description": "Five-door washer reservoir without level sensor or headlamp cleaner. Estimated tank moulding.",
+      "description": "Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. Estimated moulding and mounting points.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091900801700.html",
       "status": "Section reference"
@@ -15739,7 +15739,7 @@
     {
       "id": "bk_rack",
       "name": "Steering rack and tie rods · BK",
-      "description": "Steering gear. Shape and location are estimates.",
+      "description": "L3 with TC. Hydraulic lines meet at the left steering input. Valve port spacing and angle are illustrative. Steering gear. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "steering",
       "system": "axles",
@@ -16685,7 +16685,7 @@
     {
       "id": "bk_psFeed",
       "name": "Power steering suction hose · BK",
-      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "description": "Suction hose 4 at the upper elbow and pump, with both bands 3. The bend and clip positions are illustrative. Power steering pump. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "powerSteering",
       "system": "hydraulics",
@@ -16699,14 +16699,14 @@
       ],
       "ends": [
         [
-          -5.243,
-          6.414000000000001,
+          -5.183,
+          7.317,
           4.297
         ],
         [
-          -3.948,
-          6.41,
-          3.172
+          -4.042,
+          6.379,
+          3.207
         ]
       ],
       "group": "body",
@@ -16716,7 +16716,7 @@
     {
       "id": "bk_psPressure",
       "name": "Steering pump to rack · BK",
-      "description": "Approximate path between the two assemblies. Power steering pump. Shape and location are estimates.",
+      "description": "Pressure pipe 2 with pump eye, two sealing washers and bolt. Valve end at the left input of the rack. Port order, bends and dimensions are estimates. Power steering pump. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "powerSteering",
       "system": "hydraulics",
@@ -16729,14 +16729,14 @@
       ],
       "ends": [
         [
-          -3.773,
-          6.154,
-          3.293
+          -3.741,
+          6.551,
+          3.183
         ],
         [
-          -3.227,
-          4.019,
-          -1.58
+          2.921,
+          4.165,
+          -1.463
         ]
       ],
       "group": "body",
@@ -16746,7 +16746,7 @@
     {
       "id": "bk_psReturn",
       "name": "Power steering return and front cooler · BK",
-      "description": "L3 with TC return loop. Hose joins, clamp stations and cooler bends are approximate. Steering gear. Shape and location are estimates.",
+      "description": "The L3 turbo return crosses from the left valve to the front cooling loop. Port order, clamp stations and bends are estimates. Steering gear. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "steering",
       "system": "hydraulics",
@@ -16756,9 +16756,9 @@
       ],
       "ends": [
         [
-          -2.839,
-          4.025,
-          -1.566
+          2.921,
+          4.068,
+          -1.671
         ],
         [
           -5.456,
@@ -21753,7 +21753,7 @@
     {
       "id": "gg_washer",
       "name": "Windscreen washer filler and reservoir · GG",
-      "description": "Right front tank and pump. The hose follows the wing to the scuttle joint. Both mounting tabs and pipe bends are estimates. Washer tank and motors. Shape and location are estimates.",
+      "description": "Right front tank with pump and level sensor. The hose reaches both cowl nozzles. The branch shape, clip positions and mounting faces are estimates. Washer tank and motors. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "washerTank",
       "system": "bay",

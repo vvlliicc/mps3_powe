@@ -2751,10 +2751,11 @@
         "withoutWorkshopLink": []
       }
     },
-    "configuredSections": 94,
+    "configuredSections": 98,
     "configuredWithoutGroups": [
       "awdModule",
       "awdRoute",
+      "cowlGrille",
       "crank",
       "innerLight",
       "intercooler",
@@ -2762,7 +2763,10 @@
       "tappetFit",
       "valveFit",
       "washerHose",
+      "washerLevel",
+      "washerLocations",
       "washerMotor",
+      "washerNozzle",
       "wgSolenoidCheck"
     ],
     "gearboxSpecReviewQueue": [
@@ -3172,6 +3176,11 @@
           2,
           3
         ],
+        "relation": "descendant"
+      },
+      "cowlGrille": {
+        "groups": [],
+        "modelRowNumbers": [],
         "relation": "descendant"
       },
       "crank": {
@@ -3970,7 +3979,22 @@
         "modelRowNumbers": [],
         "relation": "descendant"
       },
+      "washerLevel": {
+        "groups": [],
+        "modelRowNumbers": [],
+        "relation": "descendant"
+      },
+      "washerLocations": {
+        "groups": [],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "washerMotor": {
+        "groups": [],
+        "modelRowNumbers": [],
+        "relation": "descendant"
+      },
+      "washerNozzle": {
         "groups": [],
         "modelRowNumbers": [],
         "relation": "descendant"
@@ -4071,5 +4095,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.17"
+  "version": "0.3.18"
 }

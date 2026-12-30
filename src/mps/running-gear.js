@@ -154,7 +154,16 @@ function suspension(g){
    }
   }
  }
- piece('rack','Steering rack and tie rods','axles','steering')
+ piece('rack','Steering rack and tie rods','axles','steering',bk?
+  'L3 with TC. Hydraulic lines meet at the left steering input. Valve port spacing and angle are illustrative.':'')
+ if(bk){
+  // 270918167, lower view, item 4. Separate LHD pinion housing.
+  cyl(casting,[3.162,3.911,-1.581],.212,.576,'x',28)
+  box(casting,[3.151,4.122,-1.574],[.5,.346,.405],.072)
+  rod(casting,[3.185,4.178,-1.615],[3.185,4.524,-1.799],.184,28,.145)
+  rod(iron,[3.185,4.483,-1.778],[3.185,4.579,-1.829],.159,24)
+  rod(steel,[3.185,4.533,-1.804],[3.185,4.722,-1.904],.079,20)
+ }
  cyl(casting,[0,3.911,-1.581],.16,7.469,'x')
  for(const s of S){
   for(let i=0;i<10;i++)cyl(boot,[s*(3.744+i*.095),3.911,-1.581],.227-.008*i,.118,'x',16,.16-.008*i)

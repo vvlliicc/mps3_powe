@@ -1,7 +1,7 @@
 // BL five-door, LHD, tank without a fluid-level switch. ESI 09-19.
 // The divisions and connection order follow the drawings. Bend stations,
 // rubber dimensions, jet angles and clip coordinates are reconstructed.
-import {T,V,parts,part,mat,box,cyl,tor,rod,line,steel,seal,black,ivory,plastic,alloy} from './kit.js'
+import {T,V,parts,part,put,mat,box,cyl,tor,rod,line,steel,seal,black,ivory,plastic,alloy} from './kit.js'
 import {mazda} from './bodybook.js'
 import {washerCowlSeat} from './skin.js'
 const add=(p,x=0,y=0,z=0)=>[p[0]+x,p[1]+y,p[2]+z]
@@ -24,6 +24,13 @@ function tube(id,name,sheet,from,to,path,ties=[],file='base'){
   collar(at(-.023),at(.023),.052,black)
  }
 }
+// A joint pipe bridges each pair of directly joined hose ends. The
+// valve bodies already carry the two nipples at the remaining splits.
+function joint(p,d){
+ const axis=V(d).normalize(),at=t=>V(p).addScaledVector(axis,t).toArray()
+ collar(at(-.079),at(.079),.046,milk)
+ collar(at(-.018),at(.018),.056,clip)
+}
 function valve(id,name,sheet,x,y,z,file){
  item(id,name,sheet,'One-way valve before the outlet.',file)
  cyl(milk,[x,y,z],.063,.175,'x',18)
@@ -32,16 +39,38 @@ function valve(id,name,sheet,x,y,z,file){
 }
 export const washerPins=[[-7.246,3.967,4.654],[-7.246,3.967,4.732]]
 export function washerAssembly(){
- // am3zzw00011656. Two tank fasteners and a hook at the steering sub-tank.
+ // am3zzw00011656, tank without level switch. The leaders show bolt 5
+ // from above at the neck and from the side at the lower front ear.
  parts.washer.doc=reference('01700')
- parts.washer.does='Five-door washer reservoir without level sensor or headlamp cleaner. Estimated tank moulding.'
+ parts.washer.does='Five-door tank without level sensor or headlamp cleaner. One nut on an outboard stud and two bolts. Estimated moulding and mounting points.'
  part('washer')
- for(const [x,y,z] of [[-6.11,5.25,5.827],[-6.363,5.09,4.204]]){
-  box(milk,[x,y,z],[.316,.083,.396],.036)
-  cyl(steel,[x,y+.059,z],.096,.049)
-  cyl(alloy,[x,y+.104,z],.061,.063,'y',6)
-  cyl(steel,[x,y-.055,z],.032,.267)
+ const fastener=(p,axis,stud=false)=>{
+  const at=d=>axis==='x'?add(p,-d):add(p,0,d)
+  cyl(steel,at(.054),.088,.029,axis)
+  cyl(alloy,at(.088),.061,.052,axis,6)
+  if(stud){
+   rod(steel,at(-.166),at(.157),.031,18)
+   for(const t of [.121,.135,.149])cyl(alloy,at(t),.034,.006,axis,18)
+  }else rod(steel,at(-.161),at(.069),.031,18)
  }
+ box(milk,[-5.977,6.038,4.266],[.275,.093,.45],.031)
+ box(milk,[-5.977,5.664,4.423],[.247,.765,.117],.026)
+ fastener([-5.977,6.038,4.179],'y')
+ box(milk,[-6.693,5.318,4.481],[.091,.479,.279],.032)
+ fastener([-6.693,5.419,4.481],'x',true)
+ box(milk,[-6.39,4.612,6.004],[.092,.321,.636],.028)
+ fastener([-6.39,4.612,6.163],'x')
+ // Separate pierced lug beneath the motor. No bolt is called out here.
+ const lug=new T.Shape(),hole=new T.Path()
+ lug.moveTo(-.18,.324)
+ lug.lineTo(.18,.324)
+ lug.lineTo(.097,-.03)
+ lug.quadraticCurveTo(0,-.179,-.097,-.03)
+ lug.closePath()
+ hole.absarc(0,.012,.047,0,2*Math.PI,true)
+ lug.holes.push(hole)
+ const plate=new T.ExtrudeGeometry(lug,{depth:.05,bevelThickness:.009,bevelSize:.009,bevelSegments:2,curveSegments:12})
+ put(milk,plate,[-6.404,2.755,4.766],[0,Math.PI/2,0])
  item('washStay','Washer tank hook','01700','Hook 6 at the power steering sub-tank.')
  box(milk,[-5.902,6.425,4.116],[.668,.098,.194],.03)
  box(milk,[-5.718,6.487,4.116],[.082,.198,.192],.016)
@@ -84,16 +113,19 @@ export function washerAssembly(){
   cyl(black,add(p,0,-.089),.054,.203)
   for(const s of [-1,1])box(clip,add(p,.062*s,-.06),[.035,.087,.059],.009,[0,0,s*.29])
   const end=add(p,0,-.159)
-  cyl(black,end,.04,.189,'x',14)
+  // am3uuw00004520. The terminal LH nozzle takes D from below.
+  if(tag==='R')cyl(black,end,.04,.189,'x',14)
+  else cyl(black,add(end,0,-.047),.04,.125,'y',14)
   return end
  }
  const jr=side(-.398,'R'),jl=side(.417,'L')
  tube('washFA','Windscreen hose A','02100','washPump','washFB',[fp,[-7.249,3.491,4.372],[-7.126,3.777,4.215],[-6.983,4.265,4.211],[-6.985,5.358,4.139],[-7.332,6.16,3.784],[-7.68,6.866,3.036],[-7.845,7.64,1.44],[-7.846,8.007,-.969],[-7.487,8.469,-3.024],[-6.854,8.773,-3.847],a],[.166,.53,.813])
+ joint(a,[1,.275,0])
  const v=[-5.795,9.132,-4.186]
  valve('washFV','Windscreen check valve','02100',...v,'base')
  tube('washFB','Windscreen hose B','02100','washFA','washFV',[a,[-6.133,8.978,-4.18],[-6.028,9.117,-4.186],add(v,-.115)],[.14])
  tube('washFC','Windscreen hose C','02100','washFV','washJetR',[add(v,.115),[-5.26,9.205,-4.132],[-4.39,9.27,-4.024],add(jr,-.35),add(jr,-.057)],[.36,.77])
- tube('washFD','Windscreen hose D','02100','washJetR','washJetL',[add(jr,.057),add(jr,.34),[0,9.44,-3.791],add(jl,-.34),add(jl,-.057)],[.29,.71])
+ tube('washFD','Windscreen hose D','02100','washJetR','washJetL',[add(jr,.057),add(jr,.34),[0,9.44,-3.791],add(jl,-.31,-.157),add(jl,-.093,-.198),add(jl,0,-.159),add(jl,0,-.071)],[.29,.71])
  // am3zzw00011334–38. Right A-pillar, headliner, roof-to-hatch sleeve.
  const roof=[-5.681,12.867,-12.87],gate=[-4.853,12.457,-28.779]
  item('washJetRear','Liftgate washer nozzle','02200','Hatch-mounted jet below the spoiler.','body')
@@ -103,7 +135,9 @@ export function washerAssembly(){
  box(clip,[0,13.281,-30.344],[.101,.023,.012],.01)
  valve('washRV','Rear check valve','01600',-.831,12.943,-29.811,'body')
  tube('washRA','Rear hose A · right pillar','01600','washPump','washRB',[rp,[-7.249,3.521,5.147],[-7.132,3.875,5.129],[-7.098,4.594,4.726],[-7.109,5.526,4.375],[-7.477,6.337,3.954],[-7.811,6.976,3.084],[-7.998,7.721,1.435],[-7.981,8.081,-.952],[-7.583,8.536,-3.06],[-6.921,9.035,-4.362],[-6.413,9.444,-5.585],[-6.346,9.964,-6.96],[-5.955,11.181,-9.046],[-5.612,12.374,-11.637],roof],[.24,.392,.51,.657,.765,.838,.936],'body')
+ joint(roof,[.12,.36,-1])
  tube('washRB','Rear hose B · headliner','01600','washRA','washRC',[roof,[-5.201,13.332,-14.381],[-5.139,13.672,-16.332],[-5.121,13.703,-18.743],[-5.027,13.536,-21.412],[-5.031,13.162,-23.681],[-5.062,12.799,-26.556],[-4.943,12.556,-27.993],gate],[.09,.23,.39,.54,.72,.857,.957],'body')
+ joint(gate,[.137,-.122,-1])
  tube('washRC','Rear hose C · liftgate','01600','washRB','washRV',[gate,[-4.802,12.426,-29.071],[-4.496,12.519,-29.44],[-4.099,12.566,-29.665],[-3.433,12.692,-29.74],[-2.386,12.771,-29.847],[-1.432,12.905,-29.935],[-.946,12.943,-29.811]],[.316,.441,.659,.875],'body')
  const bellows=new T.CatmullRomCurve3([gate,[-4.802,12.426,-29.071],[-4.496,12.519,-29.44]].map(V))
  for(let i=0;i<14;i++){
