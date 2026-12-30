@@ -324,7 +324,9 @@
         "groups": [
           "bk_batteryLid"
         ],
-        "modelRowNumbers": [],
+        "modelRowNumbers": [
+          1
+        ],
         "relation": "descendant"
       },
       "boostLayout": {
@@ -618,6 +620,7 @@
       },
       "intake": {
         "groups": [
+          "bk_airbox",
           "bk_breather",
           "bk_bypass",
           "bk_cold",
@@ -635,7 +638,13 @@
           "bk_wgSolenoid"
         ],
         "modelRowNumbers": [
+          1,
           2,
+          3,
+          4,
+          5,
+          6,
+          7,
           8,
           9,
           10,
@@ -883,7 +892,6 @@
       },
       "turbo": {
         "groups": [
-          "bk_airbox",
           "bk_boost",
           "bk_suction"
         ],
@@ -4095,5 +4103,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.19"
+  "version": "0.3.20"
 }

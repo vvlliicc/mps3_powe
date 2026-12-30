@@ -1,5 +1,5 @@
 {
-  "version": "0.3.19",
+  "version": "0.3.20",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -16402,13 +16402,16 @@
     {
       "id": "bk_batteryLid",
       "name": "Battery box cover · BK",
-      "description": "Battery cover and tray. Shape and location are estimates.",
+      "description": "Removable battery cover with rear hooks C, catches D and an open grip. Snap deflection and tray position are estimates. Battery cover and tray. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "batteryService",
       "system": "electrics",
+      "drawingRows": [
+        1
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/Removal%20and%20Replacement/",
-      "status": "Workshop section reference"
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_relay",
@@ -16479,7 +16482,7 @@
     {
       "id": "bk_aprons",
       "name": "Upper aprons and strut towers · BK",
-      "description": "Front suspension mounting context. Tower profiles are illustrative. Manufacturer specifications and photo reference. Shape and location are estimates.",
+      "description": "The reinforced cowl reaches both front strut mounts. Mazda USA 2007 press notes, page 4. The pressing profile and hardware are approximate. Manufacturer specifications and photo reference. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "spec",
       "system": "bay",
@@ -16949,7 +16952,7 @@
     {
       "id": "bk_cooler",
       "name": "Top-mounted charge air cooler · BK",
-      "description": "Intake manifold. Shape and location are estimates.",
+      "description": "Flat tubes, folded fins and mounting feet. Support profiles and bolt centres are estimates. Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "intake",
       "system": "air",
@@ -17031,13 +17034,21 @@
     {
       "id": "bk_airbox",
       "name": "Filter housing and intake snorkel · BK",
-      "description": "Intake air system and turbocharger. Shape and location are estimates.",
+      "description": "L3 turbo air cleaner with pleated element, intake cover and retaining strap. Fastener stations and pleat pitch are illustrative. Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
-      "section": "turbo",
+      "section": "intake",
       "system": "air",
+      "drawingRows": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
       "group": "body",
-      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Locations/",
-      "status": "Workshop section reference"
+      "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
+      "status": "Grouped drawing reference"
     },
     {
       "id": "bk_suction",
@@ -18376,7 +18387,7 @@
     {
       "id": "bk_maf",
       "name": "Mass airflow and intake air temperature sensor · BK",
-      "description": "Combined MAF/IAT sensor and seal on the air cleaner lid. Connector routing remains open. Intake manifold. Shape and location are estimates.",
+      "description": "Combined MAF/IAT sensor and seal on the air cleaner lid. Only the mating plug and strain relief are shown. Intake manifold. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "intake",
       "system": "air",
@@ -20463,7 +20474,7 @@
     {
       "id": "gg_battery",
       "name": "Battery and tray · GG",
-      "description": "Long axis fore and aft. The hold-down runs out to the apron. Battery and alternator. Shape and location are estimates.",
+      "description": "The open battery box surrounds the case below the hold-down. The positive terminal faces the grille. The labels and rim follow the US press photo. Battery and alternator. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "charge",
       "system": "electrics",
@@ -22241,7 +22252,7 @@
     {
       "id": "gg_cooler",
       "name": "Top-mounted charge air cooler · GG",
-      "description": "Intake manifold. Shape and location are estimates.",
+      "description": "Flat tubes, folded fins and mounting feet. Support profiles and bolt centres are estimates. Intake manifold. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "intake",
       "system": "air",

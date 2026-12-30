@@ -6,8 +6,8 @@ function intakeMeter(piece){
  // am3zzw0000339 #2 is inserted through the air cleaner cover (#3).
  // Follow the sloping rear face of the lid rather than the suction bellows.
  piece('maf','Mass airflow and intake air temperature sensor','air','intake',
-  'Combined MAF/IAT sensor and seal on the air cleaner lid. Connector routing remains open.',{drawingRows:[2]})
- const x=4.717,y=7.082,z=3.189,tilt=-.54
+  'Combined MAF/IAT sensor and seal on the air cleaner lid. Only the mating plug and strain relief are shown.',{drawingRows:[2]})
+ const x=4.759,y=7.106,z=2.81,tilt=-1.29
  const at=(dx,h,d)=>[x+dx,y+h*cos(tilt)-d*sin(tilt),z+h*sin(tilt)+d*cos(tilt)]
  const r=[tilt,0,0]
  cyl(black,at(0,-.145,0),.092,.363,r,24)
@@ -22,6 +22,10 @@ function intakeMeter(piece){
  box(black,at(.216,.139,0),[.282,.142,.212],.025,r)
  box(plastic,at(.302,.219,0),[.14,.034,.113],.013,r)
  box(seal,at(.352,.139,0),[.014,.103,.164],.006,r)
+ box(black,at(.41,.139,0),[.17,.134,.195],.021,r)
+ box(plastic,at(.399,.211,0),[.142,.041,.082],.015,r)
+ for(let j=0;j<3;j++)box(seal,at(.373+.037*j,.231,0),[.022,.014,.067],.004,r)
+ for(let j=0;j<4;j++)cyl(black,at(.492+.025*j,.139,0),.081-.005*j,.031,'x',18)
 }
 
 // Each signed radius chooses the contact face. Common tangents connect the

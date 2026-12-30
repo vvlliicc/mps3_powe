@@ -260,6 +260,17 @@ const egr=parts.gg_egrLead
 assert.equal(egr.connector,'0140-316')
 assert.deepEqual(egr.cavityRows,[['R/G','W','P'],['Y','W','GY']])
 assert.deepEqual(egr.controlRows,[['4D','supply','4G'],['4M','supply','4J']])
+for(const code of ['bk','gg']){
+ app.show(code,'bay')
+ const [assembled,,look]=call
+ assert(assembled.includes(code+'_icCover')&&!assembled.includes(code+'_hood'))
+ app.show(code,'shroud')
+ assert.equal(call[6],code)
+ assert.deepEqual(call[2],look)
+ assert.deepEqual(call[0],assembled.filter(k=>k!==code+'_icCover'))
+ assert(call[1].includes(code+'_cooler'))
+ for(const key of ['cooler','cold','boost','dipstick','filler','airbox'])assert(call[0].includes(code+'_'+key))
+}
 app.show('gg','bay')
 assert.equal(call[6],'gg')
 for(const id of ['dsc','washer','expansion','fillerNeck','rhMount','batteryBar','maf','acLow','injectorSpine','throttleLead'])assert(call[0].includes('gg_'+id))

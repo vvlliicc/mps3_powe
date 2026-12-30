@@ -6,7 +6,10 @@ function lid(x,y,z,r,oil=false){
  cyl(black,[x,y,z],r,.122,'y',34)
  for(let j=0;j<24;j++)cyl(seal,[x+r*cos(tau*j/24),y,z+r*sin(tau*j/24)],.017,.104,'y',6)
  tor(oil?zinc:yellow,[x,y+.062,z],r*.584,.01,'y',24)
- box(oil?plastic:yellow,[x,y+.067,z],[.118,.016,.018])
+ if(oil){
+  cyl(zinc,[x,y+.064,z],.039,.018)
+  for(const a of [.26,2.88,4.71])rod(zinc,[x,y+.065,z],[x+.157*cos(a),y+.065,z-.157*sin(a)],.011,9)
+ }else box(yellow,[x,y+.067,z],[.118,.016,.018])
 }
 function bolt(p,r=.057){
  cyl(steel,p,r*1.371,.047)

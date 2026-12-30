@@ -28,7 +28,7 @@ const chars={
  '8':[.9,'20 70 92 94 75 96 98 7A 2A 08 06 25 04 02','22 72 74 24','26 76 78 28'],
  '.':[.24,'08 28 2A 0A'],'/':[.51,'40 60 2A 0A'],' ':[.437]
 }
-export function relief(m,text,center,h,w,axis='y',thick=.009,slant=.085,arc=0){
+export function relief(m,text,center,h,w,axis='y',thick=.009,slant=.085,arc=0,slope=0){
  let run=[...text].map(k=>chars[k]||chars[' '])
  let sx=w/(run.reduce((a,ch)=>a+ch[0]+.156,0)-.156),x=-w/2
  for(let [advance,...contours] of run){
@@ -47,7 +47,7 @@ export function relief(m,text,center,h,w,axis='y',thick=.009,slant=.085,arc=0){
     }
     geom.computeVertexNormals()
    }
-   if(axis==='y')geom.rotateX(pi/2)
+   if(axis==='y')geom.rotateX(pi/2+slope)
    else if(axis==='z')geom.rotateX(pi)
    else if(axis==='-z')geom.rotateX(pi).rotateY(pi)
    else geom.rotateX(pi).rotateY(axis==='x'?pi/2:-pi/2)

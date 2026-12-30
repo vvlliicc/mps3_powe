@@ -379,8 +379,9 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     return [p, p.clone().addScaledVector(z, mid / Math.max(1, k) - d)];
   }
   const place = v => { if(v.photo){
-    const gg=v.photo==='gg', aim=V(gg?[0,7.23,2.25]:[-.38,7.49,1.38]), a=camera.aspect, z=V(v.look).normalize()
-    const visible=gg?Math.max(11.96,16.05/a):Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
+    const gg=v.photo==='gg',gen1=gg||v.photo==='bk',a=camera.aspect,z=V(v.look).normalize()
+    const aim=V(gen1?[0,7.24,gg?2.14:2.06]:[-.38,7.49,1.38])
+    const visible=gen1?Math.max(gg?11.82:11.32,15.98/a):Math.max(9.42,(14.79+.34*Math.min(1,Math.max(0,(.94-a)*2.5)))/a)
     return [aim.clone().addScaledVector(z,visible/(2*Math.tan(camera.fov*Math.PI/360))),aim]
   }
   if (v.fit) { if (v.fit.length && v.fit.some(k=>nodes[k])) return around(v); v = areas.car.view; } const a = v.flip ? new THREE.Vector3(-v.at[0], v.at[1], v.at[2]) : V(v.at), p = v.flip ? new THREE.Vector3(-v.from[0], v.from[1], v.from[2]) : V(v.from); p.sub(a).multiplyScalar(1.394).add(a); if (v.wide) p.sub(a).multiplyScalar(Math.max(1, 1.3 / camera.aspect)).add(a); return [p, a]; };

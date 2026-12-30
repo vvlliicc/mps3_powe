@@ -1,3 +1,4 @@
+import {strutTop,supportTrim,warningDecal} from './gen1-trim.js'
 import {ggWasherDetail,ggGrille,atJet} from './gg-washer.js'
 import {ggHVAC,ggFirewall} from './gg-hvac.js'
 import {ggBranches,ggEngineLoom} from './gg-lines.js'
@@ -5,7 +6,7 @@ import {ggSupply} from './gg-bay.js'
 import {S,pi,tau,sin,cos,mix,smooth,sample,grid,box,ball,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
 import {hydraulics} from './gen1-hydraulics.js'
 import {wheelLines} from './wheel-lines.js'
-import {relief} from '../bl/relief.js'
+import {bkBattery,bkFuse,bkSleeve} from './bk-air-detail.js'
 const iron=mat(0x4f555b,.63,.4),copper=mat(0x9d5429,.67,.38),lead=mat(0xa0a1a0,.71,.392)
 const ink=mat(0x101213,.02,.77),silver=mat(0xc9cbd0,.6,.38),warning=mat(0xe48b19,.07,.51)
 function screw(p,r=.061){
@@ -34,22 +35,17 @@ function engineElectrics(g,duct){
   for(let j=0;j<6;j++)cyl(ink,[a-.79+j*.31,h,d+.109],.089,.021)
   decal(a+.62,h+.008,d-.287,.624,.413,yellow)
   decal(a-.406,h+.008,d-.421,.586,.271)
-  piece('batteryLid','Battery box cover','electrics','batteryService')
-  box(black,[a,h+.35,d],[2.39,.162,1.719],.075)
-  box(plastic,[a,h+.434,d],[2.234,.052,1.601],.025)
-  box(seal,[a,h+.481,d-.175],[2.056,.066,1.118],.032)
-  for(let i=0;i<8;i++)box(plastic,[a,h+.522,d+.277-i*.075],[1.87,.027,.031],.01)
-  box(ink,[a,h+.472,d+.597],[.916,.03,.169],.014)
-  for(const s of S)box(seal,[a+s*.803,h+.336,d+.841],[.343,.226,.1],.042)
-  relief(seal,'BAT',[a+.65,h+.465,d-.517],.09,.622)
+  bkBattery(g,a,d)
   const fx=6.093,fz=1.849,fy=7.714
   piece('relay','Engine bay fuse and relay box','electrics','fuel','Fuel pump relay shown by circuit location only.')
   box(black,[fx,fy-.416,fz],[1.378,.878,1.119],.15)
   box(plastic,[fx,fy,fz],[1.432,.224,1.214],.097)
   box(seal,[fx,fy+.098,fz],[1.295,.062,1.075],.03)
-  relief(black,'FUSE',[fx-.32,fy+.139,fz+.124],.143,.542)
+  bkFuse(fx,fy,fz)
   for(const s of S)box(black,[fx+.461*s,fy-.134,fz+.554],[.265,.259,.114],.028)
-  duct(piece,'batteryLead','Battery positive feed','charge',[[a-.851,h+.126,d+.559],[a-.625,h+.095,d+.842],[a-.072,7.54,d+.934],[4.009,7.399,.04],[4.417,7.392,1.214],[fx-.626,7.221,fz]],.064,'battery','relay',black,'electrics')
+  const leadPath=[[a-.851,h+.126,d+.559],[a-.625,h+.095,d+.842],[a-.072,7.54,d+.934],[4.009,7.399,.04],[4.417,7.392,1.214],[fx-.626,7.221,fz]]
+  duct(piece,'batteryLead','Battery positive feed','charge',leadPath,.064,'battery','relay',black,'electrics')
+  bkSleeve(leadPath)
  }
  piece('alternator','Alternator and pulley','engine','charge','',{drawingRows:[2]})
  const cy=4.816,cz=-.137
@@ -71,17 +67,20 @@ function engineElectrics(g,duct){
 function panels(g){
  const {piece,bk,color,F}=g
  const z=F-2.337,rear=bk?-3.624:-3.83
- piece('aprons','Upper aprons and strut towers','bay','spec','Front suspension mounting context. Tower profiles are illustrative.')
+ piece('aprons','Upper aprons and strut towers','bay','spec',bk?
+  'The reinforced cowl reaches both front strut mounts. Mazda USA 2007 press notes, page 4. The pressing profile and hardware are approximate.':
+  'Front suspension mounting context. Tower profiles are illustrative.')
  const sx=bk?5.381:5.727,sz=bk?-.308:-.085
  for(const s of S){
   const center=[s*sx,7.952,sz]
-  const profile=[[.4,8.013],[.66,8.019],[.91,7.945],[1.137,7.65],[1.19,7.093]]
+  const shoulder=(a)=>.519*smooth((s*cos(a)+.8)/1.32)*smooth((sin(a)+1)/.853)
+  const profile=[[.4,8.013],[.66,8.019],[.829,7.996],[.939,7.949],[1.066,7.823],[1.145,7.59],[1.19,7.093]]
   for(let i=1;i<profile.length;i++)grid(color,54,4,(u,v)=>{
    const [r,y]=profile[i].map((p,j)=>mix(profile[i-1][j],p,v))
-   return [center[0]+r*cos(u*tau),y,sz+r*sin(u*tau)]
+   return [center[0]+r*cos(u*tau),y+shoulder(u*tau)*(7.958-Math.min(7.958,y))/.865,sz+r*sin(u*tau)]
   })
   tor(ink,center,.426,.065,'y')
-  for(let j=0;j<3;j++)screw([center[0]+.684*cos(tau*j/3),8.035,sz+.684*sin(tau*j/3)],.087)
+  strutTop(bk,s,center[0],sz)
   // Turn the return inboard behind the combination lamp. Keep the
   // outboard flange short and the inner washer-filler seat in place.
   const apron=(u,v)=>{
@@ -94,7 +93,7 @@ function panels(g){
   const wheelHouse=(u,v)=>{
    const t=tau*u,dx=cos(t),dz=sin(t),r=Math.max(Math.abs(dx),Math.abs(dz))
    const X=mix(1.189*dx,(dx>0?7.11-sx:1.28)*dx/r,v),Z=mix(1.189*dz,1.291*dz/r,v)
-   return [s*(sx+X),7.098+.191*v+.049*sin(v*pi)+.375*Math.max(0,dx)**4*v,sz+Z]
+   return [s*(sx+X),7.093+.196*v+.049*sin(v*pi)+.375*Math.max(0,dx)**4*v+shoulder(t)*(1-v*v),sz+Z]
   }
   grid(color,72,12,wheelHouse)
   grid(iron,72,6,(u,v)=>{const a=wheelHouse(u,1);a[1]-=.162*v;return a})
@@ -104,8 +103,8 @@ function panels(g){
    return [s*x,7.289-.442*v+.173*sin(pi*u*v)+.31*u**4,sz+d*(1.291+v*(d<0?.192:.241))]
   })
   const back=s>0?5.532:5.862
-  grid(color,13,17,(u,v)=>[s*mix(back,7.151,u),6.82+.578*u+.205*v+.057*sin(pi*u),mix(rear+.141,sz-1.291,v)])
-  grid(iron,9,14,(u,v)=>[s*(back-.082*sin(pi*u)),6.84+.205*v-1.393*u,mix(rear+.141,sz-1.291,v)])
+  grid(color,13,17,(u,v)=>[s*mix(back,7.151,u),6.82+.578*u+.205*v+.057*sin(pi*u),mix(rear+(bk?.071:.141),sz-1.291,v)])
+  grid(iron,9,14,(u,v)=>[s*(back-.082*sin(pi*u)),(bk?6.82:6.84)+.205*v-1.393*u,mix(rear+(bk?.071:.141),sz-1.291,v)])
   grid(iron,24,32,(u,v)=>{
     const d=mix(sz+1.291,z-2.204,v),a=Math.min(1,u*2)
     const x=mix(6.996-.058*v,s<0&&!bk?6.601:6.448,a*a*(3-2*a))
@@ -162,13 +161,22 @@ function panels(g){
   cyl(black,[x,7.023,z-.461-.571*(x/6.12)**6],.093,.063)
  }
  decal(-2.447,7.055,z-.623,.954,.253)
- decal(.992,7.055,z-.645,.369,.239,warning)
+ warningDecal(.996,7.057,z-.645)
+ supportTrim(bk,z)
  piece('washer','Windscreen washer filler and reservoir','bay','washerTank',bk?'Tank without the optional level sensor. Front and rear pumps shown separately.':'Right front tank with pump and level sensor. The hose reaches both cowl nozzles. The branch shape, clip positions and mounting faces are estimates.',bk?{}:{drawingRows:[1,2,3,4]})
  const p=bk?[-6.395,6.769,z-1.582]:[-6.055,7.03,5.196]
  cyl(ivory,[p[0],bk?5.855:6.056,p[2]],.182,bk?1.81:1.964)
  box(ivory,[p[0],4.78,p[2]],[.86,1.304,.899],.269)
  cyl(yellow,p,.257,.093)
  box(yellow,[p[0]-.218,p[1],p[2]],[.246,.091,.237],.041)
+ // Raised windscreen and spray pictogram on the filler lid.
+ const spray=(x,a)=>[p[0]+x,p[1]+.047,p[2]+a]
+ const emboss=mat(0xc59113,.12,.62)
+ for(const d of [-.061,.101])line(emboss,sample(12,t=>spray((t-.5)*(d<0?.347:.235),d-.026*sin(pi*t))),.009,14)
+ for(const s of S){
+  rod(emboss,spray(s*.174,-.061),spray(s*.117,.101),.009,9)
+  line(emboss,[spray(0,.063),spray(.049*s,-.077),spray(.137*s,-.131)],.009,16)
+ }
  if(bk)return
  // 777497464, upper neck ear and lower tank foot. Landing areas are
  // reconstructed on the right wing return and the longitudinal member.

@@ -1,3 +1,4 @@
+import {ggPositiveSleeve} from './gg-air-detail.js'
 // Keep the electrical routes separate from BL. This is an installation
 // study. Connector views and circuit continuity have not been established.
 import {T,V,S,box,cyl,tor,rod,line,plastic,black,red,alloy,mat} from '../bl/kit.js'
@@ -32,7 +33,8 @@ function harness(piece,key,name,ref,start,end,points,r,wrap=[.12,.84]){
  const wrapped=key==='egrLead'?points.slice(0,-2):points
  const curve=new T.CatmullRomCurve3(wrapped.map(V),false,'catmullrom',.43)
  line(sheath,wrapped,r,Math.max(36,wrapped.length*9),false,12)
- sleeve(curve,r,...wrap,Math.max(.044,r*.72))
+ if(key==='batteryLead')ggPositiveSleeve(curve,r)
+ else sleeve(curve,r,...wrap,Math.max(.044,r*.72))
  for(const t of [.084,.914]){
   const dt=Math.min(.067,.053/curve.getLength())
   rod(tape,curve.getPointAt(t-dt).toArray(),curve.getPointAt(t+dt).toArray(),r*1.168,16)

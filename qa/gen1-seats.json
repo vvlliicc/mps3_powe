@@ -1,8 +1,10 @@
 {
   "bk": [
+    "airbox/upperPanel", "camCover/cooler",
     "snail/wgActuator", "snail/wgSolenoid", "washer/washerFront", "washer/washerRear", "washer/aprons", "hoodLatch/upperPanel", "battery/batteryLid", "expansion/aprons", "expansion/psBottle"
   ],
   "gg": [
+    "camCover/cooler",
     "washer/aprons", "washer/rails", "washer/bulkhead", "expansion/shroud",
     "snail/wgActuator", "snail/wgSolenoid", "manifold/swirl", "manifold/swirlSolenoid", "swirl/swirlSolenoid", "airbox/resonator", "heatLower/hotManifold",
     "fuseArray/relay", "mainRelay/relay", "pumpRelay/relay", "pumpSpeedRelay/relay", "relay/starterRelay", "relay/relayLid", "aprons/pumpResistor",

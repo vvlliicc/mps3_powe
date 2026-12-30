@@ -291,4 +291,7 @@ for(const [car,pairs] of Object.entries(require('./gen1-seats.json'))){
     for(const [host,mate] of [[a,b],[b,a]])(metrics[host].seats??=[]).push(mate)
   }
 }
+require('./gen1-bay.cjs')({T,models,geom,shells,touch})
+require('./gen1-cap-lift.cjs')({T,models,parts,tree,touch,shells})
+require('./gen1-cooler-seats.cjs')({T,geom,shells,touch})
 process.stdout.write(JSON.stringify(metrics)+'\n')

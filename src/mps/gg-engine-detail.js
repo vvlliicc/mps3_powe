@@ -1,5 +1,6 @@
 // 2006 Mazdaspeed6, L3 with TC. Coordinates in 100 mm units. Workshop
 // inspection dimensions below do not specify the bay or cutaway datums.
+import {ggAirPort} from './gg-air-detail.js'
 import {T,S,tau,cos,sin,mix,sample,grid,put,line,rod,tor,cyl,box,mat,alloy,chrome,steel,seal,plastic,black} from '../bl/kit.js'
 const cut=mat(0xb4b5af,.72,.27),liner=mat(0x68676a,.73,.24),iron=mat(0x4c5056,.68,.38)
 const copper=mat(0xb78349,.7,.32),spring=mat(0x444a55,.71,.29),shaft=mat(0xa6aba9,.72,.25)
@@ -225,7 +226,8 @@ export function ggAirbox(u,w){
  plate(plastic,u,w+.061,2.475,2.03,[[a,b,.241,36]],.099,4.427)
  for(const s of S){
   box(plastic,[u+s*1.18,5.285,w+.061],[.115,1.79,2.018],.053)
-  box(plastic,[u,5.285,w+.061+s*.962],[2.462,1.79,.106],.048)
+  if(s>0)ggAirPort(u,5.285,w+.061+.962)
+  else box(plastic,[u,5.285,w+.061+s*.962],[2.462,1.79,.106],.048)
   box(seal,[u+s*1.239,6.167,w],[.114,.208,2.232],.05)
   box(seal,[u,6.167,w+s*1.069],[2.444,.208,.099],.044)
  }

@@ -11,7 +11,7 @@ Run `node qa/fit-check.cjs --all` from the repository root for the endpoint tabl
 | Distinct assembled group pairs screened | 21,528 | 55,945 |
 | Distinct section pairs per sampled position | 78 | 78 |
 | Declared route ends checked locally | 94 | 202 |
-| Expected assembled adjacencies checked | 224 | 407 |
+| Expected assembled adjacencies checked | 226 | 408 |
 | Front and rear suspension rows mapped | 6 + 9 | 9 + 8 |
 
 The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and DSC outlets, 12 mm for caliper fittings and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
@@ -72,7 +72,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.19 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.20 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |

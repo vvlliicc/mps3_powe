@@ -1,10 +1,11 @@
+import {ggAirLid,ggBatteryDetail,ggClamp,ggFuseCover} from './gg-air-detail.js'
 import {ggGrilleTop,padRise} from './gg-washer.js'
 // US 2006 Mazdaspeed6. Layout references: owner book 8-11, Mazda USA
 // 2006_MAZDASPEED6-1, charging E6U01170000W01, DSC HU/CM, HVAC locations.
 // Viewed from the grille, +x is on the right, +z towards the radiator.
 // Positions are photo studies. No hose lengths or electrical pin claims.
 import {RoundedBoxGeometry} from '../lib/RoundedBoxGeometry.js'
-import {put,S,cos,sin,tau,mix,sample,grid,box,cyl,rod,tor,line,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow,red} from '../bl/kit.js'
+import {put,S,cos,sin,tau,mix,sample,grid,box,cyl,rod,tor,line,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow} from '../bl/kit.js'
 const zinc=mat(0xb8b8b1,.64,.32),oxide=mat(0x53565c,.51,.47),brass=mat(0xb79954,.65,.38)
 const resin=mat(0xe0ddc9,.02,.49),tank=mat(0xb9c5b2,.07,.42),moulded=mat(0x3b3d42,.07,.56),rubber=mat(0x131516,.02,.66)
 const pin=(x,y,z,r=.056,m=zinc)=>{
@@ -17,32 +18,14 @@ function label(x,y,z,w,d,m){
 }
 export function ggSupply({piece}){
  const x=3.757,z=-2.221,y=7.58
- piece('battery','Battery and tray','electrics','charge','Long axis fore and aft. The hold-down runs out to the apron.',{drawingRows:[1]})
+ piece('battery','Battery and tray','electrics','charge','The open battery box surrounds the case below the hold-down. The positive terminal faces the grille. The labels and rim follow the US press photo.',{drawingRows:[1]})
  box(black,[x,6.661,z],[1.333,1.736,2.325],.074)
  box(rubber,[x,5.817,z],[1.351,.129,2.392],.045)
- box(moulded,[x,y-.095,z],[1.343,.19,2.33],.067)
- for(const side of S){
-  box(plastic,[x+.65*side,6.68,z],[.032,1.465,2.239],.015)
-  for(let i=0;i<3;i++)cyl(black,[x-.161,y+.006,z+side*(.212+.317*i)],.108,.029)
-  label(x+.365,y+.009,z+side*.6,.36,.722,yellow)
-  const Z=z+side*.867
-  cyl(zinc,[x-.437,y+.086,Z],.09,.167)
-  tor(zinc,[x-.437,y+.127,Z],.129,.038,'y')
-  pin(x-.29,y+.14,Z)
- }
- box(red,[x-.422,y+.154,z+.862],[.446,.243,.381],.074)
- box(red,[x-.165,y+.12,z+.862],[.222,.139,.207],.046)
- for(const d of [[.155,.009,.029],[.029,.009,.155]])box(red,[x-.422,y+.278,z+.863],d)
+ ggBatteryDetail(x,y,z)
  piece('batteryBar','Battery hold-down and mounting stud','electrics','charge')
- const support=[[3.038,7.621,z],[3.433,7.641,z],[4.968,7.641,z],[5.211,7.546,z],[5.384,7.19,z],[5.558,7.007,z],[6.122,7.007,z]]
- grid(oxide,support.length-1,14,(u,v)=>{
-  const [a,b,c]=support[Math.round(u*(support.length-1))]
-  return [a,b+.038*cos(tau*v*2),c+.276*(v-.5)]
- })
- for(const s of S)line(plastic,support.map(([a,b,c])=>[a,b+.016,c+s*.124]),.024,44)
+ ggClamp(z)
  cyl(steel,[3.06,6.788,z],.033,1.954)
  pin(3.067,7.697,z,.066,brass)
- pin(6.048,7.067,z,.073)
  piece('relay','Engine bay fuse and relay box','electrics','fuel','Main fuse block F-01. Select the lid separately to expose the relay sockets and fuse positions. The underside busbars are omitted.')
  // Separate load-terminal passages in the tray for 0114-201 and
  // 0912-101. Hole sizes are illustrative and are not pin dimensions.
@@ -78,7 +61,7 @@ export function ggSupply({piece}){
  box(moulded,[5.598,7.268,2.618],[1.445,.04,.051],.01)
  piece('relayLid','Main fuse block cover','electrics','fuel','Removable cover over the engine compartment fuse and relay box.')
  box(plastic,[5.595,7.365,2.07],[1.624,.174,1.282],.068)
- box(moulded,[5.428,7.486,2.07],[1.384,.144,1.283],.054,[.033,.016,-.06])
+ ggFuseCover()
  for(const a of [5.123,6.032]){
   box(black,[a,7.254,2.709],[.174,.268,.076],.023)
   box(oxide,[a,7.239,2.752],[.141,.038,.031],.008)
@@ -162,33 +145,7 @@ export function ggBottle({piece}){
 
 // Recessed L-shaped lid. The MAF sits in the cut-out beside the outlet.
 export function ggInduction({piece},duct,u,w){
- const lid=(a,b,y,d)=>{
-  const x=mix(a,b,y),z=mix(2.881,5.076,d)
-  return [x,7.079+.275*(1-d)+.087*(u-x),z]
- }
- const stations=[[0,4.966],[.645,4.72],[.667,3.64],[1,3.64]]
- for(let i=1;i<stations.length;i++){
-  const [s,a]=stations[i-1],[e,b]=stations[i]
-  const pt=(t,v)=>lid(mix(a,b,v),6.064,t,mix(s,e,v))
-  grid(moulded,12,6,pt)
-  for(const t of S){
-   const edge=v=>pt((t+1)/2,v)
-   grid(plastic,6,3,(u,v)=>{const p=edge(u);p[1]=mix(p[1],6.246,v);return p})
-   line(seal,sample(6,edge),.018,9)
-  }
-  if(i!==2)for(const v of [i===1?0:1]){
-   grid(plastic,14,3,(u,d)=>{const p=pt(u,v);p[1]=mix(p[1],6.246,d);return p})
-   line(black,sample(18,t=>pt(t,v)),.028,24)
-  }
- }
- for(let i=0;i<7;i++)box(seal,[6.091,5.731,3.194+i*.234],[.119,.903,.06],.016)
- box(plastic,[4.781,5.941,5.582],[1.52,.724,1.104],.086)
- box(rubber,[4.781,5.967,6.083],[1.79,.809,.206],.076)
- for(const s of S){
-  const a=u+s*.891
-  line(zinc,[[a-.082,6.494,5.057],[a-.081,6.282,5.138],[a,6.184,5.15],[a+.081,6.282,5.138],[a+.082,6.494,5.057]],.022,20)
-  box(black,[a,6.455,5.091],[.172,.098,.076],.026)
- }
+ ggAirLid(u,w)
  const path=[[4.814,6.768,3.95],[4.527,6.768,3.321],[4.281,6.756,2.818],[3.697,6.718,1.625],[3.493,6.663,.452],[3.148,6.604,-.337],[2.167,6.192,-1.443],[1.494,5.066,-1.625],[.833,5.052,-1.623]]
  duct(piece,'suction','Air cleaner to compressor','turbo',path,.367,'airbox','snail')
  const at=t=>path[2].map((x,i)=>mix(x,path[3][i],t))
@@ -211,15 +168,6 @@ export function ggInduction({piece},duct,u,w){
 export function ggTrim({piece,color}){
  piece('aprons','Upper aprons and strut towers','bay','spec')
  for(const side of S){
-  const x=side*5.727
-  cyl(black,[x,8.013,-.085],.769,.069,'y',56)
-  tor(oxide,[x,8.061,-.085],.403,.036,'y',44)
-  cyl(steel,[x,8.074,-.085],.155,.057,'y',20)
-  pin(x,8.121,-.085,.089,brass)
-  for(let i=0;i<3;i++){
-   const a=tau*i/3
-   pin(x+.684*cos(a),8.102,-.085+.684*sin(a),.083,brass)
-  }
   box(color,[side*6.737,7.681,-.218],[.54,.367,1.998],.101)
   label(side*6.764,7.872,-.257,.431,1.09,ivory)
  }

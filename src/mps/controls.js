@@ -4,7 +4,8 @@ import {vehicles,titles,source,sections,familyIds} from './vehicles.js'
 const $=id=>document.getElementById(id)
 const views={
  overview:['3/4',[.858,.211,1],.746],
- bay:['Engine bay',[-.278,1,.706],1.024],
+ bay:['Engine bay',[.001,1,.557],1.024],
+ shroud:['Shroud off',[.001,1,.557],1.024],
  boost:['Boost control',[.91,.459,-1],.738],
  oil:['Turbo oil',[-.13,.097,1],.638],
  fuel:['Fuel & EVAP',[.687,.861,.303],.82],
@@ -71,7 +72,7 @@ export function inspectionView(p){
  if(['engine','ignition','air','fuelRail'].includes(p.system))return 'engine'
  return 'overview'
 }
-const bayAngle=[.001,1,.556]
+const bayAngle=[.001,1,.49]
 
 export function familyControls({parts,set,get,openPart,brakes}){
  let car='',active='',frame=0,angleDeg=0
@@ -85,7 +86,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  const jump=$('vehicleView')
  const viewGroups={
   'Body':['overview','front','side','rear','lamps','sockets','socketsr','back','under'],
-  'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac','washer'],
+  'Engine bay':['bay','shroud','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac','washer'],
   'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','rearwire','cabin']
  }
  function syncViews(){
@@ -218,6 +219,9 @@ export function familyControls({parts,set,get,openPart,brakes}){
    if(car==='gg'){
     link('Mazda engine bay · owner’s manual 8-11','https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263')
     link('Mazda engine bay · stock photo','https://news.mazdausa.com/download/2006_MAZDASPEED6-1.jpg')
+   }else{
+    link('Mazda engine bay · owner’s manual 8-17, lower figure','https://www.mazdausa.com/siteassets/pdf/owners-optimized/2007/mzdspeed3/2007-mazda3-owners-manual.pdf#page=291')
+    link('Mazda engine and air intake · press photo','https://news.mazdausa.com/download/2007_ms3-engine-2.jpg')
    }
    add('h3','Technical review in progress')
    add('p','The geometry test measures axles, tyre diameter, track, brake discs and the body envelope. It also checks the drive layout. A link to a drawing identifies the assembly. It does not confirm dimensions, exact routing or fitment.')
@@ -263,6 +267,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
    view==='oil'?oilParts.includes(p.key)||['block','transferTurbo','transferCooler','egrWater','egr','turboPipe','turboWater','turboEgr'].includes(p.key):
    view==='cabin'?p.system==='cabin'||p.system==='hvac'&&!['acCompressor','condenser','acLow','acHigh','acLiquid','heaterFeed','heaterReturn'].includes(p.key):
    view==='rearwire'?routeView(view,p)||['floor','roof','seatPartition','relay','tank'].includes(p.key):
+   view==='shroud'?p.key!=='hood'&&p.key!=='icCover':
    view==='wiring'?p.key!=='hood'&&p.key!=='relayLid':
    (view==='bay'||view==='hvac')?p.key!=='hood':
    view==='engine'?powerUnit(p)||['acCompressor'].includes(p.key)||['psPump','psBottle','psFeed'].includes(p.key):
@@ -287,8 +292,8 @@ export function familyControls({parts,set,get,openPart,brakes}){
   }
   syncViews()
   if(!routeViews.has(active))saveView()
-  const focus=active==='lamps'?['tailL']:active==='bay'?['aprons','upperPanel','bulkhead','icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
-  const photo=active==='bay'
+  const photo=active==='bay'||active==='shroud'
+  const focus=active==='lamps'?['tailL']:photo?['aprons','upperPanel','bulkhead',active==='shroud'?'cooler':'icCover']:active==='core'?['camCover','manifold','snail','pumpHP','belt']:null
   if(active==='brakes')brakes.start(car)
   else if(routeViews.has(active))routes(ids,route)
   else {

@@ -7,7 +7,7 @@ async function test(){
   alias:{three:path.resolve('src/lib/three.module.min.js')},platform:'node',format:'cjs',bundle:true,write:false,
   plugins:[{name:"measure",setup(build){
    build.onLoad({filter:/\/bl\/family\.js$/},()=>({contents:''}))
-   build.onLoad({filter:/\/bl\/kit\.js$/},({path})=>({contents:"export const raw={};\n"+fs.readFileSync(path,'utf8').replace("const materials=pending.get(g)","if(['aprons','ps','psPressure','psReturn','wire_sys11','wire_sysWashB'].includes(g.name)||g.name.startsWith('wash'))(raw[g.name]??=[]).push({geometry:geo,material:m});const materials=pending.get(g)")}))
+   build.onLoad({filter:/\/bl\/kit\.js$/},({path})=>({contents:"export const raw={};\n"+fs.readFileSync(path,'utf8').replace("const materials=pending.get(g)","if(['aprons','bl14','ps','psPressure','psReturn','wire_sys11','wire_sysWashB'].includes(g.name)||g.name.startsWith('wash'))(raw[g.name]??=[]).push({geometry:geo,material:m});const materials=pending.get(g)")}))
   }}]
  })).outputFiles[0].text
 const bundle={};Function('module',js)(bundle)
@@ -163,6 +163,34 @@ const stock=c=>Object.keys(parts).filter(id=> (c==='bl'?!parts[id].vehicle:parts
    clearances[id+'/'+panel]=+gap.toFixed(3)
  }
  console.log('BL washer static gaps (model mm)',clearances)
+ // 5HB item 14, am3uub00000068. Check only the RH pressing. The
+ // opposite side shares this part ID and carries different equipment.
+ const rh=raw.bl14.filter(m=>box(m).max.x<0)
+ const faces=rh.filter(m=>m.geometry.type==='BufferGeometry')
+ const rolls=rh.filter(m=>m.geometry.type==='TubeGeometry')
+ assert.equal(faces.length,7)
+ assert.equal(rolls.length,2)
+ for(const [i,roll] of rolls.entries()){
+   const lip=i===0?0:faces.length-1
+   assertJoin([roll],[faces[lip]],'RH apron edge')
+   assert(!contact([roll],faces.filter((m,j)=>j!==lip)),'RH apron seam folds through its web')
+ }
+ const apronGaps={}
+ for(const id of ['ps','coolant']){
+   assert(!touches(rh,id),'RH apron hits '+id)
+   let gap=Infinity
+   for(const m of rh)for(const b of group(id).children){
+     if(box(m).clone().expandByScalar(gap).intersectsBox(box(b))){
+       tree(b)
+       const near=tree(m).closestPointToGeometry(b.geometry,transform,{},null,0,gap)
+       if(near)gap=Math.min(gap,near.distance)
+     }
+   }
+   assert(Number.isFinite(gap)&&gap>0,'RH apron clearance to '+id)
+   apronGaps[id]=+(100*gap).toFixed(3)
+ }
+ assert.deepEqual(stock('bl').filter(k=>parts[k].file==='electro'&&touches(rh,k)),[],'RH apron wiring contact')
+ console.log('BL RH apron static gaps (model mm)',apronGaps)
  assert.equal(hexes.length,fixings.length)
  for(const [label,p,axis,seat] of fixings){
    const hex=one(near(hexes,p,.005),label)

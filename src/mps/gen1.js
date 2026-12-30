@@ -1,18 +1,10 @@
 import {S,pi,tau,sin,cos,mix,sample,grid,box,cyl,tor,line,rod,mat,alloy,steel,chrome,black,plastic,seal,ivory,yellow,red} from '../bl/kit.js'
-import {relief,wingMark} from '../bl/relief.js'
+import {coreMatrix,chargeShell} from './gen1-shell.js'
 const brass=mat(0xbb8b41,.75,.28),ceramic=mat(0xf2ede0,.02,.18),aluminium=mat(0xb0b0a9,.58,.45)
-const cover=mat(0x343638,.18,.54),lip=mat(0x15171b,.25,.43),zinc=mat(0x939d94,.68,.384)
+const zinc=mat(0x939d94,.68,.384)
 const fasten=(p,m=steel,a='y',r=.064)=>{
  cyl(m,p,r*1.38,.028,a,22)
  cyl(m,p,r,.082,a,6)
-}
-const groove=(m,c,w,d,r,t,h)=>{
- const edge=[]
- for(const i of [0,1,2,3])for(let j=0;j<7;j++){
-  const a=(i+j/6)*pi/2
-  edge.push([c[0]+(w/2-r)*(i===1||i===2?-1:1)+r*cos(a),c[1]+h,c[2]+(d/2-r)*(i>1?-1:1)+r*sin(a)])
- }
- line(m,edge,t,84,true)
 }
 // Ignition locations 1–2 and fuel system locations 1–4, by chassis.
 // These are separate models and are never attached to the BL variant.
@@ -32,17 +24,42 @@ export function firstHead(g,duct,x,z){
   for(let i=0;i<4;i++)box(aluminium,[x+(i-1.5)*1.016,6.889,wells+s*.729],[.074,.172,.743],.034)
  }
  box(aluminium,[-3.146,6.859,z],[.607,.389,2.889],.181)
+ // BK owner 8-17 (turbo only) and GG 8-11 locate the service points.
+ // The riser and guide are shaped to the model, not tube bending data.
+ if(bk){
+  box(aluminium,[-3.331,6.924,1.254],[.69,.293,2.287],.152)
+  for(const f of [.757,1.658,2.232]){
+   cyl(aluminium,[-3.593,6.978,f],.133,.203)
+   fasten([-3.593,7.101,f],zinc)
+  }
+  box(zinc,[-3.408,7.03,1.238],[.073,.107,1.979],.041)
+ }
  piece('filler','Oil filler and cap','engine','lubrication')
- const cap=[bk?-3.192:-3.586,bk?7.151:7.311,z+(bk?.907:-.987)]
- cyl(aluminium,[cap[0],bk?6.997:7.104,cap[2]],.29,bk?.224:.303)
- cyl(black,cap,.312,.194)
- for(let j=0;j<18;j++)cyl(black,[cap[0]+.303*cos(j*tau/18),cap[1],cap[2]+.303*sin(j*tau/18)],.029,.161,'y',8)
- tor(seal,[cap[0],cap[1]+.101,cap[2]],.226,.017,'y')
- line(yellow,[[-.16,-.071],[.04,-.071],[.153,-.113],[.066,.049],[.007,.085],[-.097,.085],[-.16,-.071]].map(([a,b])=>[cap[0]+a,cap[1]+.111,cap[2]+b]),.013,20)
+ const ox=bk?-3.47:-3.646,oy=bk?7.253:7.311,oz=bk?.298:z-.987
+ cyl(aluminium,[ox,oy-.221,oz],.301,.282,'y',40,.337)
+ tor(zinc,[ox,oy-.099,oz],.289,.024,'y')
+ cyl(black,[ox,oy,oz],.309,.198,'y',48)
+ for(let j=0;j<16;j++){
+  const a=tau*j/16
+  box(plastic,[ox+.301*cos(a),oy,oz+.301*sin(a)],[.056,.187,.079],.018,[0,-a,0])
+ }
+ tor(seal,[ox,oy+.096,oz],.276,.016,'y')
+ const mark=pts=>line(yellow,pts.map(([a,b])=>[ox+a,oy+.107,oz+b]),.01,pts.length*3)
+ mark([[-.142,-.055],[-.142,.042],[-.016,.074],[.102,-.031],[.164,-.06],[.071,-.048],[.029,-.055],[-.142,-.055]])
+ mark([[-.142,-.047],[-.206,-.063],[-.214,.008],[-.145,.024]])
+ mark([[-.069,-.055],[-.069,-.123]])
+ mark([[-.126,-.124],[-.014,-.124]])
+ cyl(yellow,[ox+.171,oy+.104,oz+.002],.018,.012,'y',14)
+ for(const s of S)mark([[-.104,.147+.026*s],[.092,.147+.026*s]])
  piece('dipstick','Oil dipstick and guide tube','engine','lubrication')
- tor(yellow,[-2.819,6.83,z+2.066],.158,.043,'z',30)
- cyl(yellow,[-2.819,6.61,z+2.066],.086,.184)
- line(steel,[[-2.819,6.582,z+2.066],[-2.963,6.219,z+1.944],[-3.012,5.61,z+1.802],[-3.036,5.291,z+1.781],[-2.981,4.607,z+1.236]],.039,28)
+ const dx=bk?-2.457:-2.531,dz=bk?5.471:5.502
+ tor(yellow,[dx,6.862,dz],.193,.045,[-.892,-.097,.131],36,12)
+ rod(yellow,[dx,6.609,dz-.205],[dx+.018,6.734,dz+.142],.072,24,.084)
+ tor(yellow,[dx,6.64,dz-.185],.081,.018,[1.962,0,0],26)
+ line(steel,[[dx,6.654,dz-.183],[dx-.024,6.534,dz-.257],[-2.708,6.49,4.535],
+  [-2.793,6.55,3.956],[-2.805,6.605,z+2.165],[-2.819,6.582,z+2.066]],.039,36)
+ line(steel,[[-2.819,6.582,z+2.066],[-2.963,6.219,z+1.944],
+  [-3.012,5.61,z+1.802],[-3.036,5.291,z+1.781],[-2.981,4.607,z+1.236]],.039,28)
  const hp=[2.105,6.81,z-.207]
  piece('pumpHP','Cam-driven high-pressure fuel pump','fuelRail','hpfp','Fuel location index · 4.')
  cyl(zinc,[1.892,6.736,hp[2]],.257,.677,'x',28)
@@ -105,43 +122,44 @@ export function firstHead(g,duct,x,z){
 // Top-mounted intercooler. The cover and core can be removed independently.
 // The Gen 1 air scoop is ducted under the bonnet, unlike the exposed BL inlet.
 export function chargeCooler({piece,bk},cx,cz){
- piece('cooler','Top-mounted charge air cooler','air','intake','',{drawingRows:[bk?9:4]})
+ piece('cooler','Top-mounted charge air cooler','air','intake','Flat tubes, folded fins and mounting feet. Support profiles and bolt centres are estimates.',{drawingRows:[bk?9:4]})
  box(steel,[cx,7.584,cz],[3.392,.619,3.476],.094)
- for(let j=0;j<38;j++)box(alloy,[cx,7.912,cz+1.535-j*.083],[3.249,.056,.029])
- for(let j=0;j<58;j++)box(zinc,[cx+1.568-j*.055,7.9,cz],[.014,.026,3.168])
+ coreMatrix(cx,cz)
  for(const s of S){
   box(aluminium,[cx+1.802*s,7.546,cz],[.492,.707,3.468],.154)
   for(let j=0;j<10;j++)box(zinc,[cx+1.622*s,7.874,cz+1.441-.315*j],[.122,.109,.079],.023)
   for(const d of S)box(alloy,[cx+1.851*s,7.331,cz+d*1.641],[.447,.152,.437],.03)
  }
- piece('icCover','Gen 1 intercooler cover and grille','air','intake','Two front retainers and a mesh guard.',{drawingRows:bk?[8]:[]})
- if(!bk)return ggCover(cx,cz)
- const o=[cx,8.013,cz],wing=[cx,8.171,cz-2.033]
- for(const s of S){
-  box(cover,[cx+1.884*s,8.034,cz-.129],[.738,.219,4.979],.147)
-  box(cover,[cx,7.999,cz+s*2.011-(s<0?.048:0)],[4.437,.318,s<0?1.19:.979],.147)
-  box(lip,[cx+2.087*s,7.662,cz-(s>0?.323:0)],[.143,.642,s>0?1.579:3.954],.062)
-  box(lip,[cx-(s<0?.724:0),7.663,cz+s*2.074],[s<0?2.542:3.991,.611,.157],.078)
-  const x=cx+1.733*s
-  cyl(black,[x,8.141,cz+1.859],.197,.111)
-  tor(lip,[x,8.194,cz+1.859],.158,.028,'y',30)
-  fasten([x,8.19,cz+1.859],steel,'y',.078)
+ // Keep the support feet with the cooler when the moulded cover lifts.
+ // These are packing studies of the end-tank ears in BK 374734827 and
+ // GG 334911165. The drawings do not dimension the lower mounting pads.
+ for(const [x,z,side] of [[cx-1.838,cz-1.39,-1],[cx-1.838,cz+1.48,-1],[cx+1.599,cz+1.514,1]]){
+  const footX=side<0?x-.173:x-.114
+  const p=[footX,7.236,z]
+  // Land the rear foot on the raised cam rib and the front pair on the flat face.
+  const rear=z<cz,baseX=side<0?-2.698:footX,baseZ=rear?.112:cz+1.48
+  const y0=rear?6.965:6.79,y1=rear?7.188:7.09
+  cyl(aluminium,[baseX,(y0+y1)/2,baseZ],.115,y1-y0,'y',24,.129)
+  rod(aluminium,[baseX,y1-.072,baseZ],p,.093,18,.122)
+  cyl(steel,p,.159,.11)
+  tor(seal,[footX,7.285,z],.108,.043,'y',26)
+  box(aluminium,[x,7.321,z],[.463,.121,.288],.044)
+  tor(zinc,[footX,7.387,z],.092,.021,'y',22)
+  cyl(alloy,[footX,7.411,z],.076,.073,'y',6)
+  cyl(steel,[footX,7.451,z],.048,.037)
  }
- groove(lip,[cx,8.013,cz-.068],4.461,5.062,.325,.034,-.044)
- groove(cover,o,3.265,3.161,.196,.071,.094)
- groove(lip,o,3.115,2.993,.14,.043,.058)
- // Extruded ribs on the guard. The silver matrix remains visible through them.
- for(let i=-9;i<=9;i++)for(let j=-8;j<8;j++){
-  const x=cx+i*.156,z=cz+(j+.5*(i%2===0?1:0))*.18
-  for(let k=0;k<3;k++){
-   const p=t=>[x+.104*cos(t*pi/3),8.067,z+.104*sin(t*pi/3)]
-   rod(cover,p(k),p(k+1),.018,6)
+ for(const s of S){
+  const x=cx+s*1.804
+  box(zinc,[x,7.899,cz],[.254,.032,3.191],.013)
+  for(let i=0;i<12;i++)box(aluminium,[x-.035*s,7.915,cz-1.43+i*.26],[.136,.034,.066],.016)
+  for(const k of S){
+   const p=[x,7.924,cz+k*1.512]
+   cyl(steel,p,.088,.031)
+   cyl(zinc,[x,7.952,p[2]],.053,.046,'y',6)
   }
  }
- wingMark(chrome,wing,.861)
- relief(ivory,'MZR 2.3 DISI TURBO',[cx,8.163,cz+2.079],.162,2.417,'y',.012)
- box(cover,[cx+2.811,8.007,cz+1.044],[1.246,.249,2.889],.137)
- groove(lip,[cx+2.811,8.007,cz+1.044],1.238,2.882,.161,.039,-.066)
+ piece('icCover','Gen 1 intercooler cover and grille','air','intake','Two front retainers and a mesh guard.',{drawingRows:bk?[8]:[]})
+ chargeShell(bk,cx,cz)
 }
 
 // Mazda 3 (BK) control diagram 555509635 and Mazda 6 (GG) 465643780.
@@ -239,42 +257,4 @@ export function recirculation({piece,bk},duct,cx,cz){
  duct(piece,'vacuum','Bypass valve reference hose','intake',[[2.051,6.789,h+.068],[2.178,6.561,h+.423],[2.046,6.262,h+.985],[2.079,6.032,h+1.623],[1.682,5.765,h+2.033],[1.28,5.311,h+2.193],[1.23,4.774,h+2.017],[1.165,4.511,h+1.837]],.037,'bypass','manifold')
  wastegate({piece,bk})
  duct(piece,'breather','Cam cover to inlet breather','intake',[[1.346,6.778,-.278],[1.538,6.912,-.324],[2.052,6.997,-.437],[2.52,6.693,-.78],[2.783,6.398,-.864]],.068,'camCover','suction')
-}
-
-// GG air guide. The skirt extends over the manifold with two recessed
-// retainers in the forward lip. The cooler core stays independently selectable.
-function ggCover(cx,cz){
- const rim=mat(0x262728,.08,.59)
-
- for(const s of S){
-  box(cover,[cx+1.992*s,8.079,.97],[.888,.146,6.389],.107)
-  box(lip,[cx+2.344*s,7.739,s>0?.026:1.283],[.153,.557,s>0?1.809:5.141],.069)
-  box(cover,[cx+2.277*s,7.551,3.352],[.23,.735,1.474],.114)
-  box(rim,[cx,7.497,s<0?-1.247:3.975],[s<0?2.682:4.391,.552,.172],.086)
- }
- box(cover,[cx,7.993,-1.585],[4.737,.306,1.324],.141)
- box(cover,[cx,7.961,3.201],[4.83,.368,1.979],.168)
- box(rim,[cx,7.539,4.008],[4.702,.715,.242],.119)
- box(lip,[cx,7.159,3.944],[4.76,.124,.418],.052)
- box(rim,[cx,7.88,-2.317],[4.217,.258,.406],.122)
- groove(lip,[cx,7.947,.946],4.84,6.462,.312,.046,-.014)
- groove(rim,[cx,8.124,.948],4.662,6.259,.269,.034,.015)
- groove(cover,[cx,8.015,cz],3.294,3.207,.189,.077,.094)
- groove(lip,[cx,8.013,cz],3.14,3.039,.144,.042,.062)
- for(let i=-8;i<=8;i++)for(let j=-6;j<=6;j++){
-  const x=cx+i*.181,z=cz+(j+(i%2===0?.5:0))*.221
-  const p=k=>[x+.122*cos(k*pi/3),8.058,z+.128*sin(k*pi/3)]
-  for(let k=0;k<3;k++)rod(cover,p(k),p(k+1),.023,7)
- }
- for(const s of S){
-  const x=cx+s*1.807
-  cyl(rim,[x,8.156,3.283],.215,.117,'y',32,.244)
-  tor(lip,[x,8.219,3.283],.159,.051,'y',28)
-  fasten([x,8.224,3.283],zinc,'y',.084)
- }
- wingMark(chrome,[cx,8.154,-1.582],.889)
- relief(ivory,'MZR 2.3 DISI TURBO',[cx,8.151,3.365],.184,2.718,'y',.011)
- box(cover,[cx+3.157,7.993,2.357],[1.397,.151,3.606],.112)
- box(rim,[cx+3.157,7.791,3.631],[1.397,.253,1.062],.122)
- groove(lip,[cx+3.157,7.995,2.357],1.385,3.598,.136,.023,-.041)
 }

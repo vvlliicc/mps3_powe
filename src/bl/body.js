@@ -1,7 +1,7 @@
 // Profiles of the BIW, based on the 5HB EU component index. 1 unit = 100 mm.
 // Datum bosses are registered to the dimension drawing. Section shapes are illustrative.
 import {firewallOpenings} from './inside.js'
-import {T,put,S,pi,tau,sin,cos,mix,sample,V,mat,paint,black,steel,alloy,seal,plastic,part,parts,box,ball,cyl,rod,tor,line,grid} from './kit.js'
+import {T,put,S,pi,tau,sin,cos,mix,smooth,sample,V,mat,paint,black,steel,alloy,seal,plastic,part,parts,box,ball,cyl,rod,tor,line,grid} from './kit.js'
 import {eu,doc,datum,markPt,wpA,wpB,backPts} from './bodybook.js'
 const zinc=mat(0xa2aab4,.59,.39),gray=mat(0x7a8390,.61,.38),deep=mat(0x555b68,.49,.44),rim=mat(0xb2bcc8,.71,.39),shadow=mat(0x272831,.24,.56)
 const top=[30,31,33,36,37,38,39,40,42,45,46,49,50,51,52,53,54,65,66,67,68,69,70,86]
@@ -49,15 +49,21 @@ for(let s of S){
  sheet(10,point(2,0,.173),[1.244,.457,1.2])
  bar(11,[point(2,-.28,.384,.88),point(2,-.264,.306),point(3,-.326,.677)],.238,.624)
  for(let j of S)bar(j===1?13:12,[point(0,j*.216,.415),point(1,j*.216,.415),point(2,j*.216,.415),point(3,j*.216,.397)],.381,.92,'x',7)
- // The RH flange turns outboard at the washer neck. Keep the
- // outer seam continuous and form the lip with the centre pressing.
+ // 5HB am3uub00000068, item 14. The RH pressing follows the outboard
+ // edge of the coolant tank. Its inner lip returns gradually past the
+ // steering sub-tank and the washer neck, leaving the upper bolt seat.
+ // Reconstructed sections. The service drawings do not dimension these gaps.
  const apron=[P(5.32,4.567,6.412),P(5.91,5.93,4.736),P(6.314,6.668,2.221)]
  if(s===1)bar(14,apron,1.04,.18,'x',3)
  else{
   panel(14)
   channel(apron,1.04,.18,'x',3,m,([x,y,z])=>{
-   const f=Math.max(0,Math.min(1,(.476-Math.abs(z-3.735))/.15))
-   return [x-(x+6.891)*.526*f*f*(3-2*f),y,z]
+   const filler=smooth((4.585-z)/.7)
+   const steering=smooth((5.078-z)/.51)
+   const coolant=smooth((3.96-z)/.86)
+   const edge=x-(x+6.891)*.526*filler
+   const lip=Math.max(0,edge+5.92)
+   return [edge-.75*lip*lip/(lip+.079)*steering-.496*coolant,y,z]
   },84)
  }
  panel(15);grid(paint,36,9,(u,v)=>P(5.909+(1.274-v*.289)*cos(u*tau),5.176+2.16*v,-.522+(1.506-v*.429)*sin(u*tau)))

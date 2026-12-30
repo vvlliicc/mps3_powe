@@ -1,12 +1,12 @@
-# Technical review · v0.3.19
+# Technical review · v0.3.20
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
 | Reference vehicle | Model groups | With a workshop link | Fit review | Manual sign-off |
 | --- | ---: | ---: | --- | --- |
-| 2007 Mazdaspeed3 · BK | 221 | 207 | [94 route ends, 224 adjacent pairs](FIT.md) · 65 additional contacts open | Open |
+| 2007 Mazdaspeed3 · BK | 221 | 207 | [94 route ends, 226 adjacent pairs](FIT.md) · 65 additional contacts open | Open |
 | 2013 Mazdaspeed3 · BL | 848 | 782 | [124 line ends](BL.md) · [engine geometry](ENGINE.md) · [all flagged pairs](bl-contacts.csv) | Open |
-| 2006 Mazdaspeed6 · GG | 348 | 334 | [202 route ends, 407 adjacent pairs](FIT.md) · 76 additional contacts open | Open |
+| 2006 Mazdaspeed6 · GG | 348 | 334 | [202 route ends, 408 adjacent pairs](FIT.md) · 76 additional contacts open | Open |
 
 One selectable group can contain multiple physical pieces. Some groups show alternative equipment. The [coverage report](COVERAGE.md) records links for all 1,417 groups. A link may point to a chapter or an assembly. It cannot establish an individual part number. The US service indexes, European dimensions and multi-market BL service book require separate checks for market, steering side, production date and options.
 
@@ -33,6 +33,23 @@ The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets*
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
 - [BL](body-positions.cjs) uses 106 sight lines to check that the hinges, brackets, beam and fasteners stay behind the outer surface. Both fog harnesses must reach their own lamp and stay clear of the bumper and impact beam. The lamp sockets and beam ends are reconstructed shapes. The test does not establish crash performance, connector pinout or harness slack.
+
+### Gen 1 engine bays in v0.3.20
+
+The [side-by-side projections and Mazda references](../docs/gen1-bays.md) explain the BK and GG installations. The [source register](gen1-manual.tsv) covers 181 local reference records. Static surface paths reach both declared ends for 47 BK and 101 GG routes. They do not establish bend radii, individual wire colours or pin assignments.
+
+- [Bay geometry](gen1-bay.cjs) checks for detached pieces, recessed fasteners and sight lines to the filler and dipstick. It casts 525 rays per grille to distinguish solid bars from openings with metal fins below.
+- [Mounts](gen1-cooler-seats.cjs) checks three assemblies per car. Each foot contacts the cam cover at its centre and around the lower rim. Introducing a 0.2 mm gap or overlap on a test copy failed the check.
+- [Oil cap](gen1-cap-lift.cjs) screens a rotation envelope and 65 mm of vertical travel. The distance is a modelling test chosen to expose interference with adjacent lines. Mazda does not specify this envelope in the cited drawings.
+- [BK intake](bk-air-detail.cjs) and [GG intake](gg-air-detail.cjs) check the respective duct, battery and support details. [View controls](gg-bay-views.cjs) check the visible groups with and without the shroud.
+
+| Model surface gap in mm | BK | GG |
+| --- | ---: | ---: |
+| Nearest cooler foot to cylinder head | 16.800 | 16.800 |
+| Shroud to hot charge hose | 13.636 | 2.148 |
+| Shroud to cold charge hose | 4.088 | 4.291 |
+
+The checks use stationary meshes. Hose movement, compression of rubber supports and connector access under load remain open. The [BL test](bl-pumps.cjs) also checks the updated apron against the steering and coolant reservoirs.
 
 ### BL bottle and filler clearance in v0.3.19
 
@@ -103,7 +120,7 @@ Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test]
 
 - [BK and GG group comparison](gen1-manual.md) · 569 recorded checks and their limits. The [source register](gen1-manual.sources.tsv) identifies the manuals. The [group register](gen1-manual.tsv) records each scope. The connectivity check follows all 148 paths through the mesh.
 - [BK and GG](FIT.md) · The [pair ledger](fit-review.json) covers 334 observations, including 128 added during the Gen 1 comparison. 191 pairs now show separation. Two pairs meet at the washer mounting tabs. Of the remaining 141, 80 are possible mechanical interfaces, 51 involve trim or glazing and 10 remain unresolved. Check the narrow battery and power steering gaps against physical measurements. [The binary export test](glb-section.cjs) measures 721 poses of the animated cutaway on each car.
-- [BL](BL.md) · 841 stock groups yield 353,220 pairs. The [contact inventory](bl-contacts.csv) lists 4,344 contacts, including 1,085 unclassified ones, 104 involving moving parts and 2,831 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
+- [BL](BL.md) · 841 stock groups yield 353,220 pairs. The [contact inventory](bl-contacts.csv) lists 4,342 contacts, including 1,083 unclassified ones, 104 involving moving parts and 2,831 involving wiring. This is a geometric review queue. Wire crossings cannot establish continuity.
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 841 stock groups separately. All four see only their expected support. The 3,364 comparisons and selected distances are separate from the stock totals.

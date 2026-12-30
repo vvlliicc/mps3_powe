@@ -320,14 +320,12 @@ bl14,bl18,Structure,Structure,other-contact
 bl14,bl3,Structure,Structure,other-contact
 bl14,bl4,Structure,Structure,other-contact
 bl14,bl6,Structure,Structure,other-contact
-bl14,coolant,Structure,Oil and cooling,other-contact
 bl14,drier,Structure,HVAC,other-contact
 bl14,fuelR,Structure,Fuel and EVAP,other-contact
 bl14,fusebox,Structure,Electrical devices,other-contact
 bl14,gndG02,Structure,Wiring,wiring-route
 bl14,injectorRelay,Structure,Electrical devices,other-contact
 bl14,mainRelay,Structure,Electrical devices,other-contact
-bl14,ps,Structure,Chassis,other-contact
 bl14,radiator,Structure,Oil and cooling,other-contact
 bl14,washer,Structure,Exterior,listed-interface
 bl14,wire_sys14,Structure,Wiring,wiring-route

@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.3.20",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Under the bonnet of the first-generation MPS",
+    "changes": [
+      "BK and GG · Switch between Engine bay and Shroud off to see the folded fins, mounting feet and charge hoses from the same angle. Intercooler off strips the assembly further.",
+      "BK · The filler now sits beside the rear of the cooler. Follow the air cleaner strap to the radiator support or inspect the cowl braces and battery cover.",
+      "GG · Look inside the air cleaner elbow, follow the battery cable to the fuse box and compare the open battery tray with the covered BK installation.",
+      "BL · The right apron now clears the steering and coolant reservoirs in the model. The service drawings identify the parts. The new profiles, hose bends and clearances are estimates."
+    ]
+  },
+  {
     "version": "0.3.19",
     "manualSignOff": "open",
     "date": "2026-12-30",
