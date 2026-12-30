@@ -1,5 +1,5 @@
 {
-  "version": "0.3.9",
+  "version": "0.3.10",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {

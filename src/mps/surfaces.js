@@ -21,25 +21,34 @@ export function geometry(profile){
  const shoulder=curve([-3.8,0],[-1.74,-.028],[-.73,-.071],[-.42,-.107],[-.21,-.222],[0,-.43],[.5,-.946])
  // Keep the bumper corners on the same cross section as the fenders.
  const corner=(z,y)=>width(z)+.033-.23*((y-5.38)/3.74)**2+shoulder(y-belt(z))
+ // The front arch swells into the wing, then dies out *above* the lamp
+ // return. Keep the door, rolled lip and bumper on a common outer sheet.
+ const frontHigh=(z,y)=>{
+  const y0=belt(z)-.43
+  const dx=(y-y0)/(bk?.232:.337)
+  return (bk?.082:.045)*Math.exp(-dx*dx)*smooth((z+4.32)/2.64)*smooth((axFront-z)/1.15)
+ }
  function flank(z,y){
   const d=wheelDist(z)
   const r=Math.hypot(d,Math.max(0,y-3.28))-arch
   if(bk){
-   const flare=.259*Math.exp(-((r/.742)**2))+.089*(1-smooth((r-.146)/.241))
+   const extension=smooth((z+4.58)/1.01)
+   const flare=(.259+.005*extension)*Math.exp(-((r/(.742+.299*extension))**2))+
+    (.089+.003*extension)*(1-smooth((r-.146-.109*extension)/(.241-.097*extension)))
    const mid=smooth((z+A-arch)/1.54)*smooth((-z-arch)/1.135)
    // Uninterrupted shoulder line and folded rocker. Fade the flare out
    // across the last section before the corner instead of chopping it off.
    const fade=smooth((z-axRear)/.61)*smooth((axFront-z)/.648)
-   return Math.min(W,corner(z,y)+flare*fade+mid*relief(z,y))
+   return Math.min(W,corner(z,y)+flare*fade+mid*relief(z,y)+frontHigh(z,y))
   }
-  const lip=(.205*Math.exp(-((r/.868)**2))+.103*(1-smooth((r-.146)/.185)))*smooth((z-axRear)/.98)*smooth((axFront-z)/.769)
+  const lip=(.205*Math.exp(-((r/(.868+.252*smooth((z+4.65)/1.02)))**2))+.103*(1-smooth((r-.146)/.185)))*smooth((z-axRear)/.98)*smooth((axFront-z)/.769)
   const waist=y-belt(z)
   const rear=smooth((-z-A-arch)/(-A-arch-axRear))
   // GG quarter tapers below the valance and wraps over the lamp tip.
   const roll=.112*rear*smooth((y-7)/2.63)
   const chin=.384*rear*(1-smooth((y-sillLevel)/2.35))
   const section=width(z)+lip+.071-.262*((y-5.19)/3.85)**2+cheek(waist)-roll-chin
-  return Math.min(W,section
+  return Math.min(W,section+frontHigh(z,y)
    +relief(z,y)*smooth((r-.31)/.85)*smooth((z-R-4.2)/3)*smooth((5-z)/3.1))
  }
  // Bring the GG valance up behind the tyre, then carry the turn into
@@ -49,6 +58,10 @@ export function geometry(profile){
  const axFront=F-profile.frontDepth,axRear=R+profile.rearDepth
  const depth=(front,u)=>{
   const r=front?profile.frontDepth:profile.rearDepth
+  if(front){
+   const bow=bk?.147:.124,corner=bk?.246:.213
+   return r*(bow*u*u+corner*u**4+(1-bow-corner)*(1-Math.sqrt(Math.max(0,1-u**6))))
+  }
   if(bk){
    const bow=front?.173:.16
    return r*(bow*u*u+.234*u**4+(.766-bow)*(1-Math.sqrt(Math.max(0,1-u**5))))
@@ -64,19 +77,21 @@ export function geometry(profile){
    // Pressed pockets for the fog lamps and the two diagonals between
    // the grille and the headlamps. The insert and skin share this map.
    const pocket=smooth((u-.568)/.09)*smooth((.978-u)/.08)*smooth((y-2.19)/.4)*smooth((4.136-y)/.411)
-   const fold=u-.402-.102*(y-4.9)
+   const fold=u-.397-.099*(y-4.9)
    const V=smooth((y-4.85)/.72)*smooth((7.11-y)/.55)*smooth((u-.174)/.127)
-   z+=.102*V*Math.exp(-((fold/.049)**2))-.224*pocket
+   z+=.088*V*Math.exp(-((fold/.037)**2))-.263*pocket
+   z+=.084*smooth((u-.51)/.123)*smooth((1-u)/.081)*Math.exp(-(((y-4.022)/.155)**2))
    z+=.093*smooth((u-.532)/.063)*smooth((1-u)/.071)*smooth((4.86-y)/.73)
     *smooth((y-1.62)/.68)
   }
   if(!bk){
    if(front){
     const scoop=smooth((u-.473)/.122)*smooth((.978-u)/.095)
-    z-=.197*scoop*smooth((y-2.17)/.415)*smooth((4.278-y)/.462)
+    z-=.236*scoop*smooth((y-2.34)/.392)*smooth((4.377-y)/.462)
     z+=.068*scoop*Math.exp(-(((y-2.206)/.196)**2))
     const diagonal=u-.34-.132*(y-4.858)
     z+=.121*Math.exp(-((diagonal/.064)**2))*smooth((y-4.71)/.59)*smooth((6.731-y)/.521)
+    z+=.081*scoop*Math.exp(-(((y-4.401-.11*u)/.26)**2))
    }else{
     const returnLip=smooth((u-.15)/.107)*smooth((.985-u)/.107)
     z+=.091*returnLip*smooth((3.914-y)/.537)
@@ -94,20 +109,15 @@ export function geometry(profile){
   const k=clamp((z-(f?cowl:tail))/(tip-(f?cowl:tail)))
   const ez=mix(deckEnd(f,1),f?axFront:axRear,k)
   const middle=profile.deck(z)
-  if(bk){
-   const shoulder=belt(ez)
-   const station=smooth(k)
-   if(!f)return mix(middle,shoulder,u**2.86)+.04*sin(pi*u)**2
-   // Carry the bonnet crown into the windscreen and roll the outer
-   // skin over the wing. A shallow ridge follows the pressed arch.
-   const brow=sin(u*pi)**2*(.055+.035*sin(k*pi))
-   const archRise=(.055+.158*station)*Math.exp(-(((u-.838)/.177)**2))*sin(pi*u)
-   return mix(middle,shoulder,u**3.64)+brow+profile.bonnet(z,u)+archRise
-  }
-  // Rolled upper edge with a separate crease above each headlamp.
-  const ridge=f?profile.bonnet(z,u)*(1-smooth((u-.79)/.21)):0
-  const swell=.061*sin(pi*k)**2*sin(pi*u)**2
-  return mix(middle,belt(ez),u**(f?3.32:3.91))+.043*sin(u*pi)**2+ridge+swell
+  if(!f)return mix(middle,belt(ez),u**(bk?2.86:3.91))+
+    (bk?.04:.043+.061*sin(pi*k)**2)*sin(u*pi)**2
+  // Keep the trailing and leading sections exact. Resolve the lamp brow
+  // against the same front edge as the fascia, including its outer corner.
+  const power=bk?3.64:3.32
+  const section=(centre,edge)=>mix(centre,edge,u**power)+(bk?.055:.043)*sin(u*pi)**2
+  const roll=profile.bonnet(z,u)*(1-smooth((u-.86)/.14))
+  const brow=profile.noseTop(u)-section(profile.deck(F),belt(axFront))
+  return section(middle,belt(ez))+roll+brow*smooth((k-.47)/.53)
  }
  function cap(s,z,u,d=0){
   const f=z>cowl-.001,dir=f?1:-1,tip=f?F:R
@@ -131,7 +141,15 @@ export function geometry(profile){
   const u=shutLine(f,t)
   if(!edge)return u
   const z=f?mix(cowl,F,t):mix(tail,R,t)
-  const jacobian=(cap(1,z,u+.001)[0]-cap(1,z,u-.001)[0])/.002
+  // The lip curls rearwards over the headlamp. Measure width at fixed
+  // vehicle Z, accounting for both X and Z changing along the panel edge.
+  const left=cap(1,z,u-.0001),right=cap(1,z,u+.0001)
+  let jacobian=(right[0]-left[0])/.0002
+  if(f){
+   const point=k=>cap(1,mix(cowl,F,k),shutLine(true,k))
+   const a=point(clamp(t-.0001)),b=point(clamp(t+.0001))
+   jacobian-=(right[2]-left[2])/.0002*(b[0]-a[0])/(b[2]-a[2])
+  }
   return u+edge*(bk?.019:.0175)/jacobian
  }
  const tilt=z=>bk?.272+.038*smooth((-z-21)/7):.307

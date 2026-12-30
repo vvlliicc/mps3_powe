@@ -1,4 +1,4 @@
-# Technical review · v0.3.9
+# Technical review · v0.3.10
 
 **Open on all three vehicles.** The software checks below cover specific geometry, source links and measurements. The current sources and model do not establish factory fit for every part. Do not use this preview to set a clearance, choose a fastener or decide how to connect a hose or electrical terminal.
 
@@ -18,11 +18,11 @@ One selectable group can contain multiple physical pieces. Some groups show alte
 | BL | [Hatchback](bl-review.md) | [818 rows](bl-review.csv) | Assembly-only references, wiring routes and market-specific PCM assignments |
 | GG | [AWD sedan](gg-review.md) | [339 rows](gg-review.csv) | EGR and oil cooler ports, transfer case and rear drive |
 
-The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 260 gaps and offsets including the lower rear doors. A separate check covers 96 wheel arch joins. Parts of the hatch and the door opening arcs still require inspection.
+The build matches each record to one viewer ID and displays it in **Workshop review**. Use `python3 qa/registers.py` to reject missing or duplicated IDs. The [panel tests](gen1-gaps.cjs) use the actual finished meshes, and the [dimensional checks](bk-dimensions.cjs) sample the internals and running gear on both Gen 1 models. The BK and GG tests sample 1,248 gaps and offsets including the lower rear doors. A separate check covers 96 wheel arch joins. Parts of the hatch and the door opening arcs still require inspection.
 
 ## Exterior checks
 
-The 260 Gen 1 and 188 BL measurements give **448 sampled gaps and offsets**. They cover the sections identified in each report. They do not describe a complete perimeter.
+The 1,248 Gen 1 and 1,952 BL measurements give **3,200 sampled gaps and offsets**. Of these, 2,065 check bonnet gaps and 804 check BL bonnet height differences. [Front panel comparisons](../docs/front-panels.md) show the two releases from matched viewpoints. They cover the sections identified in each report. They do not describe a complete perimeter.
 
 - [BK and GG](body-finish.cjs) use 108 sight lines through the fog surrounds and doors, plus 16 through the rear wheel housings. The test also follows eight bumper seams from the wheel openings to the lamp seals. [Static distances](FIT.md#exterior-measurements) include both rear dampers and tyres and the GG filler hose.
 - [Rear outlets](FIT.md#rear-outlets) have 24 checks for a clear bore and 24 for the inner walls. The table lists the measured separations from the bumper cover and valance.
@@ -38,7 +38,7 @@ Use `#review-new` to inspect the 124 BL positions from v0.3.6. The [target test]
 - [BL throttle connector](bl-review.md#wiring-and-carriers) · The harness-side order follows 0140-712 in 5866-1A-11H. The [mesh test](electric-positions.cjs) checks the six coloured conductors and shared drain separately. The six leads meet the throttle and PCM. The 2X screen meets the jacket of 2AK and the shared drain at the PCM. There are also 85 other branch overlaps. The bends are illustrative.
 - [PCM harness](electric-positions.cjs) · Compare the 120 cavities to 0140-7i. The model includes 87 positions shown in use, five variants and 28 empty positions. Shared pins account for the difference between 92 positions and 100 individual traces. Another line represents the CAN bundle. The static scan shows no wiring crossings on the two PCM guards, mounting rail, wire support or optional set bolts. It still flags intersections at other components. Wire meshes can meet within a shared route.
 - [Optional BL parts](esi-detail.cjs) · The four alternative drawing groups each run against all 811 stock groups separately. All four see only their expected support. The 3,244 comparisons and selected distances are separate from the stock totals.
-- [BL installation and drawings](esi-review.md) · 188 gap and offset samples across 18 ranges, selected clutch surfaces and a [450-row source comparison](esi-rows.csv). The comparison has 346 direct mappings, 99 group mappings and five excluded variants. A [rear brake supplement](esi-rear-brakes.csv) covers 27 positions in four additional drawings. The two parking brake references share a cable with the lever drawing. Its scope overlaps the app drawings. Do not add these inventories together.
+- [BL installation and drawings](esi-review.md) · 1,952 gap and offset samples across 18 ranges, selected clutch surfaces and a [450-row source comparison](esi-rows.csv). The comparison has 346 direct mappings, 99 group mappings and five excluded variants. A [rear brake supplement](esi-rear-brakes.csv) covers 27 positions in four additional drawings. The two parking brake references share a cable with the lever drawing. Its scope overlaps the app drawings. Do not add these inventories together.
 - [BK and GG wheel circuits](gen1-wheel-lines.cjs) and [BL calipers](bl-caliper.cjs) · Each wheel was tested against its caliper and hose at 360 one-degree positions. Steering, suspension travel, hose flex and hydraulic operation remain open.
 - [BL hose and fuel review](bl-routes.md) · 84 additional ends on 42 paths supplement the original 40 ends. Revisit the 43 flagged pairs and the contacts retained at four interfaces.
 - [BL engine](ENGINE.md) · The tests compare 29 selected standard-size intervals to values from engine book A13. They measure the model at one-degree crank steps. The installed engine, valve timing, loaded fits and thermal expansion require independent evidence.

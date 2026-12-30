@@ -44,6 +44,9 @@ function edge(id,axis,value,score) {
  assert(pt,id+' not found in plane '+axis+' at '+value)
  return pt
 }
+// The cut coordinates are in dm. Keep the two workshop sections
+// distinct and sample each at 2.5 mm intervals on both wings.
+const stations25=(a,b)=>Array.from({length:(b-a)*40+1},(_,i)=>a+i/40)
 for(const side of ['L','R']){
  const sign=side==='L'?1:-1
  const joints=[['fender','frontDoor','a','b'],['frontDoor','rearDoor','c','d'],['rearDoor','quarter','e','f']]
@@ -59,7 +62,7 @@ for(const side of ['L','R']){
  }
  // The service sketch distinguishes the leading end of this joint
  // (beside the lamp) from the section farther back on the wing.
- for(const z of [-3,-2,-1,0,1,2,3,4.5,5,5.5,6,6.5,7,7.5]){
+ for(const z of [...stations25(-3,4),...stations25(4.5,7.5)]){
   // Select the top edge rather than the return folded under the hood.
   const A=edge('hood',2,z,p=>p[0]*sign+.002*p[1])
   const B=edge('fender'+side,2,z,p=>-p[0]*sign)
@@ -83,10 +86,12 @@ for(const side of ['L','R']){
   }
  }
 }
-for(const x of [-2.7,-1.5,0,1.5,2.7]){
+for(const x of stations25(-2.7,2.7)){
  const top=edge('hood',0,x,p=>p[2]+.001*p[1])
  const bottom=edge('bumperF',0,x,p=>p[1])
  measure('11661','a',(top[1]-bottom[1])*100,'hood x='+x)
+}
+for(const x of [-2.7,-1.5,0,1.5,2.7]){
  const roof=edge('roof',0,x,p=>-p[2])
  const head=edge('hatch',0,x,p=>p[2])
  measure('07974','a',(roof[2]-head[2])*100,'roof x='+x)
@@ -99,6 +104,26 @@ assert.equal(Object.keys(readings).length,Object.values(ranges).reduce((n,table)
 console.log('BL sampled panel sections in mm')
 for(const [key,v] of Object.entries(readings))
  console.log(key,v.length,Math.min(...v).toFixed(3),Math.max(...v).toFixed(3))
+// A gap check alone cannot catch a sharp reflection across a wing.
+// Last paint patch = upper wing, from bonnet seam to arch. The angle
+// is a mesh continuity guard only. It has no Mazda service tolerance.
+for(const id of ['fenderL','fenderR']){
+ const {position:p,uv}=models.body.getObjectByName(id).children.find(c=>c.material===paint).geometry.attributes
+ const stride=55, start=p.count-stride*181
+ const step=(i,j)=>[p.getX(i)-p.getX(j),p.getY(i)-p.getY(j),p.getZ(i)-p.getZ(j)]
+ let worst=0,join=0
+ for(let row=1;row<180;row++)for(let col=0;col<stride;col++){
+  const i=start+row*stride+col
+  assert(Math.abs(uv.getX(i)-col/54)<1e-5&&Math.abs(uv.getY(i)-row/180)<1e-5,id+' check upper wing grid')
+  const a=step(i,i-stride),b=step(i+stride,i)
+  const dot=a.reduce((sum,v,k)=>sum+v*b[k],0)/(Math.hypot(...a)*Math.hypot(...b))
+  const degrees=Math.acos(Math.min(1,Math.max(-1,dot)))*180/Math.PI
+  worst=Math.max(worst,degrees)
+  if(row===90&&col===54)join=degrees
+ }
+ console.log(id,'upper wing peak turn',worst.toFixed(2),'deg, outer join',join.toFixed(2),'deg')
+ assert(worst<4&&join<2,id+' discontinuity over the headlamp')
+}
 // The quarter returns around the wheel. A folded patch here can look
 // correct in profile while hiding overlapping triangles at an oblique angle.
 for(const id of ['quarterL','quarterR']) {

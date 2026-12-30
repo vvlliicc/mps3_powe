@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front panel comparison · MPS UA Garage</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f4ef;--gold:#ffcf45;--edge:#3b4247;--mid:#b4bcc2;font:16px/1.45 system-ui,sans-serif;background:#131719;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,36px)}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--gold)}
+header,nav,footer,.group{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:13px;color:var(--mid);padding-bottom:17px;border-bottom:1px solid var(--edge)}
+header strong{letter-spacing:.13em;color:var(--ink)}header i{font-style:normal;color:var(--gold)}
+h1{font-size:clamp(24px,4vw,38px);font-weight:650;letter-spacing:-.04em;margin:.5em 0}
+.group{gap:4px;justify-content:flex-start}
+button{min-height:44px;cursor:pointer;border-radius:5px;border:1px solid var(--edge);font:inherit;font-weight:600;font-size:14px;padding:0 16px;color:var(--ink);background:#22282b}
+button[aria-pressed=true]{background:var(--gold);color:#201b09;border-color:var(--gold)}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid #70cbff;outline-offset:3px}
+figure{margin:16px 0 0}#stage{overflow:hidden;position:relative;border-radius:8px;background:#85888c;--x:36%}
+img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+#before{position:absolute;top:0;left:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#bar{position:absolute;left:var(--x);inset-block:0;width:2px;background:white;transform:translateX(-1px);box-shadow:0 0 4px #0008}
+#bar:after{content:'‹  ›';white-space:pre;font-size:18px;font-weight:700;display:grid;place-items:center;position:absolute;top:51%;left:1px;background:#171b1d;color:white;border:2px solid white;height:36px;width:36px;border-radius:50%;transform:translate(-50%,-50%)}
+#stage span{position:absolute;bottom:12px;left:12px;font:600 13px ui-monospace,monospace;padding:4px 8px;background:#131719df;border-radius:4px}
+#stage .new{left:auto;right:12px;color:var(--gold)}
+input{display:block;width:100%;margin:14px 0;accent-color:var(--gold);height:24px;cursor:ew-resize}
+#stage{touch-action:pan-y;cursor:ew-resize}
+figcaption{color:var(--mid);font-size:14px}
+footer{border-top:1px solid var(--edge);padding-top:15px;font-size:14px}
+footer a:first-child{color:var(--gold);font-weight:650}
+p{max-width:77ch;margin:16px 0 24px}
+@media(max-width:520px){button{padding:0 12px}#stage span{font-size:11px;bottom:5px;left:5px}#stage .new{right:5px;left:auto}#bar:after{width:26px;height:26px;font-size:14px}}
+</style>
+<main>
+<header><strong>MPS <i>UA</i> GARAGE</strong><a href="../index.html" id="garage">Explore in 3D ↗</a></header>
+<h1 id="title">Front panel comparison</h1>
+<nav aria-label="Choose the car and view">
+<div class="group" role="group" aria-label="Car">
+<button data-car="bk">3 BK</button><button data-car="bl">3 BL</button><button data-car="gg">6 GG</button>
+</div>
+<div class="group" role="group" aria-label="Camera">
+<button data-view="">3/4</button><button data-view="-front">Front</button><button data-view="-side">Side</button>
+</div>
+</nav>
+<figure>
+<div id="stage">
+<img id="after" alt="Updated model">
+<img id="before" alt="Previous model">
+<div id="bar"></div><span id="previous">v0.3.9</span><span id="current" class="new">v0.3.10</span>
+</div>
+<input id="split" type="range" max="100" value="36" aria-label="Share of the previous model shown on the left">
+<figcaption>Drag across the car or use the slider. Both images are 3D renders with the same camera and lighting.</figcaption>
+</figure>
+<p id="caption" aria-live="polite"></p>
+<footer><a id="stock" target="_blank" rel="noopener">See factory photos ↗</a><a id="press" target="_blank" rel="noopener">Mazda reference ↗</a><a href="front-panels.md">Measurements</a></footer>
+</main>
+<script>
+const cars={
+ bk:['Mazda 3 MPS · BK','2007','The bonnet seam now meets the lamp farther out. Compare the creases beside the grille, the return into the front arch and the rectangular fog lamp surrounds.','2006-3_mps','https://www.ots.at/presseaussendung/OTS_20061002_OTS0133/mazda3-mps-stilvolles-temperamentbuendel'],
+ bl:['Mazda 3 MPS · BL','2013','Look at the reflection above the projector. The upper wing curves continuously into the wheel arch. The scoop lip is lower and the bumper wraps around the internal guide.','2013-3_mps','https://news.mazdausa.com/vehicles-2013-mazdapeed3'],
+ gg:['Mazda 6 MPS · GG','2006','Compare the width of the raised bonnet and the sweep of the lamps. The lower intake now ends above the painted crossbar. The two washer jets under each lamp are visible in the factory photos.','2006-6_mps','https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf']
+}
+const el=id=>document.getElementById(id)
+const stage=el('stage'),slider=el('split')
+function render(){
+ const match=/^#(bk|bl|gg)(-front|-side)?$/.exec(location.hash)
+ const car=match?.[1]||'bk',view=match?.[2]||''
+ const [name,year,note,photos,reference]=cars[car]
+ el('title').textContent=name+' · '+year
+ el('caption').textContent=note
+ el('stock').href='https://www.netcarshow.com/mazda/'+photos+'/'
+ el('press').href=reference
+ el('garage').href='../index.html#'+(car==='bl'?({'':'bl','-front':'head-on','-side':'side'})[view]:car+view)
+ const src='images/stock/'+car+view
+ el('after').src=src+'.jpg'
+ el('before').src=src+'-039.jpg'
+ for(const button of document.querySelectorAll('button')){
+  const {car:c,view:v}=button.dataset
+  button.setAttribute('aria-pressed',String(c===car||v===view))
+  button.onclick=()=>location.hash=(c??car)+(v??view)
+ }
+}
+function update(){
+ const x=Number(slider.value)
+ stage.style.setProperty('--x',x+'%')
+ const width=stage.clientWidth
+ el('previous').hidden=x*width<9000
+ el('current').hidden=(100-x)*width<9500
+ slider.setAttribute('aria-valuetext',x+'% v0.3.9, '+(100-x)+'% v0.3.10')
+}
+function drag(e){
+ const rect=stage.getBoundingClientRect()
+ slider.value=Math.max(0,Math.min(100,100*(e.clientX-rect.left)/rect.width))
+ update()
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)}
+slider.oninput=update
+window.addEventListener('hashchange',render)
+window.addEventListener('resize',update)
+render()
+update()
+</script>
+</html>

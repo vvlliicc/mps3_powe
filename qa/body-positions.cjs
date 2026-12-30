@@ -152,7 +152,9 @@ for(const [lamp,wire,s] of [['fogL','wire_sys28',1],['fogR','wire_sys20',-1]]){
 for(const [skin,hidden] of [
  ['spoiler',['bl33','bl46','bl50','hatchStay']],
  ['frontBeam',['fogL','fogR','bumperF','wire_sys20','wire_sys28']],
- ['bumperF',['wire_sys20','wire_sys28']],
+ ['bumperF',['wire_sys20','wire_sys28','bumperSealPlate','sealPlateScrewD']],
+ ['bumperAirGuide',['smile']],
+ ['bumperSealPlate',['smile','lightL','lightR']],
  ['wire_sys20',['wire_sys18']],
  ['rearHinge',['frontDoorL','frontDoorR']]
 ])for(const id of hidden){

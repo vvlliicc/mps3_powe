@@ -544,7 +544,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     fetch, add, enter, follow, stand, hasNode: n => !!nodes[n], has: id => of(id).length > 0,
     show(s, off, fallback, keep, rest) { reset(off, keep, rest); step = s.part ? s : null; ghosts = s.part && s.seeThrough || []; mark(); go(s.view ? { ...s.view, flip: over(s.part) } : { ...fallback, flip: over() }); },
     // the whole car from the side `v` looks from, as large as fits, and again once more of it has loaded
-    overview(v) { reset(); mark(); go({ margin:.765, look: V(v.from).sub(V(v.at)).toArray(), get fit() { return Object.keys(nodes).filter(n => nodes[n].visible); } }); },
+    overview(v) { reset(); mark(); go({ margin:camera.aspect<1 ? .89 : .765, look: V(v.from).sub(V(v.at)).toArray(), get fit() { return Object.keys(nodes).filter(n => nodes[n].visible); } }); },
     refit(now) { if (!moved && !sel && last?.fit) go(last, now); },
     // all the wiring of the car, seen through the rest of it. The view stays where it is
     wiring(on) { if (web === on) return; web = on; trace = null; if (on) weave(); mark(); look = true; },

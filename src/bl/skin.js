@@ -11,8 +11,8 @@ const shoulder=curve([rear,7.492],[-28,7.884],[-25,7.984],[-19,7.996],[-12.4,7.9
 // Pull the swept lamp corner back over the wheel without shifting the
 // axle, liner, HID mounts or the lower bumper seam. Use one deformation
 // for the wing crown, the side panel and the headlamp boundary.
-const lampSweep=y=>1.936*rise(6.532,8.363,y)
-const sweepZ=(z,y)=>z-lampSweep(y)*rise(-1.02,fore,z)
+const lampSweep=y=>2.422*rise(6.592,8.37,y)
+const sweepZ=(z,y)=>z-lampSweep(y)*rise(-2.86,fore,z)
 const edge=(s,z)=>[s*shoulder(z),sill(z),sweepZ(z,sill(z))]
 const archR=3.467,radius=z=>Math.min(abs(z),abs(z+26.4))
 const crease=curve([rear,9.66],[-26.5,9.897],[-22,9.3],[-16,8.763],[-10,8.23],[-4.5,7.67],[-1.5,7.55],[1.2,7.75],[fore,7.39])
@@ -44,10 +44,10 @@ function sideX(z,y){
  if(z<A)return side0
  // One continuous crown and wheel-arch return on both sides of the panel gap.
  const dy=Math.max(0,y-3.18),r=Math.hypot(z,dy)-archR
- const lineY=6.41+.176*bell(z+.35,3.24)-.064*z
+ const lineY=6.54+.266*bell(z+.59,2.65)-.039*z
  const t=clamp((y-lineY)/(height-lineY))
- const lip=.088*bell(r-.097,.241)-.022*bell(r-.403,.244)+.083*bell(r-1.139,.79)
- const front=w-.191*(1-roll)+.034*bell(y-5.47,1.67)+lip*rise(fore,2.88,z)
+ const lip=.094*bell(r-.118,.218)-.011*bell(r-.459,.317)+.082*bell(r-1.184,1.108)
+ const front=w-.191*(1-roll)+.034*bell(y-5.47,1.67)+lip*rise(fore,2.48,z)
  const casting=mix(front,shoulder(z),t*t*(1.53-.53*t))
  return mix(side0,casting,rise(A,-2.22,z))
 }
@@ -207,23 +207,27 @@ for(let s of S){
 }
 // A single wrapped bumper surface. The light housings replace the area between the two
 // lens splines. The hood starts on the upper edge and follows the cowl into the A pillars.
-const U=11.48, ll=4.524, hl=5.423, tip=10.31
+const U=11.48, ll=4.745, hl=5.423, tip=10.31
 const edgeX=curve([0,0],[3,3],[4.6,4.6],[5.6,5.585],[6.84,6.701],[7.9,7.535],[8.73,8.03],[9.7,8.342],[10.7,8.473],[U,8.5])
 const edgeZ=curve([0,9.688],[1.5,9.632],[3.6,9.35],[4.9,9.063],[6.7,8.402],[7.96,7.716],[8.91,6.927],[10.1,5.513],[11,4.419],[U,fore])
 const setback=curve([1.5,-.505],[1.778,-.129],[2.095,-.063],[2.443,-.199],[3.127,-.051],[4.148,0],[5.347,-.07],[5.69,-.134],[6.16,-.378],[6.85,-.773],[7.5,-1.378],[8.38,-2.82])
-const lampBottom=curve([ll,6.031],[5.33,6.093],[6.38,6.164],[7.47,6.254],[8.18,6.402],[8.86,6.711],[9.44,7.155],[9.92,7.707],[tip,8.349],[U,sill(fore)])
-const highEdge=curve([ll,6.031],[4.926,6.846],[hl,7.435],[6.36,7.932],[7.64,8.147],[9.21,8.334],[tip,8.349],[U,sill(fore)])
+const lampBottom=curve([ll,6.031],[5.33,6.104],[6.38,6.205],[7.47,6.335],[8.18,6.512],[8.86,6.793],[9.44,7.218],[9.92,7.774],[tip,8.217],[U,sill(fore)])
+const highEdge=curve([ll,6.031],[5.054,6.78],[hl,7.435],[6.36,7.87],[7.64,8.071],[9.21,8.174],[tip,8.217],[10.94,8.336],[U,sill(fore)])
 const lowEdge=a=>a<tip?lampBottom(a):highEdge(a)
 const hoodY=u=>7.572-.137*sq(u/hl)
-const lipLine=curve([0,6.822],[3.7,6.424],[4.58,6.258],[5.42,6.12],[6.55,5.9],[7.9,5.535],[8.98,5.072],[10.31,4.385],[U,fore])
+// A single rail controls the full upper lens. Starting a second sweep
+// halfway across the cover put a kink in the wing above the projector.
+const lipLine=curve([0,8.02],[4.58,7.735],[hl,7.54],[6.55,6.938],[7.9,5.635],[8.98,4.105],[10.31,1.955],[U,fore-lampSweep(sill(fore))])
 const F=(a,y,off=0)=>{
  let s=Math.sign(a)||1,u=abs(a),t=rise(6.48,U,u),corner=rise(7.47,U,u),high=rise(5.94,8.56,y)
  const slope=rise(5.88,8.34,y)*rise(5.06,9.4,u)
  let x=edgeX(u)*mix(1,sideX(fore,y)/8.5,corner)-.064*slope*(1-corner)
  let z=edgeZ(u)+(1-corner)*setback(y)*(1-.48*rise(5.24,9.96,u)*high)
- z=mix(z,lipLine(u),rise(6.29,8.42,y)*rise(5.32,8.138,u))
- z-=lampSweep(y)*rise(7.942,10.304,u)
- let lip=rise(4.76,8.91,u)*(1-corner)*(.193*bell(y-2.281+.05*(u-5),.298)+.167*bell(y-3.63-(u-6)*.486,.332))
+ z-=.331*rise(4.175,5.53,u)*rise(7.712,5.44,u)*rise(5.464,6.121,y)*rise(7.438,6.281,y)
+ z-=lampSweep(y)*rise(7.224,U,u)
+ const guide=lipLine(u)+(lampSweep(sill(fore))-lampSweep(y))*rise(8.55,U,u)
+ z=mix(z,guide,rise(6.268,8.203,y)*rise(5.801,7.572,u))
+ let lip=rise(4.76,8.91,u)*(1-corner)*(.224*bell(y-2.342+.05*(u-5),.312)+.206*bell(y-3.694-(u-6)*.486,.401))
  const cup=.324*rise(1.42,.64,Math.hypot((u-7.506)*.924,(y-3.128)*1.096))
  return [s*(x+(off+lip)*t-.526*cup),y,z+(off+lip)*(1-t*.965)-.848*cup]
 }
@@ -260,24 +264,24 @@ for(let s of S){
  for(let n of S)line(paint,cut.map(pt=>up(pt,-.004*s,n*.022)),.007,97,false,7)
 }
 belt(paint,u=>F((2*u-1)*U,lo),u=>up(F((2*u-1)*U,lo),-(2*u-1)*.181,-.045,-.53),90)
-const hoodSide=curve([0,hl],[.23,6.04],[.64,6.778],[.84,6.998],[1,7.18])
+const hoodSide=curve([0,hl],[.23,6.066],[.64,6.927],[.84,7.144],[1,7.18])
 const hoodBlank=(u,t)=>{
  let a=abs(u),p=F(u*hl,hoodY(u*hl)),x=u*mix(abs(F(hl,hoodY(hl))[0]),7.18,t)+u*(hoodSide(t)-mix(hl,7.18,t))
  let z=mix(p[2],-3.402-1.758*sq(u),t)
- let y=mix(p[1],9.872-.702*a*a,1-(1-t)**2.13)
- y+=.121*bell(a-.807,.162)*sin(pi*t)+.049*bell(a-.555,.18)*sin(pi*t)
- y+=.218*(1-rise(.389,.73,a))*sin(pi*t)
+ let y=mix(p[1],9.872-.702*a*a,1-(1-t)**1.863)
+ y+=(.172*bell(a-.799,.14)-.052*bell(a-.608,.121))*sin(pi*t)
+ y+=.182*(1-rise(.385,.697,a))*sin(pi*t)
  return [x,y,z]
 }
 for(let s of S){
  const suf=s>0?'L':'R'
  shell('fender'+suf)
  // transition across the lamp, over the wheel and into the base of the windshield
- const outer=t=>t<.316?F(s*mix(hl,U,t/.316),highEdge(mix(hl,U,t/.316))):edge(s,mix(fore,A,(t-.316)/.684))
+ const outer=t=>t<.5?F(s*mix(hl,U,t*2),highEdge(mix(hl,U,t*2))):edge(s,mix(fore,A,2*t-1))
  const top=(u,t)=>{
    const a=hoodBlank(s,t),b=outer(t),p=lerp(a,b,u),k=sin(pi*u)
-   p[1]+=k*((.074+.083*sin(pi*t))*(1-t**2.9))*(.24+.76*rise(0,.391,t))
-   p[0]+=s*.058*u**3*(1-u**8)*rise(.148,.321,t)*rise(1,.714,t)
+   p[1]+=k*((.034+.112*sin(pi*t))*(1-t**2.9))*rise(.035,.382,t)
+   p[0]+=s*.051*u**3*(1-u**8)*rise(.226,.428,t)*rise(1,.774,t)
    p[2]+=.051*k*sin(t*pi)
    return p
  }
@@ -316,8 +320,8 @@ line(steel,[innerLid(-.033,.092,.119),innerLid(-.032,.092,.398),innerLid(.032,.0
 shell('scoop','Hood scoop')
 const scoop=(a,b)=>{
  let t=.21+.649*b+.052*a*a,x=a*(3.912+.213*b),p=hoodAt(x/abs(hoodAt(1,t)[0]),t)
- const lip=(.476-.047*sq(a))*(1-rise(.51,1,abs(a)))*(1-smooth(b))
- return up(p,0,lip+.006+.064*bell(b-.052,.192)*(1-rise(.61,1,abs(a))))
+ const lip=(.449-.052*sq(a))*(1-rise(.568,.985,abs(a)))*(1-smooth(b))
+ return up(p,0,lip+.005+.039*bell(b-.052,.221)*(1-rise(.651,1,abs(a))))
 }
 grid(paint,92,36,(u,v)=>scoop(2*u-1,v))
 // The entire mouth returns to the same bonnet curve. Separate the

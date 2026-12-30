@@ -30,9 +30,11 @@ function edge(points,s,inner){
  const limit=Math.max(...candidates.map(([x])=>x*s*inner))
  return candidates.filter(([x])=>limit-x*s*inner<.0001).sort((a,b)=>b[1]-a[1])[0]
 }
+// Sample the selected sections every 2.5 mm, including both endpoints.
+const stations25=(a,b)=>Array.from({length:(b-a)*40+1},(_,i)=>a+i/40)
 for(const [c,key,fig,stations] of [
- ['bk','hood','903173003',[-3,-2.5,-2,-1.5,-1,-.5,0,.5,1,1.5,2,2.5,3]],
- ['gg','hood','681105762',[-4,-3.5,-3,-2.5,-2,-1.5,-1,-.5,0,.5,1,1.5,2,2.5,3]],
+ ['bk','hood','903173003',stations25(-3,3)],
+ ['gg','hood','681105762',stations25(-4,3)],
  ['gg','boot','683457049',[-31,-31.5,-32,-32.5,-33,-33.5,-34,-34.5,-35]]
 ]){
  const id=c+'_'+key, widths=[],steps=[]

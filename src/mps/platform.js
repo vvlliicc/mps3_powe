@@ -161,7 +161,18 @@ function support({bk,piece,F}){
   box(painted,[s*4.674,4.088,z+.476],[.588,4.765,.471],.114)
   box(zinc,[s*4.46,3.044,z+.579],[.821,.786,1.326],.136)
  }
- box(painted,[0,6.816,z+.046],[12.644,.355,.77],.122)
+ // The upper tie folds back across each end tank to leave a pocket
+ // behind the headlamp. Preserve the straight seat over the fan frame.
+ box(painted,[0,bk?6.816:6.781,z+.046],[10.88,bk?.355:.285,.77],.122)
+ for(const s of S){
+  const point=(u,t,r=1)=>{
+   const a=tau*t,turn=smooth(u),edge=n=>Math.sign(n)*Math.pow(Math.abs(n),.54)
+   return [s*(5.295+.786*u),(bk?6.816:6.781)+(bk?.1775:.1425)*r*edge(sin(a))-.098*turn,
+    z+.046+.385*r*edge(cos(a))-(bk?.714:.94)*turn]
+  }
+  grid(painted,28,28,point)
+  for(const u of [0,1])grid(painted,28,3,(t,r)=>point(u,t,r))
+ }
  box(zinc,[0,2.077,z+.226],[11.973,.367,.606],.115)
  for(let j=0;j<10;j++)fastener(-5.412+j*1.2,1.888,z+.226)
  // The ends of the BK beam turn inboard of the fog lamp recesses.

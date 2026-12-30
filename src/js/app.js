@@ -795,6 +795,7 @@ try {
     const g=grounds.find(g=>g.code.toLowerCase()===location.hash.slice(1).toLowerCase())
     if(g||['#grounds','#wiring'].includes(location.hash)){when(first,'Wiring',()=>openWiring(g?.id||(location.hash==='#grounds'?'grounds':'all')));return}
     const camera={
+     '#head-on':[['bumperF','roof','bumperR','tyreFL','tyreFR','tyreRL','tyreRR'],[.001,.071,1],.68],
      '#front':[['bumperF','lightL','hood','wheelFL','fenderL'],[.83,.29,1],.727],
      '#wing':[['lightL','wheelFL','fenderL','fogL'],[1,.17,.42],.777],
      '#side':[['bumperF','roof','bumperR','tyreFL','tyreRL'],[1,.07,.005],.922],

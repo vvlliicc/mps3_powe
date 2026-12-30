@@ -15,6 +15,10 @@
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
 
+## Front panels · v0.3.10
+
+The [reference gallery](../docs/front-panels.md) separates the estimated contours from the manual checks. The bonnet and front wings share a leading profile across each grille. The radiator support turns inboard at the lamps. The [gap test](gen1-gaps.cjs) now cuts both sides of the painted shells every 2.5 mm over the selected sections. The [exterior test](body-finish.cjs) compares lamp position in profile and bonnet span. These two visual checks use model targets, independent of the service intervals.
+
 ## Bodywork · v0.3.9
 
 The BK quarter window now follows a straighter line in side elevation. The rear plate surround follows the bumper surface. The GG quarter panel and bumper share a rising lower edge. Both cars have shorter exhaust finishers with rolled edges. For each of the three outlets, eight sight lines pass through the trim and pipe joint. Eight radial probes check that the bore still has an inner wall. These contours come from photographs. The sixteen changed separations in the [pair ledger](fit-review.json) remain positive in the static model.

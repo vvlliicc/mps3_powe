@@ -88,8 +88,8 @@ function lamps(g,dir,s){
  const at=(x,y,d)=>end(dir,x*s,y,d)
  // Upper/lower edges are measured in normalized half-widths in front elevation.
  const outline=front?bk?
-  [[.507,5.508,5.574],[.558,5.554,6.411],[.621,5.606,7.045],[.728,5.715,7.245],[.855,5.827,7.449],[.931,5.927,7.473],[.973,6.277,7.46],[.994,6.921,7.407],[.999,7.306,7.342]]:
-  [[.474,5.323,5.434],[.523,5.328,6.156],[.596,5.37,6.692],[.693,5.431,6.86],[.827,5.512,7.012],[.934,5.661,7.079],[.976,5.969,6.987],[.997,6.445,6.681],[.999,6.563,6.609]]:
+  [[.487,5.632,5.667],[.543,5.666,6.236],[.607,5.708,6.888],[.665,5.764,7.21],[.773,5.867,7.337],[.902,5.974,7.426],[.958,6.177,7.439],[.987,6.618,7.408],[.998,7.117,7.368],[.9999,7.289,7.316]]:
+  [[.478,5.458,5.507],[.518,5.439,6.094],[.591,5.461,6.746],[.672,5.483,6.917],[.792,5.558,7.074],[.891,5.696,7.162],[.967,5.966,7.198],[.991,6.31,7.181],[.998,6.692,7.129],[.9999,6.973,7.012]]:
   bk?[[.427,7.008,7.097],[.459,7.03,8.216],[.513,7.051,8.818],[.601,7.079,8.999],[.731,7.139,9.058],[.896,7.315,9.079],[.968,7.786,9.023],[.996,8.436,8.957],[.999,8.839,8.88]]:
   [[.391,6.908,7.011],[.422,6.892,7.93],[.488,6.922,8.486],[.584,6.953,8.699],[.699,7.002,8.772],[.866,7.113,8.753],[.949,7.375,8.692],[.986,7.702,8.516],[.999,8.105,8.21]]
  const lower=curve(...outline.map(([x,y])=>[x,y])),upper=curve(...outline.map(([x,,y])=>[x,y]))
@@ -142,16 +142,16 @@ function lamps(g,dir,s){
    box(smoke,[x,y-.069,z-.014],[.203,.169,.055],.019)
    cyl(steel,[x,y+.031,z-.148],.087,.022,'y')
    cyl(alloy,[x,y+.068,z-.148],.061,.062,'y',6)
-   optic(at,.643,6.297,.649,'reflector',1.015)
-   optic(at,.789,6.493,.685,'beam',.925)
-   optic(at,.921,6.717,.561,'turn',.812)
+   optic(at,.653,6.42,.612,'reflector',.984)
+   optic(at,.791,6.54,.645,'beam',.885)
+   optic(at,.923,6.712,.541,'turn',.751)
    path(metalBright,t=>project(.035+.708*t,.124+.058*t,.119),.017)
   }else{
    // GG, inboard to outboard, main reflector, position, indicator, dipped.
-   optic(at,.61,6.047,.617,'reflector',1.053)
-   optic(at,.727,6.179,.377,'clear',.964)
-   optic(at,.813,6.231,.405,'turn',.866)
-   optic(at,.919,6.369,.599,'beam',.76)
+   optic(at,.621,6.104,.56,'reflector',1.028)
+   optic(at,.739,6.208,.339,'clear',.93)
+   optic(at,.822,6.273,.365,'turn',.827)
+   optic(at,.922,6.404,.531,'beam',.69)
   }
  }else{
   if(bk){
@@ -170,7 +170,7 @@ function lamps(g,dir,s){
   }
  }
  // Body-side seam runs into the outboard lamp seal.
- const jointX=span((front?(bk?23:24):(bk?24:25))/28)
+ const jointX=span((front?(bk?23:25):(bk?24:25))/28)
  bumperJoint(g,dir,s,jointX,lower(jointX))
 }
 function honeycomb(f,a,b){
@@ -196,6 +196,14 @@ const plateEnamel=mat(0xe9edee,.13,.372),band=mat(0x154690,.15,.326)
 function plate(g,front,y){
  const dir=front?1:-1,z=g.end(dir,0,y,front?.284:.24)[2]
  const at=(x,h,d)=>[dir*x,y+h,z+dir*d]
+ if(front)grid(black,40,16,(u,v)=>{
+  const x=(u-.5)*4.67,h=(v-.5)*.988
+  return [x,y+h,g.end(1,x/8.34,y+h,.116)[2]]
+ })
+ if(front)for(const s of S){
+  const p=g.end(1,.19*s,y,.106)
+  box(black,[p[0],y,(p[2]+z-.104)/2],[.234,.834,z-.104-p[2]],.024)
+ }
  box(black,at(0,0,-.049),[5.294,1.228,.145],.057)
  box(plateEnamel,at(0,0,.039),[5.174,1.117,.062],.024)
  box(band,at(-2.39,0,.083),[.332,1.089,.032],.011)
@@ -207,8 +215,8 @@ function nose(g){
  piece('grille','Radiator grille','skin','bumper')
  const bar=(u,v,d=.096)=>{
   const t=u*2-1
-  const x=t*(bk?.255+.194*v:.282+.162*v)
-  const y=mix((bk?5.386:5.037)+(bk?.457:.179)*t*t,(bk?6.941:6.847)+.012*t*t,v)
+  const x=t*(bk?.24+.176*v:.304+.158*v)
+  const y=mix((bk?5.463:5.234)+(bk?.391:.214)*t*t,g.noseTop(abs(x))-.084,v)
   return end(1,x,y,d)
  }
  intake(bar,bk?.033:.057,bk?black:seam)
@@ -216,32 +224,40 @@ function nose(g){
   const w=e?1:-1
   grid(color,bk?22:12,bk?20:12,(u,v)=>{
    const p=bar(e,v,.112)
-   if(bk)return end(1,w*(.255+.194*v+(.137-.024*v)*u),p[1]-.901*u*(1-v),.115*(1-u)**2+.022)
-   return end(1,w*(.282+.162*v+.108*u),p[1]-.46*u*(1-v),.107*(1-u)**2+.048)
+   if(bk)return end(1,w*(.24+.176*v+(.154-.036*v)*u),p[1]-.872*u*(1-v),.115*(1-u)**2+.012)
+   return end(1,w*(.304+.158*v+.097*u),p[1]-.526*u*(1-v)-.076*u*v,.113*(1-u)**2+.009)
   })
   path(color,v=>bar(e,v,.125),.052)
  }
- if(!bk)for(let j=0;j<17;j++)path(mesh,v=>bar((j+1)/18,v,.062),.014)
+ if(!bk)for(let j=0;j<24;j++)path(black,v=>bar((j+1)/25,v,.062),.019)
  const blade=(u,v,d)=>bar(u,(bk?.407:.462)+v*(bk?.211:.16)+(bk?.062:.067)*abs(u*2-1)**1.432,d+.047*sin(v*pi))
  grid(color,58,8,(u,v)=>blade(u,v,.16))
  path(bk?color:chrome,u=>blade(u,.125,.185),.019)
  path(color,u=>bar(u,0,.12),bk?.029:.058)
- badge(0,bk?6.178:5.917,bar(.5,.52,.268)[2],bk?1.702:1.641,1,.227)
+ const tilt=bk?.434:.513,centre=bk?6.209:5.963
+ const boss=bar(.5,.52,.19)
+ cyl(piano,[0,centre,boss[2]],.414,.186,[pi/2-Math.atan(tilt),0,0],36)
+ badge(0,centre,boss[2]+.083,bk?1.523:1.551,1,tilt)
  piece('lowerGrille','Lower air intake','skin','bumper')
  const inlet=(u,v,d=.089)=>{
   const t=u*2-1
-  const x=t*((bk?.517:.412)+(bk?.067:.094)*v-.021*Math.pow(2*v-1,8))
-  return end(1,x,mix((bk?2.132:2.11)+(bk?.066:.128)*t**4,(bk?4.769:4.739)-(bk?.058:.127)*t*t,v),d)
+  const x=t*((bk?.494:.408)+(bk?.052:.092)*v-(bk?.013:.031)*Math.pow(2*v-1,8))
+  return end(1,x,mix((bk?2.208:2.547)+(bk?.04:.075)*t**4,(bk?4.728:4.811)-(bk?.047:.096)*t*t,v),d)
  }
  intake(inlet,.065,bk?piano:mesh)
+ // Seat the insert against the bumper under the lower rolled edge.
+ if(bk)grid(seal,56,3,(u,v)=>inlet(u,.018,mix(-.034,.064,v)))
  if(bk){
-  honeycomb((u,v,d)=>inlet(u,v*.646,d),27,6)
+  honeycomb((u,v,d)=>inlet(u,v*.598,d),24,5)
   const graphite=mat(0x434348,.185,.446)
-  grid(graphite,56,14,(u,v)=>inlet(u,.622+.378*v,.103+.089*sin(v*pi)))
-  for(let j=0;j<4;j++)path(black,u=>inlet(u,.647+j*.047,.192),.012)
+  grid(graphite,56,14,(u,v)=>inlet(u,.584+.416*v,.103+.089*sin(v*pi)))
+  for(let j=0;j<4;j++)path(black,u=>inlet(u,.607+j*.05,.192),.012)
  }else{
-  honeycomb(inlet,26,10)
-  grid(seal,44,4,(u,v)=>end(1,(2*u-1)*(.689-.068*v),1.546+.401*v,.144))
+  honeycomb(inlet,19,7)
+  // A separate black central skirt sits below the painted crossbar.
+  const chin=(u,v)=>end(1,(2*u-1)*(.727-.091*v),1.541+.594*v-.059*(2*u-1)**4,.102+.052*v)
+  grid(seal,68,8,chin)
+  path(piano,u=>chin(u,1),.036)
  }
  path(color,u=>inlet(u,0,.128),.063)
  plate(g,true,bk?4.151:4.534)
@@ -250,8 +266,8 @@ function nose(g){
    bk?'Mazdaspeed3, fourth illustration.':'',{drawingRows:bk?[]:[4]})
   const f=(u,v,d)=>{
    const t=abs(2*v-1)**6
-   const x=mix((bk?.629:.549)+(bk?-.016:.058)*v+.018*t,(bk?.895:.896)+(bk?.066:.054)*v-.036*t,u)
-   return end(1,x*s,mix((bk?2.454:2.22)+.101*u+(bk?.183:.159)*u**5,(bk?3.775:3.986)+.057*u-(bk?.048:.061)*u**4,v),d)
+   const x=mix((bk?.606:.556)+(bk?-.012:.051)*v+.017*t,(bk?.886:.888)+(bk?.073:.053)*v-.033*t,u)
+   return end(1,x*s,mix((bk?2.51:2.518)+.057*u+(bk?.206:.084)*u**5,(bk?3.868:4.121)+.046*u-(bk?.048:.061)*u**4,v),d)
   }
   // Return the bezel into the bumper so the lamp has a seated rim.
   for(const k of [0,1]){
@@ -290,8 +306,8 @@ function nose(g){
    // The GG insert has a recessed screen inboard of the round lamp.
    honeycomb((u,v)=>f(.057+.409*u,.095+.458*v,.114),9,4)
    path(mesh,t=>f(.035+.427*t,.601,.127),.025)
-   optic((x,y,d)=>end(1,s*x,y,d+.042),.814,3.056,.518,'fog',.906)
-   path(piano,t=>end(1,s*(.814+.071*cos(t*tau)),3.056+.628*sin(t*tau),.136),.057)
+   optic((x,y,d)=>end(1,s*x,y,d+.042),.809,3.302,.49,'fog',.829)
+   path(piano,t=>end(1,s*(.809+.059*cos(t*tau)),3.302+.589*sin(t*tau),.136),.057)
   }
   piece('bumperF','Front bumper cover','skin','bumper')
   if(bk){
@@ -309,7 +325,7 @@ function nose(g){
    grid(amber,36,6,(u,v)=>side(u,v,.083-.046*v*v))
    path(bowl,t=>side(t,1,.035),.014)
    for(const x of [.59,.858]){
-    const y=x<.7?5.282:5.421
+    const y=x<.7?5.398:5.553
     const p=end(1,s*x,y,.105)
     ball(absDark,p,[.071,.124,.103])
     ball(smoke,end(1,s*x,y+.018,.178),[.069,.083,.072])

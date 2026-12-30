@@ -5,6 +5,22 @@ const assert=require('node:assert/strict')
 const {models,parts,T}=require('../check.cjs')
 const xyz=()=>new T.Vector3()
 const node=id=>models.body.getObjectByName(id)
+// Compare the rear edge of each headlamp with the front axle in
+// profile. The proportions are estimates from the stock side photos.
+// One percentage point of wheelbase is a visual regression threshold.
+for(const [code,light,hood,wheelbase,ratio,minSpan] of [
+ ['BK','bk_head','bk_hood',26.4,.143,14.5],
+ ['BL','light','hood',26.4,.070,14.0],
+ ['GG','gg_head','gg_hood',26.75,.150,14.5]
+]){
+ const box=id=>new T.Box3().setFromObject(node(id))
+ const panel=box(hood),span=panel.max.x-panel.min.x
+ assert(span>minSpan&&span<15.4,code+' check bonnet width')
+ const tips=['L','R'].map(side=>box(light+side).min.z/wheelbase)
+ assert(Math.abs(tips[0]-tips[1])<.0001,code+' asymmetric headlamp sweep')
+ assert(tips.every(n=>Math.abs(n-ratio)<.010),code+' check headlamp setback')
+ console.log(code,'lamp to front axle', (tips[0]*100).toFixed(2),'% wheelbase, bonnet width',(100*span).toFixed(1),'mm')
+}
 
 // The nominal seams can pass even when the bumper beam breaks through
 // the lamp or the inner rail shows through a door. Check the visible order

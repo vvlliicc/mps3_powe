@@ -54,23 +54,23 @@ The last four rows are unnumbered features outside the 71 numbered positions. Ot
 
 ## BL exterior sections
 
-The bonnet, doors and liftgate adjustment references are additional pages linked from the baseline articles. Data checks cover all 18 published intervals on four diagrams. [The geometry test](esi-gaps.cjs) samples 188 projected readings for all 18 intervals by cutting indexed painted triangles at fixed planes. Door readings use longitudinal spacing and outward step at six heights on each side. Bonnet readings use the front vertical step, side spacing and height difference. The liftgate test covers the roof edge, the upper and lower side joints, and the lower opening above the bumper. It resolves the oblique B–B opening and side offsets against local tangents on the painted quarter and bumper. Station choices are estimates from the schematics. They cannot certify a full seam, edge roll, hinge sweep or moving clearance. The door sketch uses a saloon outline in the shared door adjustment article.
+The bonnet, doors and liftgate adjustment references are additional pages linked from the baseline articles. Data checks cover all 18 published intervals on four diagrams. [The geometry test](esi-gaps.cjs) samples 1,952 projected readings for all 18 intervals by cutting indexed painted triangles at fixed planes. Door readings use longitudinal spacing and outward step at six heights on each side. Bonnet readings use the front vertical step, side spacing and height difference. The liftgate test covers the roof edge, the upper and lower side joints, and the lower opening above the bumper. It resolves the oblique B–B opening and side offsets against local tangents on the painted quarter and bumper. Station choices are estimates from the schematics. They cannot certify a full seam, edge roll, hinge sweep or moving clearance. The door sketch uses a saloon outline in the shared door adjustment article.
 
 | Service article | Figure and callout | Source interval in mm | Sample range in mm |
 | --- | --- | ---: | ---: |
 | `id091100521100` | `am3uuw00007964` a, c, e | 2.5 to 4.5 | 3.435 to 3.513 |
-| `id091100521100` | `am3uuw00007964` b, d, f | −1 to 1 | −0.181 to 0.226 |
-| `id091000407300` | `am3zzw00011661` a | 3 to 6 | 4.390 to 4.400 |
-| `id091000407300` | `am3zzw00011661` b | 1.9 to 5.1 | 3.701 to 4.663 |
-| `id091000407300` | `am3zzw00011661` c | 2.5 to 4.9 | 3.687 to 3.703 |
-| `id091000407300` | `am3zzw00011660` a | −2.8 to 0.8 | −1.375 to −0.002 |
-| `id091000407300` | `am3zzw00011660` b | −1.2 to 1.2 | −0.011 to 0.000 |
+| `id091100521100` | `am3uuw00007964` b, d, f | −1 to 1 | −0.279 to 0.226 |
+| `id091000407300` | `am3zzw00011661` a | 3 to 6 | 4.390 to 4.401 |
+| `id091000407300` | `am3zzw00011661` b | 1.9 to 5.1 | 3.699 to 4.709 |
+| `id091000407300` | `am3zzw00011661` c | 2.5 to 4.9 | 3.698 to 3.724 |
+| `id091000407300` | `am3zzw00011660` a | −2.8 to 0.8 | −1.185 to 0.000 |
+| `id091000407300` | `am3zzw00011660` b | −1.2 to 1.2 | −0.009 to 0.001 |
 | `id091100521400` | `am3uuw00007974` a | 5 to 7 | 6.000 to 6.007 |
 | `id091100521400` | `am3uuw00007974` b | −2 to 0 | −1.000 to −0.998 |
-| `id091100521400` | `am3uuw00007974` c | 3 to 6 | 4.649 to 4.913 |
-| `id091100521400` | `am3uuw00007974` d | −1.4 to 1.6 | −0.066 to 0.003 |
+| `id091100521400` | `am3uuw00007974` c | 3 to 6 | 4.685 to 4.952 |
+| `id091100521400` | `am3uuw00007974` d | −1.4 to 1.6 | −0.084 to −0.055 |
 | `id091100521400` | `am3uuw00007974` e | 2.5 to 6.5 | 4.144 to 4.364 |
-| `id091100521400` | `am3uuw00007974` f | −0.9 to 3 | −0.044 to 0.024 |
+| `id091100521400` | `am3uuw00007974` f | −0.9 to 3 | −0.053 to 0.023 |
 | `id091100521400` | `am3uuw00007974` g | 4 to 8 | 5.999 to 6.001 |
 
 The liftgate surfaces now end at their shut lines. The glass ends inside a new metal return. Seal compression and panel movement remain untested. The test also rejects reversed projected triangles on both main rear quarter surfaces.

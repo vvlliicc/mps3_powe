@@ -258,7 +258,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
   car=code
   active=validFamilyView(key,car)?key:'overview'
   const f=vehicles[code],ids=visible(code,active),[,angle,zoom]=views[active]
-  const direction=active==='overview'?(car==='bk'?[.793,.159,1]:[.924,.158,1]):angle
+  const direction=active==='overview'?(car==='bk'?[.721,.187,1]:[.779,.166,1]):angle
   $('familyName').textContent=f.year+'  /  Gen 1   ·   '+f.drive+'  ·  '+f.gear+'   ›'
   for(const b of nav.children){
    b.hidden=!validFamilyView(b.dataset.angle,car)
@@ -271,7 +271,11 @@ export function familyControls({parts,set,get,openPart,brakes}){
   const photo=active==='bay'
   if(active==='brakes')brakes.start(car)
   else if(routeViews.has(active))routes(ids)
-  else get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:direction,zoom,null,true,photo&&car)
+  else {
+   const portrait=globalThis.matchMedia?.('(orientation: portrait)').matches
+   const margin=active==='overview'&&portrait ? .89 : zoom
+   get().modeBL(ids,focus?focus.map(k=>car+'_'+k):ids,photo&&car==='gg'?bayAngle:direction,margin,null,true,photo&&car)
+  }
   // The preset bar becomes visible when the panel finishes switching
   // models. Read its layout after that update, including on hash changes.
   centerView()
