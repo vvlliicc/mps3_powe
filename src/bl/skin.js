@@ -751,7 +751,7 @@ for(let s of S){
  outline(chrome,u=>ref(u,.107,.326),.049,.961,.014,30)
 
  shell('tail'+label,'Tail lamp · '+label,
-  'Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.')
+  'Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The yellow plug serves stop and tail. The grey plug serves the indicator. Connector order follows the US five-door car.')
  // Clear, split BL tail lights. The inboard reverse lamp sits in the hatch
  // and the brake / indicator optics wrap around the quarter panel.
  const low=curve([0,7.421],[.073,7.466],[.29,7.54],[.447,7.656],[.652,7.86],[.822,8.082],[.941,8.412],[1,9.042])

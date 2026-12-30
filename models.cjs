@@ -59,7 +59,7 @@ async function exportModel(filename,accept){
    engineCar=p.vehicle
    sectionNodes.set(id,root.nodes.length)
   }
-  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||p.manual||p.esi?.[0]?.url}})-1)
+  groups[k].children.push(root.nodes.push({name,mesh,extras:{id,vehicle:p.vehicle,system:p.system,section:p.section,drawingRows:p.drawingRows,inboardRows:p.inboardRows,lampPlugs:p.lampPlugs,description:p.does,oem:p.oem?.code,drawings:p.esi,bodyshop:meta?.n,thickness:meta?.detail,PCM:p.pins,reference:p.doc||p.manual||p.esi?.[0]?.url}})-1)
  }
  // The cutaway is an alternative to the assembled car. Animate only the
  // moving groups from the same pose function as the site's angle control.
@@ -125,7 +125,7 @@ const pcmConnectors={
 }
 data('Connections',{version,description:'Scene units are 100 mm. Routes and seat positions are illustrative.',service:coolingLinks,grounds,strands,circuits,terminals,mapColor,pcmConnectors})
 data('Parts',{version,description:'Stock catalog matches require a VIN and market check. 3D placement is approximate.',parts:Object.entries(parts).map(([id,p])=>({
- id,name:p.name,description:p.does,vehicle:p.vehicle,section:p.section,system:p.system,drawingRows:p.drawingRows,connects:p.connects,ends:p.ends,group:p.file,manual:p.doc||p.manual,drawings:p.esi,sku:p.oem,
+ id,name:p.name,description:p.does,vehicle:p.vehicle,section:p.section,system:p.system,drawingRows:p.drawingRows,inboardRows:p.inboardRows,lampPlugs:p.lampPlugs,connects:p.connects,ends:p.ends,group:p.file,manual:p.doc||p.manual,circuitSource:p.ends&&p.manual?.includes("oem_wiring_system")?p.manual:undefined,drawings:p.esi,sku:p.oem,
  status:p.vehicle?(p.drawingRows?'Grouped drawing reference':p.section==='spec'?'Specification reference':'Workshop section reference'):p.study?'Exterior study':p.oem?'Drawing and US catalog match':p.esi?.some(r=>!r.group)?'Drawing reference':p.esi?'Grouped position':p.groundPoint||p.pins?'Wiring reference':p.doc||p.manual?'Section reference':'Pending review'
 }))})
 data('Dimensions_BL',plates.body)

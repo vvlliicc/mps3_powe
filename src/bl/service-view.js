@@ -72,9 +72,9 @@ section('cargoLight','bl54')
 export function assemblyFor(id,parts){
  if(id==='tailL'||id==='tailR'){
   const left=id==='tailL',side=id.at(-1)
-  const leads=[left?'wire_sys29':'wire_sys21','wire_sysReverse'+side,'wire_sysReGround'+side]
+  const leads=[left?'wire_sys29':'wire_sys21',...['Reverse','ReGround','Stop','Tail','TurnGround','StopGround'].map(k=>'wire_sys'+k+side)]
   if(!leads.every(lead=>parts[lead]?.ends?.includes(id)))throw Error('Missing rear lamp feed '+id)
-  const ids=[id,...leads,'gndG16',...(left?[]:['gndG15'])]
+  const ids=[id,...leads,'gndG13','gndG16','wire_sysHatchBond',...(left?[]:['gndG14','gndG15','wire_sysRearBond'])]
   return {ids,trace:ids,fit:[id],look:[left?.52:-.52,.073,-1],margin:.74}
  }
  if(id==='lightL'||id==='lightR'){

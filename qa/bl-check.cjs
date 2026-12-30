@@ -291,19 +291,29 @@ async function scan() {
     fresh1:['fresh2'],fresh2:['fresh3'],fresh3:['airbox'],joinFuel:['fuelTank','filler']}
   assert.equal(parts.lamp.name,'Front map light')
   assert(parts.wire_sys15.name.includes('Front map light'))
-  // The BCM is inside the dashboard envelope. Only the heater reaches the glass.
+  // The lamps and liftgate leads must clear the underside of the dash.
   const liftgate={
-    12:['bcm','dash','hatch'],13:['backWindow','bcm','dash'],
-    21:['bcm','dash','tailR'],29:['bcm','dash','tailL'],
-    ReverseBcm:['bcm','dash','reverse'],ReverseL:['reverse','tailL'],ReverseR:['reverse','tailR'],
+    12:['bcm','hatch'],13:['backWindow','bcm'],
+    21:['bcm','tailR'],29:['bcm','tailL'],
+    BackupSwitch:['fuseCabin','reversePlug'],ReverseBcm:['bcm','reversePlug'],
+    ReverseL:['reversePlug','tailL'],ReverseR:['reversePlug','tailR'],
+    StopF23:['fusebox','brake'],HatchBond:[],RearBond:[],
+    StopL:['brake','tailL'],StopR:['brake','tailR'],
+    TailL:['fusebox','tailL'],TailR:['fusebox','tailR'],
+    TurnGroundL:['tailL'],TurnGroundR:['tailR'],StopGroundL:['tailL'],StopGroundR:['tailR'],
     ReGroundL:['tailL'],ReGroundR:['tailR']}
   for(const [route,solids] of Object.entries(liftgate)){
     const id='wire_sys'+route
     assert.deepEqual(hits[id].filter(k=>parts[k].file!=='electro').sort(),solids.slice().sort(),id+' liftgate solid contacts')
   }
+  assert.deepEqual(hits.wire_brake_1AB.filter(k=>parts[k].file!=='electro').sort(),['brake','pcm'])
   // A close tail-light bundle must not create a synthetic ground jumper.
-  assert.deepEqual([...hits.gndG15].sort(),['bl49','tailR'])
-  assert.deepEqual([...hits.gndG16].sort(),['bl54','wire_sysReGroundL','wire_sysReGroundR'])
+  for(const [id,expected] of Object.entries({
+    gndG13:['bl49','wire_sysTurnGroundL','wire_sysStopGroundL','wire_sysHatchBond'],
+    gndG14:['bl76','wire_sysStopGroundR','wire_sysRearBond'],
+    gndG15:['bl49','wire_sysTurnGroundR','wire_sysRearBond'],
+    gndG16:['hatchHinge','wire_sysReGroundL','wire_sysReGroundR','wire_sysHatchBond']
+  }))assert.deepEqual([...hits[id]].sort(),expected.sort(),id+' body seat and returns')
   const clearancePairs={
     spare:['exhaust','muffler','shield1','shield2','swayR','subR','bl77'],
     cargo:['exhaust','muffler','swayR','fuelTank','springRL','springRR','armRL','armRR','canisterBL','tankVapourSnap','evapFilter','rollValve','rearSeats'],

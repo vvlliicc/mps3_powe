@@ -1,5 +1,5 @@
 {
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Stock catalog matches require a VIN and market check. 3D placement is approximate.",
   "parts": [
     {
@@ -644,7 +644,36 @@
     {
       "id": "tailR",
       "name": "Tail lamp · right",
-      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.",
+      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The yellow plug serves stop and tail. The grey plug serves the indicator. Connector order follows the US five-door car.",
+      "lampPlugs": [
+        {
+          "role": "stop",
+          "number": "0918-302",
+          "row": [
+            null,
+            "B",
+            "G",
+            "O"
+          ]
+        },
+        {
+          "role": "turn",
+          "number": "0918-505",
+          "row": [
+            null,
+            "B",
+            "Y"
+          ]
+        },
+        {
+          "role": "reverse",
+          "number": "0918-603",
+          "row": [
+            "B",
+            "W/R"
+          ]
+        }
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
       "drawings": [
@@ -684,7 +713,36 @@
     {
       "id": "tailL",
       "name": "Tail lamp · left",
-      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The outer harness shows a grouped route.",
+      "description": "Five-door without rear fog light. The clear LED lamp is on the quarter. The reverse lamp is in the liftgate. EWD 0918-3, 5b, 6b and 7. The yellow plug serves stop and tail. The grey plug serves the indicator. Connector order follows the US five-door car.",
+      "lampPlugs": [
+        {
+          "role": "stop",
+          "number": "0918-301",
+          "row": [
+            null,
+            "B",
+            "G",
+            "O"
+          ]
+        },
+        {
+          "role": "turn",
+          "number": "0918-504",
+          "row": [
+            null,
+            "B",
+            "GY"
+          ]
+        },
+        {
+          "role": "reverse",
+          "number": "0918-602",
+          "row": [
+            "B",
+            "W/R"
+          ]
+        }
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id091800801000.html",
       "drawings": [
@@ -8609,14 +8667,15 @@
     },
     {
       "id": "wire_sys21",
-      "name": "Harness · Tail lamp · right",
-      "description": "System overview. Route is schematic, intermediate connectors and pins omitted. Check vehicle options.",
+      "name": "Rear indicator R · 0918-505",
+      "description": "BCM 0940-01E 5C → 0918-505 · Y. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
       "ends": [
         "bcm",
         "tailR"
       ],
       "group": "electro",
-      "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/system_wiring_diagrams/exterior_lights_2013/",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=303",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/turn_and_hazard_warning_light/",
       "status": "Section reference"
     },
     {
@@ -8721,14 +8780,15 @@
     },
     {
       "id": "wire_sys29",
-      "name": "Harness · Tail lamp · left",
-      "description": "System overview. Route is schematic, intermediate connectors and pins omitted. Check vehicle options.",
+      "name": "Rear indicator L · 0918-504",
+      "description": "BCM 0940-01E 5E → 0918-504 · GY. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
       "ends": [
         "bcm",
         "tailL"
       ],
       "group": "electro",
-      "manual": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/system_wiring_diagrams/exterior_lights_2013/",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=303",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/turn_and_hazard_warning_light/",
       "status": "Section reference"
     },
     {
@@ -8881,9 +8941,17 @@
       "status": "Wiring reference"
     },
     {
+      "id": "gndG13",
+      "name": "G13 · Left rear body harness",
+      "description": "Ground point. Left rear body harness. Left and right refer to the direction of travel. Location and branch are approximate. The path in 3D cannot establish continuity.",
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=74",
+      "status": "Wiring reference"
+    },
+    {
       "id": "gndG14",
-      "name": "G14 · Under driver’s seat",
-      "description": "Ground point. Under driver’s seat. Left and right refer to the direction of travel. Location and branch are approximate. The path in 3D cannot establish continuity.",
+      "name": "G14 · Front seat floor · shared G14 / G15 return",
+      "description": "Ground point. Front seat floor · shared G14 / G15 return. Left and right refer to the direction of travel. Location and branch are approximate. The path in 3D cannot establish continuity.",
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=74",
       "status": "Wiring reference"
@@ -8898,8 +8966,8 @@
     },
     {
       "id": "gndG16",
-      "name": "G16 · Left rear cargo area · 5HB",
-      "description": "Ground point. Left rear cargo area · 5HB. Left and right refer to the direction of travel. Location and branch are approximate. The path in 3D cannot establish continuity.",
+      "name": "G16 · Left liftgate header · 5HB",
+      "description": "Ground point. Left liftgate header · 5HB. Left and right refer to the direction of travel. Location and branch are approximate. The path in 3D cannot establish continuity.",
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=74",
       "status": "Wiring reference"
@@ -9365,7 +9433,7 @@
     {
       "id": "reversePlug",
       "name": "Reverse lamp switch connector",
-      "description": "A26M-R. Connector and retaining tab are schematic. 3D-routing and fitting shapes are approximate.",
+      "description": "0918-601 · Y from METER, W to BCM and the reverse lamps. Two separate cavities. Switch closes in R. Check orientation on the vehicle.",
       "group": "base",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/html/id0515l18006l4.html",
       "drawings": [
@@ -10608,7 +10676,7 @@
       "description": "F-02 METER → reverse switch · Y. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "fuseCabin",
-        "reverse"
+        "reversePlug"
       ],
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=305",
@@ -10619,7 +10687,7 @@
       "name": "Reverse switch → BCM 0940-01A · 1Q · W",
       "description": "Reverse switch → BCM 0940-01A · 1Q · W. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
-        "reverse",
+        "reversePlug",
         "bcm"
       ],
       "group": "electro",
@@ -10628,50 +10696,197 @@
     },
     {
       "id": "wire_sysReverseR",
-      "name": "0918-604 · reverse light R · W → W/R",
-      "description": "0918-604 · reverse light R · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-603 · reverse light R · W → W/R",
+      "description": "0918-603 · reverse light R · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
-        "reverse",
+        "reversePlug",
         "tailR"
       ],
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=307",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/back_up_light/",
       "status": "Section reference"
     },
     {
       "id": "wire_sysReGroundR",
-      "name": "0918-604 · lamp R → G16 · B",
-      "description": "0918-604 · lamp R → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-603 · lamp R → G16 · B",
+      "description": "0918-603 · lamp R → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "tailR",
         "gndG16"
       ],
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=307",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/back_up_light/",
       "status": "Section reference"
     },
     {
       "id": "wire_sysReverseL",
-      "name": "0918-603 · reverse light L · W → W/R",
-      "description": "0918-603 · reverse light L · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-602 · reverse light L · W → W/R",
+      "description": "0918-602 · reverse light L · W → W/R. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
-        "reverse",
+        "reversePlug",
         "tailL"
       ],
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=307",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/back_up_light/",
       "status": "Section reference"
     },
     {
       "id": "wire_sysReGroundL",
-      "name": "0918-603 · lamp L → G16 · B",
-      "description": "0918-603 · lamp L → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
+      "name": "0918-602 · lamp L → G16 · B",
+      "description": "0918-602 · lamp L → G16 · B. Codes from EWD 5866-1A-11H. For LHD check market variant. Approximate geometry.",
       "ends": [
         "tailL",
         "gndG16"
       ],
       "group": "electro",
       "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=307",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/back_up_light/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysStopF23",
+      "name": "F23 STOP → 0918-701 · LG",
+      "description": "F23 STOP 15 A → C-06 C → 0918-701. G leaves C-06 B for the PCM 1AB input and C-04 N for the rear lamps. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "fusebox",
+        "brake"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=309",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/brake_light_high_mount_brake_light/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysStopL",
+      "name": "0918-301 · brake L · G",
+      "description": "F23 STOP 15 A → C-06 C → 0918-701. G leaves C-06 B for the PCM 1AB input and C-04 N for the rear lamps. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "brake",
+        "tailL"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=309",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/brake_light_high_mount_brake_light/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysTailL",
+      "name": "0918-301 · tail L · O",
+      "description": "F35 TAIL 15 A and R13 → C-04 W → both outer lamps. The number plate branch is outside this view. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "fusebox",
+        "tailL"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=297",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/license_plate_light_parking_light_taillight/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysTurnGroundL",
+      "name": "0918-504 · indicator L → G13",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "tailL",
+        "gndG13"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysStopGroundL",
+      "name": "0918-301 · stop / tail L → G13",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "tailL",
+        "gndG13"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysStopR",
+      "name": "0918-302 · brake R · G",
+      "description": "F23 STOP 15 A → C-06 C → 0918-701. G leaves C-06 B for the PCM 1AB input and C-04 N for the rear lamps. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "brake",
+        "tailR"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=309",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/brake_light_high_mount_brake_light/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysTailR",
+      "name": "0918-302 · tail R · O",
+      "description": "F35 TAIL 15 A and R13 → C-04 W → both outer lamps. The number plate branch is outside this view. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "fusebox",
+        "tailR"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=297",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/body_accessories/lighting_systems/license_plate_light_parking_light_taillight/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysTurnGroundR",
+      "name": "0918-505 · indicator R → G15",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "tailR",
+        "gndG15"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysStopGroundR",
+      "name": "0918-302 · stop / tail R → G14",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "tailR",
+        "gndG14"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysHatchBond",
+      "name": "G13 → C-20 N → G16 · liftgate bond",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "gndG13",
+        "gndG16"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
+      "status": "Section reference"
+    },
+    {
+      "id": "wire_sysRearBond",
+      "name": "G14 / G15 · right rear common return",
+      "description": "G13 bonds the left lamps to the body. C-20 N joins the liftgate return at G16. The right lamps share G14 and G15. US MY2013 five-door. Locations, bend radii and cavity pitch are schematic.",
+      "ends": [
+        "gndG14",
+        "gndG15"
+      ],
+      "group": "electro",
+      "manual": "https://charm.li/Mazda/Mazda3%2008%2F2011%20-%2008%2F2013%20%28d9e3-1a-22c_ver17%29/esicont/srvc/pdf/elwiring.pdf#page=73",
+      "circuitSource": "https://workshop-manuals.com/mazda/3_bl_2011_2013/electrical/wiring_diagrams/oem_wiring_system/power_ground_common_connector/ground_point/",
       "status": "Section reference"
     },
     {
@@ -14529,7 +14744,7 @@
     {
       "id": "bk_tailR",
       "name": "Rear combination lamp · right · BK",
-      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. US diagram order · reverse 0918-603 [B, G/O] · turn 0918-505 [unused, B, L/R] · stop / tail 0918-304 [unused, B, R/G, O]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. The outer branches enter R. The right reverse lead uses R2 via C-22. Wires stop at the sleeve. Ground references are schematic. US diagram order · reverse 0918-603 [B, G/O] · turn 0918-505 [unused, B, L/R] · stop / tail 0918-304 [unused, B, R/G, O]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
@@ -14539,6 +14754,62 @@
         3,
         4
       ],
+      "inboardRows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lampPlugs": [
+        {
+          "role": "reverse",
+          "number": "0918-603",
+          "row": [
+            "B",
+            "G/O"
+          ],
+          "circuits": [
+            "0918-6"
+          ],
+          "system": "Rear No.2 harness R2 via C-22",
+          "ground": "G15",
+          "reverse": "G/O"
+        },
+        {
+          "role": "turn",
+          "number": "0918-505",
+          "row": [
+            null,
+            "B",
+            "L/R"
+          ],
+          "circuits": [
+            "0918-5"
+          ],
+          "system": "Rear harness R",
+          "ground": "G12 / G13 as shown in the 5-door diagram",
+          "turn": "L/R"
+        },
+        {
+          "role": "stop / tail",
+          "number": "0918-304",
+          "row": [
+            null,
+            "B",
+            "R/G",
+            "O"
+          ],
+          "circuits": [
+            "0918-3",
+            "0918-7"
+          ],
+          "system": "Rear harness R",
+          "ground": "G12 / G13 as shown in the 5-door diagram",
+          "tails": "O",
+          "stop": "R/G"
+        }
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
       "status": "Grouped drawing reference"
@@ -14546,7 +14817,7 @@
     {
       "id": "bk_tailL",
       "name": "Rear combination lamp · left · BK",
-      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. US diagram order · turn 0918-504 [unused, B, L] · stop / tail 0918-303 [unused, B, R/O, O/W]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter carries the LED array and turn lamp. The liftgate has a separate socket. The red left insert follows continental photos. The US reverse pinout does not apply to this insert. The outer branches enter R. The right reverse lead uses R2 via C-22. Wires stop at the sleeve. Ground references are schematic. US diagram order · turn 0918-504 [unused, B, L] · stop / tail 0918-303 [unused, B, R/O, O/W]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "bk",
       "section": "rearLight",
       "system": "skin",
@@ -14555,6 +14826,51 @@
         2,
         3,
         4
+      ],
+      "inboardRows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lampPlugs": [
+        {
+          "role": "inboard · EU appearance"
+        },
+        {
+          "role": "turn",
+          "number": "0918-504",
+          "row": [
+            null,
+            "B",
+            "L"
+          ],
+          "circuits": [
+            "0918-5"
+          ],
+          "system": "Rear harness R",
+          "ground": "G13",
+          "turn": "L"
+        },
+        {
+          "role": "stop / tail",
+          "number": "0918-303",
+          "row": [
+            null,
+            "B",
+            "R/O",
+            "O/W"
+          ],
+          "circuits": [
+            "0918-3",
+            "0918-7"
+          ],
+          "system": "Rear harness R",
+          "ground": "G13",
+          "tails": "O/W",
+          "stop": "R/O"
+        }
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2007/Mazdaspeed3%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
@@ -18125,7 +18441,7 @@
     {
       "id": "gg_tailR",
       "name": "Rear combination lamp · right · GG",
-      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. US diagram order · inboard tail 0918-309 [unused, LG/B, B] · reverse 0918-602 [B, R/Y] · turn 0918-502 [B, G/W] · stop / tail 0918-302 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. Outer leads enter R. The boot branches use R2 via C-21 to R. Wires stop at the sleeve. Ground references are schematic. US diagram order · inboard tail 0918-309 [unused, LG/B, B] · reverse 0918-602 [B, R/Y] · turn 0918-502 [B, G/W] · stop / tail 0918-302 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",
@@ -18135,6 +18451,74 @@
         3,
         4
       ],
+      "inboardRows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lampPlugs": [
+        {
+          "role": "inboard tail",
+          "number": "0918-309",
+          "row": [
+            null,
+            "LG/B",
+            "B"
+          ],
+          "circuits": [
+            "0918-3b"
+          ],
+          "system": "Rear No.2 harness R2 via C-21",
+          "ground": "G14",
+          "tails": "LG/B"
+        },
+        {
+          "role": "reverse",
+          "number": "0918-602",
+          "row": [
+            "B",
+            "R/Y"
+          ],
+          "circuits": [
+            "0918-6"
+          ],
+          "system": "Rear No.2 harness R2 via C-21",
+          "ground": "G14",
+          "reverse": "R/Y"
+        },
+        {
+          "role": "turn",
+          "number": "0918-502",
+          "row": [
+            "B",
+            "G/W"
+          ],
+          "circuits": [
+            "0918-5a"
+          ],
+          "system": "Rear harness R",
+          "ground": "G14",
+          "turn": "G/W"
+        },
+        {
+          "role": "stop / tail",
+          "number": "0918-302",
+          "row": [
+            "G/Y",
+            "LG/B",
+            "B"
+          ],
+          "circuits": [
+            "0918-7a",
+            "0918-3b"
+          ],
+          "system": "Rear harness R",
+          "ground": "G14",
+          "stop": "G/Y",
+          "tails": "LG/B"
+        }
+      ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
       "status": "Grouped drawing reference"
@@ -18142,7 +18526,7 @@
     {
       "id": "gg_tailL",
       "name": "Rear combination lamp · left · GG",
-      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. US diagram order · inboard tail 0918-308 [unused, LG/B, B] · reverse 0918-601 [B, R/Y] · turn 0918-501 [B, G/O] · stop / tail 0918-301 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
+      "description": "The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets. Outer leads enter R. The boot branches use R2 via C-21 to R. Wires stop at the sleeve. Ground references are schematic. US diagram order · inboard tail 0918-308 [unused, LG/B, B] · reverse 0918-601 [B, R/Y] · turn 0918-501 [B, G/O] · stop / tail 0918-301 [G/Y, LG/B, B]. Connector seats and apertures are estimates. Check vehicle market and equipment. Outer rear combination lamp. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "rearLight",
       "system": "skin",
@@ -18151,6 +18535,74 @@
         2,
         3,
         4
+      ],
+      "inboardRows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lampPlugs": [
+        {
+          "role": "inboard tail",
+          "number": "0918-308",
+          "row": [
+            null,
+            "LG/B",
+            "B"
+          ],
+          "circuits": [
+            "0918-3b"
+          ],
+          "system": "Rear No.2 harness R2 via C-21",
+          "ground": "G14",
+          "tails": "LG/B"
+        },
+        {
+          "role": "reverse",
+          "number": "0918-601",
+          "row": [
+            "B",
+            "R/Y"
+          ],
+          "circuits": [
+            "0918-6"
+          ],
+          "system": "Rear No.2 harness R2 via C-21",
+          "ground": "G14",
+          "reverse": "R/Y"
+        },
+        {
+          "role": "turn",
+          "number": "0918-501",
+          "row": [
+            "B",
+            "G/O"
+          ],
+          "circuits": [
+            "0918-5a"
+          ],
+          "system": "Rear harness R",
+          "ground": "G14",
+          "turn": "G/O"
+        },
+        {
+          "role": "stop / tail",
+          "number": "0918-301",
+          "row": [
+            "G/Y",
+            "LG/B",
+            "B"
+          ],
+          "circuits": [
+            "0918-7a",
+            "0918-3b"
+          ],
+          "system": "Rear harness R",
+          "ground": "G14",
+          "stop": "G/Y",
+          "tails": "LG/B"
+        }
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/Rear%20Combination%20Light/",
@@ -23074,7 +23526,7 @@
     {
       "id": "gg_bcm",
       "name": "BCM · fuel gauge connections · GG",
-      "description": "667106024 · lower left kick panel. Only the sender side of the circuit is shown. Body control module · location index. Shape and location are estimates.",
+      "description": "667106024 and 0114-2. Sender wires end at 0940-01, 2B below 2A. Instrument cluster continuation omitted. Body control module · location index. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "bcmLoc",
       "system": "fuel",
@@ -23083,9 +23535,20 @@
       "status": "Workshop section reference"
     },
     {
+      "id": "gg_frontRear",
+      "name": "C-06 · front and rear harness coupling · GG",
+      "description": "00C-2. B/Y above G/R. The remaining columns are outside these two circuits. Front to rear harness · 00C-2. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "frontRear",
+      "system": "fuel",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/C06%20to%20C08/",
+      "status": "Workshop section reference"
+    },
+    {
       "id": "gg_levelLink",
       "name": "Level senders · 0114-203 to 204 · GG",
-      "description": "0114-203 to 0114-204 · series connection of the two fuel level senders. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "description": "0114-2. Violet with a white tracer links the two fuel level senders in series. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "senderCircuit",
       "system": "fuel",
@@ -23112,7 +23575,7 @@
     {
       "id": "gg_mainLevel",
       "name": "Pump sender to BCM · Y/G · GG",
-      "description": "0114-2 · 0114-203 to the BCM connector region. The cluster circuit beyond the BCM is omitted. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "description": "0114-2. Main sender to BCM 2B. The diagram continues via 5A. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "senderCircuit",
       "system": "fuel",
@@ -23127,7 +23590,7 @@
           -20.020000000000003
         ],
         [
-          6.734,
+          6.691,
           5.18,
           -6.649
         ]
@@ -23139,7 +23602,7 @@
     {
       "id": "gg_subLevel",
       "name": "Auxiliary sender to BCM · R/Y · GG",
-      "description": "0114-2 · 0114-204 to the BCM connector region. Return and harness clip locations are illustrative. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "description": "0114-2. Sub sender to BCM 2A. The diagram continues via 5B. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "senderCircuit",
       "system": "fuel",
@@ -23154,7 +23617,7 @@
           -20.130000000000003
         ],
         [
-          6.735,
+          6.691,
           5.319,
           -6.649
         ]
@@ -23165,14 +23628,14 @@
     },
     {
       "id": "gg_pumpFeed",
-      "name": "Pump relay output · G/R · GG",
-      "description": "0114-2 · pump supply to the F-01 enclosure at the relay end. C-06, individual relay contacts and fuse continuity are unverified. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "name": "Pump feed · rear harness G/R · GG",
+      "description": "0114-2. Green with a red tracer from C-06 to the pump motor. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "senderCircuit",
       "system": "fuel",
       "connects": [
         "pumpModule",
-        "relay"
+        "frontRear"
       ],
       "ends": [
         [
@@ -23181,9 +23644,36 @@
           -19.942
         ],
         [
-          5.15,
-          6.859,
-          1.493
+          6.57,
+          5.83,
+          -6.83
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Fuel%20Gauge%20Sender/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_pumpOutput",
+      "name": "Pump relay output · front harness G/R · GG",
+      "description": "0114-2. Circuit relay output in F-01, separate from speed control relay 0114-202. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "senderCircuit",
+      "system": "fuel",
+      "connects": [
+        "frontRear",
+        "pumpRelay"
+      ],
+      "ends": [
+        [
+          6.57,
+          5.83,
+          -6.391
+        ],
+        [
+          5.123,
+          6.9,
+          2.045
         ]
       ],
       "group": "body",
@@ -23192,19 +23682,30 @@
     },
     {
       "id": "gg_pumpEarth",
-      "name": "Fuel pump ground region · GG",
-      "description": "0114-2 indicates ground references 12 and 13. Floor stud is provisional. Fuel delivery · 0114-2. Shape and location are estimates.",
+      "name": "Fuel pump ground · 12 · GG",
+      "description": "00G-c. Rear harness lug under the rear seat. Stud centre estimated. 00G-a to 00G-c · routing views. Shape and location are estimates.",
       "vehicle": "gg",
-      "section": "fuelCircuit",
+      "section": "wiring",
       "system": "fuel",
       "group": "body",
-      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Diagrams%20By%20Diagram%20Name/Diagram%200114-2%20%28Fuel%20System%29/",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_pumpEarth13",
+      "name": "Fuel pump ground · 13 · GG",
+      "description": "00G-c. Rear harness lug under the rear seat. Stud centre estimated. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "wiring",
+      "system": "fuel",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
       "status": "Workshop section reference"
     },
     {
       "id": "gg_pumpGround",
-      "name": "Fuel pump ground lead · B · GG",
-      "description": "0114-2 · black conductor to the ground region. Ground split, terminal crimp and resistance are untested. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "name": "Fuel pump return · B to ground 12 · GG",
+      "description": "0114-2 and 00G-c. Black return with a shared branch to ground 13. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
       "vehicle": "gg",
       "section": "senderCircuit",
       "system": "fuel",
@@ -23219,13 +23720,132 @@
           -19.942
         ],
         [
-          2.633,
-          4.351,
+          2.603,
+          4.325,
           -19.714
         ]
       ],
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Fuel%20Gauge%20Sender/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_pumpGround13",
+      "name": "Fuel pump return · B to ground 13 · GG",
+      "description": "00G-c. Additional branch for L3 with TC. The splice location is provisional. Illustrative route. No current or resistance test. Fuel gauge sender · 0114-2 routing. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "senderCircuit",
+      "system": "fuel",
+      "connects": [
+        "pumpGround",
+        "pumpEarth13"
+      ],
+      "ends": [
+        [
+          2.874,
+          4.255,
+          -19.73
+        ],
+        [
+          2.603,
+          4.325,
+          -19.296
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Fuel%20Gauge%20Sender/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_screenSupply",
+      "name": "Defroster relay output · front harness B/Y · GG",
+      "description": "0912-1. DEFOG RELAY load output. Mirror heating is a separate branch. Illustrative route. No current or resistance test. Rear window defroster · 0912-1. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "rearScreen",
+      "system": "electrics",
+      "connects": [
+        "frontRear",
+        "screenRelay"
+      ],
+      "ends": [
+        [
+          6.57,
+          5.912,
+          -6.391
+        ],
+        [
+          5.214,
+          6.9,
+          1.856
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_screenEarth",
+      "name": "Rear defroster ground · 24 · GG",
+      "description": "00G-c. Short black cord to the right rear shelf area. Bracket geometry is provisional. 00G-a to 00G-c · routing views. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "wiring",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_screenGround",
+      "name": "Rear screen short cord · B · GG",
+      "description": "0912-1, Sport Sedan. Separate short cord to ground point 24. Illustrative route. No current or resistance test. Rear window defroster · 0912-1. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "rearScreen",
+      "system": "electrics",
+      "connects": [
+        "glassRear",
+        "screenEarth"
+      ],
+      "ends": [
+        [
+          -6.702803688195288,
+          10.86941135015083,
+          -28.672347713135323
+        ],
+        [
+          -6.233,
+          9.047,
+          -25.544
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_screenFeed",
+      "name": "Rear screen supply · rear harness B/Y · GG",
+      "description": "0912-1, Sport Sedan. Direct B/Y wire to the filament. No hatch or wagon jumper. Illustrative route. No current or resistance test. Rear window defroster · 0912-1. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "rearScreen",
+      "system": "electrics",
+      "connects": [
+        "frontRear",
+        "glassRear"
+      ],
+      "ends": [
+        [
+          6.57,
+          5.912,
+          -6.83
+        ],
+        [
+          6.702803688195288,
+          10.86941135015083,
+          -28.672347713135323
+        ]
+      ],
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
       "status": "Workshop section reference"
     },
     {
@@ -23525,6 +24145,17 @@
       "system": "electrics",
       "group": "body",
       "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Fuse%20Block/Application%20and%20ID/",
+      "status": "Workshop section reference"
+    },
+    {
+      "id": "gg_screenRelay",
+      "name": "Rear defroster relay · GG",
+      "description": "0912-1 and 00F-1. DEFOG RELAY in F-01 beside the horn relay position. Only the B/Y load branch is traced. Rear window defroster · 0912-1. Shape and location are estimates.",
+      "vehicle": "gg",
+      "section": "rearScreen",
+      "system": "electrics",
+      "group": "body",
+      "manual": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
       "status": "Workshop section reference"
     },
     {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedBuild": "0.3.15",
+  "reviewedBuild": "0.3.16",
   "scope": "BK and GG static group pairs in millimetres. Original contacts retain v0.3.0 status. The gen1 array records additional contacts first seen in v0.3.1. Null v0.3.0 means the pair was absent. Scene distances rounded to 0.001 mm are not service tolerances.",
   "classes": {
     "priority": "A specific geometry defect. A repeat contact fails strict checks.",

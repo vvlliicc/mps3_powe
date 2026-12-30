@@ -2,7 +2,15 @@
 
 [**Open the 3D garage**](https://api.mps.powe.pro/garage/)  ·  [What’s new](https://api.mps.powe.pro/garage/#updates)  ·  [Technical review](qa/README.md)  ·  [Download GLB models](dist/Models)
 
-**Preview v0.3.15** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Inspect the sockets on [BK](https://api.mps.powe.pro/garage/#bk-sockets) and [GG](https://api.mps.powe.pro/garage/#gg-sockets). [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+**Preview v0.3.16** · [Compare the three rear lamps before and after](docs/rear-lamps.md). Inspect the sockets on [BK](https://api.mps.powe.pro/garage/#bk-sockets) and [GG](https://api.mps.powe.pro/garage/#gg-sockets). [Earlier roof and headlamp changes](docs/roof-lamps.md) show v0.3.10 and v0.3.12. The live garage has its own version badge. The panels follow Mazda photographs and selected workshop dimensions. Exact contours and moving clearances remain under [technical review](https://api.mps.powe.pro/garage/#review). Use the applicable service manual and parts catalogue for repairs.
+
+## Rear lamp wiring
+
+| [BK · right lamp](https://api.mps.powe.pro/garage/#bk-socketsr) | [BL · left lamp](https://api.mps.powe.pro/garage/#assembly-tailL) | [GG · right lamp](https://api.mps.powe.pro/garage/#gg-socketsr) |
+| --- | --- | --- |
+| [![BK stop, turn and reversing lamp leads](docs/images/taillights/bk-leads-16.jpg)](https://api.mps.powe.pro/garage/#bk-socketsr) | [![BL three plugs with their wire colours](docs/images/taillights/bl-leads-16.jpg)](https://api.mps.powe.pro/garage/#assembly-tailL) | [![GG outer and inner connector leads](docs/images/taillights/gg-leads-16.jpg)](https://api.mps.powe.pro/garage/#gg-socketsr) |
+
+[BL reverse circuit](https://api.mps.powe.pro/garage/#reverse) · [GG fuel pump, level senders and rear defroster](https://api.mps.powe.pro/garage/#gg-rearwire) · [Connector drawings and test limits](qa/rear-circuits.md)
 
 [Headlamp close-ups and fit checks](docs/roof-lamps.md#headlamps-up-close) · [Earlier bonnet and bumper comparison · v0.3.9 to v0.3.10](docs/front-panels.md)
 
@@ -22,7 +30,7 @@ Use **Model** to switch cars. Drag to orbit, scroll to zoom and select a compone
 
 The two hatchbacks use separate body geometry. BK has a single rear exhaust outlet. The GG view follows the driveline from the transfer unit along the propeller shaft to the rear coupling and differential. Select **Parts & manual** in BK or GG to open the relevant workshop references.
 
-Choose **Garage → Workshop review** to search 1,378 group records across the three cars. Each record lists the evidence and limits for that part. **BL drawings** combines 477 positions from the baseline and rear brake supplement.
+Choose **Garage → Workshop review** to search 1,399 group records across the three cars. Each record lists the evidence and limits for that part. **BL drawings** combines 477 positions from the baseline and rear brake supplement.
 
 Open `#review-new` for the [124 positions added in v0.3.6](qa/bl-positions-036.csv). Expand a position to open the source, examine a part or see the pieces around it. Try `#assembly-pumpSender`, `#assembly-parkCable`, `#assembly-genBLRotor` or `#assembly-ckp`. Use **Part only** to remove adjacent pieces. Alternative equipment stays out of the stock view.
 
@@ -97,14 +105,14 @@ Choose **Model → BL settings** for paint and intake options. The BL service vi
 
 | Scope | Evidence for this preview |
 | --- | --- |
-| BK and GG | [Static fit](qa/FIT.md) covers 286 modeled route ends and 611 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 192 have positive separation, one meets at the BK washer mount and 141 remain open. |
-| Gen 1 manuals | [Per-group comparison](qa/gen1-manual.md) of the BK and GG against 165 service pages and six Mazda PDFs. All 143 declared routes were tested for continuity through the mesh between their endpoints. |
+| BK and GG | [Static fit](qa/FIT.md) covers 296 modeled route ends and 625 intended contacts. [The ledger](qa/fit-review.json) tracks 334 pairs. 192 have positive separation, one meets at the BK washer mount and 141 remain open. |
+| Gen 1 manuals | [Per-group comparison](qa/gen1-manual.md) of the BK and GG against 167 service pages and six Mazda PDFs. All 148 declared routes were tested for continuity through the mesh between their endpoints. |
 | BK and GG geometry | [1,248 gap and offset readings](qa/gen1-gaps.cjs) cover the door skins, bonnets and GG boot. [Engine and wheel measurements](qa/bk-dimensions.cjs) run on both cars. |
 | Brakes | All 12 wheel meshes rotate past their calipers and hoses in 360 sampled positions per wheel. Suspension travel and hose flex still need testing. |
 | BL engine | [Engine checks](qa/ENGINE.md) compare selected dimensions to 29 standard-size intervals from Mazda engine book A13. The rotating assembly is sampled at 361 poses. |
 | BL drawings | The [450-row review](qa/esi-review.md) and [27-row rear brake supplement](qa/esi-rear-brakes.csv) contain 357 direct mappings, 115 assembly references and five other variants. The [245-position illustrated index](qa/esi.md) overlaps these lists. Ten US catalog numbers link to 16 groups. |
 | BL installation | [Static fit](qa/BL.md) covers 124 ends of 62 routes. The [body review](qa/esi-review.md) includes 1,952 samples across 18 ranges for panel gaps and offsets. |
-| BL electrical | View the five-door reverse lamps with `#reverse`. The viewer contains 83 circuit views, 92 PCM terminals and 16 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
+| BL electrical | View the five-door reverse lamps with `#reverse`. The viewer contains 86 circuit views, 92 PCM terminals and 17 ground locations. Some branches group multiple devices. Pin-level continuity and vehicle-specific routing remain open. |
 | Exports | Seven GLB files. The exporter validates each file with Khronos glTF Validator. A scene unit represents 100 mm. |
 
 The BL scene assumes a US left-hand-drive five-door car. The workshop material spans multiple markets, and wiring book 5866-1A-11H includes right-hand-drive diagrams. BK and GG combine European specifications with separately indexed US service illustrations. Confirm year, market, equipment and VIN for the actual vehicle. A VIN identifies the car. Only parts with catalog evidence display a confirmed stock reference.
@@ -144,7 +152,7 @@ Use one semantic version for the package, in-app history, Git tag and website. E
 
 1. Run `npm run release:prepare -- 0.3.4 YYYY-MM-DD "Release title" "Change one" "Change two"` with the actual version, date and changes.
 2. Run `npm run verify` and `npm run models`. Inspect the staged changes. Commit the updated sources, outputs and metadata together.
-3. Create the matching annotated tag, for example `git tag -a v0.3.15 -m "Garage v0.3.15"`. Push the branch and that tag together with `git push --atomic origin main v0.3.15`.
+3. Create the matching annotated tag, for example `git tag -a v0.3.16 -m "Garage v0.3.16"`. Push the branch and that tag together with `git push --atomic origin main v0.3.16`.
 4. Serve the tagged index.html and version.json together under /garage/. Revalidate the HTML and disable caching for the manifest. Allow the same-site manifest in the page's connect-src policy. Switch the two files atomically.
 5. From the tag, run `npm run check:live` to compare both served files with the build. Roll back by restoring the previous pair. Preserve published tags.
 

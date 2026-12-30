@@ -1,6 +1,6 @@
 # 2006 Mazda 6 MPS GG inspection
 
-The [register](gg-review.csv) covers all 339 selectable GG groups in this revision. The current [comparison](gen1-manual.md) covers the fuel tank, EVAP and turbo oil lines, cabin heat exchangers, clutch hydraulics, bay connectors and valve assemblies. **Factory fit and complete service manual coverage remain open.** A selectable group can contain multiple components. The [coverage index](COVERAGE.md) includes procedures and items outside this model.
+The [register](gg-review.csv) covers all 348 selectable GG groups in this revision. The current [comparison](gen1-manual.md) covers the fuel tank, EVAP and turbo oil lines, cabin heat exchangers, clutch hydraulics, bay connectors, [rear wiring](gen1-manual.md#gg-rear-wiring) and valve assemblies. **Factory fit and complete service manual coverage remain open.** A selectable group can contain multiple components. The [coverage index](COVERAGE.md) includes procedures and items outside this model.
 
 The comparison uses the [European dimensional specification](https://rx8nl.com/mwf/attach/97/5097/persbericht_MPS2006.pdf#page=18), [US launch specifications](https://news.mazdausa.com/download/MZD-MAZDASPEED6-06.pdf#page=4), [Mazdaspeed6 owner book, page 8-11](https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=263) and the [US 2006 L3 turbo workshop material mirrored by Operation CHARM](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/). The AWD rear suspension drawing and A26MX-R transmission apply here. No VIN was supplied for market, trim, production date or part supersession checks.
 
@@ -11,14 +11,14 @@ See the [independent Gen 1 cross-check](gen1-manual.md) for the lamp drawings, c
 | Finding | Groups | Scope |
 | --- | ---: | --- |
 | dimension | 34 | A numerical comparison on a specific feature or design parameter. |
-| partial | 280 | A visible feature, location or connection was compared with the cited drawing. |
-| unresolved | 25 | The reference or model lacks the detail required to establish fit. |
+| partial | 292 | A visible feature, location or connection was compared with the cited drawing. |
+| unresolved | 22 | The reference or model lacks the detail required to establish fit. |
 
 The last column identifies outstanding work for every group. The route column gives the two model targets without the GG prefix. The contact and near-neighbor columns exclude declared joins and list individual counterpart groups. Drawing numbers are identifiers in the service viewer. Component numbers refer to the rows and callouts in the named figure. Each reference applies only to the comparison described.
 
 ## Static fit and motion
 
-The assembled check covers 326 external groups and 52,975 pairs. All 192 ends of 96 declared routes reached a target surface. The 389 intended adjacencies touched in the model. A further 76 contacts include 25 overlays, 45 joint regions and six uncertain contacts. There are 84 additional pairs separated by less than 3 mm. The numerical contact threshold is 0.01 mm. These counts cannot certify fluid flow, connector pinning, sealing or moving clearance.
+The assembled check covers 335 external groups and 55,945 pairs. All 202 ends of 101 declared routes reached a target surface. The 403 intended adjacencies touched in the model. A further 76 contacts include 25 overlays, 45 joint regions and six uncertain contacts. There are 85 additional pairs separated by less than 3 mm. The numerical contact threshold is 0.01 mm. These counts cannot certify fluid flow, connector pinning, sealing or moving clearance.
 
 Reproduce the checks from the repository root with `node check-family.cjs` and `node qa/fit-check.cjs --all --motion --snapshot --strict`. The latter samples the slider-crank calculation at 145 positions and screens the 13 internal groups at eight crank poses. The narrowest sampled piston-to-valve distance was **8.409 mm**. The section uses fixed valves and illustrative camshaft positions. No valve-to-piston safety margin can be inferred.
 

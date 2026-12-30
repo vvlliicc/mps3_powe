@@ -4,16 +4,27 @@
 
 | Current check | 2007 Mazda 3 MPS BK | 2006 Mazda 6 MPS GG |
 | --- | ---: | ---: |
-| Registered groups with a mesh and a recorded limit | 221 | 339 |
-| Groups with a service page as primary evidence | 204 | 332 |
+| Registered groups with a mesh and a recorded limit | 221 | 348 |
+| Groups with a service page as primary evidence | 204 | 341 |
 | Groups with a specification, press or owner PDF as primary evidence | 17 | 7 |
-| Service pages in this sample, including the inboard rear lights | 63 | 102 |
+| Service pages in this sample, including the inboard rear lights | 63 | 104 |
 | Manufacturer PDFs | 3 | 3 |
-| Declared routes with a continuous static surface path | 47 of 47 | 96 of 96 |
-| Declared endpoints | 94 | 192 |
+| Declared routes with a continuous static surface path | 47 of 47 | 101 of 101 |
+| Declared endpoints | 94 | 202 |
 | Minimum distance between the two rear lamp covers per side | 6.89 mm | 7.09 mm |
 
 The lamp measurements describe the viewer geometry. No Mazda shut-line tolerance for this lens split was established. Sources combine US Mazdaspeed workshop procedures with market-specific factory literature. Confirm the actual vehicle, market, trim and build date before interpreting parts or wiring.
+
+## GG rear wiring
+
+Use **Rear wiring** for the ten traced sections. The [terminal tests](gg-fuel-oil.cjs) check 20 local contacts, the conductor colours and the separation between adjacent wires.
+
+- [0114-2](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Fuel%20Gauge%20Sender/) shows the V/W series link between 0114-203 and 0114-204. Y/G goes to BCM 2B and R/Y to 2A. The G/R load leaves the circuit relay, separate from the pump speed relay.
+- [00C-2](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/C06%20to%20C08/) places B/Y above G/R at C-06. Only these two positions are traced in the coupling.
+- [00G-c](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Grounding%20Point/Diagrams/Electrical%20Diagrams/) shows a shared black return to points 12 and 13 for the turbo sedan. Point 24 has its own short cord.
+- [0912-1](https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/) shows the Sport Sedan defroster load from 0912-101 through C-06 to 0912-102. The two model bus strips meet all twelve illustrative rows. Neither the number nor the pitch of the printed filaments has been established.
+
+Relay inputs, mirror heating, other C-06 circuits, instrument cluster links, harness clips, exact lug coordinates and circuit operation are outside this comparison.
 
 ## Roof and headlamps · v0.3.11
 
@@ -35,7 +46,7 @@ On both sides of each car, [the exterior test](body-finish.cjs) casts 12 rays th
 - **Compressor inlet.** The mouth and hose sleeve are open. The test casts rays at 48 points plus the shaft and counts six full and six splitter blade edges. The [881](https://catalog.turboideal.com/item/turbo-oe-k04422-881.html) and [882](https://catalog.turboideal.com/item/turbo-oe-k04422-882.html) component catalogues list a common 6/6 wheel. These are aftermarket references outside the workshop count. Sweep, shroud, bearing fit and the actual turbo identification are unverified.
 - **BK oil and coolant.** The [oil and water check](bk-review.md#turbo-lubrication) verifies five routes, including a lower oil drain and a side water connection. The upper feed route is estimated. Exact casting ports and coolant flow need separate evidence.
 - **BK under the bonnet.** Two washer motors meet the tank. A mounting tab joins the apron. The test also checks the latch on the upper panel and four battery cover hooks. The motors still need their complete wiring and hoses.
-- **GG fuel and oil.** The [joint test](gg-fuel-oil.cjs) checks both seats of 17 paths, six populated terminal positions and two vacant cavities. It scans contact locations along the lines, with an exception for the feed pipe support at the block. Oil port coordinates, pickup routing and the colour of the level sender link remain open.
+- **GG fuel and oil.** The [joint test](gg-fuel-oil.cjs) checks both seats of 19 paths, six populated terminal positions and two vacant cavities. It scans contact locations along the lines, with an exception for the feed pipe support at the block. Oil port coordinates and pickup routing remain open.
 - **GG heater, clutch and electrics.** The [cabin checks](gg-cabin-detail.cjs) follow the bulkhead crossings. The [bay circuit checks](gg-loom-detail.cjs) inspect selected branches, relay positions and connector cavities. Connector fit, the complete circuit and loaded clearances need further comparison.
 - **GG engine section.** The [measurement test](gg-engine-detail.cjs) samples four bores in two directions, compares the four piston skirts and checks all 16 stationary valve assemblies. The raised camshaft positions are illustrative. This view cannot establish cam timing or moving clearance.
 

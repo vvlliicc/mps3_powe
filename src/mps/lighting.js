@@ -1,3 +1,4 @@
+import {bkRearWiring,ggRearWiring,bkRearEwd,ggRearEwd} from './rear-wiring.js'
 import {rearPanel,rearCarriers,carrierLayout} from './rear-carriers.js'
 import {enclosure,gen1Rear} from '../bl/rear-optics.js'
 import {S,pi,tau,cos,sin,mix,smooth,abs,sample,curve,mat,black,seal,piano,alloy,chrome,steel,amber,seam,grid,line,box,ball,tor,badge,cyl} from '../bl/kit.js'
@@ -124,7 +125,8 @@ function lampDescription(bk,s){
   'The quarter has a shared stop and tail bulb beside the indicator. The boot lid has separate position and reverse sockets.'
  const plugs=carrierLayout(bk,s>0).filter(r=>r[3]).map(([,,role,n,row])=>
   role+' 0918-'+n+' ['+row.map(x=>x||'unused').join(', ')+']')
- return notes+' US diagram order · '+plugs.join(' · ')+'. Connector seats and apertures are estimates. Check vehicle market and equipment.'
+ const lead=bk?'The outer branches enter R. The right reverse lead uses R2 via C-22.':'Outer leads enter R. The boot branches use R2 via C-21 to R.'
+ return notes+' '+lead+' Wires stop at the sleeve. Ground references are schematic. US diagram order · '+plugs.join(' · ')+'. Connector seats and apertures are estimates. Check vehicle market and equipment.'
 }
 function lamps(g,dir,s,opening){
  const {bk,piece,end,color}=g,front=dir===1
@@ -133,7 +135,7 @@ function lamps(g,dir,s,opening){
   front?(bk?'Mazdaspeed3 tab and bolt shown at the inner edge.':''):lampDescription(bk,s),
   front?{drawingRows:bk?[4,8,9]:[4]}:{
    drawingRows:[1,2,3,4],inboardRows:bk?[1,2,3,4,5]:[1,2,3,4],
-   lampPlugs:carrierLayout(bk,s>0).map(([,,role,n,row])=>({role,number:n&&'0918-'+n,row}))})
+   lampPlugs:carrierLayout(bk,s>0).map(([,,role,n,row])=>({role,number:n&&'0918-'+n,row,...(bk?bkRearEwd:ggRearEwd)[n]}))})
  const at=(x,y,d=0)=>end(dir,x*s,y,front?d:.041+(d-.041)*(.677-.373*smooth((x-.917)/.083)))
  // Upper/lower edges are measured in normalized half-widths in front elevation.
  const {lower,upper,span,split}=opening||rearOpening(bk)
@@ -222,7 +224,12 @@ function lamps(g,dir,s,opening){
    frontOptic(at,s,.811,6.289,.335,.367,.25,'turn')
    frontOptic(at,s,.896,6.564,.471,.612,.231,'beam')
   }
- }else{gen1Rear(at,bk,s);rearCarriers(at,bk,s)}
+ }else{
+  gen1Rear(at,bk,s)
+  rearCarriers(at,bk,s)
+  if(bk)bkRearWiring(at,s,g)
+  else ggRearWiring(at,s,g)
+ }
  // Body-side seam runs into the outboard lamp seal.
  const jointX=span((front?(bk?23:25):(bk?24:25))/28)
  bumperJoint(g,dir,s,jointX,lower(jointX))

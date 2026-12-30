@@ -826,7 +826,10 @@
           "bk_tailR"
         ],
         "modelRowNumbers": [
-          3
+          1,
+          2,
+          3,
+          4
         ],
         "relation": "direct"
       },
@@ -1051,7 +1054,7 @@
         ]
       },
       "electro": {
-        "total": 161,
+        "total": 173,
         "withoutWorkshopLink": [
           "wire_cv_1AS",
           "wire_ect2_1AR",
@@ -1067,14 +1070,12 @@
           "wire_sys17",
           "wire_sys19",
           "wire_sys20",
-          "wire_sys21",
           "wire_sys22",
           "wire_sys23",
           "wire_sys24",
           "wire_sys26",
           "wire_sys27",
           "wire_sys28",
-          "wire_sys29",
           "wire_sys3",
           "wire_sys30",
           "wire_sys31",
@@ -1207,6 +1208,14 @@
         "wire_sys18",
         "wire_sysAcF4"
       ],
+      "297": [
+        "wire_sysTailL",
+        "wire_sysTailR"
+      ],
+      "303": [
+        "wire_sys21",
+        "wire_sys29"
+      ],
       "305": [
         "fuseCabin",
         "wire_sysBackupSwitch",
@@ -1217,6 +1226,11 @@
         "wire_sysReGroundR",
         "wire_sysReverseL",
         "wire_sysReverseR"
+      ],
+      "309": [
+        "wire_sysStopF23",
+        "wire_sysStopL",
+        "wire_sysStopR"
       ],
       "64": [
         "gndG01",
@@ -1236,8 +1250,17 @@
         "gndG10",
         "gndG11"
       ],
+      "73": [
+        "wire_sysHatchBond",
+        "wire_sysRearBond",
+        "wire_sysStopGroundL",
+        "wire_sysStopGroundR",
+        "wire_sysTurnGroundL",
+        "wire_sysTurnGroundR"
+      ],
       "74": [
         "gndG12",
+        "gndG13",
         "gndG14",
         "gndG15",
         "gndG16"
@@ -1245,10 +1268,10 @@
     },
     "ewdPages": {
       "entries": 411,
-      "linked": 16,
-      "unlinked": 395
+      "linked": 20,
+      "unlinked": 391
     },
-    "groups": 818,
+    "groups": 830,
     "htmlArticles": {
       "entries": 4888,
       "linked": 136,
@@ -2422,7 +2445,7 @@
       ]
     },
     "indexPathsSha256": "fdda6f8f7a17113c2eb477e0cd6a872848cca4b329a6f01384b95a006d18006d",
-    "linkedGroups": 748,
+    "linkedGroups": 762,
     "perChapter": {
       "engine/A01": {
         "entries": 39,
@@ -2625,7 +2648,7 @@
         "withoutWorkshopLink": []
       },
       "electrics": {
-        "total": 33,
+        "total": 38,
         "withoutWorkshopLink": []
       },
       "engine": {
@@ -2637,7 +2660,7 @@
         "withoutWorkshopLink": []
       },
       "fuel": {
-        "total": 31,
+        "total": 35,
         "withoutWorkshopLink": []
       },
       "fuelRail": {
@@ -2695,7 +2718,7 @@
         "withoutWorkshopLink": []
       }
     },
-    "configuredSections": 88,
+    "configuredSections": 90,
     "configuredWithoutGroups": [
       "awdModule",
       "awdRoute",
@@ -2712,15 +2735,15 @@
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%20A26MX-R/",
       "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Transfer%20Case/Technical%20Data%2C%20A26MX-R/"
     ],
-    "groups": 339,
+    "groups": 348,
     "index": "https://charm.li/Mazda/2006/Mazdaspeed6%20L4-2.3L%20Turbo/Repair%20and%20Diagnosis/",
     "indexEntries": {
       "entries": 3023,
-      "linked": 79,
-      "unlinked": 2944
+      "linked": 81,
+      "unlinked": 2942
     },
     "indexPathsSha256": "9d8342daae899d49b74d2907220a2452d34935ace21d8439a3c86a6c66a63f91",
-    "linkedGroups": 324,
+    "linkedGroups": 333,
     "nonLinkFolders": 751,
     "perChapter": {
       "A L L  Diagnostic Trouble Codes ( DTC )": {
@@ -2740,8 +2763,8 @@
       },
       "Body and Frame": {
         "entries": 259,
-        "linked": 9,
-        "unlinked": 250
+        "linked": 10,
+        "unlinked": 249
       },
       "Brakes and Traction Control": {
         "entries": 84,
@@ -2760,8 +2783,8 @@
       },
       "Diagrams": {
         "entries": 284,
-        "linked": 10,
-        "unlinked": 274
+        "linked": 11,
+        "unlinked": 273
       },
       "Engine, Cooling and Exhaust": {
         "entries": 252,
@@ -3310,6 +3333,13 @@
         ],
         "relation": "direct"
       },
+      "frontRear": {
+        "groups": [
+          "gg_frontRear"
+        ],
+        "modelRowNumbers": [],
+        "relation": "direct"
+      },
       "frontShaft": {
         "groups": [
           "gg_cvFL",
@@ -3345,7 +3375,6 @@
       },
       "fuelCircuit": {
         "groups": [
-          "gg_pumpEarth",
           "gg_pumpRelay",
           "gg_pumpSpeedRelay",
           "gg_resistorLead"
@@ -3704,8 +3733,21 @@
           "gg_tailR"
         ],
         "modelRowNumbers": [
-          3
+          1,
+          2,
+          3,
+          4
         ],
+        "relation": "direct"
+      },
+      "rearScreen": {
+        "groups": [
+          "gg_screenFeed",
+          "gg_screenGround",
+          "gg_screenRelay",
+          "gg_screenSupply"
+        ],
+        "modelRowNumbers": [],
         "relation": "direct"
       },
       "rearSeat": {
@@ -3741,6 +3783,8 @@
           "gg_mainSender",
           "gg_pumpFeed",
           "gg_pumpGround",
+          "gg_pumpGround13",
+          "gg_pumpOutput",
           "gg_subLevel",
           "gg_subSender"
         ],
@@ -3911,7 +3955,10 @@
         "groups": [
           "gg_batteryEarth",
           "gg_bulkhead",
-          "gg_engineFeed"
+          "gg_engineFeed",
+          "gg_pumpEarth",
+          "gg_pumpEarth13",
+          "gg_screenEarth"
         ],
         "modelRowNumbers": [],
         "relation": "descendant"
@@ -3955,5 +4002,5 @@
     "specifications and tolerances",
     "connector pinouts"
   ],
-  "version": "0.3.14"
+  "version": "0.3.16"
 }

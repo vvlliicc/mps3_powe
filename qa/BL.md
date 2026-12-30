@@ -41,33 +41,33 @@ The test now uses the BVH to find candidates, drops zero-area faces and clips th
 <!-- BEGIN BL CONTACTS -->
 ## Static contact inventory
 
-The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 811 of 818 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 26,539 of 328,455 pairs. Triangle tests found 4,295 contacts, including intentional joints and schematic wiring.
+The [contact list](bl-contacts.csv) records one row per touching pair. The stock pass includes 823 of 830 groups. Excluded IDs are filter, downpipe, ref2010, levelWheel, keyLamp, pcmBLBolts, cradleOption. Bounds overlapped for 28,210 of 338,253 pairs. Triangle tests found 4,362 contacts, including intentional joints and schematic wiring.
 
 | System | Groups | Within system | Other systems | No surface contact |
 | --- | ---: | ---: | ---: | ---: |
 | Air and boost | 35 | 44 | 169 | 0 |
-| Cabin | 19 | 8 | 101 | 0 |
-| Chassis | 95 | 128 | 164 | 1 |
-| Electrical devices | 61 | 58 | 301 | 0 |
+| Cabin | 19 | 8 | 94 | 0 |
+| Chassis | 95 | 128 | 162 | 1 |
+| Electrical devices | 61 | 58 | 306 | 0 |
 | Engine | 94 | 157 | 154 | 11 |
 | Exhaust | 22 | 16 | 62 | 0 |
-| Exterior | 82 | 174 | 86 | 0 |
+| Exterior | 82 | 174 | 94 | 0 |
 | Fuel and EVAP | 46 | 53 | 113 | 0 |
 | HVAC | 16 | 15 | 42 | 0 |
 | Oil and cooling | 40 | 34 | 98 | 0 |
-| Structure | 92 | 303 | 418 | 0 |
+| Structure | 92 | 303 | 416 | 0 |
 | Transmission | 48 | 58 | 48 | 0 |
-| Wiring | 161 | 1937 | 864 | 0 |
+| Wiring | 173 | 2002 | 866 | 0 |
 
 Cross-system pairs appear once at each end of the table. Each CSV row has one review bucket. The buckets prioritize listed interfaces, wiring, fuel routes, intake routes and moving parts in that order. The remaining pairs need individual classification. Grouped details such as clips and attached wire sleeves share their host ID. A contact alone cannot establish interference or factory approval.
 
 | Review bucket | Unique pairs |
 | --- | ---: |
 | `listed-interface` | 298 |
-| `loom-overlap` | 1,937 |
+| `loom-overlap` | 2,002 |
 | `moving-part` | 104 |
 | `other-contact` | 1,092 |
-| `wiring-route` | 864 |
+| `wiring-route` | 866 |
 
 ### Selected static separations
 
@@ -194,28 +194,28 @@ These are mesh surface gaps in the displayed pose. No Mazda acceptance limits ha
 | `rearSeats/evapSnap` | 40.09 |
 | `rearSeats/canisterBL` | 23.50 |
 | `rearSeats/evapFilter` | 41.79 |
-| `wire_sysReverseL/hatch` | 31.92 |
-| `wire_sysReverseL/backWindow` | 28.02 |
-| `wire_sysReverseL/quarterL` | 32.38 |
-| `wire_sysReverseL/filler` | 102.49 |
-| `wire_sysReverseL/rearLinerL` | 204.01 |
-| `wire_sysReverseL/strutRL` | 103.45 |
-| `wire_sysReverseL/brakePipeRR` | 13.82 |
-| `wire_sysReverseL/battery` | 1.72 |
-| `wire_sysReverseR/hatch` | 32.02 |
-| `wire_sysReverseR/backWindow` | 15.32 |
-| `wire_sysReverseR/quarterR` | 32.50 |
-| `wire_sysReverseR/filler` | 100.45 |
-| `wire_sysReverseR/rearLinerL` | 200.04 |
-| `wire_sysReverseR/strutRL` | 101.24 |
-| `wire_sysReverseR/brakePipeRR` | 13.82 |
-| `wire_sysReverseR/battery` | 1.76 |
-| `wire_sysReGroundL/hatch` | 36.06 |
-| `wire_sysReGroundL/backWindow` | 32.63 |
-| `wire_sysReGroundL/quarterL` | 40.90 |
-| `wire_sysReGroundR/hatch` | 36.06 |
-| `wire_sysReGroundR/backWindow` | 20.00 |
-| `wire_sysReGroundR/quarterR` | 40.82 |
+| `wire_sysReverseL/hatch` | 33.46 |
+| `wire_sysReverseL/backWindow` | 29.63 |
+| `wire_sysReverseL/quarterL` | 33.94 |
+| `wire_sysReverseL/filler` | 103.95 |
+| `wire_sysReverseL/rearLinerL` | 205.23 |
+| `wire_sysReverseL/strutRL` | 105.24 |
+| `wire_sysReverseL/brakePipeRR` | 15.48 |
+| `wire_sysReverseL/battery` | 3.37 |
+| `wire_sysReverseR/hatch` | 33.45 |
+| `wire_sysReverseR/backWindow` | 16.33 |
+| `wire_sysReverseR/quarterR` | 33.95 |
+| `wire_sysReverseR/filler` | 101.93 |
+| `wire_sysReverseR/rearLinerL` | 201.60 |
+| `wire_sysReverseR/strutRL` | 103.00 |
+| `wire_sysReverseR/brakePipeRR` | 15.46 |
+| `wire_sysReverseR/battery` | 3.30 |
+| `wire_sysReGroundL/hatch` | 41.96 |
+| `wire_sysReGroundL/backWindow` | 34.14 |
+| `wire_sysReGroundL/quarterL` | 42.31 |
+| `wire_sysReGroundR/hatch` | 41.11 |
+| `wire_sysReGroundR/backWindow` | 21.38 |
+| `wire_sysReGroundR/quarterR` | 42.23 |
 | `wire_sys8/masterPrimary` | 39.72 |
 | `wire_sys8/masterSecondary` | 28.99 |
 | `wire_sys8/brakePipeFL` | 38.81 |

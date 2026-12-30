@@ -211,6 +211,13 @@ for(const [id,title,x,z] of [['neutralPlug','Neutral switch connector',3.858,-.3
  add(id,title,'A26M-R. Connector and retaining tab are schematic.','gear')
  box(nylon,[x,5.525,z],[.19,.132,.206],.022)
  box(steel,[x,5.601,z],[.132,.042,.118],.011)
+ if(id==='reversePlug'){
+  parts[id].does='0918-601 · Y from METER, W to BCM and the reverse lamps. Two separate cavities. Switch closes in R. Check orientation on the vehicle.'
+  for(const u of [-.043,.043]){
+   cyl(nylon,[x+u,5.521,.794],.033,.039,'z',16)
+   cyl(steel,[x+u,5.521,.696],.019,.201,'z',16)
+  }
+ }
 }
 for(const s of S){
  const a=s===1,x=3.51+s*.185

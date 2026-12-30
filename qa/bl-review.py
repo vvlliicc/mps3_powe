@@ -143,6 +143,23 @@ for k in ("ac","wire_sys18","wire_sysAcF4","acComp"):
     link(k,"esicont/srvc/pdf/elwiring.pdf#page=221"," 0740-3")
 for k in ("fuseCabin","wire_sysReverseBcm","wire_sysBackupSwitch","reverse","bcm"):
     link(k,"esicont/srvc/pdf/elwiring.pdf#page=305"," 0918-6a")
+for k in ("gndG13","gndG14","gndG15","gndG16","wire_sysHatchBond","wire_sysRearBond"):
+    link(k,ewd+"#page=73"," 00G-7 rear harness")
+    link(k,ewd+"#page=74"," 00G-7 locations")
+for k in ("brake","wire_sysStopF23","wire_brake_1AB"):
+    link(k,ewd+"#page=309"," 0918-7 system")
+    link(k,article("041100801900")," brake switch")
+link("reversePlug",article("091800800300")," A26M-R switch continuity")
+tested["wire_brake_1AB"].add("US 0918-701 G at C-06 B via C-02 AC to PCM 1AB. No other solid contact.")
+tested["gndG14"].add("Front floor. OEM harness location and secondary description disagree on seat side. Placement is estimated.")
+tested["gndG16"].add("Two black ring ends at the upper left liftgate entry. The hinge plate is a representative seat.")
+for side,turn,lamp,rev,exit,colour,ret in [('L','504','301','602','5E','GY','G13'),('R','505','302','603','5C','Y','G14 / G15')]:
+    tested["wire_sys"+("29" if side=="L" else "21")].add("US 0940-01E "+exit+" to 0918-"+turn+" "+colour)
+    tested["wire_sysReverse"+side].add("US 0918-"+rev+" B and W/R. AU connector number differs.")
+    for stem,num,signal,page in [("TurnGround",turn,"B",303),("Stop",lamp,"G",309),("StopGround",lamp,"B",309),("Tail",lamp,"O",297)]:
+        k="wire_sys"+stem+side
+        link(k,ewd+"#page="+str(page)," 0918 system")
+        tested[k].add("US 0918-"+num+" "+signal+". Earth "+ret+". Geometry estimated.")
 for k in ("tailR","tailL","gndG16","wire_sysReverseR","wire_sysReverseL","wire_sysReGroundR","wire_sysReGroundL"):
     link(k,"esicont/srvc/pdf/elwiring.pdf#page=307"," 0918-6b 5HB")
 for k in ('tailL','tailR'):
@@ -156,7 +173,7 @@ for k in ('tailL','tailR'):
     link(k,article('091800806000'),' inboard bulb variants')
     for page,section in [(297,'0918-3'),(303,'0918-5b'),(309,'0918-7')]:
         link(k,ewd+'#page='+str(page),' '+section+' system')
-    tested[k].add('5HB without rear fog. Reverse and ground paths separate. Outer loom grouped. Lamp contours and collar depths estimated.')
+    tested[k].add('5HB without rear fog. Separate stop, tail, turn and reverse paths with ground returns. Lamp contours and collar depths estimated.')
 # One-based PDF pages checked against 5866-1A-11H bookmarks and alphabetical
 # component index. A page anchor locates a system, not an end-to-end circuit.
 systems = [
@@ -180,7 +197,7 @@ systems = [
     ("18", "0740-3 magnetic clutch", (221,)),
     ("19 27", "0918-1 combination lamps", (289,)),
     ("20 28", "0918-4 front fog lamps", (299,)),
-    ("21 29", "0918-3 taillights", (297,)),
+    ("21 29", "0918-5b turn lamps", (303,)),
     ("22 30", "0912-3 power mirrors", (239,)),
     ("23 24 31 32", "0912-2 window motors", (235,237)),
 ]
@@ -529,8 +546,8 @@ The two grey PCM connectors 0140-701A and 0140-701B follow 0140-7i (printed p. 1
 The black 2X lead represents the common screen. The six positions above describe the view, without assigning new terminal numbers. Use the installed harness diagram for vehicle work.
 
 - The washer, cluster, blower, body module, power steering and ABS branches now end near their connector surfaces. The left-hand-drive wiper linkage, window regulator drives and latch follow figures am3zzw00009752, am3uuw00005136, am3uuw00005137 and am3uuw00002984.
-- EWD 5866-1A-11H page 221, 0740-3, gives F4 A/C MAG 7.5 A to relay R10 in light green. Pages 305 and 307, 0918-6a/b, give the non-SKYACTIV manual reverse circuit. The left cabin block F-02 uses METER 15 A, EWD F50 and [US owner manual slot 11](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2013/mazda3/2013-mazda3-owners-manual.pdf#page=528). The signal reaches BCM 0940-01A pin 1Q and both 5HB lamps. The hatch feed changes to W/R after C-20. The return reaches G16.
-- On the five-door car, the two reverse lamp feeds, G16 returns, BCM branch, latch and rear window heater have separate solid contact checks. The feeds follow the left sill and liftgate header. Their smallest modelled distances to the rear glass and battery are {min(gaps['wire_sysReverse'+s+'/backWindow'] for s in 'LR'):.2f} mm and {min(gaps['wire_sysReverse'+s+'/battery'] for s in 'LR'):.2f} mm respectively. The battery gap needs physical comparison. The dashboard envelope surrounds the BCM. Clip locations, loom wrap, gaiter flex, abrasion and continuity remain open.
+- EWD 5866-1A-11H page 221, 0740-3, gives F4 A/C MAG 7.5 A to relay R10 in light green. Pages 305 and 307, 0918-6a/b, give the non-SKYACTIV manual reverse circuit. The left cabin block F-02 uses METER 15 A, EWD F50 and [US owner manual slot 11](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2013/mazda3/2013-mazda3-owners-manual.pdf#page=528). The signal reaches BCM 0940-01A pin 1Q and both 5HB lamps. The [US MY2013 drawings](rear-circuits.md) identify 602 LH and 603 RH. The AU sheet numbers these 603 and 604. The hatch feed changes to W/R after C-20. The return reaches G16.
+- On the five-door car, the two reverse lamp feeds, G16 returns, BCM branch, latch and rear window heater have separate solid contact checks. The feeds follow the left sill and liftgate header. Their smallest modelled distances to the rear glass and battery are {min(gaps['wire_sysReverse'+s+'/backWindow'] for s in 'LR'):.2f} mm and {min(gaps['wire_sysReverse'+s+'/battery'] for s in 'LR'):.2f} mm respectively. The battery gap needs physical comparison. The dashboard has estimated underside openings for these branches. Clip locations, loom wrap, gaiter flex, abrasion and continuity remain open.
 - **Market conflict remains open.** The AU PCM table id0140e5802500 leaves 1N, 1AG, 1AS and 2AP unused. The model retains and flags these four US-layout entries. The US connector drawing and equipment-specific vehicle data are needed before accepting the pinout. No continuity, wire gauge, ground resistance or connector keying has been certified.
 
 The hardware was separated from the painted or lamp surface for these tests. All measurements refer to a closed car in its static pose.

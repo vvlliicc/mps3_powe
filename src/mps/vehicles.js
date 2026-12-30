@@ -32,6 +32,8 @@ export const titles={
  pumpParts:'Fuel pump module internals',
  evapCircuit:'EVAP system · L3 with TC',
  evapService:'Purge valve and canister',
+ rearScreen:'Rear window defroster · 0912-1',
+ frontRear:'Front to rear harness · 00C-2',
  senderCircuit:'Fuel gauge sender · 0114-2 routing',
  rearSeat:'Mazdaspeed6 rear seat installation',
  rearFrame:'Rear seat frame',

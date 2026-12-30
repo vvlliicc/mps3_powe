@@ -315,6 +315,9 @@ def audit(groups,source_list,mesh):
             for section, keys in [
                 ('607956994','acPorts heaterFeed heaterReturn acLow acLiquid bulkhead heaterLower heaterUpper'),
                 ('acValve','acInlet acOutlet'),('rearSeat','seatFrameL seatFrameR'),
+                ('senderCircuit','bcm'), ('rearScreen','glassRear'), ('fuseMap','screenRelay'),
+                ('wiring','pumpGround pumpGround13 screenGround'),
+                ('frontRear','pumpFeed pumpOutput screenSupply screenFeed'),
                 ('master','fluidLevel'),('clutchMaster','clutchFeed clutchPipe')]:
                 if key[3:] in keys.split():
                     extra.append('gg/'+section)

@@ -89,6 +89,13 @@ function distribution(g){
   '0119-1. ST RELAY on cover. The manual gearbox uses the clutch interlock switch on the relay control side.')
  relay(g,'mainRelay','Engine main relay','fuseMap','0140-335',5.488,1.666,
   '00F-1 and 0140-3a. Main relay in the engine compartment fuse block.')
+ relay(g,'screenRelay','Rear defroster relay','rearScreen','0912-101',5.25,1.856,
+  '0912-1 and 00F-1. DEFOG RELAY in F-01 beside the horn relay position. Only the B/Y load branch is traced.')
+ // Two load contacts extend through separate holes in the F-01 tray.
+ for(const [id,x,z] of [['pumpRelay',5.123,2.045],['screenRelay',5.214,1.856]]){
+  g.piece(id)
+  cyl(terminal,[x,6.877,z],.024,.123,'y',12)
+ }
  const banks=[
   [5.978,[12,11,10,9]],[6.068,[8,7,6,5]],[6.158,[4,3,2,1]],
   [5.882,[26,25,24,23,22,21]],[5.769,[30,29,28,27]],

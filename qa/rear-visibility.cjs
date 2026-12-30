@@ -4,7 +4,7 @@ async function main(){
 const js=(await es.build({stdin:{resolveDir:process.cwd(),contents:"export * from './src/bl/exportData.js';export {MeshBVH} from './src/lib/three-mesh-bvh.module.js'"},
  alias:{three:path.resolve('src/lib/three.module.min.js')},platform:'node',format:'cjs',bundle:true,write:false})).outputFiles[0].text
 const bundle={};Function('module',js)(bundle)
-const {T,MeshBVH,parts,models}=bundle.exports
+const {T,MeshBVH,parts,models,strands}=bundle.exports
 const crossing=require(path.resolve('qa/bl-triangles.cjs'))(T)
 const transform=new T.Matrix4(), group=id=>models[parts[id].file].getObjectByName(id)
 const box=m=>m.geometry.boundingBox??(m.geometry.computeBoundingBox(),m.geometry.boundingBox)
@@ -198,40 +198,212 @@ function checkCover(cover,other,lamp,outer,s,scene){
  if(flipped)defects++
  tested++
 }
-function checkRearHardware(code,lamp,scene){
- const id=lamp.name, count=code==='bk'?3:4
- const hardware=lamp.children.filter(m=>type(m).startsWith('Rear service '))
- const chunks=name=>hardware.filter(m=>type(m)==='Rear service '+name).flatMap(m=>components(m,true))
- const plugs=['plug','yellow plug','grey plug'].flatMap(chunks)
- const bed=lamp.children.find(m=>type(m)==='Rear lamp bed')
- const panel=group(code+'_bumperR'),onPanel=m=>panel.children.some(b=>hit(m,b))
- const matches=(a,list)=>list.filter(b=>hit(a,b)).length
- const toes=chunks('toe'),nuts=chunks('nut'),necks=chunks('neck'),sockets=chunks('socket'),contacts=chunks('terminal')
- for(const [items,n,kind] of [[plugs,count,'plugs'],[necks,count,'necks'],[sockets,count,'sockets'],
-   [nuts,4,'nuts'],[toes,2,'folded toes'],[contacts,code==='gg'?9:id.endsWith('L')?5:7,'terminals']]){
-  assert.equal(items.length,n,id+' '+kind)
+const mark=m=>type(m).replace(/^(?:(?:BK|GG) rear |Rear service )/,'')
+// Independent connector-view and current-path references, ordered inner to outer.
+// US 5-door LED: 0918-3, -5, -6, -7. No US 602 assignment to the red LH insert.
+// US Sport Sedan L3 with TC: 0918-3b, -5a, -6, -7a. G/Y is brake. LG/B is position.
+const diagrams={
+ bk:{
+  L:[['504',[null,'B','L']],['303',[null,'B','R/O','O/W']]],
+  R:[['603',['B','G/O']],['505',[null,'B','L/R']],['304',[null,'B','R/G','O']]]
+ },
+ gg:{
+  L:[['308',[null,'LG/B','B']],['601',['B','R/Y']],['501',['B','G/O']],['301',['G/Y','LG/B','B']]],
+  R:[['309',[null,'LG/B','B']],['602',['B','R/Y']],['502',['B','G/W']],['302',['G/Y','LG/B','B']]]
  }
- for(const m of hardware){
-  const allowPanel=['stud','washer','toe'].includes(type(m).slice(13))
-  for(const other of scene){
-   if(allowPanel&&other.parent===panel)continue
-   const where=hit(m,other)
-   assert(!where,label(m)+' vs '+label(other)+' at '+where)
-  }
-  for(const o of lamp.children.filter(x=>/^Rear (primary|secondary) /.test(type(x)))){
-   assert(!hit(m,o),label(m)+' protrudes into '+type(o))
-  }
- }
- const one=name=>hardware.find(m=>type(m)==='Rear service '+name)
- for(const m of necks)assert(hit(m,bed)&&hit(m,one('base')),id+' unsupported neck')
- for(const m of sockets)assert.equal(matches(m,plugs),1,id+' plug fit')
- for(const m of toes)assert(onPanel(m)&&hit(m,one('bracket')),id+' retainer not seated')
- for(const m of nuts)assert(hit(m,one('stud'))&&hit(m,one('washer')),id+' nut not seated')
- assert.equal(chunks('washer').filter(onPanel).length,2,id+' outer supports')
- const seals=hardware.filter(m=>type(m).startsWith('Rear service seal '))
- for(const m of contacts)assert(matches(m,seals)>0,id+' terminal without insulator')
- console.log(id,sockets.length,'sockets,',contacts.length,'terminals, 4 nuts, 2 folded retainers and 2 outer seats')
 }
+const paint={B:0x171923,G:0x339057,LG:0x89c865,Y:0xf5c62b,L:0x1a65bb,R:0xb22a23,O:0xe78928,W:0xdad7c8}
+for(const car of ['bk','gg'])for(const side of ['L','R']){
+ const bk=car==='bk',id=car+'_tail'+side,g=group(id),prefix=car.toUpperCase()+' rear '
+ const expected=diagrams[car][side]
+ const actual=parts[id].lampPlugs.filter(x=>x.number).map(x=>[x.number.slice(-3),x.row])
+ assert.deepEqual(actual,expected,id+' incorrect lamp location or terminal order')
+ for(const [k,row] of expected){
+  const spec=parts[id].lampPlugs.find(p=>p.number==='0918-'+k)
+  const lid=['308','309','601','602','603'].includes(k)
+  assert.equal(spec.system,lid?'Rear No.2 harness R2 via C-'+(bk?'22':'21'):'Rear harness R')
+  if(!bk)assert.equal(spec.ground,'G14')
+  else if(lid)assert.equal(spec.ground,'G15')
+  else if(side==='L')assert.equal(spec.ground,'G13')
+  else assert.match(spec.ground,/^G12 *\/ *G13\b/)
+  if(k[0]==='3'){
+   assert.equal(spec.stop,bk?row[2]:row[0]||undefined)
+   assert.equal(spec.tails,bk?row[3]:row[1])
+   assert.deepEqual([...spec.circuits].sort(),bk?['0918-3','0918-7']:lid?['0918-3b']:['0918-3b','0918-7a'])
+  }else if(k[0]==='5'){
+   assert.equal(spec.turn,row.at(-1))
+   assert.deepEqual(spec.circuits,[bk?'0918-5':'0918-5a'])
+  }else {
+   assert.equal(spec.reverse,row[1])
+   assert.deepEqual(spec.circuits,['0918-6'])
+  }
+ }
+ const leads=g.children.filter(m=>type(m).startsWith(prefix+'0918-')&&!type(m).endsWith(' stripe'))
+ const looms=g.children.filter(m=>/^(?:GG|BK) rear (loom |tape )/.test(type(m))).flatMap(m=>components(m,true))
+ const shell=group(car+'_bumperR').children.find(m=>m.material.isMeshPhysicalMaterial)
+ const seats=looms.filter(m=>hit(m,shell))
+ assert(seats.every(m=>mark(m)==='loom sleeve'),id+' unexpected body contact')
+ assert.equal(seats.length,bk&&side==='L'?1:2,id+' incorrect body mount count')
+ const pins=components(g.children.find(m=>mark(m)==='terminal'),true)
+ const insulations=g.children.filter(m=>type(m).startsWith('Rear service seal '))
+ for(const m of pins)assert(insulations.some(v=>hit(m,v)),id+' terminal without insulator')
+ const graph=[...leads,...looms,...pins]
+ // Connected surfaces inside an R / R2 sleeve do not prove electrical continuity.
+ const adj=new Map(graph.map(m=>[m,[]]))
+ for(const [i,a] of graph.entries())for(const b of graph.slice(i+1))if(hit(a,b)){
+  adj.get(a).push(b);adj.get(b).push(a)
+ }
+ const reached=from=>{
+  const seen=new Set([from])
+  for(const m of seen)for(const k of adj.get(m))seen.add(k)
+  return seen
+ }
+ const order=side==='L'?[...expected]:[...expected].reverse()
+ const centre=pin=>box(pin).getCenter(new T.Vector3())
+ const sorted=pins.sort((a,b)=>centre(a).x-centre(b).x)
+ const expectedLeads=order.flatMap(([n,row])=>row.filter(Boolean).map(k=>'0918-'+n+' '+k))
+ assert.deepEqual(leads.map(mark).sort(),[...expectedLeads].sort())
+ assert.equal(sorted.length,expectedLeads.length)
+ for(const [i,pin] of sorted.entries()){
+  const match=adj.get(pin).filter(m=>leads.includes(m))
+  assert.deepEqual(match.map(mark),[expectedLeads[i]],id+' incorrect wire to terminal contact')
+  const dest=seats.filter(m=>reached(pin).has(m))
+  assert.equal(dest.length,1,id+' wire '+expectedLeads[i]+' disconnected or shorted across R and R2')
+  assert.equal(Math.abs(centre(dest[0]).x)<5.8,/-(30[89]|60[123]) /.test(expectedLeads[i]),id+' wrong harness')
+ }
+ const other=stock(car).filter(k=>k!==id).flatMap(k=>group(k).children)
+ // Work from contact topology rather than trusting merged material counts.
+ // BK 1088218696/1088225127, GG 770757445/770786954. Approximate section
+ // fit only: toe, washer and stud intentionally enter the shell at a seat.
+ const service=g.children.filter(m=>type(m).startsWith('Rear service '))
+ const bed=g.children.find(m=>type(m)==='Rear lamp bed')
+ for(const m of service){
+  const k=mark(m)
+  for(const n of g.children)if(!service.includes(n)&&!type(n).startsWith(prefix)){
+   if(n===bed&&['neck','stud'].includes(k))continue
+   assert(!hit(m,n),id+' '+k+' through '+mark(n))
+  }
+  for(const n of other){
+   if(n===shell&&['toe','washer','stud'].includes(k))continue
+   assert(!hit(m,n),id+' '+k+' through '+label(n))
+  }
+ }
+ const by=k=>service.filter(m=>mark(m)===k).flatMap(m=>components(m,true))
+ const necks=by('neck'),bases=by('base'),seals=by('gasket'),sockets=by('socket')
+ const plugs=[...by('plug'),...by('grey plug'),...by('yellow plug')]
+ const insulators=by('insulator'),tangs=by('latch')
+ const studs=by('stud'),nuts=by('nut'),washers=by('washer'),tabs=by('bracket'),toes=by('toe')
+ const one=(m,options,what)=>{
+  const t=options.filter(n=>hit(m,n))
+  assert.equal(t.length,1,id+' '+mark(m)+' to '+what)
+  return t[0]
+ }
+ for(const arr of [necks,seals,sockets,plugs,insulators])assert.equal(arr.length,bk?3:4,id+' missing socket section')
+ for(const neck of necks){
+  assert(hit(neck,bed),id+' open neck')
+  const base=one(neck,bases,'base')
+  const gasket=one(base,seals,'gasket')
+  const socket=one(gasket,sockets,'socket')
+  assert(hit(socket,base),id+' unseated socket')
+  const plug=one(socket,plugs,'plug')
+  assert(tangs.some(k=>hit(k,plug)&&hit(k,socket)),id+' missing tang')
+  one(plug,insulators,'insulator')
+ }
+ assert.equal(nuts.length,4,id+' expected two nuts per housing')
+ assert.equal(toes.length,2,id+' expected upper and lower lid tabs')
+ for(const n of nuts){
+  const stud=one(n,studs.filter(k=>hit(k,bed)),'housing stud')
+  assert(hit(stud,shell),id+' stud through empty space')
+  const washer=one(n,washers,'washer')
+  assert(hit(washer,stud),id+' loose washer')
+  if(Math.abs(centre(n).x)<5.8){
+   const tab=one(n,tabs,'inner retainer')
+   const lip=one(tab,tabs.filter(t=>t!==tab),'fold')
+   const toe=one(lip,toes,'toe')
+   assert(hit(toe,shell),id+' unseated toe')
+  }else{
+   const spacer=one(stud,washers.filter(w=>hit(w,shell)),'outer spacer')
+   assert(hit(spacer,washer),id+' unseated spacer')
+  }
+ }
+ console.log(id,necks.length,'socket stacks, 4 seated fasteners, 2 lid tabs')
+ const permitted=/^Rear service (terminal|seal )/
+ for(const m of g.children.filter(m=>type(m).startsWith(prefix))){
+  for(const k of other)if(k!==shell||mark(m)!=='loom sleeve')assert(!hit(m,k),id+' '+mark(m)+' clips '+label(k))
+  for(const k of g.children)if(!type(k).startsWith(prefix)&&!permitted.test(type(k)))assert(!hit(m,k),id+' '+mark(m)+' clips '+mark(k))
+ }
+ const strands=g.children.filter(m=>type(m).startsWith(prefix+'0918-'))
+ for(const a of strands)for(const m of looms){
+  if(mark(m)!=='tape edge')assert(!hit(a,m),id+' emerging wire '+mark(a)+' through '+mark(m))
+ }
+ for(const a of leads){
+  const stripe=strands.filter(b=>mark(b)===mark(a)+' stripe')
+  assert.equal(stripe.length,Number(mark(a).includes('/')),id+' missing tracer')
+  const colour=mark(a).split(' ')[1].split('/')
+  assert.equal(a.material.color.getHex(),paint[colour[0]],id+' incorrect base colour')
+  if(stripe.length)assert.equal(stripe[0].material.color.getHex(),paint[colour[1]],id+' incorrect tracer')
+ }
+ for(const [i,a] of strands.entries())for(const b of strands.slice(i+1)){
+  if(mark(a).replace(' stripe','')===mark(b).replace(' stripe',''))continue
+  assert(!hit(a,b),id+' wire crossing '+mark(a)+' / '+mark(b))
+ }
+ console.log(id,pins.length,'ordered pin contacts,',seats.length,'seated loom branches, no unintended panel contacts')
+}
+// US MY2013 wiring system, 0918-3, 5b, 6b and 7. Check the face
+// independently of rearSocket(). A group-level hit can hide an adjacent
+// contact or a wire that enters the wrong end of the lamp.
+function checkBLTerminals(){
+ const point=(id,n)=>new T.Vector3(...strands[id].at(n))
+ const near=(a,b,p,r)=>{
+  const hits=new T.Box3(),q=new T.Vector3()
+  if(!box(a).intersectsBox(box(b))||box(b).distanceToPoint(p)>r)return hits
+  tree(a).bvhcast(tree(b),transform,{intersectsTriangles(u,v){
+   if(u.closestPointToPoint(p,q).distanceTo(p)<=r&&v.closestPointToPoint(p,q).distanceTo(p)<=r)crossing(u,v,hits)
+   return false
+  }})
+  return hits
+ }
+ const expected=new Set(['wire_brake_1AB',...['21','29','StopF23','HatchBond','RearBond','BackupSwitch','ReverseBcm'].map(k=>'wire_sys'+k)])
+ for(const s of ['L','R']){
+  const id='tail'+s,left=s==='L'
+  const brass=group(id).children.find(m=>m.material.color.getHexString()==='b99e58')
+  const rows=[
+   ['stop',left?'301':'302',[null,'B','G','O'],['StopGround'+s,'Stop'+s,'Tail'+s]],
+   ['turn',left?'504':'505',[null,'B',left?'GY':'Y'],['TurnGround'+s,left?'29':'21']],
+   ['reverse',left?'602':'603',['B','W/R'],['ReGround'+s,'Reverse'+s]]
+  ]
+  for(const [kind,num,row,leads] of rows){
+   const plug=parts[id].lampPlugs.find(p=>p.role===kind)
+   assert.equal(plug.number,'0918-'+num)
+   assert.deepEqual(plug.row,row)
+   let last
+   for(const [j,key] of leads.entries()){
+    const w='wire_sys'+key,m=parts[w],p=point(w,m.ends[0]===id?0:-1)
+    expected.add(w)
+    assert.equal(m.colors.map(c=>c.slice(2)).join('/'),row.filter(Boolean)[j],w+' wire colour')
+    if(last!==undefined)assert(Math.abs(p.x-last-.059)<1e-5,w+' reversed order')
+    last=p.x
+    const metal=new T.Box3()
+    for(const a of group(w).children){
+     metal.union(near(a,brass,p,.089))
+     for(const k of leads)if(k!==key)for(const b of group('wire_sys'+k).children){
+      assert(near(a,b,p,.089).isEmpty(),w+' crosses '+k+' at lamp')
+     }
+    }
+    assert(!metal.isEmpty()&&metal.min.x>=p.x-.0295&&metal.max.x<=p.x+.0295,w+' wrong terminal')
+   }
+  }
+ }
+ for(const id of expected)for(const [i,host] of parts[id].ends.entries()){
+  const p=point(id,i?-1:0)
+  assert(group(id).children.some(a=>group(host).children.some(b=>!near(a,b,p,.4).isEmpty())),id+' open at '+host)
+ }
+ assert(point('wire_sysBackupSwitch',-1).distanceTo(point('wire_sysReverseBcm',0))>.06,'Y and W must be separate')
+ assert(point('wire_sysStopL',0).equals(point('wire_brake_1AB',-1)),'unshared stop signal')
+ assert(point('wire_sysStopL',0).distanceTo(point('wire_sysStopF23',-1))>.05,'G and LG bridged')
+ console.log('BL ·',expected.size*2,'local wire ends, 14 lamp contacts, 6 ordered plugs')
+}
+checkBLTerminals()
 for(const code of ['bl','bk','gg']){
  const ids=stock(code),all=ids.flatMap(id=>group(id).children)
  for(const s of [1,-1]){
@@ -241,7 +413,6 @@ for(const code of ['bl','bk','gg']){
   assert.equal(covers.length,2,id+' expected two disconnected covers')
   // Keep every adjacent body and wiring mesh. Views and cover points lie behind the front axle.
   const scene=all.filter(m=>m.parent!==lamp&&box(m).min.z< -20)
-  if(code!=='bl')checkRearHardware(code,lamp,scene)
   cups(lamp,covers,scene,s)
   for(const i of [0,1])checkCover(covers[i],covers[1-i],lamp,i===1,s,scene)
  }

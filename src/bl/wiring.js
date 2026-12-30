@@ -1,3 +1,4 @@
+import {rearSocket,lampConnector} from './rear-loom.js'
 import {mazda} from './bodybook.js'
 import {sillToGate} from './hatch-route.js'
 import {headlampFeed,headlampBends,headlampPlug} from './headlamp.js'
@@ -137,6 +138,10 @@ function harness(id,title,a,b,paths,hues,desc){
  part(w,title,desc,'electro',{colors:hues,ends:[a,b==='alternator'?'genBLRegulator':b]})
  strands[w]=paths[0]
  const body=id.startsWith('sys')
+ if(b==='tailL'||b==='tailR'){
+  line(wireM[hues[0]],paths[0],.015,paths[0].length*8,false,9)
+  return w
+ }
  if(b==='throttle'){
   const leg=paths[0],end=leg.at(-1)
   line(wireM[hues[0]],leg,.0095,leg.length*9,false,8)
@@ -161,6 +166,13 @@ function harness(id,title,a,b,paths,hues,desc){
    box(lock,hop(e,.039,.053,.032),[.069,.023,.061],.007)
   }
   cyl(boot,hop(e,.082,0,0),.031,.065,'x',12)
+  return w
+ }
+ // Keep the latch on the pedal side of the firewall.
+ if(id==='brake_1AB'){
+  const e=paths[0].at(-1)
+  box(connector,hop(e,.024,.027,0),[.183,.113,.159],.016)
+  box(lock,hop(e,.024,.04,-.087),[.089,.056,.027])
   return w
  }
  if(id==='ckp_2W'){
@@ -212,7 +224,10 @@ for(const [index,n] of pcm.nodes.entries()){
    if(id==='o2')return [...exit,...channel,[2.349+k,6.729,-2.632],[.514+k,4.883,-4.054],[.401+k,3.926,-5.878],hop(p,.166,.424,.26),hop(p,.046*j,0,0)]
    if(id==='ground')return [...exit,...channel,[2.266+k,7.042,-1.772],[1.338+k,6.825,-2.289],[.295+k,6.705,-1.645],p]
    if(id==='rail')return [...exit,...channel,[2.594+j*.042,7.018,1.827],[2.48+j*.042,6.93,3.19],[2.32+j*.042,6.72,3.926],[2.241+j*.04,6.519,3.734],[2.189+j*.034,6.375,3.351],hop(p,.046*j,0,0)]
-   if(id==='brake')return [...exit,...channel,...path.slice(0,-1),hop(p,.188,.507,.221),hop(p,0,.271,0)]
+   if(id==='brake')return [...exit,...channel,
+    [2.89,6.753,-2.132],[2.953,6.315,-2.526],[3.324,5.967,-2.655],[3.875,5.697,-2.714],
+    [4.283,5.662,-2.888],[4.418,5.838,-3.396],[4.713,5.706,-4.364],[5.009,5.593,-5.062],
+    [5.229,5.607,-5.674],[4.363,5.746,-6.102],[4.206,5.886,-6.181],[3.927,5.562,-6.204],hop(p,0,.271,0)]
    // Cross the rail above the end injector before dropping to the crank sensor.
    if(id==='ckp')return [...exit,...channel,[2.931,7.092,1.412],[3.142,7.367,3.068],[2.643,7.465,4.219],[.112,7.213,4.66],[-1.81,6.878,4.64],[-2.961,6.431,3.794],[-3.388,5.972,3.424],[-3.993,5.186,3.244],[-4.197,4.499,2.842],[-4.358,4.074,1.786],[-4.376,3.986,1.529],[-4.513,3.832,1.425],[-4.55,3.511,.421],[-4.444,3.069,-.385],hop(p,-.396,-.103,-.229),hop(p,0,-.037,-.074)]
    return [...exit,...channel,...path,hop(p,.046*j,0,0)]
@@ -293,6 +308,9 @@ for(let s of S){
  const q=dots['tail'+side]
  rod(boot,hop(q,-s*.036,.078,.028),hop(q,-s*.12,.269,.117),.144,16)
  cyl(connector,hop(q,-s*.12,.269,.117),.204,.14,'z',24)
+ cyl(connector,hop(q,0,0,.041),.132,.102,'z',22)
+ lampConnector(s,'stop')
+ lampConnector(s,'turn')
  for(const prefix of ['frontDoor','rearDoor']){
   // Vertical drive and round regulator case, am3uuw00005136 / 5137.
   const id=prefix+side,p=dots[id],r=hop(p,.301*s,-.074,-.289)
@@ -372,7 +390,11 @@ for(let [i,[a,b,name,idx]] of systems.entries()){
    b==='speedFL'?[[4.744,6.158,-3.458],[4.783,5.555,-3.259]]:[hop(p,-.296,.019,-.334)]
   pts.splice(1,0,hop(p,-.226,0,0),...bends)
  }
- let code=i===18?'emP':b==='starterMotor'?'emW':Object.keys(colors)[i%8],w=harness(id,'Harness · '+name,a,b,[pts],[code],bodyWarn)
+ if(b==='tailL'||b==='tailR'){
+  const socket=rearSocket(b==='tailL'?1:-1,'turn').pin(2)
+  pts.splice(-1,1,hop(socket,0,b==='tailL'?.053:0,.149),socket)
+ }
+ let code=b==='tailL'?'emGY':b==='tailR'?'emY':i===18?'emP':b==='starterMotor'?'emW':Object.keys(colors)[i%8],w=harness(id,'Harness · '+name,a,b,[pts],[code],bodyWarn)
  let doc=catalog.items.filter(m=>m.category==='Wiring diagrams')[idx]
  circuits[id]={name,system:idx===1||idx===6?'Chassis and ABS':idx===21||idx===8||idx===11?'Lighting':idx===17||idx===14||idx===27?'Doors and mirrors':'Electrical system',does:bodyWarn,manual:doc.url,legs:[{path:[a,w,b]}],look:[.85,.92,.5]}
  parts[w].manual=doc.url

@@ -1,3 +1,4 @@
+import {rearCircuits} from './gg-rear-circuits.js'
 // GG · Mazdaspeed6, US 2006 L3 with TC. Coordinates are estimated in 100 mm
 // units. Callouts and terminal colours are separate from routing guesses.
 import {T,V,S,pi,tau,cos,sin,grid,box,cyl,tor,rod,line,mat,ivory,alloy,chrome,steel,plastic,black,seal} from '../bl/kit.js'
@@ -193,50 +194,10 @@ function vapour({piece}){
   [[left+.12,4.14,z0+.553],[left+.12,4.14,z0+.785],[3.429,4.097,-18.685],[3.303,3.759,-17.941],[3.289,3.311,-17.659],[3.247,2.458,-17.421],[3.246,2.338,-16.579],[3.248,2.347,-14.387],[3.248,2.347,-8.64],[3.241,2.357,-6.03],[3.251,2.527,-4.54],[3.193,3.593,-3.236],[3.108,5.339,-2.727],[2.689,5.49,-1.804],[2.49,5.952,-.796],[2.475,6.631,-.367],[2.685,6.737,.171],[2.735,6.794,.811],[2.441,6.803,.854]],.051,steel,
   '449703313 and 449688324 · tank pump to the HP pump quick release. Illustrative low-pressure routing.')
 }
-function senderHarness({piece}){
- // 0114-2 terminal-side views 0114-203 and 0114-204. Actual terminal
- // orientation is unknown. Separate leads identify circuit destinations.
- const a=[left-.122,4.154,z0+.11],b=[right,4.048,z0]
- piece('bcm','BCM · fuel gauge connections','fuel','bcmLoc','667106024 · lower left kick panel. Only the sender side of the circuit is shown.')
- box(plastic,[7.028,5.593,-6.613],[.491,1.283,1.192],.092)
- for(const y of [5.248,5.645,6.023])box(ivory,[6.769,y,-6.613],[.144,.275,.891],.041)
- for(let i=0;i<6;i++)box(steel,[7.268,5.264+i*.135,-6.613],[.041,.059,.882],.014)
- const main=(dx,dz)=>[a[0]+dx,a[1],a[2]+dz]
- const aux=dx=>[b[0]+dx,b[1],b[2]-.039]
- for(const [k,pt] of [['pumpModule',a],['subSender',b]]){
-  piece(k)
-  for(const x of S)for(const z of S){
-   const p=[pt[0]+x*.052,pt[1]-.009,pt[2]+z*.039]
-   if(k==='subSender'&&z>0)box(black,[p[0],p[1]+.012,p[2]],[.064,.016,.053],.006)
-   else cyl(copper,p,.023,.055,'y',8)
-  }
- }
- const cord=(key,name,pair,path,note)=>pipe(piece,key,name,'senderCircuit',pair,path,.019,loom,note)
- cord('levelLink','Level senders · 0114-203 to 204',['pumpModule','subSender'],
-  [main(.052,-.039),[3.261,4.223,-20.156],[2.17,4.25,-20.279],[-2.973,4.248,-20.263],[-3.992,4.156,-20.269],aux(-.052)],
-  '0114-203 to 0114-204 · series connection of the two fuel level senders.')
- // The shared body run is separated into parallel sheaths for inspection.
- const body=d=>[[3.35+d,4.358,z0],[3.35+d,4.628,z0],[3.661,4.726,-19.883-d],[4.307,4.681,-19.511-d],[5.635,4.673,-19.183-d],[6.497+d,4.625,-18.074],[6.435+d,3.768,-16.68],[6.472+d,3.564,-12.321],[6.443+d,3.948,-8.235]]
- cord('mainLevel','Pump sender to BCM · Y/G',['pumpModule','bcm'],
-  [main(-.052,-.039),[3.204,4.237,-20.003],...body(-.068),[6.194,4.557,-7.453],[6.209,4.921,-6.934],[6.734,5.18,-6.649]],
-  '0114-2 · 0114-203 to the BCM connector region. The cluster circuit beyond the BCM is omitted.')
- cord('subLevel','Auxiliary sender to BCM · R/Y',['subSender','bcm'],
-  [aux(.052),[-3.808,4.179,-19.792],[-3.721,4.261,-19.287],[-2.102,4.267,-19.177],[2.388,4.267,-19.172],[3.083,4.245,-19.471],[3.391,4.241,-19.862],...body(.068),[6.593,4.721,-7.195],[6.604,5.261,-6.722],[6.735,5.319,-6.649]],
-  '0114-2 · 0114-204 to the BCM connector region. Return and harness clip locations are illustrative.')
- cord('pumpFeed','Pump relay output · G/R',['pumpModule','relay'],
-  [main(.052,.039),...body(0),[6.542,4.028,-7.112],[6.548,4.476,-6.175],[6.323,5.224,-4.291],[5.869,4.956,-3.254],[5.079,5.616,-2.788],[4.891,6.15,-1.716],[4.963,6.484,.68],[5.15,6.859,1.493]],
-  '0114-2 · pump supply to the F-01 enclosure at the relay end. C-06, individual relay contacts and fuse continuity are unverified.')
- piece('pumpEarth','Fuel pump ground region','fuel','fuelCircuit','0114-2 indicates ground references 12 and 13. Floor stud is provisional.')
- cyl(steel,[2.546,4.387,-19.714],.082,.08,'y',6)
- tor(copper,[2.546,4.344,-19.714],.087,.024,'y')
- cord('pumpGround','Fuel pump ground lead · B',['pumpModule','pumpEarth'],
-  [main(-.052,.039),[3.005,4.213,-19.771],[2.762,4.297,-19.714],[2.633,4.351,-19.714]],
-  '0114-2 · black conductor to the ground region. Ground split, terminal crimp and resistance are untested.')
-}
 export function ggFuelOil(g){
  turbo(g)
  moduleParts(g)
  filler(g)
  vapour(g)
- senderHarness(g)
+ rearCircuits(g,left,right,z0)
 }

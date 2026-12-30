@@ -94,7 +94,7 @@ for(const car of ['bk','gg','bk']){
  const jump=nodes.vehicleView
  const choices=jump.children.flatMap(g=>g.children.map(o=>o.value))
  assert.deepEqual(choices.slice().sort(),nodes.familyViews.children.filter(b=>!b.hidden).map(b=>b.dataset.angle).sort())
- for(const key of ['wiring','fuel','pump','cabin'])assert.equal(choices.includes(key),car==='gg')
+ for(const key of ['wiring','fuel','pump','rearwire','cabin'])assert.equal(choices.includes(key),car==='gg')
  assert(choices.includes('boost')&&choices.includes('oil'))
  assert.equal(jump.value,'overview')
  jump.value='brakes'
@@ -157,7 +157,7 @@ for(const code of ['bk','gg','bl']){
  assert(nodes.brakeView.hidden)
 }
 console.log('Brake controls · 3 cars × 4 wheels, isolated pipe, DSC and caliper views')
-for(const [car,k,count] of [['bk','boost',3],['gg','boost',3],['gg','oil',2],['bk','oil',2],['gg','fuel',14],['gg','wiring',23],['gg','hvac',11],['bk','hvac',5],['bk','hydraulics',10],['gg','hydraulics',11]]){
+for(const [car,k,count] of [['bk','boost',3],['gg','boost',3],['gg','oil',2],['bk','oil',2],['gg','fuel',16],['gg','rearwire',10],['gg','wiring',23],['gg','hvac',11],['bk','hvac',5],['bk','hydraulics',10],['gg','hydraulics',11]]){
  app.show(car,k)
  assert.equal(location.hash,'#'+car+'-'+k)
  const {routeChoice,routeInspect,bayRoutes}=nodes

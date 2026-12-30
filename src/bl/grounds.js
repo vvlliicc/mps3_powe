@@ -15,9 +15,10 @@ const rows=[
  ['10','Below center of dash',[.512,5.419,-6.49],72],
  ['11','Under center of dash · second mount',[-.429,5.244,-6.718],72],
  ['12','Under center console',[.25,3.091,-10.497],74],
- ['14','Under driver’s seat',[3.706,2.65,-12.119],74],
+ ['13','Left rear body harness',[6.347,7.745,-27.765],74],
+ ['14','Front seat floor · shared G14 / G15 return',[-5.801,2.401,-12.119],74],
  ['15','Near right rear pillar',[-6.347,7.745,-27.765],74],
- ['16','Left rear cargo area · 5HB',[6.407,4.967,-30.729],74],
+ ['16','Left liftgate header · 5HB',[3.72,12.786,-29.36],74],
  ['21','Right side of engine',[-3.338,5.98,.384],66],
  ['22','Front of engine',[-2.424,5.849,2.815],66],
  ['29','Right side of engine · 2.3 Turbo',[-3.442,5.478,-.491],66]
@@ -42,8 +43,13 @@ export const grounds=rows.map(([num,location,seat,page])=>{
  }
  const mount=V(seat),bolt=mount.clone().add(new T.Vector3(0,.095,0))
  // Join to a point on the visible bundle, not an arbitrary end in space.
- const bend=code==='G06'?V([1.929,6.291,-.683]):code==='G12'?V([-.347,3.797,-7.523]):code==='G14'?V([5.841,2.818,-12.031]):code==='G15'?V([-5.846,8.157,-30.462]):null
+ const bend=code==='G06'?V([1.929,6.291,-.683]):code==='G12'?V([-.347,3.797,-7.523]):null
+ // The rear distribution sheet defines actual return branches. Never
+ // connect a light to a nearby PCM conductor by spatial proximity.
+ const rear={G13:'wire_sysTurnGroundL',G14:'wire_sysStopGroundR',G15:'wire_sysTurnGroundR',G16:'wire_sysReGroundL'}[code]
  let best=Infinity,near,loom
+ if(rear){near=mount.clone();loom=rear}
+ else
  for(const [key,pts] of curves)for(let i=0;i<pts.length;i++){
   // Keep G09 on the body loom passing under the dash. A denser sample
   // on a nearby pedal-switch tail must not move this schematic junction.
@@ -51,18 +57,13 @@ export const grounds=rows.map(([num,location,seat,page])=>{
   const p=pts[i],d=p.distanceTo(bend||mount)
   if(d<best&&p.distanceTo(mount)>.719){best=d;near=p;loom=key}
  }
- // The reverse leads in service-wiring.js run directly to the G16 stud.
- // A nearest-loom guess here used to add a spurious outer lamp jumper.
- if(code==='G16'){near=mount.clone();loom='wire_sysReGroundL'}
- // The other branch reaches the back of the right outer lamp (0918-3).
- if(code==='G15'){near=V([-7.801,8.376,-32.094]);loom='tailR'}
  const aim=(bend||near).clone().sub(bolt);aim.y=0
  if(aim.length()<.3)aim.x=mount.x>0?-1:1
  aim.normalize()
  const at=d=>bolt.clone().addScaledVector(aim,d).toArray()
  const tip=at(.474),mid=V(tip).lerp(bend||near,.47);mid.y+=.084
  const pts=[near.toArray(),...(bend?[bend.toArray()]:[]),...(code==='G12'?[[-.456,3.406,-8.539]]:[]),mid.toArray(),tip,at(.331)]
- if(code!=='G16'){
+ if(!rear){
   if(code==='G09'){
    for(const side of [-1,1]){
     const path=pts.map(([x,y,z],i)=>[x,y,z+(i===0?.012:.019)*side])
@@ -80,6 +81,7 @@ export const grounds=rows.map(([num,location,seat,page])=>{
  box(sheath,[x,y-.011,z],[.376,.069,.336],.034)
  cyl(plate,[x,y+.047,z],.154,.058,'y',26)
  tor(brass,bolt.toArray(),.122,.033,'y',30)
+ if(code==='G16')tor(brass,[x,y+.154,z],.125,.027,'y',30)
  cyl(plate,[x,y+.128,z],.111,.057,'y',25)
  cyl(hex,[x,y+.181,z],.096,.087,'y',6)
  cyl(plate,[x,y+.226,z],.058,.021,'y',18)

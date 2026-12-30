@@ -6,19 +6,19 @@ Run `node qa/fit-check.cjs --all` from the repository root for the endpoint tabl
 
 | Static review | BK | GG |
 | --- | ---: | ---: |
-| Groups in assembled scene | 208 | 326 |
+| Groups in assembled scene | 208 | 335 |
 | Groups in separate engine section | 13 | 13 |
-| Distinct assembled group pairs screened | 21,528 | 52,975 |
+| Distinct assembled group pairs screened | 21,528 | 55,945 |
 | Distinct section pairs per sampled position | 78 | 78 |
-| Declared route ends checked locally | 94 | 192 |
-| Expected assembled adjacencies checked | 222 | 389 |
+| Declared route ends checked locally | 94 | 202 |
+| Expected assembled adjacencies checked | 222 | 403 |
 | Front and rear suspension rows mapped | 6 + 9 | 9 + 8 |
 
 The scan uses the same merged Three.js geometry as the viewer. Bounding boxes exclude distant pairs. Candidate meshes are split into triangle clusters. The narrow test measures edge crossings, face-to-vertex distances and interior edge-to-edge distances. Endpoint checks restrict each mesh to triangles reaching within 120 mm of the indicated port by default. The local radius is 8 mm for the two metal brake feeds and DSC outlets, 12 mm for caliper fittings and 24 mm for the remaining hydraulic and booster routes. GG harness branches and HVAC routes use a 15 mm radius. Both pairs of brake port regions must stay disjoint. These radii, the 3 mm screening band and 0.01 mm numerical contact threshold are software choices. None is a Mazda tolerance.
 
-The reviewed scene had no separated expected pairs or open route ends in the static scan. The model tests compare named routes against separately declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and two GG electrical branches. The endpoint count does not describe every physical line in a car.
+The reviewed scene had no separated expected pairs or open route ends in the static scan. The model tests compare named routes against separately declared endpoint pairs. They include radiator and throttle heater circuits, charge air, bypass, breather, wastegate control, high-pressure fuel delivery, battery feed, brake pipes, brake assist and power steering. The bypass valve must also meet the cold-side charge pipe. The test rejects extra intersections along these routes. The same geometric test also covers modeled exhaust and driveline interfaces, and GG electrical branches, including the [rear harness](gen1-manual.md#gg-rear-wiring). The endpoint count does not describe every physical line in a car.
 
-The [per-group comparison](gen1-manual.md) now checks that each of the 47 BK and 96 GG routes has a connected path between its two seated ends. These checks use the rendered meshes, including the throttle coolant fittings.
+The [per-group comparison](gen1-manual.md) now checks that each of the 47 BK and 101 GG routes has a connected path between its two seated ends. These checks use the rendered meshes, including the throttle coolant fittings.
 
 ## Exterior measurements
 
@@ -72,7 +72,7 @@ The [ledger](fit-review.json) contains the original 206 contacts and an addition
 | Other uncertain contacts | 4 | 6 | 10 |
 | All contacts still open | 65 | 76 | 141 |
 
-The ledger retains the 0.3.0 observation and records the 0.3.15 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
+The ledger retains the 0.3.0 observation and records the 0.3.16 status and minimum triangle separation for every row. Reported precision describes the calculation only. A zero includes both intended contact and penetration. An open pair must be inspected even when its location is plausible. The differential seals now meet both the final drive and the case. The two new case contacts are explicitly tested.
 
 | Static separation in the scene, mm | BK | GG |
 | --- | ---: | ---: |

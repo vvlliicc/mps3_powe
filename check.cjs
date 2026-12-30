@@ -129,7 +129,7 @@ for(const item of catalog){
 for(const [id,p] of Object.entries(parts))assert.equal(Boolean(p.oem),skus.has(id),id)
 assert.equal(parts.camex.oem,undefined)
 assert.equal(parts.camin.oem.code,'L3K9-12-420')
-assert.equal(grounds.length,16)
+assert.equal(grounds.length,17)
 assert.equal(new Set(grounds.map(g=>g.code)).size,grounds.length)
 assert.equal(points,100)
 assert.equal(Object.keys(terminals).length,92)
@@ -145,13 +145,13 @@ for(const [key,lead,host] of [['alternator','genBLOutput','genBLRectifier'],['sy
  assert.deepEqual(route,['battery',lead,host])
  assert.deepEqual(parts[lead].ends,[host,'battery'])
 }
-assert.equal(stops,333)
+assert.equal(stops,370)
 // Mazda 5866-1A-11H, 0918-6a/b and 0740-3. US five-door, manual transaxle.
-assert.deepEqual(parts.wire_sysBackupSwitch.ends,['fuseCabin','reverse'])
-assert.deepEqual(parts.wire_sysReverseBcm.ends,['reverse','bcm'])
+assert.deepEqual(parts.wire_sysBackupSwitch.ends,['fuseCabin','reversePlug'])
+assert.deepEqual(parts.wire_sysReverseBcm.ends,['reversePlug','bcm'])
 assert.deepEqual(parts.wire_sysAcF4.colors,['emLG'])
 for(const side of ['L','R']){
- assert.deepEqual(parts['wire_sysReverse'+side].ends,['reverse','tail'+side])
+ assert.deepEqual(parts['wire_sysReverse'+side].ends,['reversePlug','tail'+side])
  assert.deepEqual(parts['wire_sysReverse'+side].colors,['emW','emR'])
  assert.deepEqual(parts['wire_sysReGround'+side].ends,['tail'+side,'gndG16'])
 }

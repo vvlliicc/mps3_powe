@@ -177,7 +177,33 @@ for(let t of [-1.43,1.43,pi]){
 }
 badge(3.76,7.877,-9.726,.673,-1,-.18)
 interior('dash','Dashboard')
-box(plastic,[0,7.02,-6.48],[15.35,2.03,3.15],.515)
+// Keep the upholstered face and all rolled edges. The rectangular
+// underside used to seal the BCM and both sill looms inside the facia.
+// Recesses are estimated from the routes, not a drilling template.
+{
+ const panel=new RoundedBoxGeometry(15.35,2.03,3.15,2,.515)
+ const points=panel.attributes.position,keep=[]
+ for(let i=0;i<points.count;i+=3){
+  if([0,1,2].every(k=>Math.abs(points.getY(i+k)+1.015)<1e-5))continue
+  keep.push(i,i+1,i+2)
+ }
+ panel.setIndex(keep)
+ put(plastic,panel,[0,7.02,-6.48])
+ const lower=new T.Shape()
+ lower.moveTo(-7.16,-1.06);lower.lineTo(7.16,-1.06);lower.lineTo(7.16,1.06);lower.lineTo(-7.16,1.06);lower.closePath()
+ for(const [x,z,a,b] of [[-6.704,-6.66,.196,.171],[6.52,-6.654,.201,.188],
+  [5.814,-6.925,.164,.139],[5.185,-6.111,.199,.163],[4.44,-6.349,.206,.152],[6.062,-6.552,.164,.201]]){
+  const h=new T.Path()
+  for(let i=0;i<24;i++){
+   const t=tau*i/24
+   h[i?'lineTo':'moveTo'](x+a*cos(t),z+6.48-b*sin(t))
+  }
+  h.closePath()
+  lower.holes.push(h)
+  grid(plastic,24,1,(t,v)=>[x+a*cos(tau*t),6.005+.036*v,z-b*sin(tau*t)])
+ }
+ put(plastic,new T.ShapeGeometry(lower,12),[0,6.005,-6.48],[pi/2,0,0])
+}
 box(leather,[0,7.961,-6.48],[15.16,.575,3.31],.251)
 box(trim,[0,6.39,-7.95],[3.18,3.82,.99],.328,[.196,0,0])
 box(black,[0,8.412,-6.87],[4.24,.702,1.57],.29)

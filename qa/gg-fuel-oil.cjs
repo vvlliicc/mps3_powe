@@ -13,7 +13,7 @@ const routes={
  filterPipe:['evapPump','evapFilter'],vapourPipe:['vapourValve','canister'],
  purgePipe:['canister','purgeValve'],purgeHose:['purgeValve','manifold'],
  levelLink:['pumpModule','subSender'],mainLevel:['pumpModule','bcm'],
- subLevel:['subSender','bcm'],pumpFeed:['pumpModule','relay'],pumpGround:['pumpModule','pumpEarth']
+ subLevel:['subSender','bcm'],pumpFeed:['pumpModule','frontRear'],pumpOutput:['frontRear','pumpRelay'],pumpGround13:['pumpGround','pumpEarth13'],pumpGround:['pumpModule','pumpEarth']
 }
 const hit=(a,b,visit)=>{
  let n=0
@@ -86,3 +86,65 @@ const clear={
 }
 for(const [a,others] of Object.entries(clear))for(const b of others)assert(!hit(a,b),a+' crosses '+b)
 console.log('GG turbo, fuel and EVAP ·',Object.keys(routes).length*2,'local seats, six terminal cells and',Object.values(clear).flat().length,'excluded contacts')
+
+// 0114-2 / 00C-2 / 00G-c / 0912-1, US L3 with TC Sport Sedan.
+// Verify the visible insulation and tracer as well as metadata. Follow
+// each coloured sweep through its two own end contacts, with no
+// incidental contact accepted between neighbouring wires.
+const wires={
+ mainLevel:['Y/G','0114-203','0940-01 2B'],
+ subLevel:['R/Y','0114-204','0940-01 2A'],
+ levelLink:['V/W','0114-203','0114-204'],
+ pumpGround:['B','0114-203','12'],pumpGround13:['B','B splice','13'],
+ pumpFeed:['G/R','0114-203','C-06 R'],pumpOutput:['G/R','C-06 F','0114-201'],
+ screenSupply:['B/Y','C-06 F','0912-101'],screenFeed:['B/Y','C-06 R','0912-102'],
+ screenGround:['B','0912-102','24']
+}
+const palette={B:0x202126,V:0x8561a8,W:0xe6e1d8,G:0x348859,R:0xb32b31,Y:0xe4b428}
+const metal={glassRear:0xb56d43,frontRear:0xbab5a8,pumpRelay:0xae8b59,screenRelay:0xae8b59,
+ bcm:0xb56d43,pumpEarth:0xbab5a8,pumpEarth13:0xbab5a8,screenEarth:0xb56d43,
+ pumpModule:0xb56d43,subSender:0xb56d43,pumpGround:palette.B}
+const byColour=(key,colour)=>mesh(key).find(o=>o.material.color.getHex()===colour)?.geometry
+for(const [k,ends] of Object.entries({screenSupply:['frontRear','screenRelay'],screenFeed:['frontRear','glassRear'],screenGround:['glassRear','screenEarth']}))assert.deepEqual(part(k).connects,ends)
+for(const [key,[code,...pins]] of Object.entries(wires)){
+ const p=part(key)
+ assert.deepEqual(p.conductors,[code])
+ assert.deepEqual(p.pinLinks,pins)
+ const [base,stripe]=code.split('/')
+ const insulation=byColour(key,palette[base])
+ assert(insulation,key+' missing insulation')
+ if(stripe){
+  const trace=byColour(key,palette[stripe])
+  assert(trace&&tree(insulation).bvhcast(tree(trace),identity,{intersectsTriangles:(s,t)=>crossing(s,t)}),key+' floating tracer')
+ }
+ for(const [i,k] of p.connects.entries()){
+  const contact=byColour(k,metal[k]),seat=new T.Vector3(...p.ends[i])
+  assert(contact&&tree(insulation).bvhcast(tree(contact),identity,{intersectsTriangles:(s,t)=>
+   crossing(s,t,null,line)&&line.start.distanceTo(seat)<.10}),key+' misses metal on '+k)
+ }
+ for(const other of Object.keys(wires))if(key<other&&!(key==='pumpGround'&&other==='pumpGround13'))
+  assert(!hit(key,other),key+' / '+other+' unintended wire intersection')
+}
+for(const [k,n] of [['pumpEarth',12],['pumpEarth13',13],['screenEarth',24]]){
+ assert.equal(part(k).ground,n)
+ assert(hit(k,n===24?'seatPartition':'floor'))
+}
+assert(!hit('pumpEarth','pumpEarth13'))
+assert(!hit('screenRelay','fuseArray')&&!hit('screenRelay','relayLid'))
+for(const key of ['screenSupply','pumpOutput'])assert(!hit(key,'relay')&&!hit(key,'bcm'),key+' interferes with housing')
+for(const [s,p] of [['screenSupply','pumpOutput'],['screenFeed','pumpFeed']]){
+ const slot=k=>part(k).ends[part(k).connects.indexOf('frontRear')]
+ assert(slot(s)[1]>slot(p)[1],s+' B/Y must be above G/R')
+}
+assert(part('screenFeed').ends[1][0]>0 && part('screenGround').ends[0][0]<0)
+console.log('GG rear harness · 10 conductor paths, 20 local contacts, black return split, two C-06 channels and grounds 12, 13 and 24')
+// The rear glass is drawn in two halves. Neither collection strip
+// should miss any of the filament ends after a roof profile change.
+const glass=byColour('glassRear',0x51535a),bars=byColour('glassRear',0xb56d43)
+const contactsAtGlass=new Set()
+tree(glass).bvhcast(tree(bars),identity,{intersectsTriangles:(s,t,i)=>{
+ if(crossing(s,t,null,line))contactsAtGlass.add(Math.floor(tree(glass).resolveTriangleIndex(i)/(30*7*2)))
+ return false
+}})
+assert.equal(contactsAtGlass.size,24,'An illustrative filament misses its collector')
+console.log('GG rear screen · 24 collector contacts across 12 illustrative filament rows')

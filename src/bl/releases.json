@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.3.16",
+    "manualSignOff": "open",
+    "date": "2026-12-30",
+    "title": "Rear wiring on all three cars",
+    "changes": [
+      "Use Lamp back on BK and GG to inspect individual wire colours and tracer stripes. The local wires enter separate quarter and lid sleeves.",
+      "On the 2013 US BL, select a rear lamp and choose Show assembly. Follow the turn, brake, tail and reversing leads to their own contacts. Ground G16 is at the top of the liftgate.",
+      "Choose Rear wiring on GG to inspect both fuel senders, the pump return at 12 and 13 and the rear window heater at 24. Bend radii, exact mount locations and market variants remain under review."
+    ]
+  },
+  {
     "version": "0.3.15",
     "manualSignOff": "open",
     "date": "2026-12-30",

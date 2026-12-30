@@ -92,7 +92,9 @@
    "tappetFit": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Mechanical/Tappet%20Inspection/",
    "wgActuatorCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Actuator/Testing%20and%20Inspection/",
    "wgSolenoidCheck": "Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Wastegate%20Solenoid/Testing%20and%20Inspection/",
-   "boostLayout": "Diagrams/Vacuum%20and%20Vapor%20Hose%20Diagrams/Powertrain%20Management/System%20Diagram/"
+   "boostLayout": "Diagrams/Vacuum%20and%20Vapor%20Hose%20Diagrams/Powertrain%20Management/System%20Diagram/",
+   "rearScreen": "Body%20and%20Frame/Mirrors/Diagrams/Electrical%20Diagrams/Rear%20Window%20Defroster/",
+   "frontRear": "Diagrams/Connector%20Views/C06%20to%20C08/"
   },
   "bk": {
    "intake": "Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/",
@@ -554,6 +556,13 @@
    ],
    "boostLayout": [
     "465643780"
+   ],
+   "rearScreen": [
+    "698580031",
+    "209988447"
+   ],
+   "frontRear": [
+    "784975166"
    ]
   },
   "bk": {

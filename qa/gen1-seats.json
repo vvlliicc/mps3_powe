@@ -7,6 +7,6 @@
     "fuseArray/relay", "mainRelay/relay", "pumpRelay/relay", "pumpSpeedRelay/relay", "relay/starterRelay", "relay/relayLid", "aprons/pumpResistor",
     "clutchSlave/trans", "fluidLevel/master", "clutchMaster/bulkhead", "acCase/evaporator", "acCase/heaterCore", "evapSensor/evaporator", "acCase/acDrain", "acCase/acDucts", "acCase/acControls", "acCase/rearHeat", "blower/blowerFilter", "blower/blowerMotor", "acDucts/blower", "acControls/acDucts",
     "interior/seatPartition", "floor/seatCushion", "floor/seatFrameL", "floor/seatFrameR", "seatBackL/seatCushion", "seatBackR/seatCushion", "seatCushion/seatSideL", "seatCushion/seatSideR", "seatArmrest/seatCushion", "seatBackL/seatFrameL", "seatBackR/seatFrameR", "seatCatchL/seatFrameL", "seatCatchR/seatFrameR", "seatBackL/seatCatchL", "seatBackR/seatCatchR", "seatPartition/seatSideL", "seatPartition/seatSideR", "seatArmrest/seatBackL", "seatCatchL/seatPartition", "seatCatchR/seatPartition",
-    "tank/pumpCap", "pumpCap/pumpModule", "pumpModule/pumpMotor", "pumpModule/pumpRegulator", "mainSender/pumpModule", "tank/subSender", "floor/serviceCover", "fillPipe/fuelCap", "fillPipe/evapFilter", "canister/evapPump", "tank/vapourValve", "pumpEarth/floor"
+    "tank/pumpCap", "pumpCap/pumpModule", "pumpModule/pumpMotor", "pumpModule/pumpRegulator", "mainSender/pumpModule", "tank/subSender", "floor/serviceCover", "fillPipe/fuelCap", "fillPipe/evapFilter", "canister/evapPump", "tank/vapourValve", "pumpEarth/floor", "pumpEarth13/floor", "screenRelay/relay", "screenEarth/seatPartition", "frontRear/bcm"
   ]
 }

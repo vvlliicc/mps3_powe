@@ -2,7 +2,8 @@
 // 2006_MAZDASPEED6-1, charging E6U01170000W01, DSC HU/CM, HVAC locations.
 // Viewed from the grille, +x is on the right, +z towards the radiator.
 // Positions are photo studies. No hose lengths or electrical pin claims.
-import {S,cos,sin,tau,mix,sample,grid,box,cyl,rod,tor,line,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow,red} from '../bl/kit.js'
+import {RoundedBoxGeometry} from '../lib/RoundedBoxGeometry.js'
+import {put,S,cos,sin,tau,mix,sample,grid,box,cyl,rod,tor,line,mat,alloy,steel,chrome,seal,plastic,black,ivory,yellow,red} from '../bl/kit.js'
 const zinc=mat(0xb8b8b1,.64,.32),oxide=mat(0x53565c,.51,.47),brass=mat(0xb79954,.65,.38)
 const resin=mat(0xe0ddc9,.02,.49),tank=mat(0xb9c5b2,.07,.42),moulded=mat(0x3b3d42,.07,.56),rubber=mat(0x131516,.02,.66)
 const pin=(x,y,z,r=.056,m=zinc)=>{
@@ -42,7 +43,33 @@ export function ggSupply({piece}){
  pin(3.067,7.697,z,.066,brass)
  pin(6.048,7.067,z,.073)
  piece('relay','Engine bay fuse and relay box','electrics','fuel','Main fuse block F-01. Select the lid separately to expose the relay sockets and fuse positions. The underside busbars are omitted.')
- box(black,[5.598,6.884,2.07],[1.494,.148,1.194],.033)
+ // Separate load-terminal passages in the tray for 0114-201 and
+ // 0912-101. Hole sizes are illustrative and are not pin dimensions.
+ // Retain the original outer radius and replace only the two planar
+ // faces. No change to the apron, sill or wing clearance envelope.
+ const base=new RoundedBoxGeometry(1.494,.148,1.194,2,.033)
+ const keep=[],normals=base.attributes.normal
+ for(let i=0;i<normals.count;i+=3){
+  if([0,1,2].every(n=>Math.abs(normals.getY(i+n))>.99999))continue
+  keep.push(i,i+1,i+2)
+ }
+ base.setIndex(keep)
+ put(black,base,[5.598,6.884,2.07])
+ const tray=(a,b,c,d)=>{
+  for(const s of S)grid(black,1,1,(u,v)=>[mix(a,b,u),6.884+s*.074,mix(c,d,v)],s>0)
+ }
+ let start=1.506
+ for(const [x,z] of [[5.214,1.856],[5.123,2.045]]){
+  tray(4.884,6.312,start,z-.05)
+  tray(4.884,x-.05,z-.05,z+.05)
+  tray(x+.05,6.312,z-.05,z+.05)
+  for(const s of S){
+   grid(black,1,1,(u,v)=>[x+s*.05,6.81+.148*u,z-.05+.1*v],s>0)
+   grid(black,1,1,(u,v)=>[x-.05+.1*v,6.81+.148*u,z+s*.05],s<0)
+  }
+  start=z+.05
+ }
+ tray(4.884,6.312,start,2.634)
  for(const s of S){
   box(black,[5.598+s*.725,7.097,2.07],[.044,.351,1.16],.014)
   box(black,[5.598,7.097,2.07+s*.575],[1.464,.351,.044],.014)

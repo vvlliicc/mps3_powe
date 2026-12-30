@@ -6,6 +6,16 @@ Choose a close-up to open the live car with the surrounding panels in place.
 | --- | --- | --- |
 | [![BK clear LED ring](images/taillights/bk-lamp-14.jpg)](https://api.mps.powe.pro/garage/#bk-lamps) | [![BL clear lens and red return](images/taillights/bl-lamp-14.jpg)](https://api.mps.powe.pro/garage/#lamps) | [![GG overlapping cups](images/taillights/gg-lamp-14.jpg)](https://api.mps.powe.pro/garage/#gg-lamps) |
 
+## Wires at the plugs · v0.3.16
+
+These views show the luggage side of each model. The BL image cuts the wires forward of the lamp to show the plug faces. Rotate the BL assembly to see the back. The BK and GG leads end at the local sleeves.
+
+| [BK · right lamp](https://api.mps.powe.pro/garage/#bk-socketsr) | [BL · left lamp](https://api.mps.powe.pro/garage/#assembly-tailL) | [GG · right lamp](https://api.mps.powe.pro/garage/#gg-socketsr) |
+| --- | --- | --- |
+| [![BK stop, turn and reversing lamp leads](images/taillights/bk-leads-16.jpg)](https://api.mps.powe.pro/garage/#bk-socketsr) | [![BL three plugs with their wire colours](images/taillights/bl-leads-16.jpg)](https://api.mps.powe.pro/garage/#assembly-tailL) | [![GG outer and inner connector leads](images/taillights/gg-leads-16.jpg)](https://api.mps.powe.pro/garage/#gg-socketsr) |
+
+[BL reverse circuit](https://api.mps.powe.pro/garage/#reverse) · [GG fuel pump, level senders and rear defroster](https://api.mps.powe.pro/garage/#gg-rearwire) · [Connector drawings and test limits](../qa/rear-circuits.md)
+
 ## From inside the car · v0.3.15
 
 | [BK left](https://api.mps.powe.pro/garage/#bk-sockets) · [right](https://api.mps.powe.pro/garage/#bk-socketsr) | [GG left](https://api.mps.powe.pro/garage/#gg-sockets) · [right](https://api.mps.powe.pro/garage/#gg-socketsr) |

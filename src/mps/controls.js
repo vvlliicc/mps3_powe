@@ -10,6 +10,7 @@ const views={
  fuel:['Fuel & EVAP',[.687,.861,.303],.82],
  pump:['In-tank pump',[.443,.448,1],.689],
  cabin:['Cabin',[.997,.574,.426],.779],
+ rearwire:['Rear wiring',[.589,.907,-.369],.81],
  wiring:['Bay wiring',[.06,1,.711],.774],
  hvac:['A/C & heater',[-.276,.827,1],.72],
  engine:['Gen 1',[.446,.784,1],.78],
@@ -30,10 +31,11 @@ const views={
  hydraulics:['Hydraulics',[.344,1,.956],.739],
  suspension:['Suspension',[.673,.439,1],.737]
 }
-const routeViews=new Set(['wiring','hvac','hydraulics','oil','fuel','boost'])
-const routeHeadings={wiring:'All bay branches',hvac:'All A/C and heater lines',hydraulics:'All hydraulic lines',
+const routeViews=new Set(['rearwire','wiring','hvac','hydraulics','oil','fuel','boost'])
+const routeHeadings={rearwire:'Rear harness branches',wiring:'All bay branches',hvac:'All A/C and heater lines',hydraulics:'All hydraulic lines',
  oil:'Turbo oil circuit',boost:'All boost control hoses',fuel:'All fuel and EVAP lines'}
 const routeNotes={
+ rearwire:'Fuel pump, level senders and rear defroster · Estimated routing',
  wiring:'Display colours only · Pin assignments unverified',
  hvac:'Estimated line paths · Cabin internals omitted',
  hydraulics:'Four wheel lines · Estimated routing',
@@ -41,12 +43,12 @@ const routeNotes={
  oil:'Upper feed and lower return · Water connections shown for context',
  fuel:'Tank, EVAP and level senders · Estimated routing'
 }
-const ggOnly=new Set(['wiring','fuel','pump','cabin'])
+const ggOnly=new Set(['rearwire','wiring','fuel','pump','cabin'])
 export const validFamilyView=(key,car)=>Object.hasOwn(views,key)&&(!ggOnly.has(key)||car==='gg')
 const controlParts=['wgActuator','wgSource','actuatorLine','wgSolenoid','wgReturn','snail']
 const oilParts=['turboFeed','turboReturn','snail']
 const pumpParts=['pumpModule','pumpMotor','pumpCap','mainSender','pumpRegulator']
-const routeView=(key,p)=>key==='wiring'?p.bayBranch||p.key==='coilLoom':
+const routeView=(key,p)=>key==='rearwire'?p.rearBranch||['screenRelay','pumpRelay','bcm','pumpModule','subSender','glassRear'].includes(p.key):key==='wiring'?p.bayBranch||p.key==='coilLoom':
  key==='boost'?controlParts.includes(p.key):key==='oil'?oilParts.includes(p.key):
  key==='fuel'?['fuel','fuelRail'].includes(p.system):p.system===key
 export function inspectionView(p){
@@ -54,6 +56,7 @@ export function inspectionView(p){
  if(p.vehicle==='gg'){
   if(p.system==='cabin')return 'cabin'
   if(pumpParts.includes(p.key))return 'pump'
+  if(p.rearBranch)return 'rearwire'
   if(p.system==='fuel')return 'fuel'
   if(p.bayBranch)return 'wiring'
  }
@@ -81,7 +84,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
  const viewGroups={
   'Body':['overview','front','side','rear','lamps','sockets','socketsr','back','under'],
   'Engine bay':['bay','engine','core','internals','boost','oil','cooling','exhaust','wiring','hvac'],
-  'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','cabin']
+  'Chassis':['drive','suspension','brakes','hydraulics','fuel','pump','rearwire','cabin']
  }
  function syncViews(){
   if(jump.dataset.car!==car){
@@ -246,6 +249,7 @@ export function familyControls({parts,set,get,openPart,brakes}){
    view==='boost'?controlParts.includes(p.key)||p.key==='suction':
    view==='oil'?oilParts.includes(p.key)||['block','transferTurbo','transferCooler','egrWater','egr','turboPipe','turboWater','turboEgr'].includes(p.key):
    view==='cabin'?p.system==='cabin'||p.system==='hvac'&&!['acCompressor','condenser','acLow','acHigh','acLiquid','heaterFeed','heaterReturn'].includes(p.key):
+   view==='rearwire'?routeView(view,p)||['floor','roof','seatPartition','relay','tank'].includes(p.key):
    view==='wiring'?p.key!=='hood'&&p.key!=='relayLid':
    (view==='bay'||view==='hvac')?p.key!=='hood':
    view==='engine'?powerUnit(p)||['acCompressor'].includes(p.key)||['psPump','psBottle','psFeed'].includes(p.key):
